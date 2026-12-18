@@ -628,7 +628,7 @@
       }
     }
 
-    // MENU & STORE TAB
+    // MENU & STORE TAB (SORTED BY CATEGORY THEN TITLE A-Z)
     function renderMenuTab() {
       ["auto", "open", "closed"].forEach(s => {
         document.getElementById("st-" + s).className = dashData.status === s
@@ -650,7 +650,9 @@
           adminMenuCategory === c ? "bg-[#1F1815] text-white" : "bg-white border border-black/10"
         }">${esc(c)}</button>`).join("");
 
-      const filtered = adminMenuCategory === "All" ? dashData.menu : dashData.menu.filter(i => i.category === adminMenuCategory);
+      const filtered = (adminMenuCategory === "All" ? [...dashData.menu] : dashData.menu.filter(i => i.category === adminMenuCategory))
+        .sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
+
       document.getElementById("admin-menu-list").innerHTML = filtered.map(it => `
         <div class="bg-white rounded-2xl p-5 border border-black/10 shadow-xs flex flex-col justify-between gap-3">
           <div>
