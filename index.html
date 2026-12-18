@@ -141,7 +141,12 @@
         >
           <!-- Clone of Slide 2 -->
           <div class="min-w-full w-full snap-center flex items-center justify-center p-1">
-            <video id="hero-clone-video" muted loop playsinline class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md">
+            <video 
+              id="hero-clone-video"
+              autoplay muted loop playsinline webkit-playsinline preload="auto"
+              poster="images/hero-illustration.jpeg"
+              class="w-auto min-h-[260px] h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md"
+            >
               <source src="images/hero-video.mp4" type="video/mp4">
             </video>
           </div>
@@ -153,7 +158,12 @@
 
           <!-- Real Slide 2: Video -->
           <div class="min-w-full w-full snap-center flex items-center justify-center p-1">
-            <video id="hero-media-video" muted loop playsinline class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md">
+            <video 
+              id="hero-media-video"
+              autoplay muted loop playsinline webkit-playsinline preload="auto"
+              poster="images/hero-illustration.jpeg"
+              class="w-auto min-h-[260px] h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md"
+            >
               <source src="images/hero-video.mp4" type="video/mp4">
             </video>
           </div>
@@ -459,7 +469,6 @@
         <input id="customer-note" type="text" placeholder="Overall note (your name, preferred time, etc.)"
           class="w-full text-xs border border-black/15 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#00CBB9]" />
 
-        <!-- Delivery Selection -->
         <div>
           <p class="text-[11px] font-bold tracking-wider uppercase text-[#1F1815]/60 mb-1.5">Delivery Option</p>
           <div class="grid grid-cols-2 gap-2">
@@ -563,7 +572,6 @@
       { username: "@_nadyaakiki_", avatar: "images/ava-9.jpeg", photo: "images/repiu-9.jpeg", review: "Overall aku suka bgttt" }
     ];
 
-    // ANALYTICS & BACKEND SYNC
     function getSessionId() {
       let sid = sessionStorage.getItem("piu_sid");
       if (!sid) {
@@ -624,7 +632,6 @@
       if (cachedCats) CATEGORIES = JSON.parse(cachedCats);
     } catch (_) {}
 
-    // APP LOGIC
     let activeCategory = "All";
     let searchQuery = "";
     let cart = [];
@@ -713,8 +720,18 @@
       if (!slider) return;
       slider.scrollLeft = slider.offsetWidth;
       slider.addEventListener("scroll", handleHeroSliderScroll, { passive: true });
+      slider.addEventListener("touchend", () => {
+        const idx = Math.round(slider.scrollLeft / slider.offsetWidth);
+        if (idx === 2) playVideoSafely(document.getElementById("hero-media-video"));
+        if (idx === 0) playVideoSafely(document.getElementById("hero-clone-video"));
+      }, { passive: true });
     }
-    function resetAndPlayVideo(v) { if (v) { v.currentTime = 0; v.play().catch(() => {}); } }
+    function playVideoSafely(v) {
+      if (!v) return;
+      v.muted = true;
+      v.play().catch(() => {});
+    }
+    function resetAndPlayVideo(v) { if (v) { v.currentTime = 0; playVideoSafely(v); } }
     function pauseAndResetVideo(v) { if (v) { v.pause(); v.currentTime = 0; } }
     function handleHeroSliderScroll() {
       if (isAdjusting) return;
@@ -749,6 +766,7 @@
     function jumpToRealSlide(realIdx) {
       const slider = document.getElementById("hero-slider");
       slider.scrollTo({ left: (realIdx + 1) * slider.offsetWidth, behavior: "smooth" });
+      if (realIdx === 1) playVideoSafely(document.getElementById("hero-media-video"));
     }
 
     function openMenuOverviewModal() { const m = document.getElementById("menu-overview-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
@@ -769,8 +787,10 @@
         grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-12 text-center border border-black/10 shadow-sm"><p class="font-brand text-3xl text-[#D64500] tracking-wide mb-2">COMING SOON</p><p class="text-base text-[#1F1815]/75 lowercase">something sweet is baking in piu’s kitchen</p></div>`;
         return;
       }
-      let filtered = activeCategory === "All" ? MENU_ITEMS : MENU_ITEMS.filter(i => i.category === activeCategory);
+      let filtered = activeCategory === "All" ? [...MENU_ITEMS] : MENU_ITEMS.filter(i => i.category === activeCategory);
       if (searchQuery) filtered = filtered.filter(i => i.name.toLowerCase().includes(searchQuery));
+      filtered.sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
+
       if (!filtered.length) {
         grid.innerHTML = `<div class="col-span-full bg-white/80 rounded-3xl p-12 text-center border border-black/10"><p class="font-brand text-2xl text-[#1F1815] mb-1">No menu items found</p><p class="text-sm text-[#1F1815]/70">Try searching for "matcha", "coffee", or "chocolate"</p></div>`;
         return;
@@ -1001,14 +1021,6 @@
       const orderCode = "PIU-" + Math.floor(1000 + Math.random() * 9000);
 
       trackEvent("wa_click", orderCode);
-      sendBackendPost({
-        action: "create_order",
-        order_code: orderCode,
-        items: cart,
-        total_amount: total,
-        delivery_method: selectedDelivery,
-        customer_note: note
-      });
 
       let lines = [`hi ${BRAND_NAME}! i'd like to order (Order #${orderCode}):\n`];
       cart.forEach((item, idx) => {
