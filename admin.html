@@ -324,6 +324,7 @@
     const formatRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
     const esc = (s) => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     const normDelivery = (d) => String(d || "").includes("GoSend") ? "GoSend / GrabExpress" : (d || "Self Pick-up");
+    const getSortedMenu = () => [...(dashData.menu || [])].sort((a, b) => a.name.localeCompare(b.name));
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -527,7 +528,7 @@
       if (ord && Array.isArray(ord.items) && ord.items.length) {
         builderRows = ord.items.map(it => ({ name: it.name, qty: Number(it.qty || 1), price: Number(it.price || 0) }));
       } else {
-        const first = dashData.menu[0];
+        const first = getSortedMenu()[0];
         builderRows = first ? [{ name: first.name, qty: 1, price: first.basePrice }] : [];
       }
       renderOrderBuilderRows();
@@ -537,7 +538,7 @@
     function closeOrderModal() { document.getElementById("order-modal").classList.replace("flex", "hidden"); }
 
     function addBuilderRow() {
-      const first = dashData.menu[0];
+      const first = getSortedMenu()[0];
       if (!first) return;
       builderRows.push({ name: first.name, qty: 1, price: first.basePrice });
       renderOrderBuilderRows();
@@ -564,10 +565,11 @@
     }
 
     function renderOrderBuilderRows() {
+      const sorted = getSortedMenu();
       const container = document.getElementById("order-builder-rows");
       container.innerHTML = builderRows.map((row, idx) => {
-        const m = dashData.menu.find(x => x.name === row.name);
-        const menuOpts = dashData.menu.map(it => `<option value="${esc(it.name)}" ${it.name === row.name ? "selected" : ""}>${esc(it.name)} (${formatRp(it.basePrice)})</option>`).join("");
+        const m = sorted.find(x => x.name === row.name);
+        const menuOpts = sorted.map(it => `<option value="${esc(it.name)}" ${it.name === row.name ? "selected" : ""}>${esc(it.name)} (${formatRp(it.basePrice)})</option>`).join("");
         const hasCustomOption = !m && row.name;
         return `
           <div class="bg-white p-3 rounded-2xl border border-black/10 flex gap-2 items-center">
