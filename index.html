@@ -28,6 +28,7 @@
       font-family: 'Afacad', sans-serif;
       font-weight: 700;
     }
+
     @keyframes infiniteMarquee {
       0% { transform: translate3d(0, 0, 0); }
       100% { transform: translate3d(-50%, 0, 0); }
@@ -41,6 +42,7 @@
     .marquee-infinite:hover {
       animation-play-state: paused;
     }
+
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -131,25 +133,32 @@
         </div>
       </div>
 
-      <!-- HERO SWIPER -->
+      <!-- TRUE INFINITE BIDIRECTIONAL HERO SWIPER -->
       <div class="flex flex-col items-center justify-center w-full">
         <div 
           id="hero-slider"
           class="no-scrollbar flex w-full max-w-lg lg:max-w-xl overflow-x-auto snap-x snap-mandatory cursor-grab active:cursor-grabbing select-none"
         >
+          <!-- Clone of Slide 2 -->
           <div class="min-w-full w-full snap-center flex items-center justify-center p-1">
             <video id="hero-clone-video" muted loop playsinline class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md">
               <source src="images/hero-video.mp4" type="video/mp4">
             </video>
           </div>
+
+          <!-- Real Slide 1: Image -->
           <div class="min-w-full w-full snap-center flex items-center justify-center p-1">
             <img src="images/hero-illustration.jpeg" alt="piu matcha illustration" draggable="false" class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md pointer-events-none" />
           </div>
+
+          <!-- Real Slide 2: Video -->
           <div class="min-w-full w-full snap-center flex items-center justify-center p-1">
             <video id="hero-media-video" muted loop playsinline class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md">
               <source src="images/hero-video.mp4" type="video/mp4">
             </video>
           </div>
+
+          <!-- Clone of Slide 1 -->
           <div class="min-w-full w-full snap-center flex items-center justify-center p-1">
             <img src="images/hero-illustration.jpeg" alt="piu matcha illustration" draggable="false" class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md pointer-events-none" />
           </div>
@@ -186,6 +195,7 @@
         <span class="italic">"PIU PIU PIU"</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
       </div>
+
       <div class="flex items-center gap-6 shrink-0 pr-6" aria-hidden="true">
         <span>HOME CAFE</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
@@ -266,18 +276,15 @@
         <div class="pt-5 border-t border-black/10 flex flex-wrap gap-2.5">
           <a href="https://instagram.com/piu.matcha" target="_blank" rel="noopener noreferrer" 
             class="inline-flex items-center gap-1.5 bg-[#FFFDF7] hover:bg-white border border-[#1F1815]/20 text-[#1F1815] text-xs sm:text-sm font-semibold px-4 py-2 rounded-2xl shadow-xs transition">
-            <span>Instagram</span>
-            <span class="text-xs">↗</span>
+            <span>Instagram</span><span class="text-xs">↗</span>
           </a>
           <a href="https://threads.net/@piu.matcha" target="_blank" rel="noopener noreferrer" 
             class="inline-flex items-center gap-1.5 bg-[#FFFDF7] hover:bg-white border border-[#1F1815]/20 text-[#1F1815] text-xs sm:text-sm font-semibold px-4 py-2 rounded-2xl shadow-xs transition">
-            <span>Threads</span>
-            <span class="text-xs">↗</span>
+            <span>Threads</span><span class="text-xs">↗</span>
           </a>
           <a href="https://tiktok.com/@piu.matcha" target="_blank" rel="noopener noreferrer" 
             class="inline-flex items-center gap-1.5 bg-[#FFFDF7] hover:bg-white border border-[#1F1815]/20 text-[#1F1815] text-xs sm:text-sm font-semibold px-4 py-2 rounded-2xl shadow-xs transition">
-            <span>TikTok</span>
-            <span class="text-xs">↗</span>
+            <span>TikTok</span><span class="text-xs">↗</span>
           </a>
         </div>
       </div>
@@ -299,10 +306,7 @@
     </div>
 
     <div class="max-w-6xl mx-auto md:px-5">
-      <div 
-        id="re-piu-slider" 
-        class="relative no-scrollbar flex gap-4 overflow-x-auto snap-x snap-proximity px-5 md:px-0 pb-2 cursor-grab active:cursor-grabbing select-none"
-      ></div>
+      <div id="re-piu-slider" class="relative no-scrollbar flex gap-4 overflow-x-auto snap-x snap-proximity px-5 md:px-0 pb-2 cursor-grab active:cursor-grabbing select-none"></div>
     </div>
   </section>
 
@@ -333,6 +337,7 @@
             </svg>
           </div>
         </button>
+
         <div id="hours-list" class="hidden mt-3 space-y-2"></div>
         <p class="text-sm text-[#1F1815]/85 mt-3 pl-1">
           other hours? <button onclick="openDirectWhatsApp()" class="underline font-semibold hover:text-[#D64500]">chat via whatsapp</button>
@@ -499,18 +504,14 @@
     </div>
   </div>
 
-<script>
-    // ==========================================
-    // 1. PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE
-    // ==========================================
+  <script>
     const BRAND_NAME = "piu matcha";
     const WA_NUMBER = "6285121003320";
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby32HSmFAVGZjhE2qiplP-uiB8ZKvWSV7EGiIY-JYAQbO8EcML-9Hu34PXWLCe1mdga/exec";
 
     let MANUAL_STORE_STATUS = "auto";
-    const CATEGORIES = ["All", "Matcha", "Non-Matcha", "Snacks"];
+    let CATEGORIES = ["All", "Matcha", "Non-Matcha", "Snacks"];
 
-    // Default fallback menu (displays instantly while syncing live updates from Admin)
     let MENU_ITEMS = [
       {
         id: 1, name: "Piu Signature Matcha Latte", category: "Matcha", badge: "MOST LIKED",
@@ -562,9 +563,7 @@
       { username: "@_nadyaakiki_", avatar: "images/ava-9.jpeg", photo: "images/repiu-9.jpeg", review: "Overall aku suka bgttt" }
     ];
 
-    // ==========================================
-    // 2. ANALYTICS & BACKEND SYNC
-    // ==========================================
+    // ANALYTICS & BACKEND SYNC
     function getSessionId() {
       let sid = sessionStorage.getItem("piu_sid");
       if (!sid) {
@@ -575,7 +574,6 @@
     }
 
     function sendBackendPost(payload) {
-      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_")) return;
       fetch(APPS_SCRIPT_URL, {
         method: "POST",
         keepalive: true,
@@ -594,7 +592,6 @@
     }
 
     async function loadLiveBackend() {
-      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_")) return;
       try {
         const res = await fetch(APPS_SCRIPT_URL + "?t=" + Date.now(), { cache: "no-store" });
         const data = await res.json();
@@ -603,6 +600,11 @@
         if (data.status) {
           MANUAL_STORE_STATUS = data.status;
           updateStoreStatus();
+        }
+        if (Array.isArray(data.categories) && data.categories.length) {
+          CATEGORIES = ["All", ...data.categories];
+          localStorage.setItem("piu_cats_cache", JSON.stringify(CATEGORIES));
+          renderCategories();
         }
         if (Array.isArray(data.menu) && data.menu.length) {
           MENU_ITEMS = data.menu;
@@ -615,15 +617,14 @@
       } catch (_) {}
     }
 
-    // Load cached menu immediately if available
     try {
-      const cached = localStorage.getItem("piu_menu_cache");
-      if (cached) MENU_ITEMS = JSON.parse(cached);
+      const cachedMenu = localStorage.getItem("piu_menu_cache");
+      if (cachedMenu) MENU_ITEMS = JSON.parse(cachedMenu);
+      const cachedCats = localStorage.getItem("piu_cats_cache");
+      if (cachedCats) CATEGORIES = JSON.parse(cachedCats);
     } catch (_) {}
 
-    // ==========================================
-    // 3. APP LOGIC
-    // ==========================================
+    // APP LOGIC
     let activeCategory = "All";
     let searchQuery = "";
     let cart = [];
@@ -999,7 +1000,6 @@
       const note = document.getElementById("customer-note").value.trim();
       const orderCode = "PIU-" + Math.floor(1000 + Math.random() * 9000);
 
-      // Log order & WA click to Admin
       trackEvent("wa_click", orderCode);
       sendBackendPost({
         action: "create_order",
