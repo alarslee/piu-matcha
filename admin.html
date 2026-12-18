@@ -63,10 +63,7 @@
     <div class="bg-[#CBFDF8]/60 border-b border-black/10 px-4 sm:px-6 py-3">
       <div class="max-w-6xl mx-auto flex flex-wrap gap-2">
         <button onclick="switchTab('overview')" id="tab-overview" class="px-5 py-2 rounded-full text-base font-semibold bg-[#D64500] text-white transition">Overview &amp; Financials</button>
-        <button onclick="switchTab('orders')" id="tab-orders" class="px-5 py-2 rounded-full text-base font-semibold bg-white text-[#1F1815] border border-black/10 transition flex items-center gap-2">
-          <span>Orders</span>
-          <span id="pending-badge" class="hidden bg-[#FD5200] text-white text-xs font-bold px-2 rounded-full">0</span>
-        </button>
+        <button onclick="switchTab('orders')" id="tab-orders" class="px-5 py-2 rounded-full text-base font-semibold bg-white text-[#1F1815] border border-black/10 transition">Orders</button>
         <button onclick="switchTab('menu')" id="tab-menu" class="px-5 py-2 rounded-full text-base font-semibold bg-white text-[#1F1815] border border-black/10 transition">Menu &amp; Store</button>
       </div>
     </div>
@@ -92,12 +89,12 @@
             <div class="bg-white rounded-2xl p-5 border border-black/10 shadow-xs">
               <p class="text-sm text-[#1F1815]/70">Revenue (Selected)</p>
               <p id="fin-revenue" class="font-brand text-3xl sm:text-4xl text-[#D64500] mt-1">Rp 0</p>
-              <p id="fin-pending-note" class="text-xs text-[#1F1815]/60 mt-1.5">Pending WA: Rp 0</p>
+              <p id="fin-cups" class="text-xs text-[#1F1815]/60 mt-1.5">0 cups sold</p>
             </div>
             <div class="bg-white rounded-2xl p-5 border border-black/10 shadow-xs">
               <p class="text-sm text-[#1F1815]/70">Total Orders</p>
-              <p id="fin-paid-count" class="font-brand text-3xl sm:text-4xl text-[#1F1815] mt-1">0</p>
-              <p id="fin-conv-rate" class="text-xs text-[#1F1815]/60 mt-1.5">WA Conversion: 0%</p>
+              <p id="fin-order-count" class="font-brand text-3xl sm:text-4xl text-[#1F1815] mt-1">0</p>
+              <p id="fin-avg-cups" class="text-xs text-[#1F1815]/60 mt-1.5">0 cups / order</p>
             </div>
             <div class="bg-white rounded-2xl p-5 border border-black/10 shadow-xs">
               <p class="text-sm text-[#1F1815]/70">Today's Revenue</p>
@@ -107,7 +104,7 @@
             <div class="bg-white rounded-2xl p-5 border border-black/10 shadow-xs">
               <p class="text-sm text-[#1F1815]/70">Avg. Order Value</p>
               <p id="fin-aov" class="font-brand text-3xl sm:text-4xl text-[#1F1815] mt-1">Rp 0</p>
-              <p id="fin-cups" class="text-xs text-[#1F1815]/60 mt-1.5">0 cups sold</p>
+              <p id="fin-wa-conv" class="text-xs text-[#1F1815]/60 mt-1.5">Orders / WA: 0%</p>
             </div>
           </div>
         </div>
@@ -159,17 +156,12 @@
         </div>
       </section>
 
-      <!-- TAB 2: ORDERS -->
+      <!-- TAB 2: ORDERS (SINGLE LIST) -->
       <section id="panel-orders" class="hidden space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap gap-2">
-            <button onclick="setOrderFilter('all')" id="of-all" class="px-4 py-1.5 rounded-full text-sm font-semibold bg-[#1F1815] text-white">All</button>
-            <button onclick="setOrderFilter('pending')" id="of-pending" class="px-4 py-1.5 rounded-full text-sm font-semibold bg-white border border-black/10">Pending</button>
-            <button onclick="setOrderFilter('paid')" id="of-paid" class="px-4 py-1.5 rounded-full text-sm font-semibold bg-white border border-black/10">Completed</button>
-            <button onclick="setOrderFilter('cancelled')" id="of-cancelled" class="px-4 py-1.5 rounded-full text-sm font-semibold bg-white border border-black/10">Cancelled</button>
-          </div>
+          <h2 class="font-brand text-3xl lowercase">orders recap</h2>
           <button onclick="openOrderModal(null)" class="bg-[#D64500] hover:bg-[#FD5200] text-white text-sm font-semibold px-5 py-2.5 rounded-full transition">
-            + Add Order Manually
+            + Add Order
           </button>
         </div>
         <div id="orders-list" class="space-y-3"></div>
@@ -193,7 +185,6 @@
           </div>
         </div>
 
-        <!-- Menu Filter Tabs + Add Button -->
         <div>
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div id="admin-menu-tabs" class="flex flex-wrap gap-2"></div>
@@ -281,7 +272,6 @@
       </div>
       <form onsubmit="saveOrderForm(event)" class="p-5 overflow-y-auto space-y-4 text-base">
         <input type="hidden" id="ord-code" />
-        <input type="hidden" id="ord-existing-status" value="paid" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="text-xs font-bold uppercase text-[#1F1815]/60">Customer Name</label>
@@ -328,7 +318,6 @@
     let adminPassword = sessionStorage.getItem("piu_admin_pw") || "";
     let dashData = { status: "auto", categories: FIXED_CATEGORIES, menu: [], milks: [], analytics: [], orders: [] };
     let currentRange = "today";
-    let currentOrderFilter = "all";
     let adminMenuCategory = "All";
     let builderRows = [];
 
@@ -388,8 +377,8 @@
       ["overview", "orders", "menu"].forEach(t => {
         document.getElementById("panel-" + t).classList.toggle("hidden", t !== tab);
         document.getElementById("tab-" + t).className = t === tab
-          ? "px-5 py-2 rounded-full text-base font-semibold bg-[#D64500] text-white transition flex items-center gap-2"
-          : "px-5 py-2 rounded-full text-base font-semibold bg-white text-[#1F1815] border border-black/10 transition flex items-center gap-2";
+          ? "px-5 py-2 rounded-full text-base font-semibold bg-[#D64500] text-white transition"
+          : "px-5 py-2 rounded-full text-base font-semibold bg-white text-[#1F1815] border border-black/10 transition";
       });
     }
 
@@ -414,30 +403,24 @@
 
     function renderAll() {
       document.getElementById("top-status-badge").textContent = "Store: " + (dashData.status || "auto").toUpperCase();
-      const pendingCount = (dashData.orders || []).filter(o => o.status === "pending").length;
-      const pBadge = document.getElementById("pending-badge");
-      pBadge.textContent = pendingCount; pBadge.classList.toggle("hidden", pendingCount === 0);
       renderOverview();
       renderOrders();
       renderMenuTab();
     }
 
     function renderOverview() {
-      const orders = dashData.orders || [];
+      const orders = (dashData.orders || []).filter(o => o.status === "paid");
       const analytics = (dashData.analytics || []).filter(a => inSelectedRange(a.timestamp));
       const rangeOrders = orders.filter(o => inSelectedRange(o.created_at));
-      const paidRange = rangeOrders.filter(o => o.status === "paid");
-      const pendingRange = rangeOrders.filter(o => o.status === "pending");
 
-      const revRange = paidRange.reduce((s, o) => s + Number(o.total_amount || 0), 0);
-      const revPending = pendingRange.reduce((s, o) => s + Number(o.total_amount || 0), 0);
-      const revToday = orders.filter(o => o.status === "paid" && inSelectedRange(o.created_at, "today")).reduce((s, o) => s + Number(o.total_amount || 0), 0);
-      const revAll = orders.filter(o => o.status === "paid").reduce((s, o) => s + Number(o.total_amount || 0), 0);
+      const revRange = rangeOrders.reduce((s, o) => s + Number(o.total_amount || 0), 0);
+      const revToday = orders.filter(o => inSelectedRange(o.created_at, "today")).reduce((s, o) => s + Number(o.total_amount || 0), 0);
+      const revAll = orders.reduce((s, o) => s + Number(o.total_amount || 0), 0);
 
       let cupsSold = 0;
       const itemStats = {}, deliveryStats = {};
 
-      paidRange.forEach(o => {
+      rangeOrders.forEach(o => {
         const del = normDelivery(o.delivery_method);
         deliveryStats[del] = (deliveryStats[del] || 0) + 1;
         (o.items || []).forEach(it => {
@@ -448,14 +431,6 @@
           itemStats[it.name].rev += Number(it.price || 0);
         });
       });
-
-      document.getElementById("fin-revenue").textContent = formatRp(revRange);
-      document.getElementById("fin-pending-note").textContent = `Pending WA: ${formatRp(revPending)} (${pendingRange.length})`;
-      document.getElementById("fin-paid-count").textContent = paidRange.length;
-      document.getElementById("fin-today").textContent = formatRp(revToday);
-      document.getElementById("fin-alltime").textContent = `All-time: ${formatRp(revAll)}`;
-      document.getElementById("fin-aov").textContent = paidRange.length ? formatRp(Math.round(revRange / paidRange.length)) : "Rp 0";
-      document.getElementById("fin-cups").textContent = `${cupsSold} cups sold`;
 
       const visitors = new Set(), clickedMenu = new Set(), enteredCart = new Set(), clickedWa = new Set(), itemClickCounts = {};
       analytics.forEach(ev => {
@@ -472,9 +447,17 @@
       const ctr = vCount ? ((clickedMenu.size / vCount) * 100).toFixed(1) : "0.0";
       const cartPct = vCount ? ((enteredCart.size / vCount) * 100).toFixed(1) : "0.0";
       const waPct = vCount ? ((clickedWa.size / vCount) * 100).toFixed(1) : "0.0";
-      const waToPaid = rangeOrders.length ? ((paidRange.length / rangeOrders.length) * 100).toFixed(0) : "0";
+      const waConv = clickedWa.size ? Math.min(100, Math.round((rangeOrders.length / clickedWa.size) * 100)) : 0;
 
-      document.getElementById("fin-conv-rate").textContent = `WA Conversion: ${waToPaid}%`;
+      document.getElementById("fin-revenue").textContent = formatRp(revRange);
+      document.getElementById("fin-cups").textContent = `${cupsSold} cups sold`;
+      document.getElementById("fin-order-count").textContent = rangeOrders.length;
+      document.getElementById("fin-avg-cups").textContent = rangeOrders.length ? `${(cupsSold / rangeOrders.length).toFixed(1)} cups / order` : "0 cups / order";
+      document.getElementById("fin-today").textContent = formatRp(revToday);
+      document.getElementById("fin-alltime").textContent = `All-time: ${formatRp(revAll)}`;
+      document.getElementById("fin-aov").textContent = rangeOrders.length ? formatRp(Math.round(revRange / rangeOrders.length)) : "Rp 0";
+      document.getElementById("fin-wa-conv").textContent = `Orders / WA: ${waConv}%`;
+
       document.getElementById("fun-visitors").textContent = vCount;
       document.getElementById("fun-clicks").textContent = clickedMenu.size;
       document.getElementById("fun-ctr").textContent = `CTR: ${ctr}%`;
@@ -499,24 +482,13 @@
         : `<p class="text-[#1F1815]/50">No data yet.</p>`;
     }
 
-    // ORDERS TAB & BUILDER
-    function setOrderFilter(f) {
-      currentOrderFilter = f;
-      ["all", "pending", "paid", "cancelled"].forEach(x => {
-        document.getElementById("of-" + x).className = x === f ? "px-4 py-1.5 rounded-full text-sm font-semibold bg-[#1F1815] text-white" : "px-4 py-1.5 rounded-full text-sm font-semibold bg-white border border-black/10";
-      });
-      renderOrders();
-    }
-
+    // ORDERS TAB (ONE SINGLE LIST)
     function renderOrders() {
-      let list = [...(dashData.orders || [])].reverse();
-      if (currentOrderFilter !== "all") list = list.filter(o => o.status === currentOrderFilter);
+      const list = [...(dashData.orders || [])].filter(o => o.status === "paid").reverse();
       const container = document.getElementById("orders-list");
-      if (!list.length) { container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-base text-[#1F1815]/60 border border-black/10">No orders found.</div>`; return; }
+      if (!list.length) { container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-base text-[#1F1815]/60 border border-black/10">No orders yet. Click "+ Add Order" to recap an order.</div>`; return; }
 
       container.innerHTML = list.map(o => {
-        const badgeCls = o.status === "paid" ? "bg-emerald-100 text-emerald-800" : o.status === "cancelled" ? "bg-rose-100 text-rose-700" : "bg-amber-100 text-amber-800";
-        const statusLabel = o.status === "paid" ? "COMPLETED" : o.status.toUpperCase();
         const dateStr = new Date(o.created_at).toLocaleString("en-GB", { timeZone: "Asia/Jakarta", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
         const itemsHtml = (o.items || []).map(it => `<div class="text-sm">• <strong>${it.qty}x ${esc(it.name)}</strong> — ${formatRp(it.price)}</div>`).join("");
 
@@ -526,7 +498,6 @@
               <div class="flex flex-wrap items-center gap-2">
                 <span class="font-brand text-lg">#${esc(o.order_code)}</span>
                 ${o.customer_name ? `<span class="text-sm font-bold bg-[#CBFDF8] px-3 py-0.5 rounded-full">${esc(o.customer_name)}</span>` : ""}
-                <span class="text-xs font-bold uppercase px-2.5 py-0.5 rounded-full ${badgeCls}">${esc(statusLabel)}</span>
                 <span class="text-sm text-[#1F1815]/60">${dateStr} WIB</span>
               </div>
               <div class="space-y-0.5">${itemsHtml}</div>
@@ -536,30 +507,19 @@
             </div>
             <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
               <span class="font-brand text-2xl text-[#D64500]">${formatRp(o.total_amount)}</span>
-              <div class="flex flex-wrap gap-2">
-                ${o.status === "pending" ? `<button onclick="quickOrderStatus('${esc(o.order_code)}','paid')" class="bg-[#25D366] text-white text-sm font-semibold px-3.5 py-1.5 rounded-full">✓ Confirm</button>` : ""}
-                ${o.status === "pending" ? `<button onclick="quickOrderStatus('${esc(o.order_code)}','cancelled')" class="bg-black/10 text-[#1F1815] text-sm font-semibold px-3.5 py-1.5 rounded-full">Cancel</button>` : ""}
+              <div class="flex gap-2">
                 <button onclick="openOrderModal('${esc(o.order_code)}')" class="bg-[#CBFDF8] text-[#1F1815] text-sm font-semibold px-3.5 py-1.5 rounded-full">Edit</button>
+                <button onclick="deleteOrder('${esc(o.order_code)}')" class="text-rose-600 text-sm font-semibold px-2 py-1.5">Delete</button>
               </div>
             </div>
           </div>`;
       }).join("");
     }
 
-    async function quickOrderStatus(code, status) {
-      const ord = dashData.orders.find(o => o.order_code === code);
-      if (!ord) return;
-      ord.status = status;
-      renderAll();
-      await apiPost({ action: "save_order", order: ord });
-      showToast("Order updated");
-    }
-
     function openOrderModal(code) {
       const ord = code ? dashData.orders.find(o => o.order_code === code) : null;
-      document.getElementById("ord-modal-title").textContent = ord ? `Edit Order #${ord.order_code}` : "Add Order Manually";
+      document.getElementById("ord-modal-title").textContent = ord ? `Edit Order #${ord.order_code}` : "Add Order";
       document.getElementById("ord-code").value = ord ? ord.order_code : "";
-      document.getElementById("ord-existing-status").value = ord ? (ord.status || "paid") : "paid";
       document.getElementById("ord-cust-name").value = ord ? (ord.customer_name || "") : "";
       document.getElementById("ord-delivery").value = ord ? normDelivery(ord.delivery_method) : "Self Pick-up";
       document.getElementById("ord-note").value = ord ? (ord.customer_note || "") : "";
@@ -627,22 +587,43 @@
       e.preventDefault();
       const btn = document.getElementById("ord-save-btn");
       btn.disabled = true; btn.textContent = "Saving...";
-      const total = builderRows.reduce((s, r) => s + Number(r.price || 0), 0);
-      const code = document.getElementById("ord-code").value || null;
-      const res = await apiPost({
-        action: "save_order",
-        order: {
-          order_code: code,
-          customer_name: document.getElementById("ord-cust-name").value.trim(),
-          delivery_method: document.getElementById("ord-delivery").value,
-          status: code ? document.getElementById("ord-existing-status").value : "paid",
-          customer_note: document.getElementById("ord-note").value.trim(),
-          items: builderRows,
-          total_amount: total
+      try {
+        const total = builderRows.reduce((s, r) => s + Number(r.price || 0), 0);
+        const code = document.getElementById("ord-code").value || null;
+        const res = await apiPost({
+          action: "save_order",
+          order: {
+            order_code: code,
+            customer_name: document.getElementById("ord-cust-name").value.trim(),
+            delivery_method: document.getElementById("ord-delivery").value,
+            customer_note: document.getElementById("ord-note").value.trim(),
+            items: builderRows,
+            total_amount: total
+          }
+        });
+        if (res.ok) {
+          closeOrderModal();
+          await refreshDashboard();
+        } else {
+          alert("Could not save order: " + (res.error || "Please make sure Code.gs is deployed as a New Version."));
         }
-      });
-      btn.disabled = false; btn.textContent = "Save Order";
-      if (res.ok) { closeOrderModal(); await refreshDashboard(); }
+      } catch (err) {
+        alert("Connection error while saving order.");
+      } finally {
+        btn.disabled = false; btn.textContent = "Save Order";
+      }
+    }
+
+    async function deleteOrder(code) {
+      if (!confirm("Delete order #" + code + "?")) return;
+      const res = await apiPost({ action: "delete_order", order_code: code });
+      if (res.ok) {
+        dashData.orders = dashData.orders.filter(o => o.order_code !== code);
+        renderAll();
+        showToast("Order deleted");
+      } else {
+        alert("Could not delete: " + (res.error || "Make sure Code.gs is deployed as a New Version."));
+      }
     }
 
     // MENU & STORE TAB
@@ -734,35 +715,39 @@
       e.preventDefault();
       const btn = document.getElementById("ed-save-btn");
       btn.disabled = true; btn.textContent = "Saving...";
-      const idVal = document.getElementById("ed-id").value;
-      const cat = document.getElementById("ed-category").value;
-      const badgeText = document.getElementById("ed-badge").value;
-      const badgeColor = badgeText === "NEW"
-        ? "bg-[#CBFDF8] text-[#1F1815] border border-[#00CBB9]/60"
-        : badgeText === "MOST LIKED"
-          ? "bg-[#FD5200] text-white"
-          : "";
+      try {
+        const idVal = document.getElementById("ed-id").value;
+        const cat = document.getElementById("ed-category").value;
+        const badgeText = document.getElementById("ed-badge").value;
+        const badgeColor = badgeText === "NEW"
+          ? "bg-[#CBFDF8] text-[#1F1815] border border-[#00CBB9]/60"
+          : badgeText === "MOST LIKED"
+            ? "bg-[#FD5200] text-white"
+            : "";
 
-      const res = await apiPost({
-        action: "save_menu_item",
-        item: {
-          id: idVal ? Number(idVal) : null,
-          name: document.getElementById("ed-name").value.trim(),
-          category: cat,
-          basePrice: Number(document.getElementById("ed-price").value || 0),
-          desc: document.getElementById("ed-desc").value.trim(),
-          badge: badgeText,
-          badgeColor: badgeColor,
-          sugarType: document.getElementById("ed-sugar").value,
-          image: document.getElementById("ed-image").value.trim(),
-          hasMilk: document.getElementById("ed-milk").checked,
-          isCoffee: document.getElementById("ed-coffee").value === "1",
-          isSnack: cat === "Snacks",
-          soldOut: document.getElementById("ed-soldout").value === "1"
-        }
-      });
-      btn.disabled = false; btn.textContent = "Save Menu Item";
-      if (res.ok) { closeMenuEditor(); await refreshDashboard(); }
+        const res = await apiPost({
+          action: "save_menu_item",
+          item: {
+            id: idVal ? Number(idVal) : null,
+            name: document.getElementById("ed-name").value.trim(),
+            category: cat,
+            basePrice: Number(document.getElementById("ed-price").value || 0),
+            desc: document.getElementById("ed-desc").value.trim(),
+            badge: badgeText,
+            badgeColor: badgeColor,
+            sugarType: document.getElementById("ed-sugar").value,
+            image: document.getElementById("ed-image").value.trim(),
+            hasMilk: document.getElementById("ed-milk").checked,
+            isCoffee: document.getElementById("ed-coffee").value === "1",
+            isSnack: cat === "Snacks",
+            soldOut: document.getElementById("ed-soldout").value === "1"
+          }
+        });
+        if (res.ok) { closeMenuEditor(); await refreshDashboard(); }
+        else alert("Could not save item: " + (res.error || "Unknown error"));
+      } finally {
+        btn.disabled = false; btn.textContent = "Save Menu Item";
+      }
     }
 
     async function deleteMenuItem(id) {
