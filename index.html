@@ -28,8 +28,6 @@
       font-family: 'Afacad', sans-serif;
       font-weight: 700;
     }
-
-    /* 100% Seamless Continuity Marquee */
     @keyframes infiniteMarquee {
       0% { transform: translate3d(0, 0, 0); }
       100% { transform: translate3d(-50%, 0, 0); }
@@ -43,8 +41,6 @@
     .marquee-infinite:hover {
       animation-play-state: paused;
     }
-
-    /* Hide scrollbar for clean swipeable sliders */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -80,19 +76,16 @@
 
       <!-- RIGHT: Status Pill + Actions -->
       <div class="flex items-center justify-end gap-2 sm:gap-3">
-        <!-- Status Pill -->
         <div id="store-status-pill" class="flex items-center gap-1.5 bg-white/90 border border-black/10 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-semibold shadow-xs shrink-0 select-none">
           <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           <span id="status-text" class="text-emerald-700 text-[11px] sm:text-xs font-semibold whitespace-nowrap">Open</span>
         </div>
 
-        <!-- Desktop Order Now Button -->
         <button onclick="openCartModal()" class="hidden sm:flex bg-[#D64500] hover:bg-[#FD5200] text-white text-sm md:text-base font-semibold px-5 py-2 rounded-full items-center gap-2 shadow-sm transition shrink-0">
           <span>Order Now</span>
           <span id="nav-count" class="bg-white text-[#D64500] text-xs font-bold px-2 py-0.5 rounded-full hidden">0</span>
         </button>
 
-        <!-- Mobile Hamburger Button -->
         <button onclick="toggleMobileNav()" aria-label="Open menu" class="sm:hidden p-1.5 text-[#1F1815] hover:text-[#D64500]">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -115,7 +108,6 @@
   <section class="bg-[#CBFDF8] px-5 py-10 md:py-0 md:min-h-[calc(100vh-62px-38px)] flex items-center justify-center">
     <div class="max-w-6xl w-full mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center py-6 md:py-10">
       <div>
-        <!-- Marukyu Koyamaen Pill Badge -->
         <div class="inline-flex items-center bg-white/85 border border-black/10 text-[#1F1815] text-xs md:text-sm font-semibold px-4 py-1.5 rounded-full mb-4 sm:mb-6 shadow-sm">
           <span>100% Marukyu Koyamaen Ceremonial Matcha</span>
         </div>
@@ -128,7 +120,6 @@
           customize your cup and order directly via whatsapp
         </p>
 
-        <!-- CTAs: Order Now + Menu Overview Modal Trigger -->
         <div class="flex flex-wrap items-center gap-3">
           <a href="#menu" class="bg-[#D64500] hover:bg-[#FD5200] text-white px-8 py-3.5 rounded-full text-base font-semibold shadow-sm transition">
             Order Now
@@ -140,61 +131,30 @@
         </div>
       </div>
 
-      <!-- TRUE INFINITE BIDIRECTIONAL HERO SWIPER -->
+      <!-- HERO SWIPER -->
       <div class="flex flex-col items-center justify-center w-full">
-        <!-- Swipe Container -->
         <div 
           id="hero-slider"
           class="no-scrollbar flex w-full max-w-lg lg:max-w-xl overflow-x-auto snap-x snap-mandatory cursor-grab active:cursor-grabbing select-none"
         >
-          <!-- Clone of Slide 2 -->
           <div class="min-w-full w-full snap-center flex items-center justify-center p-1">
-            <video 
-              id="hero-clone-video"
-              muted 
-              loop 
-              playsinline 
-              class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md"
-            >
+            <video id="hero-clone-video" muted loop playsinline class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md">
               <source src="images/hero-video.mp4" type="video/mp4">
             </video>
           </div>
-
-          <!-- Real Slide 1: Image -->
           <div class="min-w-full w-full snap-center flex items-center justify-center p-1">
-            <img 
-              src="images/hero-illustration.jpeg" 
-              alt="piu matcha illustration" 
-              draggable="false"
-              class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md pointer-events-none" 
-            />
+            <img src="images/hero-illustration.jpeg" alt="piu matcha illustration" draggable="false" class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md pointer-events-none" />
           </div>
-
-          <!-- Real Slide 2: Video -->
           <div class="min-w-full w-full snap-center flex items-center justify-center p-1">
-            <video 
-              id="hero-media-video" 
-              muted 
-              loop 
-              playsinline 
-              class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md"
-            >
+            <video id="hero-media-video" muted loop playsinline class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md">
               <source src="images/hero-video.mp4" type="video/mp4">
             </video>
           </div>
-
-          <!-- Clone of Slide 1 -->
           <div class="min-w-full w-full snap-center flex items-center justify-center p-1">
-            <img 
-              src="images/hero-illustration.jpeg" 
-              alt="piu matcha illustration" 
-              draggable="false"
-              class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md pointer-events-none" 
-            />
+            <img src="images/hero-illustration.jpeg" alt="piu matcha illustration" draggable="false" class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md pointer-events-none" />
           </div>
         </div>
 
-        <!-- Slider Dots -->
         <div class="flex items-center gap-2 mt-4">
           <button onclick="jumpToRealSlide(0)" id="hero-dot-0" aria-label="Slide 1" class="w-2.5 h-2.5 rounded-full bg-[#D64500] transition"></button>
           <button onclick="jumpToRealSlide(1)" id="hero-dot-1" aria-label="Slide 2" class="w-2.5 h-2.5 rounded-full bg-black/20 hover:bg-black/40 transition"></button>
@@ -206,8 +166,6 @@
   <!-- SCROLLING MARQUEE STRIP -->
   <div class="bg-[#1F1815] text-[#CBFDF8] py-2.5 overflow-hidden border-y border-black/10 select-none">
     <div class="marquee-infinite text-xs sm:text-sm tracking-widest font-semibold uppercase">
-      
-      <!-- HALF 1 -->
       <div class="flex items-center gap-6 shrink-0 pr-6">
         <span>HOME CAFE</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
@@ -228,8 +186,6 @@
         <span class="italic">"PIU PIU PIU"</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
       </div>
-
-      <!-- HALF 2 -->
       <div class="flex items-center gap-6 shrink-0 pr-6" aria-hidden="true">
         <span>HOME CAFE</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
@@ -250,7 +206,6 @@
         <span class="italic">"PIU PIU PIU"</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
       </div>
-
     </div>
   </div>
 
@@ -279,26 +234,20 @@
       </div>
 
       <!-- CATEGORY TABS -->
-      <div id="category-tabs" class="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-6 sm:mb-10 bg-[#CBFDF8]/60 p-1.5 sm:p-2 rounded-full w-fit mx-auto border border-[#00CBB9]/30">
-        <!-- Populated by JS -->
-      </div>
+      <div id="category-tabs" class="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-6 sm:mb-10 bg-[#CBFDF8]/60 p-1.5 sm:p-2 rounded-full w-fit mx-auto border border-[#00CBB9]/30"></div>
 
       <!-- PRODUCT GRID -->
-      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
-        <!-- Populated by JS -->
-      </div>
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6"></div>
     </div>
   </section>
 
-  <!-- ABOUT US SECTION (#CBFDF8 — NO OUTER BOX) -->
+  <!-- ABOUT US SECTION (#CBFDF8) -->
   <section id="about" class="bg-[#CBFDF8] py-14 sm:py-16 px-5 border-t border-black/10">
     <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-      <!-- Left Illustration -->
       <div class="flex justify-center">
         <img src="images/about-illustration.jpeg" alt="about piu matcha" class="w-full max-w-md rounded-3xl object-contain drop-shadow-sm" />
       </div>
 
-      <!-- Right Story -->
       <div class="p-2 sm:p-4">
         <p class="text-xs tracking-widest uppercase text-[#D64500] font-bold mb-2">— ABOUT US —</p>
         <h2 class="font-brand text-3xl sm:text-4xl mb-5 lowercase">hi, i’m piu!</h2>
@@ -314,20 +263,17 @@
           </p>
         </div>
 
-        <!-- 3 CLEAN SOCIAL BUTTONS -->
         <div class="pt-5 border-t border-black/10 flex flex-wrap gap-2.5">
           <a href="https://instagram.com/piu.matcha" target="_blank" rel="noopener noreferrer" 
             class="inline-flex items-center gap-1.5 bg-[#FFFDF7] hover:bg-white border border-[#1F1815]/20 text-[#1F1815] text-xs sm:text-sm font-semibold px-4 py-2 rounded-2xl shadow-xs transition">
             <span>Instagram</span>
             <span class="text-xs">↗</span>
           </a>
-
           <a href="https://threads.net/@piu.matcha" target="_blank" rel="noopener noreferrer" 
             class="inline-flex items-center gap-1.5 bg-[#FFFDF7] hover:bg-white border border-[#1F1815]/20 text-[#1F1815] text-xs sm:text-sm font-semibold px-4 py-2 rounded-2xl shadow-xs transition">
             <span>Threads</span>
             <span class="text-xs">↗</span>
           </a>
-
           <a href="https://tiktok.com/@piu.matcha" target="_blank" rel="noopener noreferrer" 
             class="inline-flex items-center gap-1.5 bg-[#FFFDF7] hover:bg-white border border-[#1F1815]/20 text-[#1F1815] text-xs sm:text-sm font-semibold px-4 py-2 rounded-2xl shadow-xs transition">
             <span>TikTok</span>
@@ -338,10 +284,9 @@
     </div>
   </section>
 
-  <!-- RE-PIU SECTION (#FFFDF7) — TRUE INFINITE BIDIRECTIONAL SLIDER -->
+  <!-- RE-PIU SECTION (#FFFDF7) -->
   <section id="re-piu" class="bg-[#FFFDF7] py-14 sm:py-16 border-t border-black/10 overflow-hidden">
     <div class="max-w-6xl mx-auto px-5">
-      <!-- Top Header Row -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-8">
         <div>
           <p class="text-xs font-bold tracking-widest text-[#D64500] uppercase mb-1">RE-PIU FROM PIU-PEL</p>
@@ -353,22 +298,17 @@
       </div>
     </div>
 
-    <!-- Infinite Bidirectional Swipe Track (relative added so repiu-1 is strictly first!) -->
     <div class="max-w-6xl mx-auto md:px-5">
       <div 
         id="re-piu-slider" 
         class="relative no-scrollbar flex gap-4 overflow-x-auto snap-x snap-proximity px-5 md:px-0 pb-2 cursor-grab active:cursor-grabbing select-none"
-      >
-        <!-- Populated by JS (3 seamless sets of 9 cards) -->
-      </div>
+      ></div>
     </div>
   </section>
 
   <!-- FIND US & OPENING HOURS (#CBFDF8) -->
   <section id="find-us" class="bg-[#CBFDF8] pt-14 pb-12 px-5 border-t border-black/10">
     <div class="max-w-5xl mx-auto space-y-10">
-
-      <!-- FIND US CARD -->
       <div class="bg-white rounded-3xl p-7 sm:p-10 shadow-sm border border-black/5 text-center max-w-2xl mx-auto">
         <p class="text-xs tracking-widest uppercase text-[#00CBB9] font-bold mb-2">— FIND US —</p>
         <h3 class="font-brand text-3xl mb-1 lowercase">Bogor home café</h3>
@@ -382,10 +322,8 @@
         </button>
       </div>
 
-      <!-- OPENING HOURS ACCORDION -->
       <div class="max-w-2xl mx-auto">
         <p class="text-xs tracking-widest uppercase text-[#1F1815]/75 font-bold mb-3">OPENING HOURS</p>
-
         <button onclick="toggleHours()" class="w-full bg-white rounded-2xl px-5 py-4 shadow-sm border border-black/5 flex items-center justify-between text-base font-semibold text-[#1F1815] hover:bg-white/95 transition">
           <span id="today-label">Today</span>
           <div class="flex items-center gap-3 text-sm md:text-base text-right">
@@ -395,16 +333,11 @@
             </svg>
           </div>
         </button>
-
-        <div id="hours-list" class="hidden mt-3 space-y-2">
-          <!-- Populated by JS -->
-        </div>
-
+        <div id="hours-list" class="hidden mt-3 space-y-2"></div>
         <p class="text-sm text-[#1F1815]/85 mt-3 pl-1">
           other hours? <button onclick="openDirectWhatsApp()" class="underline font-semibold hover:text-[#D64500]">chat via whatsapp</button>
         </p>
       </div>
-
     </div>
   </section>
 
@@ -412,31 +345,22 @@
   <footer class="bg-[#00CBB9] px-5 py-6 border-t border-black/10">
     <div class="max-w-5xl mx-auto flex items-center justify-between relative">
       <div class="w-20 hidden md:block"></div>
-
-      <!-- Center Brand -->
       <div class="text-center md:absolute md:left-1/2 md:-translate-x-1/2">
         <p class="font-brand text-xl lowercase tracking-wide text-[#1F1815] leading-tight mb-1">piu matcha</p>
         <p class="text-xs text-[#1F1815]/80 leading-none">home café • Bogor</p>
       </div>
-
-      <!-- Right Social Links (Threads, Instagram, TikTok) -->
       <div class="flex items-center gap-4">
-        <!-- Threads -->
         <a href="https://threads.net/@piu.matcha" target="_blank" rel="noopener noreferrer" aria-label="Threads" class="text-[#1F1815] hover:text-[#D64500] transition flex items-center">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"></path>
           </svg>
         </a>
-
-        <!-- Instagram -->
         <a href="https://instagram.com/piu.matcha" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-[#1F1815] hover:text-[#D64500] transition">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
             <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
           </svg>
         </a>
-
-        <!-- TikTok -->
         <a href="https://tiktok.com/@piu.matcha" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="text-[#1F1815] hover:text-[#D64500] transition">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
             <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
@@ -451,9 +375,7 @@
     <div class="relative bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col">
       <div class="p-4 flex items-center justify-between border-b border-black/10 bg-[#FFFDF7]">
         <h3 class="font-brand text-xl text-[#1F1815]">Menu Overview</h3>
-        <button onclick="closeMenuOverviewModal()" class="w-8 h-8 rounded-full bg-black/5 hover:bg-black/10 text-[#1F1815] flex items-center justify-center text-lg leading-none transition">
-          &times;
-        </button>
+        <button onclick="closeMenuOverviewModal()" class="w-8 h-8 rounded-full bg-black/5 hover:bg-black/10 text-[#1F1815] flex items-center justify-center text-lg leading-none transition">&times;</button>
       </div>
       <div class="p-4 overflow-y-auto flex items-center justify-center bg-[#FFFDF7]">
         <img src="images/menu-overview.jpeg" alt="piu matcha menu overview" class="w-full h-auto rounded-2xl object-contain shadow-sm" />
@@ -461,7 +383,7 @@
     </div>
   </div>
 
-  <!-- ITEM CUSTOMIZATION MODAL (WITH PER-ITEM NOTE & EDIT SUPPORT) -->
+  <!-- ITEM CUSTOMIZATION MODAL -->
   <div id="item-modal" class="fixed inset-0 z-50 bg-black/50 hidden items-center justify-center p-4">
     <div class="bg-[#FFFDF7] w-full max-w-md rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="p-6 pb-4 flex justify-between items-start border-b border-black/5 bg-[#CBFDF8]">
@@ -473,37 +395,31 @@
       </div>
 
       <div class="p-6 overflow-y-auto space-y-5 text-sm">
-        <!-- Milk Option (Matcha only) -->
         <div id="milk-section" class="hidden">
           <p class="text-xs font-bold tracking-wider uppercase text-[#1F1815]/60 mb-2">Milk Option</p>
           <div id="milk-options" class="space-y-2"></div>
         </div>
 
-        <!-- Sugar Level (Matcha & Chocolate only) -->
         <div id="sugar-section" class="hidden">
           <p class="text-xs font-bold tracking-wider uppercase text-[#1F1815]/60 mb-2">Sugar Level</p>
           <div id="sugar-options" class="flex gap-2"></div>
           <p id="sugar-note" class="text-xs text-[#D64500] bg-[#FF7613]/10 px-3 py-2 rounded-xl mt-2.5 hidden"></p>
         </div>
 
-        <!-- Milky Way Special Note (Coffee only) -->
         <div id="coffee-note" class="hidden bg-[#FF7613]/10 border border-[#FF7613]/30 rounded-2xl px-4 py-3 text-xs text-[#1F1815] leading-relaxed">
           no sweetness option—we crafted the default recipe for people who usually can’t drink coffee but still want to enjoy it, that’s why it’s super creamy with zero bitterness
         </div>
 
-        <!-- Ice Info (Shown for drinks) -->
         <div id="ice-info-box" class="bg-[#CBFDF8]/70 border border-[#00CBB9]/40 rounded-2xl px-4 py-3 text-xs text-[#1F1815]">
           🧊 <strong>ice packing:</strong> comes with 2 big square ice cubes, packed separately
         </div>
 
-        <!-- Per-Item Note -->
         <div>
           <p class="text-xs font-bold tracking-wider uppercase text-[#1F1815]/60 mb-2">Item Note (Optional)</p>
           <input id="item-note" type="text" placeholder="e.g. extra ice, write 'Happy Bday' on sleeve"
             class="w-full text-xs bg-white border border-black/15 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#00CBB9]" />
         </div>
 
-        <!-- Quantity -->
         <div class="flex items-center justify-between pt-1">
           <span class="text-xs font-bold tracking-wider uppercase text-[#1F1815]/60">Quantity</span>
           <div class="flex items-center gap-3 bg-white border border-black/10 rounded-full px-3 py-1">
@@ -528,15 +444,34 @@
 
   <!-- CART REVIEW MODAL -->
   <div id="cart-modal" class="fixed inset-0 z-50 bg-black/50 hidden items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl max-h-[85vh] flex flex-col overflow-hidden">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="p-5 border-b border-black/5 flex justify-between items-center bg-[#CBFDF8]">
         <h3 class="font-brand text-2xl">Your Order</h3>
         <button onclick="closeCartModal()" class="text-2xl leading-none px-2">&times;</button>
       </div>
       <div id="cart-items-list" class="p-5 overflow-y-auto space-y-3 text-sm flex-1"></div>
       <div class="p-5 border-t border-black/5 bg-[#FFFDF7] space-y-3">
-        <input id="customer-note" type="text" placeholder="Delivery / overall note (your name, GoSend / GrabExpress)"
+        <input id="customer-note" type="text" placeholder="Overall note (your name, preferred time, etc.)"
           class="w-full text-xs border border-black/15 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#00CBB9]" />
+
+        <!-- Delivery Selection -->
+        <div>
+          <p class="text-[11px] font-bold tracking-wider uppercase text-[#1F1815]/60 mb-1.5">Delivery Option</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="delivery-pickup" onclick="selectDelivery('Self Pick-up')"
+              class="text-left px-3 py-2 rounded-xl border border-black/15 bg-white hover:border-[#00CBB9] transition">
+              <div class="text-xs font-bold text-[#1F1815]">Self Pick-up</div>
+              <div class="text-[11px] text-[#1F1815]/65 leading-tight">pick up by yourself</div>
+            </button>
+            <button type="button" id="delivery-courier" onclick="selectDelivery('GoSend / GrabExpress (Self-order)')"
+              class="text-left px-3 py-2 rounded-xl border border-black/15 bg-white hover:border-[#00CBB9] transition">
+              <div class="text-xs font-bold text-[#1F1815]">GoSend / GrabExpress</div>
+              <div class="text-[11px] text-[#1F1815]/65 leading-tight">you order the courier</div>
+            </button>
+          </div>
+          <p id="delivery-error" class="text-[11px] text-red-600 font-semibold mt-1 hidden">Please choose a delivery option first</p>
+        </div>
+
         <div class="flex justify-between font-bold text-lg">
           <span>Total</span>
           <span id="cart-modal-total" class="text-[#D64500]">Rp 0</span>
@@ -550,180 +485,144 @@
 
   <!-- FLOATING BOTTOM CART BAR -->
   <div id="floating-bar" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 hidden">
-    <div class="bg-[#1F1815] text-white rounded-full px-3 py-2 shadow-2xl flex items-center gap-4 min-w-[305px] justify-between">
-      <button onclick="openCartModal()" class="flex items-center gap-3 pl-1 text-left">
+    <div onclick="openCartModal()" class="cursor-pointer bg-[#1F1815] text-white rounded-full px-3 py-2 shadow-2xl flex items-center gap-4 min-w-[305px] justify-between">
+      <div class="flex items-center gap-3 pl-1 text-left">
         <span id="bar-count" class="bg-[#FF7613] text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">0</span>
         <div>
-          <p class="text-xs font-semibold">My Order &uarr;</p>
+          <p class="text-xs font-semibold">My Order</p>
           <p id="bar-total" class="text-xs text-white/80">Rp 0</p>
         </div>
-      </button>
-      <button onclick="sendWhatsApp()" class="bg-[#25D366] text-white text-xs font-semibold px-4 py-2.5 rounded-full hover:opacity-95">
-        Order via WA
+      </div>
+      <button type="button" class="bg-[#D64500] hover:bg-[#FD5200] text-white text-xs font-semibold px-4 py-2.5 rounded-full transition">
+        View My Order &uarr;
       </button>
     </div>
   </div>
 
-  <script>
+<script>
     // ==========================================
-    // 1. EDIT YOUR WHATSAPP, GOOGLE SHEET STOCK, MENU & RE-PIU HERE
+    // 1. PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE
     // ==========================================
     const BRAND_NAME = "piu matcha";
-    const WA_NUMBER = "6285121003320"; // Replace with your real number, e.g. "6281234567890"
+    const WA_NUMBER = "6285121003320";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby32HSmFAVGZjhE2qiplP-uiB8ZKvWSV7EGiIY-JYAQbO8EcML-9Hu34PXWLCe1mdga/exec";
 
-    // PASTE YOUR PUBLISHED GOOGLE SHEET CSV LINK HERE (Leave "" until ready):
-    const STOCK_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQwqDGLuyDjRUwlxBaahkhZ04KkLZObXpP4iREsZVWS_rjG_jyWEKO3pkYLLm5NJFw4dAqWykbzfpdo/pub?output=csv";
-
-    let MANUAL_STORE_STATUS = "auto"; // "auto", "open", or "closed" (can also be controlled via Google Sheet!)
-
+    let MANUAL_STORE_STATUS = "auto";
     const CATEGORIES = ["All", "Matcha", "Non-Matcha", "Snacks"];
 
-    const MENU_ITEMS = [
+    // Default fallback menu (displays instantly while syncing live updates from Admin)
+    let MENU_ITEMS = [
       {
-        id: 1,
-        name: "Piu Signature Matcha Latte",
-        category: "Matcha",
-        badge: "MOST LIKED",
-        badgeColor: "bg-[#FD5200] text-white",
-        desc: "creamy, umami-rich ceremonial matcha whisked over cold milk",
-        basePrice: 50000,
-        hasMilk: true,
-        sugarType: "matcha",
-        isSnack: false,
-        soldOut: false,
-        image: "images/piu-signature.jpg"
+        id: 1, name: "Piu Signature Matcha Latte", category: "Matcha", badge: "MOST LIKED",
+        badgeColor: "bg-[#FD5200] text-white", desc: "creamy, umami-rich ceremonial matcha whisked over cold milk",
+        basePrice: 50000, hasMilk: true, sugarType: "matcha", isCoffee: false, isSnack: false, soldOut: false, image: "images/piu-signature.jpg"
       },
       {
-        id: 2,
-        name: "Sea Salt Matcha Latte",
-        category: "Matcha",
-        badge: "",
-        badgeColor: "",
+        id: 2, name: "Sea Salt Matcha Latte", category: "Matcha", badge: "", badgeColor: "",
         desc: "our signature matcha latte, topped with velvety sea salt cream foam",
-        basePrice: 57000,
-        hasMilk: true,
-        sugarType: "matcha",
-        isSnack: false,
-        soldOut: false,
-        image: "images/sea-salt-matcha.jpg"
+        basePrice: 57000, hasMilk: true, sugarType: "matcha", isCoffee: false, isSnack: false, soldOut: false, image: "images/sea-salt-matcha.jpg"
       },
       {
-        id: 3,
-        name: "Milky Way Iced Coffee",
-        category: "Non-Matcha",
-        badge: "NEW",
-        badgeColor: "bg-[#CBFDF8] text-[#1F1815] border border-[#00CBB9]/60",
-        desc: "extra creamy, dreamy milk coffee—soft, sweet, and zero bitterness",
-        basePrice: 30000,
-        hasMilk: false,
-        sugarType: "none",
-        isCoffee: true,
-        isSnack: false,
-        soldOut: false,
-        image: "images/milky-way.jpg"
+        id: 3, name: "Milky Way Iced Coffee", category: "Non-Matcha", badge: "NEW",
+        badgeColor: "bg-[#CBFDF8] text-[#1F1815] border border-[#00CBB9]/60", desc: "extra creamy, dreamy milk coffee—soft, sweet, and zero bitterness",
+        basePrice: 30000, hasMilk: false, sugarType: "none", isCoffee: true, isSnack: false, soldOut: false, image: "images/milky-way.jpg"
       },
       {
-        id: 4,
-        name: "Iced Chocolate",
-        category: "Non-Matcha",
-        badge: "",
-        badgeColor: "",
+        id: 4, name: "Iced Chocolate", category: "Non-Matcha", badge: "", badgeColor: "",
         desc: "rich, comforting iced chocolate crafted smooth and cold",
-        basePrice: 35000,
-        hasMilk: false,
-        sugarType: "chocolate",
-        isSnack: false,
-        soldOut: false,
-        image: "images/iced-chocolate.jpg"
+        basePrice: 35000, hasMilk: false, sugarType: "chocolate", isCoffee: false, isSnack: false, soldOut: false, image: "images/iced-chocolate.jpg"
       },
       {
-        id: 5,
-        name: "Sea Salt Ice Chocolate",
-        category: "Non-Matcha",
-        badge: "",
-        badgeColor: "",
+        id: 5, name: "Sea Salt Ice Chocolate", category: "Non-Matcha", badge: "", badgeColor: "",
         desc: "our iced chocolate, topped with velvety sea salt cream foam",
-        basePrice: 42000,
-        hasMilk: false,
-        sugarType: "chocolate",
-        isSnack: false,
-        soldOut: false,
-        image: "images/sea-salt-chocolate.jpg"
+        basePrice: 42000, hasMilk: false, sugarType: "chocolate", isCoffee: false, isSnack: false, soldOut: false, image: "images/sea-salt-chocolate.jpg"
       }
     ];
 
-    const MILKS = [
+    let MILKS = [
       { name: "Fresh Milk", note: "classic creamy & naturally smooth", soldOut: false },
       { name: "Oat Milk", note: "warm nutty flavor & dairy-free", soldOut: false }
     ];
 
     const SUGARS = ["No Sugar", "Less Sugar", "Normal"];
-
     const NO_SUGAR_NOTES = {
       matcha: "for true matcha purists who love pure, bold, unsweetened umami",
       chocolate: "for dark chocolate lovers who enjoy a deep, bittersweet cocoa kick"
     };
 
-    // EDIT YOUR 9 RE-PIU CUSTOMER REVIEWS HERE
     const RE_PIU_ITEMS = [
-      {
-        username: "@liaulia___",
-        avatar: "images/ava-1.jpeg",
-        photo: "images/repiu-1.jpeg",
-        review: "lahhhh ketemu matcha seenak seumami iniiii terharu banget, semuanya pas, creamy, manisnya, umami, gurih, duh mantep balance banget 100/100 akan pesen lagiii!"
-      },
-      {
-        username: "@fdaviyaa__",
-        avatar: "images/ava-2.jpeg",
-        photo: "images/repiu-2.jpeg",
-        review: "after tastenya enak, ga yg bikin haus, dan ga nempel banget gtu"
-      },
-      {
-        username: "@gheaerest",
-        avatar: "images/ava-3.jpeg",
-        photo: "images/repiu-3.jpeg",
-        review: "lagi acara keluarga besar di Bogor dan iseng order aja, ganyangka enak banget?mau beli lagi kalo pas ke rumah sepupu yuhuu"
-      },
-      {
-        username: "@cindycyrano",
-        avatar: "images/ava-4.jpeg",
-        photo: "images/repiu-4.jpeg",
-        review: "rasa creamynya kita approve & suka krn berasa blend in creamy tp gak enek samsek 😋✨ sleeve km jg bagus bgt bs dibikin jd bookmark hahahah sm aku mau di jadiin bookmark 😆🙏🏻"
-      },
-      {
-        username: "Fauzan H.",
-        avatar: "images/ava-5.jpeg",
-        photo: "images/repiu-5.jpeg",
-        review: "Creamynya 9/10 manisnya pas"
-      },
-      {
-        username: "@dolce_catto",
-        avatar: "images/ava-6.jpeg",
-        photo: "images/repiu-6.jpeg",
-        review: "Matchanya super creamy (kentel konsistensinya) jd pas dicampur es rasanya gak langsung hilang. I'd like to try yang tidak pakai pemanis. ☺️"
-      },
-      {
-        username: "@muthiamuthia02",
-        avatar: "images/ava-7.jpeg",
-        photo: "images/repiu-7.jpeg",
-        review: "setelah beberapa kali lewat timeline akhirnya baru kesempatan untuk beli @piu.matcha, creamy banget matchanya passsssss banget"
-      },
-      {
-        username: "@ayukemalaptr",
-        avatar: "images/ava-8.jpeg",
-        photo: "images/repiu-8.jpeg",
-        review: "jujur aku gaboong, ini matcha yg aku cari2 selama ini di bogor🫶🏻🫶🏻 rasanya mirip2 matcha arabica di kyoto kak enak bangettt ini creamy parah HUHUU"
-      },
-      {
-        username: "@_nadyaakiki_",
-        avatar: "images/ava-9.jpeg",
-        photo: "images/repiu-9.jpeg",
-        review: "Overall aku suka bgttt"
-      }
+      { username: "@liaulia___", avatar: "images/ava-1.jpeg", photo: "images/repiu-1.jpeg", review: "lahhhh ketemu matcha seenak seumami iniiii terharu banget, semuanya pas, creamy, manisnya, umami, gurih, duh mantep balance banget 100/100 akan pesen lagiii!" },
+      { username: "@fdaviyaa__", avatar: "images/ava-2.jpeg", photo: "images/repiu-2.jpeg", review: "after tastenya enak, ga yg bikin haus, dan ga nempel banget gtu" },
+      { username: "@gheaerest", avatar: "images/ava-3.jpeg", photo: "images/repiu-3.jpeg", review: "lagi acara keluarga besar di Bogor dan iseng order aja, ganyangka enak banget?mau beli lagi kalo pas ke rumah sepupu yuhuu" },
+      { username: "@cindycyrano", avatar: "images/ava-4.jpeg", photo: "images/repiu-4.jpeg", review: "rasa creamynya kita approve & suka krn berasa blend in creamy tp gak enek samsek 😋✨ sleeve km jg bagus bgt bs dibikin jd bookmark hahahah sm aku mau di jadiin bookmark 😆🙏🏻" },
+      { username: "Fauzan H.", avatar: "images/ava-5.jpeg", photo: "images/repiu-5.jpeg", review: "Creamynya 9/10 manisnya pas" },
+      { username: "@dolce_catto", avatar: "images/ava-6.jpeg", photo: "images/repiu-6.jpeg", review: "Matchanya super creamy (kentel konsistensinya) jd pas dicampur es rasanya gak langsung hilang. I'd like to try yang tidak pakai pemanis. ☺️" },
+      { username: "@muthiamuthia02", avatar: "images/ava-7.jpeg", photo: "images/repiu-7.jpeg", review: "setelah beberapa kali lewat timeline akhirnya baru kesempatan untuk beli @piu.matcha, creamy banget matchanya passsssss banget" },
+      { username: "@ayukemalaptr", avatar: "images/ava-8.jpeg", photo: "images/repiu-8.jpeg", review: "jujur aku gaboong, ini matcha yg aku cari2 selama ini di bogor🫶🏻🫶🏻 rasanya mirip2 matcha arabica di kyoto kak enak bangettt ini creamy parah HUHUU" },
+      { username: "@_nadyaakiki_", avatar: "images/ava-9.jpeg", photo: "images/repiu-9.jpeg", review: "Overall aku suka bgttt" }
     ];
 
     // ==========================================
-    // 2. APP LOGIC
+    // 2. ANALYTICS & BACKEND SYNC
+    // ==========================================
+    function getSessionId() {
+      let sid = sessionStorage.getItem("piu_sid");
+      if (!sid) {
+        sid = "s_" + Math.random().toString(36).slice(2, 8) + Date.now().toString(36);
+        sessionStorage.setItem("piu_sid", sid);
+      }
+      return sid;
+    }
+
+    function sendBackendPost(payload) {
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_")) return;
+      fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
+
+    function trackEvent(eventType, itemName = "") {
+      sendBackendPost({
+        action: "track",
+        session_id: getSessionId(),
+        event_type: eventType,
+        item_name: itemName
+      });
+    }
+
+    async function loadLiveBackend() {
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_")) return;
+      try {
+        const res = await fetch(APPS_SCRIPT_URL + "?t=" + Date.now(), { cache: "no-store" });
+        const data = await res.json();
+        if (!data.ok) return;
+
+        if (data.status) {
+          MANUAL_STORE_STATUS = data.status;
+          updateStoreStatus();
+        }
+        if (Array.isArray(data.menu) && data.menu.length) {
+          MENU_ITEMS = data.menu;
+          localStorage.setItem("piu_menu_cache", JSON.stringify(data.menu));
+        }
+        if (Array.isArray(data.milks) && data.milks.length) {
+          MILKS = data.milks;
+        }
+        renderMenu();
+      } catch (_) {}
+    }
+
+    // Load cached menu immediately if available
+    try {
+      const cached = localStorage.getItem("piu_menu_cache");
+      if (cached) MENU_ITEMS = JSON.parse(cached);
+    } catch (_) {}
+
+    // ==========================================
+    // 3. APP LOGIC
     // ==========================================
     let activeCategory = "All";
     let searchQuery = "";
@@ -733,6 +632,7 @@
     let selectedSugar = "Normal";
     let itemQty = 1;
     let editingCartIndex = null;
+    let selectedDelivery = "";
 
     const formatRp = (num) => "Rp " + num.toLocaleString("id-ID");
 
@@ -740,413 +640,175 @@
       document.getElementById("mobile-nav").classList.toggle("hidden");
     }
 
-    // ==========================================
-    // GOOGLE SHEETS LIVE STOCK CONTROLLER
-    // ==========================================
-    async function loadLiveStockFromSheet() {
-      if (!STOCK_SHEET_CSV_URL) return;
-
-      try {
-        const sep = STOCK_SHEET_CSV_URL.includes("?") ? "&" : "?";
-        const res = await fetch(STOCK_SHEET_CSV_URL + sep + "t=" + Date.now(), { cache: "no-store" });
-        if (!res.ok) return;
-
-        const csvText = await res.text();
-        const lines = csvText.split(/\r?\n/);
-
-        lines.forEach((line, idx) => {
-          const trimmed = line.trim();
-          if (!trimmed) return;
-          const commaIdx = trimmed.indexOf(",");
-          if (commaIdx === -1) return;
-
-          const rawName = trimmed.slice(0, commaIdx).replace(/^"|"$/g, "").trim().toLowerCase();
-          const rawVal = trimmed.slice(commaIdx + 1).replace(/^"|"$/g, "").trim().toLowerCase();
-
-          // Skip header row
-          if (idx === 0 && (rawName === "item" || rawName === "name")) return;
-
-          // Optional Store Status row ("auto", "open", or "closed")
-          if (rawName === "store status") {
-            if (["auto", "open", "closed"].includes(rawVal)) {
-              MANUAL_STORE_STATUS = rawVal;
-              updateStoreStatus();
-            }
-            return;
-          }
-
-          const isSoldOut = ["no", "false", "0", "sold out", "soldout", "habis"].includes(rawVal);
-
-          MENU_ITEMS.forEach(item => {
-            if (item.name.toLowerCase() === rawName) {
-              item.soldOut = isSoldOut;
-            }
-          });
-
-          MILKS.forEach(milk => {
-            if (milk.name.toLowerCase() === rawName) {
-              milk.soldOut = isSoldOut;
-            }
-          });
-        });
-
-        renderMenu();
-      } catch (err) {
-        // Silently keep default stock if offline
-      }
-    }
-
-    // ==========================================
-    // RE-PIU TRUE INFINITE BIDIRECTIONAL SLIDER
-    // ==========================================
-    let repiuSetWidth = 0;
-    let repiuAdjusting = false;
-    let repiuScrollTimeout = null;
-
+    // RE-PIU SLIDER
+    let repiuSetWidth = 0, repiuAdjusting = false, repiuScrollTimeout = null;
     function createRePiuCardHTML(item) {
       return `
         <div class="repiu-card w-[66vw] sm:w-[230px] md:w-[225px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden border border-black/10 shadow-xs hover:shadow-md transition flex flex-col">
-          <!-- 4:5 Portrait Photo -->
           <div class="aspect-[4/5] w-full bg-[#CBFDF8]/45 overflow-hidden flex items-center justify-center">
-            <img 
-              src="${item.photo}" 
-              alt="${item.username}" 
-              draggable="false"
-              class="w-full h-full object-cover pointer-events-none"
-              onerror="this.outerHTML='<span class=\\'text-4xl\\'>🍵</span>'"
-            />
+            <img src="${item.photo}" alt="${item.username}" draggable="false" class="w-full h-full object-cover pointer-events-none" onerror="this.outerHTML='<span class=\\'text-4xl\\'>🍵</span>'" />
           </div>
-
-          <!-- Avatar + @username + Review -->
           <div class="p-4 flex-1 flex flex-col">
             <div class="flex items-center gap-2 mb-2">
-              <img 
-                src="${item.avatar}" 
-                alt="${item.username}" 
-                draggable="false"
-                class="w-7 h-7 rounded-full object-cover bg-[#CBFDF8] border border-black/10 shrink-0 pointer-events-none"
-                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22><rect width=%2240%22 height=%2240%22 fill=%22%23CBFDF8%22/><text x=%2250%%22 y=%2254%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2218%22>🍵</text></svg>'"
-              />
+              <img src="${item.avatar}" alt="${item.username}" draggable="false" class="w-7 h-7 rounded-full object-cover bg-[#CBFDF8] border border-black/10 shrink-0 pointer-events-none"
+                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22><rect width=%2240%22 height=%2240%22 fill=%22%23CBFDF8%22/><text x=%2250%%22 y=%2254%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2218%22>🍵</text></svg>'" />
               <span class="font-brand text-sm text-[#1F1815] truncate">${item.username}</span>
             </div>
-            <p class="text-xs sm:text-sm text-[#1F1815]/80 leading-relaxed italic">
-              "${item.review}"
-            </p>
+            <p class="text-xs sm:text-sm text-[#1F1815]/80 leading-relaxed italic">"${item.review}"</p>
           </div>
-        </div>
-      `;
+        </div>`;
     }
 
     function renderRePiu() {
       const slider = document.getElementById("re-piu-slider");
-      const singleSetHTML = RE_PIU_ITEMS.map(createRePiuCardHTML).join("");
-      slider.innerHTML = singleSetHTML + singleSetHTML + singleSetHTML;
+      const single = RE_PIU_ITEMS.map(createRePiuCardHTML).join("");
+      slider.innerHTML = single + single + single;
     }
 
     function measureRePiuBounds() {
       const slider = document.getElementById("re-piu-slider");
       const cards = slider.querySelectorAll(".repiu-card");
       const count = RE_PIU_ITEMS.length;
-      if (cards.length < count * 2 + 1) return;
-
-      repiuSetWidth = cards[count].offsetLeft - cards[0].offsetLeft;
+      if (cards.length >= count * 2 + 1) repiuSetWidth = cards[count].offsetLeft - cards[0].offsetLeft;
     }
 
     function initRePiuSlider() {
       const slider = document.getElementById("re-piu-slider");
       if (!slider) return;
-
       measureRePiuBounds();
       repiuAdjusting = true;
       slider.style.scrollSnapType = "none";
       slider.scrollLeft = repiuSetWidth;
-      requestAnimationFrame(() => {
-        slider.style.scrollSnapType = "";
-        repiuAdjusting = false;
-      });
+      requestAnimationFrame(() => { slider.style.scrollSnapType = ""; repiuAdjusting = false; });
 
       const wrapIfNeeded = () => {
         if (repiuAdjusting || repiuSetWidth === 0) return;
-
-        if (slider.scrollLeft < repiuSetWidth * 0.5) {
+        if (slider.scrollLeft < repiuSetWidth * 0.5 || slider.scrollLeft > repiuSetWidth * 1.5) {
           repiuAdjusting = true;
           slider.style.scrollSnapType = "none";
-          slider.scrollLeft += repiuSetWidth;
-          requestAnimationFrame(() => {
-            slider.style.scrollSnapType = "";
-            repiuAdjusting = false;
-          });
-        } else if (slider.scrollLeft > repiuSetWidth * 1.5) {
-          repiuAdjusting = true;
-          slider.style.scrollSnapType = "none";
-          slider.scrollLeft -= repiuSetWidth;
-          requestAnimationFrame(() => {
-            slider.style.scrollSnapType = "";
-            repiuAdjusting = false;
-          });
+          slider.scrollLeft += slider.scrollLeft < repiuSetWidth * 0.5 ? repiuSetWidth : -repiuSetWidth;
+          requestAnimationFrame(() => { slider.style.scrollSnapType = ""; repiuAdjusting = false; });
         }
       };
 
       slider.addEventListener("scroll", () => {
         if (repiuAdjusting) return;
-
-        if (slider.scrollLeft <= 10 || slider.scrollLeft >= slider.scrollWidth - slider.clientWidth - 10) {
-          wrapIfNeeded();
-          return;
-        }
-
+        if (slider.scrollLeft <= 10 || slider.scrollLeft >= slider.scrollWidth - slider.clientWidth - 10) { wrapIfNeeded(); return; }
         clearTimeout(repiuScrollTimeout);
         repiuScrollTimeout = setTimeout(wrapIfNeeded, 80);
       }, { passive: true });
 
-      let isDown = false;
-      let startX = 0;
-      let startScroll = 0;
-
-      slider.addEventListener("mousedown", (e) => {
-        isDown = true;
-        startX = e.pageX;
-        startScroll = slider.scrollLeft;
-        slider.style.scrollSnapType = "none";
-      });
-      window.addEventListener("mouseup", () => {
-        if (!isDown) return;
-        isDown = false;
-        slider.style.scrollSnapType = "";
-        wrapIfNeeded();
-      });
-      slider.addEventListener("mousemove", (e) => {
-        if (!isDown) return;
-        e.preventDefault();
-        const walk = e.pageX - startX;
-        slider.scrollLeft = startScroll - walk;
-      });
-
-      window.addEventListener("resize", () => {
-        measureRePiuBounds();
-      });
+      let isDown = false, startX = 0, startScroll = 0;
+      slider.addEventListener("mousedown", (e) => { isDown = true; startX = e.pageX; startScroll = slider.scrollLeft; slider.style.scrollSnapType = "none"; });
+      window.addEventListener("mouseup", () => { if (!isDown) return; isDown = false; slider.style.scrollSnapType = ""; wrapIfNeeded(); });
+      slider.addEventListener("mousemove", (e) => { if (!isDown) return; e.preventDefault(); slider.scrollLeft = startScroll - (e.pageX - startX); });
+      window.addEventListener("resize", measureRePiuBounds);
     }
 
-    // HERO TRUE INFINITE BIDIRECTIONAL SWIPER LOGIC
-    let isAdjusting = false;
-    let scrollTimeout = null;
-    let previousSlideIndex = 1;
-
+    // HERO SWIPER
+    let isAdjusting = false, scrollTimeout = null, previousSlideIndex = 1;
     function initHeroSlider() {
       const slider = document.getElementById("hero-slider");
       if (!slider) return;
-
-      const slideWidth = slider.offsetWidth;
-      slider.scrollLeft = slideWidth;
-
+      slider.scrollLeft = slider.offsetWidth;
       slider.addEventListener("scroll", handleHeroSliderScroll, { passive: true });
     }
-
-    function resetAndPlayVideo(videoElement) {
-      if (!videoElement) return;
-      videoElement.currentTime = 0;
-      videoElement.play().catch(() => {});
-    }
-
-    function pauseAndResetVideo(videoElement) {
-      if (!videoElement) return;
-      videoElement.pause();
-      videoElement.currentTime = 0;
-    }
-
+    function resetAndPlayVideo(v) { if (v) { v.currentTime = 0; v.play().catch(() => {}); } }
+    function pauseAndResetVideo(v) { if (v) { v.pause(); v.currentTime = 0; } }
     function handleHeroSliderScroll() {
       if (isAdjusting) return;
-
       const slider = document.getElementById("hero-slider");
-      const dot0 = document.getElementById("hero-dot-0");
-      const dot1 = document.getElementById("hero-dot-1");
-      const realVideo = document.getElementById("hero-media-video");
-      const cloneVideo = document.getElementById("hero-clone-video");
+      const dot0 = document.getElementById("hero-dot-0"), dot1 = document.getElementById("hero-dot-1");
+      const realV = document.getElementById("hero-media-video"), cloneV = document.getElementById("hero-clone-video");
+      const width = slider.offsetWidth, idx = Math.round(slider.scrollLeft / width);
 
-      const width = slider.offsetWidth;
-      const scrollPos = slider.scrollLeft;
-      const currentIndex = Math.round(scrollPos / width);
-
-      if ((currentIndex === 2 || currentIndex === 0) && previousSlideIndex !== currentIndex) {
+      if ((idx === 2 || idx === 0) && previousSlideIndex !== idx) {
         dot0.className = "w-2.5 h-2.5 rounded-full bg-black/20 hover:bg-black/40 transition";
         dot1.className = "w-2.5 h-2.5 rounded-full bg-[#D64500] transition";
-
-        if (currentIndex === 2) {
-          resetAndPlayVideo(realVideo);
-          pauseAndResetVideo(cloneVideo);
-        } else {
-          resetAndPlayVideo(cloneVideo);
-          pauseAndResetVideo(realVideo);
-        }
-        previousSlideIndex = currentIndex;
-      } else if ((currentIndex === 1 || currentIndex === 3) && previousSlideIndex !== currentIndex) {
+        if (idx === 2) { resetAndPlayVideo(realV); pauseAndResetVideo(cloneV); } else { resetAndPlayVideo(cloneV); pauseAndResetVideo(realV); }
+        previousSlideIndex = idx;
+      } else if ((idx === 1 || idx === 3) && previousSlideIndex !== idx) {
         dot0.className = "w-2.5 h-2.5 rounded-full bg-[#D64500] transition";
         dot1.className = "w-2.5 h-2.5 rounded-full bg-black/20 hover:bg-black/40 transition";
-
-        pauseAndResetVideo(realVideo);
-        pauseAndResetVideo(cloneVideo);
-        previousSlideIndex = currentIndex;
+        pauseAndResetVideo(realV); pauseAndResetVideo(cloneV);
+        previousSlideIndex = idx;
       }
-
       clearTimeout(scrollTimeout);
       scrollTimeout = setTimeout(() => {
         const finalIdx = Math.round(slider.scrollLeft / width);
-
-        if (finalIdx === 0) {
+        if (finalIdx === 0 || finalIdx === 3) {
           isAdjusting = true;
           slider.classList.remove("scroll-smooth");
-          slider.scrollLeft = width * 2;
-          previousSlideIndex = 2;
-          setTimeout(() => {
-            slider.classList.add("scroll-smooth");
-            isAdjusting = false;
-          }, 40);
-        } else if (finalIdx === 3) {
-          isAdjusting = true;
-          slider.classList.remove("scroll-smooth");
-          slider.scrollLeft = width * 1;
-          previousSlideIndex = 1;
-          setTimeout(() => {
-            slider.classList.add("scroll-smooth");
-            isAdjusting = false;
-          }, 40);
+          slider.scrollLeft = width * (finalIdx === 0 ? 2 : 1);
+          previousSlideIndex = finalIdx === 0 ? 2 : 1;
+          setTimeout(() => { slider.classList.add("scroll-smooth"); isAdjusting = false; }, 40);
         }
       }, 90);
     }
-
     function jumpToRealSlide(realIdx) {
       const slider = document.getElementById("hero-slider");
-      const width = slider.offsetWidth;
-      slider.scrollTo({
-        left: (realIdx + 1) * width,
-        behavior: "smooth"
-      });
+      slider.scrollTo({ left: (realIdx + 1) * slider.offsetWidth, behavior: "smooth" });
     }
 
-    // MENU OVERVIEW MODAL
-    function openMenuOverviewModal() {
-      const modal = document.getElementById("menu-overview-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
+    function openMenuOverviewModal() { const m = document.getElementById("menu-overview-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
+    function closeMenuOverviewModal() { const m = document.getElementById("menu-overview-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
 
-    function closeMenuOverviewModal() {
-      const modal = document.getElementById("menu-overview-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    // SEARCH & CATEGORIES (STRICT TITLE SEARCH)
-    function handleSearch(val) {
-      searchQuery = val.trim().toLowerCase();
-      renderMenu();
-    }
-
+    function handleSearch(val) { searchQuery = val.trim().toLowerCase(); renderMenu(); }
     function renderCategories() {
-      const container = document.getElementById("category-tabs");
-      container.innerHTML = CATEGORIES.map(cat => `
-        <button onclick="setCategory('${cat}')"
-          class="px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition ${
-            activeCategory === cat
-              ? "bg-[#D64500] text-white shadow-sm"
-              : "bg-transparent text-[#1F1815] hover:bg-white/70"
-          }">
-          ${cat}
-        </button>
-      `).join("");
+      document.getElementById("category-tabs").innerHTML = CATEGORIES.map(cat => `
+        <button onclick="setCategory('${cat}')" class="px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition ${
+          activeCategory === cat ? "bg-[#D64500] text-white shadow-sm" : "bg-transparent text-[#1F1815] hover:bg-white/70"
+        }">${cat}</button>`).join("");
     }
-
-    function setCategory(cat) {
-      activeCategory = cat;
-      renderCategories();
-      renderMenu();
-    }
+    function setCategory(cat) { activeCategory = cat; renderCategories(); renderMenu(); }
 
     function renderMenu() {
       const grid = document.getElementById("menu-grid");
-
-      if (activeCategory === "Snacks" && !searchQuery) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-white rounded-3xl p-12 text-center border border-black/10 shadow-sm">
-            <p class="font-brand text-3xl text-[#D64500] tracking-wide mb-2">COMING SOON</p>
-            <p class="text-base text-[#1F1815]/75 lowercase">something sweet is baking in piu’s kitchen</p>
-          </div>
-        `;
+      if (activeCategory === "Snacks" && !searchQuery && !MENU_ITEMS.some(i => i.category === "Snacks")) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-12 text-center border border-black/10 shadow-sm"><p class="font-brand text-3xl text-[#D64500] tracking-wide mb-2">COMING SOON</p><p class="text-base text-[#1F1815]/75 lowercase">something sweet is baking in piu’s kitchen</p></div>`;
         return;
       }
-
-      let filtered = activeCategory === "All"
-        ? MENU_ITEMS
-        : MENU_ITEMS.filter(i => i.category === activeCategory);
-
-      if (searchQuery) {
-        filtered = filtered.filter(i => 
-          i.name.toLowerCase().includes(searchQuery)
-        );
-      }
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-white/80 rounded-3xl p-12 text-center border border-black/10">
-            <p class="font-brand text-2xl text-[#1F1815] mb-1">No menu items found</p>
-            <p class="text-sm text-[#1F1815]/70">Try searching for "matcha", "coffee", or "chocolate"</p>
-          </div>
-        `;
+      let filtered = activeCategory === "All" ? MENU_ITEMS : MENU_ITEMS.filter(i => i.category === activeCategory);
+      if (searchQuery) filtered = filtered.filter(i => i.name.toLowerCase().includes(searchQuery));
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white/80 rounded-3xl p-12 text-center border border-black/10"><p class="font-brand text-2xl text-[#1F1815] mb-1">No menu items found</p><p class="text-sm text-[#1F1815]/70">Try searching for "matcha", "coffee", or "chocolate"</p></div>`;
         return;
       }
-
       grid.innerHTML = filtered.map(item => {
         const isSoldOut = item.soldOut;
-        const badgeHTML = isSoldOut
-          ? { text: "SOLD OUT", cls: "bg-[#1F1815]/80 text-white" }
-          : (item.badge ? { text: item.badge, cls: item.badgeColor } : null);
-
+        const badgeHTML = isSoldOut ? { text: "SOLD OUT", cls: "bg-[#1F1815]/80 text-white" } : (item.badge ? { text: item.badge, cls: item.badgeColor } : null);
         return `
           <div class="bg-white rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm border border-black/10 flex flex-row-reverse sm:flex-col items-center sm:items-stretch justify-between sm:justify-start p-3.5 sm:p-0 gap-3.5 sm:gap-0 hover:shadow-md transition ${isSoldOut ? "opacity-80" : ""}">
-            
-            <!-- RIGHT ON MOBILE / TOP ON DESKTOP: 1:1 Image + Mobile Button -->
             <div class="w-24 sm:w-full shrink-0 flex flex-col items-center">
               <div class="relative w-24 h-24 sm:w-full sm:h-auto aspect-square rounded-2xl sm:rounded-none bg-[#CBFDF8]/70 flex items-center justify-center overflow-hidden">
-                ${item.image
-                  ? `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover ${isSoldOut ? "grayscale opacity-60" : ""}" />`
-                  : `<span class="text-4xl sm:text-5xl">🍵</span>`
-                }
-                <!-- Desktop Badge -->
+                ${item.image ? `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover ${isSoldOut ? "grayscale opacity-60" : ""}" />` : `<span class="text-4xl sm:text-5xl">🍵</span>`}
                 ${badgeHTML ? `<span class="hidden sm:inline-block absolute top-3 right-3 ${badgeHTML.cls} text-xs font-bold px-3 py-1 rounded-full tracking-wide shadow-sm">${badgeHTML.text}</span>` : ""}
               </div>
-              <!-- Mobile Button -->
               ${isSoldOut
                 ? `<span class="sm:hidden -mt-3.5 relative z-10 bg-black/20 text-[#1F1815]/60 text-xs font-semibold px-4 py-1.5 rounded-full select-none">Sold Out</span>`
-                : `<button onclick="openItemModal(${item.id})" class="sm:hidden -mt-3.5 relative z-10 bg-[#D64500] hover:bg-[#FD5200] text-white text-xs font-semibold px-4 py-1.5 rounded-full shadow-sm transition">+ Order</button>`
-              }
+                : `<button onclick="openItemModal(${item.id})" class="sm:hidden -mt-3.5 relative z-10 bg-[#D64500] hover:bg-[#FD5200] text-white text-xs font-semibold px-4 py-1.5 rounded-full shadow-sm transition">+ Order</button>`}
             </div>
-
-            <!-- LEFT ON MOBILE / BOTTOM ON DESKTOP: Info + Price -->
             <div class="flex-1 min-w-0 sm:p-5 flex flex-col justify-between">
               <div>
-                <!-- Mobile Badge -->
                 ${badgeHTML ? `<span class="sm:hidden inline-block ${badgeHTML.cls} text-[10px] font-bold px-2.5 py-0.5 rounded-full tracking-wide mb-1">${badgeHTML.text}</span>` : ""}
                 <h3 class="font-brand text-lg sm:text-2xl leading-snug mb-1">${item.name}</h3>
                 <p class="text-xs sm:text-sm text-[#1F1815]/75 line-clamp-2 sm:line-clamp-none mb-2.5 sm:mb-5 leading-relaxed">${item.desc}</p>
               </div>
               <div class="flex items-center justify-between">
                 <span class="font-bold text-sm sm:text-base text-[#D64500]">${formatRp(item.basePrice)}</span>
-                <!-- Desktop Button -->
                 ${isSoldOut
                   ? `<span class="hidden sm:inline-block bg-black/15 text-[#1F1815]/50 text-sm font-semibold px-4 py-2 rounded-full cursor-not-allowed select-none">Sold Out</span>`
-                  : `<button onclick="openItemModal(${item.id})" class="hidden sm:inline-block bg-[#D64500] hover:bg-[#FD5200] text-white text-sm font-semibold px-4 py-2 rounded-full transition">+ Order</button>`
-                }
+                  : `<button onclick="openItemModal(${item.id})" class="hidden sm:inline-block bg-[#D64500] hover:bg-[#FD5200] text-white text-sm font-semibold px-4 py-2 rounded-full transition">+ Order</button>`}
               </div>
             </div>
-
-          </div>
-        `;
+          </div>`;
       }).join("");
     }
 
     function openItemModal(id) {
       currentItem = MENU_ITEMS.find(i => i.id === id);
       if (!currentItem || currentItem.soldOut) return;
+      trackEvent("item_click", currentItem.name);
 
       editingCartIndex = null;
       const firstAvailMilk = MILKS.findIndex(m => !m.soldOut);
@@ -1154,56 +816,45 @@
       selectedSugar = "Normal";
       itemQty = 1;
       document.getElementById("item-note").value = "";
-
       document.getElementById("modal-title").textContent = currentItem.name;
       document.getElementById("modal-desc").textContent = currentItem.desc;
       document.getElementById("modal-qty").textContent = itemQty;
 
       renderModalOptions();
-
       const modal = document.getElementById("item-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
+      modal.classList.remove("hidden"); modal.classList.add("flex");
     }
 
     function editCartItem(idx) {
       const cartEntry = cart[idx];
       if (!cartEntry) return;
-
       currentItem = MENU_ITEMS.find(i => i.id === cartEntry.itemId || i.name === cartEntry.name);
       if (!currentItem) return;
 
       editingCartIndex = idx;
-
       if (currentItem.hasMilk && cartEntry.milk) {
         const milkIdx = MILKS.findIndex(m => m.name === cartEntry.milk && !m.soldOut);
         const firstAvail = MILKS.findIndex(m => !m.soldOut);
         selectedMilk = milkIdx !== -1 ? milkIdx : (firstAvail !== -1 ? firstAvail : 0);
-      } else {
-        selectedMilk = 0;
-      }
+      } else selectedMilk = 0;
 
       selectedSugar = cartEntry.sugar || "Normal";
       itemQty = cartEntry.qty || 1;
       document.getElementById("item-note").value = cartEntry.note || "";
-
       document.getElementById("modal-title").textContent = currentItem.name;
       document.getElementById("modal-desc").textContent = currentItem.desc;
       document.getElementById("modal-qty").textContent = itemQty;
 
       closeCartModal();
       renderModalOptions();
-
       const modal = document.getElementById("item-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
+      modal.classList.remove("hidden"); modal.classList.add("flex");
     }
 
     function closeItemModal() {
       editingCartIndex = null;
       const modal = document.getElementById("item-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
+      modal.classList.add("hidden"); modal.classList.remove("flex");
     }
 
     function changeQty(delta) {
@@ -1224,154 +875,91 @@
       if (currentItem.hasMilk) {
         milkSec.classList.remove("hidden");
         noMilkAvailable = MILKS.every(m => m.soldOut);
-
-        document.getElementById("milk-options").innerHTML = MILKS.map((m, idx) => {
-          if (m.soldOut) {
-            return `
-              <button disabled class="w-full text-left p-3.5 rounded-2xl border border-black/10 bg-black/5 opacity-55 cursor-not-allowed flex items-center justify-between">
-                <div>
-                  <div class="font-semibold text-base line-through">${m.name}</div>
-                  <div class="text-xs text-[#1F1815]/70">${m.note}</div>
-                </div>
-                <span class="text-[11px] font-bold uppercase tracking-wider bg-black/15 text-[#1F1815]/70 px-2.5 py-0.5 rounded-full">Sold Out</span>
-              </button>
-            `;
-          }
-          return `
-            <button onclick="selectedMilk=${idx}; renderModalOptions()"
-              class="w-full text-left p-3.5 rounded-2xl border transition ${
-                selectedMilk === idx ? "bg-[#CBFDF8] border-[#00CBB9] ring-1 ring-[#00CBB9]" : "bg-white border-black/10"
-              }">
-              <div class="font-semibold text-base">${m.name}</div>
-              <div class="text-xs text-[#1F1815]/70">${m.note}</div>
-            </button>
-          `;
-        }).join("");
-      } else {
-        milkSec.classList.add("hidden");
-      }
+        document.getElementById("milk-options").innerHTML = MILKS.map((m, idx) => m.soldOut
+          ? `<button disabled class="w-full text-left p-3.5 rounded-2xl border border-black/10 bg-black/5 opacity-55 cursor-not-allowed flex items-center justify-between"><div><div class="font-semibold text-base line-through">${m.name}</div><div class="text-xs text-[#1F1815]/70">${m.note}</div></div><span class="text-[11px] font-bold uppercase tracking-wider bg-black/15 text-[#1F1815]/70 px-2.5 py-0.5 rounded-full">Sold Out</span></button>`
+          : `<button onclick="selectedMilk=${idx}; renderModalOptions()" class="w-full text-left p-3.5 rounded-2xl border transition ${selectedMilk === idx ? "bg-[#CBFDF8] border-[#00CBB9] ring-1 ring-[#00CBB9]" : "bg-white border-black/10"}"><div class="font-semibold text-base">${m.name}</div><div class="text-xs text-[#1F1815]/70">${m.note}</div></button>`
+        ).join("");
+      } else milkSec.classList.add("hidden");
 
       if (noMilkAvailable) {
-        addBtn.disabled = true;
-        addBtn.textContent = "Milk Sold Out";
+        addBtn.disabled = true; addBtn.textContent = "Milk Sold Out";
         addBtn.className = "bg-black/20 text-[#1F1815]/50 font-semibold px-6 py-3 rounded-full cursor-not-allowed";
       } else {
-        addBtn.disabled = false;
-        addBtn.textContent = editingCartIndex !== null ? "Update Order" : "+ Add to Order";
+        addBtn.disabled = false; addBtn.textContent = editingCartIndex !== null ? "Update Order" : "+ Add to Order";
         addBtn.className = "bg-[#D64500] hover:bg-[#FD5200] text-white font-semibold px-6 py-3 rounded-full transition";
       }
 
-      const sugarSec = document.getElementById("sugar-section");
-      const sugarNote = document.getElementById("sugar-note");
+      const sugarSec = document.getElementById("sugar-section"), sugarNote = document.getElementById("sugar-note");
       if (currentItem.sugarType !== "none") {
         sugarSec.classList.remove("hidden");
         document.getElementById("sugar-options").innerHTML = SUGARS.map(s => `
-          <button onclick="selectedSugar='${s}'; renderModalOptions()"
-            class="flex-1 py-2.5 px-3 rounded-xl border text-sm font-semibold transition ${
-              selectedSugar === s ? "bg-[#D64500] text-white border-[#D64500]" : "bg-white border-black/10"
-            }">
-            ${s}
-          </button>
-        `).join("");
-
+          <button onclick="selectedSugar='${s}'; renderModalOptions()" class="flex-1 py-2.5 px-3 rounded-xl border text-sm font-semibold transition ${selectedSugar === s ? "bg-[#D64500] text-white border-[#D64500]" : "bg-white border-black/10"}">${s}</button>`).join("");
         if (selectedSugar === "No Sugar" && NO_SUGAR_NOTES[currentItem.sugarType]) {
-          sugarNote.textContent = NO_SUGAR_NOTES[currentItem.sugarType];
-          sugarNote.classList.remove("hidden");
-        } else {
-          sugarNote.classList.add("hidden");
-        }
-      } else {
-        sugarSec.classList.add("hidden");
-      }
+          sugarNote.textContent = NO_SUGAR_NOTES[currentItem.sugarType]; sugarNote.classList.remove("hidden");
+        } else sugarNote.classList.add("hidden");
+      } else sugarSec.classList.add("hidden");
 
       const coffeeNote = document.getElementById("coffee-note");
-      if (currentItem.isCoffee) coffeeNote.classList.remove("hidden");
-      else coffeeNote.classList.add("hidden");
-
+      if (currentItem.isCoffee) coffeeNote.classList.remove("hidden"); else coffeeNote.classList.add("hidden");
       document.getElementById("modal-price").textContent = formatRp(calculateCurrentPrice());
     }
 
-    function calculateCurrentPrice() {
-      return currentItem.basePrice * itemQty;
-    }
+    function calculateCurrentPrice() { return currentItem.basePrice * itemQty; }
 
     function addToCart() {
       if (currentItem.hasMilk && MILKS[selectedMilk]?.soldOut) return;
-
       const noteVal = document.getElementById("item-note").value.trim();
       const wasEditing = editingCartIndex !== null;
 
       const entry = {
-        itemId: currentItem.id,
-        name: currentItem.name,
-        qty: itemQty,
+        itemId: currentItem.id, name: currentItem.name, qty: itemQty,
         milk: currentItem.hasMilk ? MILKS[selectedMilk].name : null,
         sugar: currentItem.sugarType !== "none" ? selectedSugar : null,
-        isSnack: Boolean(currentItem.isSnack),
-        note: noteVal,
-        price: calculateCurrentPrice()
+        isSnack: Boolean(currentItem.isSnack), note: noteVal, price: calculateCurrentPrice()
       };
 
-      if (wasEditing) {
-        cart[editingCartIndex] = entry;
-      } else {
+      if (wasEditing) cart[editingCartIndex] = entry;
+      else {
         cart.push(entry);
+        trackEvent("add_to_cart", currentItem.name);
       }
-
       closeItemModal();
       updateCartUI();
-
-      if (wasEditing) {
-        openCartModal();
-      }
+      if (wasEditing) openCartModal();
     }
 
-    function removeFromCart(idx) {
-      cart.splice(idx, 1);
-      updateCartUI();
-      renderCartModal();
-    }
+    function removeFromCart(idx) { cart.splice(idx, 1); updateCartUI(); renderCartModal(); }
 
     function updateCartUI() {
       const total = cart.reduce((sum, i) => sum + i.price, 0);
       const count = cart.reduce((sum, i) => sum + i.qty, 0);
-
       document.getElementById("bar-count").textContent = count;
       document.getElementById("bar-total").textContent = formatRp(total);
       document.getElementById("nav-count").textContent = count;
-
-      if (count > 0) {
-        document.getElementById("floating-bar").classList.remove("hidden");
-        document.getElementById("nav-count").classList.remove("hidden");
-      } else {
-        document.getElementById("floating-bar").classList.add("hidden");
-        document.getElementById("nav-count").classList.add("hidden");
-      }
+      document.getElementById("floating-bar").classList.toggle("hidden", count === 0);
+      document.getElementById("nav-count").classList.toggle("hidden", count === 0);
     }
 
     function openCartModal() {
+      if (cart.length > 0) trackEvent("view_cart");
       renderCartModal();
       const modal = document.getElementById("cart-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
+      modal.classList.remove("hidden"); modal.classList.add("flex");
     }
 
     function closeCartModal() {
       const modal = document.getElementById("cart-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
+      modal.classList.add("hidden"); modal.classList.remove("flex");
     }
 
     function renderCartModal() {
       const list = document.getElementById("cart-items-list");
       const total = cart.reduce((sum, i) => sum + i.price, 0);
       document.getElementById("cart-modal-total").textContent = formatRp(total);
-
       if (cart.length === 0) {
         list.innerHTML = `<p class="text-center text-[#1F1815]/60 py-8">your order is empty—pick something from the menu</p>`;
         return;
       }
-
       list.innerHTML = cart.map((item, idx) => {
         const details = [item.milk, item.sugar].filter(Boolean).join(" • ");
         return `
@@ -1387,17 +975,42 @@
               <button onclick="editCartItem(${idx})" class="text-xs font-semibold text-[#1F1815] bg-[#CBFDF8] hover:bg-[#00CBB9]/40 px-2.5 py-1 rounded-full transition">Edit</button>
               <button onclick="removeFromCart(${idx})" class="text-xs text-red-600 hover:underline px-1">Remove</button>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join("");
+    }
+
+    function selectDelivery(option) {
+      selectedDelivery = option;
+      document.getElementById("delivery-error").classList.add("hidden");
+      const activeCls = "text-left px-3 py-2 rounded-xl border border-[#00CBB9] bg-[#CBFDF8] ring-1 ring-[#00CBB9] transition";
+      const normalCls = "text-left px-3 py-2 rounded-xl border border-black/15 bg-white hover:border-[#00CBB9] transition";
+      document.getElementById("delivery-pickup").className = option === "Self Pick-up" ? activeCls : normalCls;
+      document.getElementById("delivery-courier").className = option.includes("GoSend") ? activeCls : normalCls;
     }
 
     function sendWhatsApp() {
       if (cart.length === 0) return;
+      if (!selectedDelivery) {
+        document.getElementById("delivery-error").classList.remove("hidden");
+        return;
+      }
+
       const total = cart.reduce((sum, i) => sum + i.price, 0);
       const note = document.getElementById("customer-note").value.trim();
+      const orderCode = "PIU-" + Math.floor(1000 + Math.random() * 9000);
 
-      let lines = [`hi ${BRAND_NAME}! i'd like to order:\n`];
+      // Log order & WA click to Admin
+      trackEvent("wa_click", orderCode);
+      sendBackendPost({
+        action: "create_order",
+        order_code: orderCode,
+        items: cart,
+        total_amount: total,
+        delivery_method: selectedDelivery,
+        customer_note: note
+      });
+
+      let lines = [`hi ${BRAND_NAME}! i'd like to order (Order #${orderCode}):\n`];
       cart.forEach((item, idx) => {
         lines.push(`${idx + 1}. *${item.qty}x ${item.name}* (${formatRp(item.price)})`);
         if (item.milk) lines.push(`   - Milk: ${item.milk}`);
@@ -1406,19 +1019,17 @@
         if (item.note) lines.push(`   - Note: ${item.note}`);
         lines.push("");
       });
-      if (note) lines.push(`*Delivery / Overall Note:* ${note}\n`);
-      lines.push(`*Total: ${formatRp(total)}*`);
+      lines.push(`*Delivery:* ${selectedDelivery}`);
+      if (note) lines.push(`*Note:* ${note}`);
+      lines.push(`\n*Total: ${formatRp(total)}*`);
 
-      const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
-      window.open(url, "_blank");
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
     }
 
     function openDirectWhatsApp() {
-      const msg = `hi ${BRAND_NAME}! i have a question about an order`;
-      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`hi ${BRAND_NAME}! i have a question about an order`)}`, "_blank");
     }
 
-    // OPENING HOURS ACCORDION (WEEKDAYS 10-22, SAT/SUN BY REQUEST)
     function renderOpeningHours() {
       const schedule = [
         { day: "Monday", hours: "10:00 – 22:00 WIB" },
@@ -1429,81 +1040,42 @@
         { day: "Saturday", hours: "by request (please message via whatsapp first)" },
         { day: "Sunday", hours: "by request (please message via whatsapp first)" }
       ];
-
       const jsDays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
       const todayName = jsDays[new Date().getDay()];
       const todayEntry = schedule.find(s => s.day === todayName);
-
       document.getElementById("today-label").textContent = `Today · ${todayName}`;
       document.getElementById("today-hours").textContent = todayEntry.hours;
-
-      document.getElementById("hours-list").innerHTML = schedule.map(entry => {
-        const isToday = entry.day === todayName;
-        return `
-          <div class="rounded-xl px-5 py-3 flex items-center justify-between text-sm md:text-base border ${
-            isToday
-              ? "bg-white border-[#1F1815]/30 font-semibold text-[#1F1815]"
-              : "bg-white/60 border-black/5 text-[#1F1815]/75"
-          }">
-            <span>${entry.day}</span>
-            <span class="${entry.hours.includes('request') ? 'text-xs md:text-sm font-medium italic text-[#D64500] text-right' : ''}">
-              ${entry.hours}
-            </span>
-          </div>
-        `;
-      }).join("");
+      document.getElementById("hours-list").innerHTML = schedule.map(entry => `
+        <div class="rounded-xl px-5 py-3 flex items-center justify-between text-sm md:text-base border ${entry.day === todayName ? "bg-white border-[#1F1815]/30 font-semibold text-[#1F1815]" : "bg-white/60 border-black/5 text-[#1F1815]/75"}">
+          <span>${entry.day}</span>
+          <span class="${entry.hours.includes('request') ? 'text-xs md:text-sm font-medium italic text-[#D64500] text-right' : ''}">${entry.hours}</span>
+        </div>`).join("");
     }
 
     function toggleHours() {
-      const list = document.getElementById("hours-list");
-      const chevron = document.getElementById("hours-chevron");
-      list.classList.toggle("hidden");
-      chevron.classList.toggle("rotate-180");
+      document.getElementById("hours-list").classList.toggle("hidden");
+      document.getElementById("hours-chevron").classList.toggle("rotate-180");
     }
 
-    // AUTOMATIC LIVE STORE STATUS (WIB / GMT+7)
     function updateStoreStatus() {
-      const dot = document.getElementById("status-dot");
-      const text = document.getElementById("status-text");
+      const dot = document.getElementById("status-dot"), text = document.getElementById("status-text");
+      const setOpen = () => { dot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse"; text.textContent = "Open"; text.className = "text-emerald-700 text-[11px] sm:text-xs font-semibold whitespace-nowrap"; };
+      const setClosed = () => { dot.className = "w-2 h-2 rounded-full bg-rose-500"; text.textContent = "Closed"; text.className = "text-rose-700 text-[11px] sm:text-xs font-semibold whitespace-nowrap"; };
 
-      if (MANUAL_STORE_STATUS === "closed") {
-        setClosed();
-        return;
-      } else if (MANUAL_STORE_STATUS === "open") {
-        setOpen();
-        return;
-      }
+      if (MANUAL_STORE_STATUS === "closed") return setClosed();
+      if (MANUAL_STORE_STATUS === "open") return setOpen();
 
       const now = new Date();
-      const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-      const wibDate = new Date(utc + (3600000 * 7));
-      const day = wibDate.getDay();
-      const hour = wibDate.getHours();
-
+      const wibDate = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (3600000 * 7));
+      const day = wibDate.getDay(), hour = wibDate.getHours();
       const isWeekend = (day === 0 || day === 6);
-      const isWeekdayOpen = (!isWeekend && hour >= 10 && hour < 22);
 
-      if (isWeekdayOpen) {
-        setOpen();
-      } else if (isWeekend) {
+      if (!isWeekend && hour >= 10 && hour < 22) setOpen();
+      else if (isWeekend) {
         dot.className = "w-2 h-2 rounded-full bg-[#FF7613]";
         text.textContent = "By Request";
         text.className = "text-[#D64500] text-[11px] sm:text-xs font-semibold whitespace-nowrap";
-      } else {
-        setClosed();
-      }
-
-      function setOpen() {
-        dot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
-        text.textContent = "Open";
-        text.className = "text-emerald-700 text-[11px] sm:text-xs font-semibold whitespace-nowrap";
-      }
-
-      function setClosed() {
-        dot.className = "w-2 h-2 rounded-full bg-rose-500";
-        text.textContent = "Closed";
-        text.className = "text-rose-700 text-[11px] sm:text-xs font-semibold whitespace-nowrap";
-      }
+      } else setClosed();
     }
 
     // INITIALIZE ALL
@@ -1512,7 +1084,13 @@
     renderRePiu();
     renderOpeningHours();
     updateStoreStatus();
-    loadLiveStockFromSheet();
+    loadLiveBackend();
+
+    if (!sessionStorage.getItem("piu_visited")) {
+      sessionStorage.setItem("piu_visited", "1");
+      trackEvent("visit");
+    }
+
     window.addEventListener("load", () => {
       initHeroSlider();
       initRePiuSlider();
