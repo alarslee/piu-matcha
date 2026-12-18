@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>piu matcha — admin dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Afacad', sans-serif; background-color: #FFFDF7; color: #1F1815; }
+    .font-brand { font-family: 'Afacad', sans-serif; font-weight: 700; }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="min-h-screen bg-[#CBFDF8] flex items-center justify-center p-5">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-7 shadow-lg border border-black/10">
+      <p class="text-xs font-bold uppercase tracking-widest text-[#D64500] mb-1">ADMIN ACCESS</p>
+      <h1 class="font-brand text-3xl lowercase mb-1">piu matcha</h1>
+      <p class="text-sm text-[#1F1815]/70 mb-5">sign in to view analytics, financials &amp; menu</p>
+
+      <form onsubmit="handleLogin(event)" class="space-y-3.5">
+        <input id="login-password" type="password" required placeholder="Enter admin password"
+          class="w-full border border-black/15 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-[#00CBB9]" />
+        <p id="login-error" class="text-xs text-red-600 font-semibold hidden"></p>
+        <button id="login-btn" type="submit"
+          class="w-full bg-[#D64500] hover:bg-[#FD5200] text-white font-semibold py-3 rounded-full transition">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN ADMIN DASHBOARD -->
+  <div id="dashboard-screen" class="hidden min-h-screen flex flex-col">
+
+    <!-- TOP BAR -->
+    <header class="sticky top-0 z-30 bg-[#00CBB9] border-b border-black/10 px-4 sm:px-6 py-3">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="font-brand text-2xl lowercase">piu matcha</span>
+          <span class="bg-[#1F1815] text-[#CBFDF8] text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase">Admin</span>
+          <span id="top-status-badge" class="bg-white/90 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-black/10">...</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="refreshDashboard()" id="refresh-btn" class="bg-white/85 hover:bg-white text-xs font-semibold px-3.5 py-1.5 rounded-full border border-black/10 transition">
+            ↻ Refresh
+          </button>
+          <a href="index.html" target="_blank" class="bg-white/85 hover:bg-white text-xs font-semibold px-3.5 py-1.5 rounded-full border border-black/10 transition">
+            Live Site ↗
+          </a>
+          <button onclick="logout()" class="bg-[#1F1815]/10 hover:bg-[#1F1815]/20 text-xs font-semibold px-3.5 py-1.5 rounded-full transition">
+            Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAV TABS -->
+    <div class="bg-[#CBFDF8]/60 border-b border-black/10 px-4 sm:px-6 py-2.5">
+      <div class="max-w-6xl mx-auto flex flex-wrap gap-2">
+        <button onclick="switchTab('overview')" id="tab-overview" class="px-4 py-1.5 rounded-full text-sm font-semibold bg-[#D64500] text-white transition">
+          Overview &amp; Financials
+        </button>
+        <button onclick="switchTab('orders')" id="tab-orders" class="px-4 py-1.5 rounded-full text-sm font-semibold bg-white text-[#1F1815] border border-black/10 transition flex items-center gap-1.5">
+          <span>Orders</span>
+          <span id="pending-badge" class="hidden bg-[#FD5200] text-white text-[11px] font-bold px-1.5 py-0.2 rounded-full">0</span>
+        </button>
+        <button onclick="switchTab('menu')" id="tab-menu" class="px-4 py-1.5 rounded-full text-sm font-semibold bg-white text-[#1F1815] border border-black/10 transition">
+          Menu &amp; Store
+        </button>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <main class="max-w-6xl w-full mx-auto p-4 sm:p-6 flex-1 space-y-6">
+
+      <!-- TAB 1: OVERVIEW & FINANCIALS -->
+      <section id="panel-overview" class="space-y-6">
+        <!-- Date Range Filter -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="font-brand text-2xl lowercase">performance &amp; financial summary</h2>
+          <div class="flex gap-1.5 bg-white p-1 rounded-full border border-black/10">
+            <button onclick="setRange('today')" id="rng-today" class="px-3 py-1 rounded-full text-xs font-semibold bg-[#1F1815] text-white">Today</button>
+            <button onclick="setRange('7d')" id="rng-7d" class="px-3 py-1 rounded-full text-xs font-semibold text-[#1F1815]">7 Days</button>
+            <button onclick="setRange('month')" id="rng-month" class="px-3 py-1 rounded-full text-xs font-semibold text-[#1F1815]">This Month</button>
+            <button onclick="setRange('all')" id="rng-all" class="px-3 py-1 rounded-full text-xs font-semibold text-[#1F1815]">All Time</button>
+          </div>
+        </div>
+
+        <!-- Financial KPIs -->
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#D64500] mb-2.5">FINANCIAL SUMMARY (PAID ORDERS ONLY)</p>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="bg-white rounded-2xl p-4 border border-black/10 shadow-xs">
+              <p class="text-xs text-[#1F1815]/65">Paid Revenue (Selected)</p>
+              <p id="fin-revenue" class="font-brand text-2xl sm:text-3xl text-[#D64500] mt-1">Rp 0</p>
+              <p id="fin-pending-note" class="text-[11px] text-[#1F1815]/60 mt-1">Pending WA: Rp 0</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-black/10 shadow-xs">
+              <p class="text-xs text-[#1F1815]/65">Paid Orders</p>
+              <p id="fin-paid-count" class="font-brand text-2xl sm:text-3xl text-[#1F1815] mt-1">0</p>
+              <p id="fin-conv-rate" class="text-[11px] text-[#1F1815]/60 mt-1">WA → Paid: 0%</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-black/10 shadow-xs">
+              <p class="text-xs text-[#1F1815]/65">Today's Paid Revenue</p>
+              <p id="fin-today" class="font-brand text-2xl sm:text-3xl text-emerald-700 mt-1">Rp 0</p>
+              <p id="fin-alltime" class="text-[11px] text-[#1F1815]/60 mt-1">All-time: Rp 0</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-black/10 shadow-xs">
+              <p class="text-xs text-[#1F1815]/65">Avg. Order Value</p>
+              <p id="fin-aov" class="font-brand text-2xl sm:text-3xl text-[#1F1815] mt-1">Rp 0</p>
+              <p id="fin-cups" class="text-[11px] text-[#1F1815]/60 mt-1">0 cups sold</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Traffic & Funnel KPIs -->
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#00CBB9] mb-2.5">VISITOR FUNNEL &amp; CTR (UNIQUE SESSIONS)</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+            <div class="bg-[#CBFDF8]/50 rounded-2xl p-4 border border-[#00CBB9]/30">
+              <p class="text-xs text-[#1F1815]/70">1. Visitors</p>
+              <p id="fun-visitors" class="font-brand text-2xl sm:text-3xl mt-1">0</p>
+              <p class="text-[11px] text-[#1F1815]/60 mt-1">total site visits</p>
+            </div>
+            <div class="bg-[#CBFDF8]/50 rounded-2xl p-4 border border-[#00CBB9]/30">
+              <p class="text-xs text-[#1F1815]/70">2. Clicked Menu</p>
+              <p id="fun-clicks" class="font-brand text-2xl sm:text-3xl mt-1">0</p>
+              <p id="fun-ctr" class="text-[11px] font-bold text-[#D64500] mt-1">CTR: 0%</p>
+            </div>
+            <div class="bg-[#CBFDF8]/50 rounded-2xl p-4 border border-[#00CBB9]/30">
+              <p class="text-xs text-[#1F1815]/70">3. Entered Cart</p>
+              <p id="fun-cart" class="font-brand text-2xl sm:text-3xl mt-1">0</p>
+              <p id="fun-cart-rate" class="text-[11px] text-[#1F1815]/60 mt-1">0% of visitors</p>
+            </div>
+            <div class="bg-[#FF7613]/10 rounded-2xl p-4 border border-[#FF7613]/30">
+              <p class="text-xs text-[#1F1815]/70">Cart Drop (No WA)</p>
+              <p id="fun-drop" class="font-brand text-2xl sm:text-3xl text-[#D64500] mt-1">0</p>
+              <p id="fun-drop-rate" class="text-[11px] text-[#1F1815]/60 mt-1">stopped before WA</p>
+            </div>
+            <div class="bg-emerald-50 rounded-2xl p-4 border border-emerald-200 col-span-2 sm:col-span-1">
+              <p class="text-xs text-emerald-800">4. Clicked WA</p>
+              <p id="fun-wa" class="font-brand text-2xl sm:text-3xl text-emerald-700 mt-1">0</p>
+              <p id="fun-wa-rate" class="text-[11px] text-emerald-700/80 mt-1">0% of visitors</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Breakdowns -->
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-black/10 shadow-xs">
+            <h3 class="font-brand text-lg mb-3">Best-Selling Items (Paid)</h3>
+            <div id="top-items-list" class="space-y-2.5 text-sm"></div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-black/10 shadow-xs">
+            <h3 class="font-brand text-lg mb-3">Most Clicked Items &amp; Delivery Split</h3>
+            <div id="clicked-items-list" class="space-y-2 text-sm mb-4"></div>
+            <div class="border-t border-black/10 pt-3">
+              <p class="text-xs font-bold uppercase text-[#1F1815]/60 mb-2">Delivery Split (Paid Orders)</p>
+              <div id="delivery-split" class="space-y-1.5 text-xs"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: ORDERS -->
+      <section id="panel-orders" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setOrderFilter('all')" id="of-all" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1F1815] text-white">All</button>
+            <button onclick="setOrderFilter('pending')" id="of-pending" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-black/10">Pending</button>
+            <button onclick="setOrderFilter('paid')" id="of-paid" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-black/10">Paid</button>
+            <button onclick="setOrderFilter('cancelled')" id="of-cancelled" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-black/10">Cancelled</button>
+          </div>
+          <button onclick="openManualOrderModal()" class="bg-[#D64500] hover:bg-[#FD5200] text-white text-xs font-semibold px-4 py-2 rounded-full transition">
+            + Add Manual Paid Order
+          </button>
+        </div>
+
+        <div id="orders-list" class="space-y-3"></div>
+      </section>
+
+      <!-- TAB 3: MENU & STORE -->
+      <section id="panel-menu" class="hidden space-y-6">
+        <!-- Store Status & Milk Control -->
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-black/10 shadow-xs">
+            <h3 class="font-brand text-lg mb-3">Store Open / Closed Status</h3>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="updateStoreStatus('auto')" id="st-auto" class="py-2.5 rounded-xl border text-xs font-bold transition">Auto (WIB)</button>
+              <button onclick="updateStoreStatus('open')" id="st-open" class="py-2.5 rounded-xl border text-xs font-bold transition">Force Open</button>
+              <button onclick="updateStoreStatus('closed')" id="st-closed" class="py-2.5 rounded-xl border text-xs font-bold transition">Force Closed</button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-black/10 shadow-xs">
+            <h3 class="font-brand text-lg mb-3">Milk Stock</h3>
+            <div id="admin-milk-list" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Menu Items -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-brand text-2xl lowercase">menu items</h3>
+            <button onclick="openMenuEditor(null)" class="bg-[#D64500] hover:bg-[#FD5200] text-white text-xs font-semibold px-4 py-2 rounded-full transition">
+              + Add New Drink / Snack
+            </button>
+          </div>
+          <div id="admin-menu-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ADD/EDIT MENU ITEM MODAL -->
+  <div id="menu-editor-modal" class="fixed inset-0 z-50 bg-black/50 hidden items-center justify-center p-4">
+    <div class="bg-[#FFFDF7] w-full max-w-md rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="p-5 bg-[#CBFDF8] border-b border-black/10 flex justify-between items-center">
+        <h3 id="editor-title" class="font-brand text-xl">Add Menu Item</h3>
+        <button onclick="closeMenuEditor()" class="text-2xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="saveMenuItem(event)" class="p-5 overflow-y-auto space-y-3 text-sm">
+        <input type="hidden" id="ed-id" />
+        <div>
+          <label class="text-xs font-bold uppercase text-[#1F1815]/60">Item Name</label>
+          <input id="ed-name" required type="text" class="w-full mt-1 bg-white border border-black/15 rounded-xl px-3 py-2" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-bold uppercase text-[#1F1815]/60">Category</label>
+            <select id="ed-category" class="w-full mt-1 bg-white border border-black/15 rounded-xl px-3 py-2">
+              <option value="Matcha">Matcha</option>
+              <option value="Non-Matcha">Non-Matcha</option>
+              <option value="Snacks">Snacks</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-bold uppercase text-[#1F1815]/60">Price (Rp)</label>
+            <input id="ed-price" required type="number" min="0" class="w-full mt-1 bg-white border border-black/15 rounded-xl px-3 py-2" />
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase text-[#1F1815]/60">Description</label>
+          <textarea id="ed-desc" rows="2" class="w-full mt-1 bg-white border border-black/15 rounded-xl px-3 py-2"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-bold uppercase text-[#1F1815]/60">Badge Text (Optional)</label>
+            <input id="ed-badge" type="text" placeholder="e.g. NEW / MOST LIKED" class="w-full mt-1 bg-white border border-black/15 rounded-xl px-3 py-2" />
+          </div>
+          <div>
+            <label class="text-xs font-bold uppercase text-[#1F1815]/60">Badge Color</label>
+            <select id="ed-badge-color" class="w-full mt-1 bg-white border border-black/15 rounded-xl px-3 py-2">
+              <option value="bg-[#FD5200] text-white">Orange</option>
+              <option value="bg-[#CBFDF8] text-[#1F1815] border border-[#00CBB9]/60">Mint</option>
+              <option value="bg-[#1F1815] text-white">Dark</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-bold uppercase text-[#1F1815]/60">Sugar Option</label>
+            <select id="ed-sugar" class="w-full mt-1 bg-white border border-black/15 rounded-xl px-3 py-2">
+              <option value="matcha">Matcha</option>
+              <option value="chocolate">Chocolate</option>
+              <option value="none">None (No Sugar Opt)</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-bold uppercase text-[#1F1815]/60">Image Path / URL</label>
+            <input id="ed-image" type="text" placeholder="images/drink.jpg" class="w-full mt-1 bg-white border border-black/15 rounded-xl px-3 py-2" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
+          <label class="flex items-center gap-2"><input id="ed-milk" type="checkbox" /> Has Milk Option</label>
+          <label class="flex items-center gap-2"><input id="ed-coffee" type="checkbox" /> Coffee Note</label>
+          <label class="flex items-center gap-2"><input id="ed-snack" type="checkbox" /> Is Snack (No Ice)</label>
+          <label class="flex items-center gap-2 text-red-700 font-semibold"><input id="ed-soldout" type="checkbox" /> Sold Out</label>
+        </div>
+        <button id="ed-save-btn" type="submit" class="w-full bg-[#D64500] hover:bg-[#FD5200] text-white font-semibold py-3 rounded-full transition mt-2">
+          Save Menu Item
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD MANUAL ORDER MODAL -->
+  <div id="manual-order-modal" class="fixed inset-0 z-50 bg-black/50 hidden items-center justify-center p-4">
+    <div class="bg-[#FFFDF7] w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden">
+      <div class="p-5 bg-[#CBFDF8] border-b border-black/10 flex justify-between items-center">
+        <h3 class="font-brand text-xl">Add Manual Paid Order</h3>
+        <button onclick="closeManualOrderModal()" class="text-2xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="saveManualOrder(event)" class="p-5 space-y-3 text-sm">
+        <div>
+          <label class="text-xs font-bold uppercase text-[#1F1815]/60">Item / Summary</label>
+          <input id="man-item" required type="text" placeholder="e.g. 2x Piu Signature Matcha" class="w-full mt-1 bg-white border border-black/15 rounded-xl px-3 py-2" />
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase text-[#1F1815]/60">Qty (for cups count)</label>
+          <input id="man-qty" required type="number" min="1" value="1" class="w-full mt-1 bg-white border border-black/15 rounded-xl px-3 py-2" />
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase text-[#1F1815]/60">Total Paid (Rp)</label>
+          <input id="man-total" required type="number" min="0" placeholder="50000" class="w-full mt-1 bg-white border border-black/15 rounded-xl px-3 py-2" />
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase text-[#1F1815]/60">Channel / Delivery</label>
+          <select id="man-delivery" class="w-full mt-1 bg-white border border-black/15 rounded-xl px-3 py-2">
+            <option value="Self Pick-up">Self Pick-up</option>
+            <option value="GoSend / GrabExpress (Self-order)">GoSend / GrabExpress</option>
+            <option value="Manual / DM / Walk-in">Manual / DM / Walk-in</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase text-[#1F1815]/60">Note (Optional)</label>
+          <input id="man-note" type="text" placeholder="Customer name / QRIS" class="w-full mt-1 bg-white border border-black/15 rounded-xl px-3 py-2" />
+        </div>
+        <button id="man-save-btn" type="submit" class="w-full bg-[#25D366] text-white font-semibold py-3 rounded-full transition">
+          Save Paid Order
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-[#1F1815] text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg"></div>
+
+  <script>
+    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE:
+    const APPS_SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
+
+    let adminPassword = sessionStorage.getItem("piu_admin_pw") || "";
+    let dashData = { status: "auto", menu: [], milks: [], analytics: [], orders: [] };
+    let currentRange = "today";
+    let currentOrderFilter = "all";
+
+    const formatRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 2500);
+    }
+
+    async function apiPost(payload) {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ ...payload, password: adminPassword })
+      });
+      return res.json();
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const pw = document.getElementById("login-password").value;
+      const err = document.getElementById("login-error");
+      const btn = document.getElementById("login-btn");
+      err.classList.add("hidden");
+      btn.disabled = true;
+      btn.textContent = "Checking...";
+
+      adminPassword = pw;
+      try {
+        const res = await apiPost({ action: "admin_dashboard" });
+        if (!res.ok) {
+          adminPassword = "";
+          err.textContent = res.error || "Invalid password";
+          err.classList.remove("hidden");
+        } else {
+          sessionStorage.setItem("piu_admin_pw", pw);
+          dashData = res;
+          document.getElementById("login-screen").classList.add("hidden");
+          document.getElementById("dashboard-screen").classList.remove("hidden");
+          renderAll();
+        }
+      } catch (ex) {
+        err.textContent = "Connection failed. Check APPS_SCRIPT_URL.";
+        err.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sign In";
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem("piu_admin_pw");
+      adminPassword = "";
+      location.reload();
+    }
+
+    async function refreshDashboard() {
+      const btn = document.getElementById("refresh-btn");
+      btn.textContent = "Loading...";
+      try {
+        const res = await apiPost({ action: "admin_dashboard" });
+        if (res.ok) {
+          dashData = res;
+          renderAll();
+          showToast("Dashboard updated");
+        }
+      } finally {
+        btn.textContent = "↻ Refresh";
+      }
+    }
+
+    function switchTab(tab) {
+      ["overview", "orders", "menu"].forEach(t => {
+        document.getElementById("panel-" + t).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById("tab-" + t);
+        btn.className = t === tab
+          ? "px-4 py-1.5 rounded-full text-sm font-semibold bg-[#D64500] text-white transition flex items-center gap-1.5"
+          : "px-4 py-1.5 rounded-full text-sm font-semibold bg-white text-[#1F1815] border border-black/10 transition flex items-center gap-1.5";
+      });
+    }
+
+    // WIB DATE HELPERS (UTC+7)
+    function toWibDateStr(iso) {
+      const d = new Date(iso);
+      const wib = new Date(d.getTime() + 7 * 3600000);
+      return wib.toISOString().slice(0, 10);
+    }
+
+    function getWibTodayStr() {
+      const wib = new Date(Date.now() + 7 * 3600000);
+      return wib.toISOString().slice(0, 10);
+    }
+
+    function inSelectedRange(iso, range = currentRange) {
+      if (range === "all") return true;
+      const dStr = toWibDateStr(iso);
+      const todayStr = getWibTodayStr();
+      if (range === "today") return dStr === todayStr;
+      if (range === "month") return dStr.slice(0, 7) === todayStr.slice(0, 7);
+      if (range === "7d") {
+        const cutoff = new Date(Date.now() + 7 * 3600000 - 6 * 86400000).toISOString().slice(0, 10);
+        return dStr >= cutoff;
+      }
+      return true;
+    }
+
+    function setRange(r) {
+      currentRange = r;
+      ["today", "7d", "month", "all"].forEach(x => {
+        document.getElementById("rng-" + x).className = x === r
+          ? "px-3 py-1 rounded-full text-xs font-semibold bg-[#1F1815] text-white"
+          : "px-3 py-1 rounded-full text-xs font-semibold text-[#1F1815]";
+      });
+      renderOverview();
+    }
+
+    function renderAll() {
+      document.getElementById("top-status-badge").textContent = "Store: " + (dashData.status || "auto").toUpperCase();
+      const pendingCount = (dashData.orders || []).filter(o => o.status === "pending").length;
+      const pBadge = document.getElementById("pending-badge");
+      pBadge.textContent = pendingCount;
+      pBadge.classList.toggle("hidden", pendingCount === 0);
+
+      renderOverview();
+      renderOrders();
+      renderMenuTab();
+    }
+
+    function renderOverview() {
+      const orders = dashData.orders || [];
+      const analytics = (dashData.analytics || []).filter(a => inSelectedRange(a.timestamp));
+
+      const rangeOrders = orders.filter(o => inSelectedRange(o.created_at));
+      const paidRange = rangeOrders.filter(o => o.status === "paid");
+      const pendingRange = rangeOrders.filter(o => o.status === "pending");
+
+      const revRange = paidRange.reduce((s, o) => s + Number(o.total_amount || 0), 0);
+      const revPending = pendingRange.reduce((s, o) => s + Number(o.total_amount || 0), 0);
+      const revToday = orders.filter(o => o.status === "paid" && inSelectedRange(o.created_at, "today")).reduce((s, o) => s + Number(o.total_amount || 0), 0);
+      const revAll = orders.filter(o => o.status === "paid").reduce((s, o) => s + Number(o.total_amount || 0), 0);
+
+      let cupsSold = 0;
+      const itemStats = {};
+      const deliveryStats = {};
+
+      paidRange.forEach(o => {
+        const del = o.delivery_method || "Unknown";
+        deliveryStats[del] = (deliveryStats[del] || 0) + 1;
+        (o.items || []).forEach(it => {
+          const qty = Number(it.qty || 1);
+          cupsSold += qty;
+          if (!itemStats[it.name]) itemStats[it.name] = { qty: 0, rev: 0 };
+          itemStats[it.name].qty += qty;
+          itemStats[it.name].rev += Number(it.price || 0);
+        });
+      });
+
+      document.getElementById("fin-revenue").textContent = formatRp(revRange);
+      document.getElementById("fin-pending-note").textContent = `Pending WA: ${formatRp(revPending)} (${pendingRange.length})`;
+      document.getElementById("fin-paid-count").textContent = paidRange.length;
+      document.getElementById("fin-today").textContent = formatRp(revToday);
+      document.getElementById("fin-alltime").textContent = `All-time: ${formatRp(revAll)}`;
+      document.getElementById("fin-aov").textContent = paidRange.length ? formatRp(Math.round(revRange / paidRange.length)) : "Rp 0";
+      document.getElementById("fin-cups").textContent = `${cupsSold} cups sold`;
+
+      // Funnel Calculation (Unique Sessions)
+      const visitors = new Set();
+      const clickedMenu = new Set();
+      const enteredCart = new Set();
+      const clickedWa = new Set();
+      const itemClickCounts = {};
+
+      analytics.forEach(ev => {
+        if (!ev.session_id) return;
+        visitors.add(ev.session_id);
+        if (ev.event_type === "item_click") {
+          clickedMenu.add(ev.session_id);
+          if (ev.item_name) itemClickCounts[ev.item_name] = (itemClickCounts[ev.item_name] || 0) + 1;
+        }
+        if (ev.event_type === "add_to_cart" || ev.event_type === "view_cart") {
+          enteredCart.add(ev.session_id);
+        }
+        if (ev.event_type === "wa_click") {
+          clickedWa.add(ev.session_id);
+        }
+      });
+
+      let cartDropCount = 0;
+      enteredCart.forEach(sid => { if (!clickedWa.has(sid)) cartDropCount++; });
+
+      const vCount = visitors.size;
+      const ctr = vCount ? ((clickedMenu.size / vCount) * 100).toFixed(1) : "0.0";
+      const cartPct = vCount ? ((enteredCart.size / vCount) * 100).toFixed(1) : "0.0";
+      const waPct = vCount ? ((clickedWa.size / vCount) * 100).toFixed(1) : "0.0";
+      const dropPct = enteredCart.size ? ((cartDropCount / enteredCart.size) * 100).toFixed(1) : "0.0";
+      const waToPaid = rangeOrders.length ? ((paidRange.length / rangeOrders.length) * 100).toFixed(0) : "0";
+
+      document.getElementById("fin-conv-rate").textContent = `WA → Paid: ${waToPaid}%`;
+      document.getElementById("fun-visitors").textContent = vCount;
+      document.getElementById("fun-clicks").textContent = clickedMenu.size;
+      document.getElementById("fun-ctr").textContent = `CTR: ${ctr}%`;
+      document.getElementById("fun-cart").textContent = enteredCart.size;
+      document.getElementById("fun-cart-rate").textContent = `${cartPct}% of visitors`;
+      document.getElementById("fun-drop").textContent = cartDropCount;
+      document.getElementById("fun-drop-rate").textContent = `${dropPct}% of cart`;
+      document.getElementById("fun-wa").textContent = clickedWa.size;
+      document.getElementById("fun-wa-rate").textContent = `${waPct}% of visitors`;
+
+      // Top Selling Items
+      const topList = Object.entries(itemStats).sort((a, b) => b[1].qty - a[1].qty);
+      document.getElementById("top-items-list").innerHTML = topList.length
+        ? topList.map(([name, st]) => `
+            <div class="flex justify-between items-center py-1.5 border-b border-black/5">
+              <span><strong>${st.qty}x</strong> ${esc(name)}</span>
+              <span class="font-bold text-[#D64500]">${formatRp(st.rev)}</span>
+            </div>
+          `).join("")
+        : `<p class="text-xs text-[#1F1815]/50">No paid orders in this period yet.</p>`;
+
+      // Most Clicked Items
+      const clickList = Object.entries(itemClickCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      document.getElementById("clicked-items-list").innerHTML = clickList.length
+        ? clickList.map(([name, cnt]) => `
+            <div class="flex justify-between items-center">
+              <span>${esc(name)}</span>
+              <span class="text-xs font-bold bg-[#CBFDF8] px-2 py-0.5 rounded-full">${cnt} clicks</span>
+            </div>
+          `).join("")
+        : `<p class="text-xs text-[#1F1815]/50">No menu clicks recorded yet.</p>`;
+
+      // Delivery Split
+      const delList = Object.entries(deliveryStats);
+      document.getElementById("delivery-split").innerHTML = delList.length
+        ? delList.map(([d, c]) => `<div class="flex justify-between"><span>${esc(d)}</span><strong>${c} orders</strong></div>`).join("")
+        : `<p class="text-[#1F1815]/50">No data yet.</p>`;
+    }
+
+    // ORDERS TAB
+    function setOrderFilter(f) {
+      currentOrderFilter = f;
+      ["all", "pending", "paid", "cancelled"].forEach(x => {
+        document.getElementById("of-" + x).className = x === f
+          ? "px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1F1815] text-white"
+          : "px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-black/10";
+      });
+      renderOrders();
+    }
+
+    function renderOrders() {
+      let list = [...(dashData.orders || [])].reverse();
+      if (currentOrderFilter !== "all") list = list.filter(o => o.status === currentOrderFilter);
+
+      const container = document.getElementById("orders-list");
+      if (!list.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-sm text-[#1F1815]/60 border border-black/10">No orders found.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(o => {
+        const badgeCls = o.status === "paid"
+          ? "bg-emerald-100 text-emerald-800"
+          : o.status === "cancelled"
+            ? "bg-rose-100 text-rose-700"
+            : "bg-amber-100 text-amber-800";
+
+        const dateFormatted = new Date(o.created_at).toLocaleString("en-GB", { timeZone: "Asia/Jakarta", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+
+        const itemsHtml = (o.items || []).map(it => {
+          const opts = [it.milk, it.sugar].filter(Boolean).join(" • ");
+          return `<div class="text-xs">• <strong>${it.qty}x ${esc(it.name)}</strong> ${opts ? `(${esc(opts)})` : ""} ${it.note ? `<span class="text-[#D64500]">[${esc(it.note)}]</span>` : ""}</div>`;
+        }).join("");
+
+        return `
+          <div class="bg-white rounded-2xl p-4 border border-black/10 shadow-xs flex flex-col sm:flex-row justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-brand text-base">#${esc(o.order_code)}</span>
+                <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full ${badgeCls}">${esc(o.status)}</span>
+                <span class="text-xs text-[#1F1815]/60">${dateFormatted} WIB</span>
+              </div>
+              <div class="space-y-0.5">${itemsHtml}</div>
+              <div class="text-xs text-[#1F1815]/75 pt-1">
+                <strong>Delivery:</strong> ${esc(o.delivery_method || "-")}
+                ${o.customer_note ? ` • <strong>Note:</strong> ${esc(o.customer_note)}` : ""}
+              </div>
+            </div>
+            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+              <span class="font-brand text-xl text-[#D64500]">${formatRp(o.total_amount)}</span>
+              <div class="flex gap-1.5">
+                ${o.status === "pending" ? `
+                  <button onclick="changeOrderStatus('${esc(o.order_code)}','paid')" class="bg-[#25D366] text-white text-xs font-semibold px-3.5 py-1.5 rounded-full hover:opacity-90">✓ Mark Paid</button>
+                  <button onclick="changeOrderStatus('${esc(o.order_code)}','cancelled')" class="bg-black/10 text-[#1F1815] text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-rose-100">Cancel</button>
+                ` : `
+                  <button onclick="changeOrderStatus('${esc(o.order_code)}','pending')" class="bg-black/10 text-[#1F1815] text-xs font-semibold px-3 py-1.5 rounded-full">Set Pending</button>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function changeOrderStatus(code, status) {
+      showToast("Updating order...");
+      const res = await apiPost({ action: "update_order_status", order_code: code, status });
+      if (res.ok) {
+        const ord = dashData.orders.find(o => o.order_code === code);
+        if (ord) ord.status = status;
+        renderAll();
+        showToast("Order marked " + status);
+      }
+    }
+
+    function openManualOrderModal() {
+      document.getElementById("manual-order-modal").classList.replace("hidden", "flex");
+    }
+    function closeManualOrderModal() {
+      document.getElementById("manual-order-modal").classList.replace("flex", "hidden");
+    }
+
+    async function saveManualOrder(e) {
+      e.preventDefault();
+      const btn = document.getElementById("man-save-btn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
+      const item = document.getElementById("man-item").value.trim();
+      const qty = Number(document.getElementById("man-qty").value || 1);
+      const total = Number(document.getElementById("man-total").value || 0);
+      const delivery = document.getElementById("man-delivery").value;
+      const note = document.getElementById("man-note").value.trim();
+
+      const res = await apiPost({
+        action: "add_manual_order",
+        items: [{ name: item, qty, price: total }],
+        total_amount: total,
+        delivery_method: delivery,
+        customer_note: note
+      });
+
+      btn.disabled = false;
+      btn.textContent = "Save Paid Order";
+      if (res.ok) {
+        closeManualOrderModal();
+        await refreshDashboard();
+      }
+    }
+
+    // MENU & STORE TAB
+    function renderMenuTab() {
+      ["auto", "open", "closed"].forEach(s => {
+        const active = dashData.status === s;
+        document.getElementById("st-" + s).className = active
+          ? "py-2.5 rounded-xl border border-[#00CBB9] bg-[#CBFDF8] text-[#1F1815] text-xs font-bold ring-1 ring-[#00CBB9]"
+          : "py-2.5 rounded-xl border border-black/10 bg-white text-xs font-bold hover:bg-black/5";
+      });
+
+      document.getElementById("admin-milk-list").innerHTML = (dashData.milks || []).map(m => `
+        <div class="flex items-center justify-between p-3 rounded-xl border border-black/10 bg-[#FFFDF7]">
+          <span class="font-semibold text-sm ${m.soldOut ? "line-through text-[#1F1815]/50" : ""}">${esc(m.name)}</span>
+          <button onclick="toggleMilk('${esc(m.name)}', ${!m.soldOut})"
+            class="text-xs font-bold px-3 py-1 rounded-full ${m.soldOut ? "bg-rose-100 text-rose-700" : "bg-emerald-100 text-emerald-800"}">
+            ${m.soldOut ? "Sold Out (Tap to Restock)" : "Available"}
+          </button>
+        </div>
+      `).join("");
+
+      document.getElementById("admin-menu-list").innerHTML = (dashData.menu || []).map(it => `
+        <div class="bg-white rounded-2xl p-4 border border-black/10 shadow-xs flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-bold uppercase text-[#1F1815]/50">${esc(it.category)}</span>
+                <h4 class="font-brand text-lg leading-tight">${esc(it.name)}</h4>
+              </div>
+              <span class="font-bold text-sm text-[#D64500] shrink-0">${formatRp(it.basePrice)}</span>
+            </div>
+            <p class="text-xs text-[#1F1815]/70 mt-1 line-clamp-2">${esc(it.desc)}</p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-black/5">
+            <button onclick='quickToggleSoldOut(${it.id})'
+              class="text-xs font-bold px-3 py-1 rounded-full ${it.soldOut ? "bg-rose-100 text-rose-700" : "bg-emerald-100 text-emerald-800"}">
+              ${it.soldOut ? "Sold Out" : "Available"}
+            </button>
+            <div class="flex gap-2">
+              <button onclick="openMenuEditor(${it.id})" class="text-xs font-semibold bg-[#CBFDF8] px-3 py-1 rounded-full">Edit</button>
+              <button onclick="deleteMenuItem(${it.id})" class="text-xs font-semibold text-rose-600 px-2 py-1">Delete</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function updateStoreStatus(status) {
+      dashData.status = status;
+      renderMenuTab();
+      await apiPost({ action: "update_status", status });
+      document.getElementById("top-status-badge").textContent = "Store: " + status.toUpperCase();
+      showToast("Store status: " + status);
+    }
+
+    async function toggleMilk(name, soldOut) {
+      const m = dashData.milks.find(x => x.name === name);
+      if (m) m.soldOut = soldOut;
+      renderMenuTab();
+      await apiPost({ action: "toggle_milk", name, sold_out: soldOut });
+      showToast(name + (soldOut ? " marked Sold Out" : " available"));
+    }
+
+    async function quickToggleSoldOut(id) {
+      const it = dashData.menu.find(x => x.id === id);
+      if (!it) return;
+      it.soldOut = !it.soldOut;
+      renderMenuTab();
+      await apiPost({ action: "save_menu_item", item: it });
+      showToast(it.name + (it.soldOut ? " marked Sold Out" : " available"));
+    }
+
+    function openMenuEditor(id) {
+      const it = id ? dashData.menu.find(x => x.id === id) : null;
+      document.getElementById("editor-title").textContent = it ? "Edit Menu Item" : "Add Menu Item";
+      document.getElementById("ed-id").value = it ? it.id : "";
+      document.getElementById("ed-name").value = it ? it.name : "";
+      document.getElementById("ed-category").value = it ? it.category : "Matcha";
+      document.getElementById("ed-price").value = it ? it.basePrice : "";
+      document.getElementById("ed-desc").value = it ? it.desc : "";
+      document.getElementById("ed-badge").value = it ? it.badge : "";
+      document.getElementById("ed-badge-color").value = (it && it.badgeColor) ? it.badgeColor : "bg-[#FD5200] text-white";
+      document.getElementById("ed-sugar").value = it ? it.sugarType : "matcha";
+      document.getElementById("ed-image").value = it ? it.image : "";
+      document.getElementById("ed-milk").checked = it ? Boolean(it.hasMilk) : false;
+      document.getElementById("ed-coffee").checked = it ? Boolean(it.isCoffee) : false;
+      document.getElementById("ed-snack").checked = it ? Boolean(it.isSnack) : false;
+      document.getElementById("ed-soldout").checked = it ? Boolean(it.soldOut) : false;
+
+      document.getElementById("menu-editor-modal").classList.replace("hidden", "flex");
+    }
+
+    function closeMenuEditor() {
+      document.getElementById("menu-editor-modal").classList.replace("flex", "hidden");
+    }
+
+    async function saveMenuItem(e) {
+      e.preventDefault();
+      const btn = document.getElementById("ed-save-btn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
+      const idVal = document.getElementById("ed-id").value;
+      const badgeText = document.getElementById("ed-badge").value.trim();
+      const item = {
+        id: idVal ? Number(idVal) : null,
+        name: document.getElementById("ed-name").value.trim(),
+        category: document.getElementById("ed-category").value,
+        basePrice: Number(document.getElementById("ed-price").value || 0),
+        desc: document.getElementById("ed-desc").value.trim(),
+        badge: badgeText,
+        badgeColor: badgeText ? document.getElementById("ed-badge-color").value : "",
+        sugarType: document.getElementById("ed-sugar").value,
+        image: document.getElementById("ed-image").value.trim(),
+        hasMilk: document.getElementById("ed-milk").checked,
+        isCoffee: document.getElementById("ed-coffee").checked,
+        isSnack: document.getElementById("ed-snack").checked,
+        soldOut: document.getElementById("ed-soldout").checked
+      };
+
+      const res = await apiPost({ action: "save_menu_item", item });
+      btn.disabled = false;
+      btn.textContent = "Save Menu Item";
+      if (res.ok) {
+        closeMenuEditor();
+        await refreshDashboard();
+      }
+    }
+
+    async function deleteMenuItem(id) {
+      if (!confirm("Delete this menu item?")) return;
+      const res = await apiPost({ action: "delete_menu_item", id });
+      if (res.ok) {
+        dashData.menu = dashData.menu.filter(x => x.id !== id);
+        renderMenuTab();
+        showToast("Item deleted");
+      }
+    }
+
+    // AUTO LOGIN IF SESSION EXISTS
+    if (adminPassword) {
+      apiPost({ action: "admin_dashboard" }).then(res => {
+        if (res.ok) {
+          dashData = res;
+          document.getElementById("login-screen").classList.add("hidden");
+          document.getElementById("dashboard-screen").classList.remove("hidden");
+          renderAll();
+        }
+      }).catch(() => {});
+    }
+  </script>
+</body>
+</html>
