@@ -6,10 +6,10 @@
   <title>piu matcha — home café Bogor</title>
   <link rel="icon" type="image/png" href="images/logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Font: Afacad -->
+  <!-- Google Font: DM Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Afacad:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&display=swap" rel="stylesheet">
   <style>
     :root {
       --green-deep: #2B4712;
@@ -22,7 +22,8 @@
       --ink: #1E201D;
     }
     body {
-      font-family: 'Afacad', sans-serif;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
       background-color: var(--green-matcha);
       color: var(--ink);
       font-size: 17px;
@@ -31,8 +32,31 @@
       scroll-margin-top: 68px;
     }
     .font-brand {
-      font-family: 'Afacad', sans-serif;
-      font-weight: 700;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+    }
+
+    /* Directional underline: enters left -> right, exits -> right */
+    .nav-link {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 4px;
+      background-color: var(--green-deep);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .nav-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
     }
 
     @keyframes infiniteMarquee {
@@ -60,40 +84,37 @@
 </head>
 <body class="m-0 p-0">
 
-  <!-- TOP NAVBAR (#82B330) -->
+  <!-- TOP NAVBAR (#82B330): Logo Left | Menu Center | Status + Order Right -->
   <header class="sticky top-0 z-30 bg-[#82B330]/95 backdrop-blur border-b border-[#1E201D]/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between sm:grid sm:grid-cols-3">
+    <div class="max-w-6xl mx-auto px-4 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between sm:grid sm:grid-cols-[1fr_auto_1fr] gap-3 md:gap-4">
       
-      <!-- LEFT: Desktop Links / Mobile Logo -->
-      <div class="flex items-center">
-        <nav class="hidden sm:flex items-center gap-4 md:gap-5 text-sm md:text-base lg:text-lg font-semibold text-[#1E201D] whitespace-nowrap">
-          <a href="#menu" class="hover:text-[#2B4712] transition">Menu</a>
-          <a href="#about" class="hover:text-[#2B4712] transition">About Us</a>
-          <a href="#re-piu" class="hover:text-[#2B4712] transition">Re-piu</a>
-          <a href="#find-us" class="hover:text-[#2B4712] transition">Find Us</a>
-        </nav>
-        <a href="#" class="sm:hidden flex items-center">
-          <img src="images/logo.png" alt="piu matcha" class="h-9 w-auto object-contain" onerror="fallbackLogo(this, 'text-2xl')" />
+      <!-- LEFT: Brand Logo (Desktop & Mobile) -->
+      <div class="flex items-center justify-self-start">
+        <a href="#" class="flex items-center">
+          <img src="images/logo.png" alt="piu matcha" class="h-9 sm:h-10 md:h-11 w-auto object-contain" onerror="fallbackLogo(this, 'text-2xl md:text-3xl')" />
         </a>
       </div>
 
-      <!-- CENTER: Desktop Brand Logo -->
-      <a href="#" class="hidden sm:flex justify-center items-center">
-        <img src="images/logo.png" alt="piu matcha" class="h-10 md:h-11 w-auto object-contain" onerror="fallbackLogo(this, 'text-2xl md:text-3xl')" />
-      </a>
+      <!-- CENTER: Desktop Menu Links -->
+      <nav class="hidden sm:flex items-center justify-center gap-4 md:gap-7 text-sm md:text-base font-semibold text-[#1E201D] whitespace-nowrap">
+        <a href="#menu" class="nav-link hover:text-[#2B4712] transition-colors">Menu</a>
+        <a href="#about" class="nav-link hover:text-[#2B4712] transition-colors">About Us</a>
+        <a href="#re-piu" class="nav-link hover:text-[#2B4712] transition-colors">Re-piu</a>
+        <a href="#find-us" class="nav-link hover:text-[#2B4712] transition-colors">Find Us</a>
+      </nav>
 
-      <!-- RIGHT: Status Pill + Actions -->
-      <div class="flex items-center justify-end gap-2 sm:gap-3">
+      <!-- RIGHT: Status Pill + Order Now + Mobile Hamburger -->
+      <div class="flex items-center justify-end justify-self-end gap-2 sm:gap-2.5 md:gap-3">
         <div id="store-status-pill" class="flex items-center gap-1.5 bg-[#FAFBF6]/95 border border-[#1E201D]/10 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-semibold shadow-xs shrink-0 select-none">
-          <span id="status-dot" class="w-2 h-2 rounded-full bg-[#496F1A] animate-pulse"></span>
+          <span id="status-dot" class="w-2 h-2 rounded-full bg-[#496F1A] animate-pulse shrink-0"></span>
           <span id="status-text" class="text-[#2B4712] text-[11px] sm:text-xs font-semibold whitespace-nowrap">Open</span>
         </div>
 
-        <a href="#menu" class="hidden sm:flex bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] text-sm md:text-base font-semibold px-5 py-2 rounded-full items-center shadow-sm transition shrink-0">
+        <a href="#menu" class="hidden sm:flex bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] text-sm md:text-base font-semibold px-4 md:px-5 py-2 rounded-full items-center shadow-sm transition shrink-0 whitespace-nowrap">
           Order Now
         </a>
 
-        <button onclick="toggleMobileNav()" aria-label="Open menu" class="sm:hidden p-1.5 text-[#1E201D] hover:text-[#2B4712]">
+        <button onclick="toggleMobileNav()" aria-label="Open menu" class="sm:hidden p-1.5 text-[#1E201D] hover:text-[#2B4712] font-semibold">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -102,12 +123,12 @@
     </div>
 
     <!-- Mobile Dropdown Links -->
-    <div id="mobile-nav" class="hidden sm:hidden bg-[#82B330] border-t border-[#1E201D]/10 px-5 py-3 flex justify-around text-base font-semibold text-[#1E201D]">
+    <div id="mobile-nav" class="hidden sm:hidden bg-[#82B330] border-t border-[#1E201D]/10 px-5 py-3 flex justify-around text-sm font-semibold text-[#1E201D]">
       <a href="#menu" onclick="toggleMobileNav()" class="hover:text-[#2B4712]">Menu</a>
       <a href="#about" onclick="toggleMobileNav()" class="hover:text-[#2B4712]">About Us</a>
       <a href="#re-piu" onclick="toggleMobileNav()" class="hover:text-[#2B4712]">Re-piu</a>
       <a href="#find-us" onclick="toggleMobileNav()" class="hover:text-[#2B4712]">Find Us</a>
-      <button onclick="toggleMobileNav(); isWeekendByRequest() ? openWeekendModal('') : openCartModal();" class="text-[#2B4712] font-bold">My Order</button>
+      <button onclick="toggleMobileNav(); isWeekendByRequest() ? openWeekendModal('') : openCartModal();" class="text-[#2B4712] font-semibold">My Order</button>
     </div>
   </header>
 
@@ -119,10 +140,10 @@
           <span>100% Marukyu Koyamaen Ceremonial Matcha</span>
         </div>
 
-        <h1 class="font-brand text-4xl sm:text-5xl lg:text-6xl leading-[1.08] text-[#1E201D] mb-3 sm:mb-5 lowercase">
+        <h1 class="font-brand font-semibold text-4xl sm:text-5xl lg:text-6xl leading-[1.1] text-[#1E201D] mb-3 sm:mb-5 lowercase tracking-tight">
           for piu-pel in their own little world
         </h1>
-        <p class="text-[#1E201D]/85 text-base md:text-lg mb-6 sm:mb-8 lowercase leading-relaxed max-w-lg">
+        <p class="font-normal text-[#1E201D]/85 text-base md:text-lg mb-6 sm:mb-8 lowercase leading-relaxed max-w-lg">
           whisked the way you like it<br>
           customize your cup and order directly via whatsapp
         </p>
@@ -204,8 +225,8 @@
   <section id="menu" class="bg-[#FAFBF6] py-12 sm:py-16 px-4 sm:px-5">
     <div class="max-w-5xl mx-auto">
       <div class="text-center mb-6 sm:mb-8">
-        <p class="text-xs tracking-widest uppercase text-[#496F1A] font-bold mb-1 sm:mb-2">— OUR MENU —</p>
-        <h2 class="font-brand text-3xl md:text-4xl lowercase text-[#1E201D]">did someone say matcha?</h2>
+        <p class="text-xs tracking-widest uppercase text-[#496F1A] font-semibold mb-1 sm:mb-2">— OUR MENU —</p>
+        <h2 class="font-brand font-semibold text-3xl md:text-4xl lowercase text-[#1E201D] tracking-tight">did someone say matcha?</h2>
       </div>
 
       <!-- SEARCH BAR -->
@@ -216,7 +237,7 @@
             id="search-input" 
             oninput="handleSearch(this.value)"
             placeholder="Search menu (e.g. matcha, chocolate, coffee)..." 
-            class="w-full bg-white border border-[#1E201D]/15 rounded-full pl-11 pr-4 py-2.5 text-sm text-[#1E201D] placeholder-[#1E201D]/50 focus:outline-none focus:border-[#82B330] focus:ring-1 focus:ring-[#82B330] shadow-xs transition"
+            class="w-full bg-white border border-[#1E201D]/15 rounded-full pl-11 pr-4 py-2.5 text-sm font-normal text-[#1E201D] placeholder-[#1E201D]/50 focus:outline-none focus:border-[#82B330] focus:ring-1 focus:ring-[#82B330] shadow-xs transition"
           />
           <svg class="w-4 h-4 text-[#1E201D]/50 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -240,16 +261,16 @@
       </div>
 
       <div class="p-2 sm:p-4">
-        <p class="text-xs tracking-widest uppercase text-[#496F1A] font-bold mb-2">— ABOUT US —</p>
-        <h2 class="font-brand text-3xl sm:text-4xl mb-5 lowercase text-[#1E201D]">hi, i’m piu!</h2>
-        <div class="space-y-4 text-lg sm:text-xl text-[#1E201D]/90 leading-relaxed mb-7">
+        <p class="text-xs tracking-widest uppercase text-[#496F1A] font-semibold mb-2">— ABOUT US —</p>
+        <h2 class="font-brand font-semibold text-3xl sm:text-4xl mb-5 lowercase text-[#1E201D] tracking-tight">hi, i’m piu!</h2>
+        <div class="space-y-4 text-base sm:text-lg font-normal text-[#1E201D]/90 leading-relaxed mb-7">
           <p>
             to be honest, piu didn’t start with a big business plan—it started casually at home in Bogor, just me wanting to share one matcha recipe i really loved, with zero big expectations
           </p>
           <p>
             after lots of nervous taste tests, messy pours, worrying about ice melting too fast, making silly stories for the cup sleeves, and unexpected love from piu-pel in Bogor who helped shape every detail, piu finally came to life
           </p>
-          <p class="font-semibold text-[#1E201D]">
+          <p class="font-medium text-[#1E201D]">
             putting a lot of heart into tiny details for every piu-pel &lt;3
           </p>
         </div>
@@ -277,11 +298,11 @@
     <div class="max-w-6xl mx-auto px-5">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-8">
         <div>
-          <p class="text-xs font-bold tracking-widest text-[#496F1A] uppercase mb-1">RE-PIU FROM PIU-PEL</p>
-          <h2 class="font-brand text-3xl sm:text-4xl text-[#1E201D] lowercase">real sips, honest words</h2>
+          <p class="text-xs font-semibold tracking-widest text-[#496F1A] uppercase mb-1">RE-PIU FROM PIU-PEL</p>
+          <h2 class="font-brand font-semibold text-3xl sm:text-4xl text-[#1E201D] lowercase tracking-tight">real sips, honest words</h2>
         </div>
-        <p class="text-xs sm:text-sm text-[#1E201D]/70">
-          tag <span class="font-semibold text-[#1E201D]">@piu.matcha</span> so piu-pel can see your cozy cup moments!
+        <p class="text-xs sm:text-sm font-normal text-[#1E201D]/70">
+          tag <span class="font-medium text-[#1E201D]">@piu.matcha</span> so piu-pel can see your cozy cup moments!
         </p>
       </div>
     </div>
@@ -295,10 +316,10 @@
   <section id="find-us" class="bg-[#E8F0DA] pt-14 pb-12 px-5 border-t border-[#1E201D]/10">
     <div class="max-w-5xl mx-auto space-y-10">
       <div class="bg-[#FAFBF6] rounded-3xl p-7 sm:p-10 shadow-sm border border-[#1E201D]/10 text-center max-w-2xl mx-auto">
-        <p class="text-xs tracking-widest uppercase text-[#496F1A] font-bold mb-2">— FIND US —</p>
-        <h3 class="font-brand text-3xl mb-2 lowercase text-[#1E201D]">Bogor home café</h3>
+        <p class="text-xs tracking-widest uppercase text-[#496F1A] font-semibold mb-2">— FIND US —</p>
+        <h3 class="font-brand font-semibold text-3xl mb-2 lowercase text-[#1E201D] tracking-tight">Bogor home café</h3>
         <span class="inline-block bg-[#EDA5BA]/55 text-[#1E201D] text-xs font-semibold px-3.5 py-1 rounded-full mb-4 uppercase tracking-wider">no dine-in</span>
-        <p class="text-base text-[#1E201D]/80 mb-6 leading-relaxed">
+        <p class="text-base font-normal text-[#1E201D]/80 mb-6 leading-relaxed">
           got questions, bulk events, special hours, or feedback &amp; complaints?<br>
           message piu directly!
         </p>
@@ -308,10 +329,10 @@
       </div>
 
       <div class="max-w-2xl mx-auto">
-        <p class="text-xs tracking-widest uppercase text-[#1E201D]/75 font-bold mb-3">OPENING HOURS</p>
+        <p class="text-xs tracking-widest uppercase text-[#1E201D]/75 font-semibold mb-3">OPENING HOURS</p>
         <button onclick="toggleHours()" class="w-full bg-[#FAFBF6] rounded-2xl px-5 py-4 shadow-sm border border-[#1E201D]/10 flex items-center justify-between text-base font-semibold text-[#1E201D] hover:bg-white transition">
           <span id="today-label">Today</span>
-          <div class="flex items-center gap-3 text-sm md:text-base text-right">
+          <div class="flex items-center gap-3 text-sm md:text-base text-right font-medium">
             <span id="today-hours">10:00 – 22:00 WIB</span>
             <svg id="hours-chevron" class="w-4 h-4 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -320,7 +341,7 @@
         </button>
 
         <div id="hours-list" class="hidden mt-3 space-y-2"></div>
-        <p class="text-sm text-[#1E201D]/85 mt-3 pl-1">
+        <p class="text-sm font-normal text-[#1E201D]/85 mt-3 pl-1">
           other hours? <button onclick="openDirectWhatsApp()" class="underline font-semibold hover:text-[#2B4712]">chat via whatsapp</button>
         </p>
       </div>
@@ -332,8 +353,8 @@
     <div class="max-w-5xl mx-auto flex items-center justify-between relative">
       <div class="w-20 hidden md:block"></div>
       <div class="text-center md:absolute md:left-1/2 md:-translate-x-1/2">
-        <p class="font-brand text-xl lowercase tracking-wide text-[#1E201D] leading-tight mb-1">piu matcha</p>
-        <p class="text-xs text-[#1E201D]/80 leading-none">home café • Bogor</p>
+        <p class="font-brand font-semibold text-xl lowercase tracking-wide text-[#1E201D] leading-tight mb-1">piu matcha</p>
+        <p class="text-xs font-normal text-[#1E201D]/80 leading-none">home café • Bogor</p>
       </div>
       <div class="flex items-center gap-4">
         <a href="https://threads.net/@piu.matcha" target="_blank" rel="noopener noreferrer" aria-label="Threads" class="text-[#1E201D] hover:text-[#2B4712] transition flex items-center">
@@ -359,12 +380,12 @@
   <!-- WEEKEND BY REQUEST MODAL -->
   <div id="weekend-modal" onclick="if(event.target===this) closeWeekendModal()" class="fixed inset-0 z-50 bg-[#1E201D]/55 hidden items-center justify-center p-4 backdrop-blur-xs">
     <div class="relative bg-[#FAFBF6] w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden text-center p-7">
-      <button onclick="closeWeekendModal()" aria-label="Close" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-[#1E201D]/5 hover:bg-[#1E201D]/10 text-[#1E201D] flex items-center justify-center text-xl leading-none transition">&times;</button>
-      <div class="inline-flex items-center gap-1.5 bg-[#F6DFC9] text-[#2B4712] text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full mb-3">
+      <button onclick="closeWeekendModal()" aria-label="Close" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-[#1E201D]/5 hover:bg-[#1E201D]/10 text-[#1E201D] font-semibold flex items-center justify-center text-xl leading-none transition">&times;</button>
+      <div class="inline-flex items-center gap-1.5 bg-[#F6DFC9] text-[#2B4712] text-xs font-semibold uppercase tracking-wider px-3.5 py-1 rounded-full mb-3">
         <span>Weekend • By Request</span>
       </div>
-      <h3 class="font-brand text-2xl sm:text-3xl text-[#1E201D] mb-2 lowercase">ask piu first!</h3>
-      <p id="weekend-item-msg" class="text-base text-[#1E201D]/80 leading-relaxed mb-6">
+      <h3 class="font-brand font-semibold text-2xl sm:text-3xl text-[#1E201D] mb-2 lowercase">ask piu first!</h3>
+      <p id="weekend-item-msg" class="text-base font-normal text-[#1E201D]/80 leading-relaxed mb-6">
         on Saturday &amp; Sunday, orders are <strong>by request only</strong>. please chat on WhatsApp to check if piu is open &amp; available today!
       </p>
       <button id="weekend-wa-btn" type="button" class="w-full bg-[#496F1A] hover:bg-[#2B4712] text-[#FAFBF6] text-base font-semibold py-3.5 rounded-full shadow-sm transition">
@@ -377,8 +398,8 @@
   <div id="menu-overview-modal" onclick="if(event.target===this) closeMenuOverviewModal()" class="fixed inset-0 z-50 bg-[#1E201D]/60 hidden items-center justify-center p-4 backdrop-blur-xs">
     <div class="relative bg-[#FAFBF6] rounded-3xl max-w-lg w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col">
       <div class="p-4 flex items-center justify-between border-b border-[#1E201D]/10 bg-[#E8F0DA]">
-        <h3 class="font-brand text-xl text-[#1E201D]">Menu Overview</h3>
-        <button onclick="closeMenuOverviewModal()" class="w-8 h-8 rounded-full bg-[#1E201D]/5 hover:bg-[#1E201D]/10 text-[#1E201D] flex items-center justify-center text-lg leading-none transition">&times;</button>
+        <h3 class="font-brand font-semibold text-xl text-[#1E201D]">Menu Overview</h3>
+        <button onclick="closeMenuOverviewModal()" class="w-8 h-8 rounded-full bg-[#1E201D]/5 hover:bg-[#1E201D]/10 text-[#1E201D] font-semibold flex items-center justify-center text-lg leading-none transition">&times;</button>
       </div>
       <div class="p-4 overflow-y-auto flex items-center justify-center bg-[#FAFBF6]">
         <img src="images/menu-overview.jpeg" alt="piu matcha menu overview" class="w-full h-auto rounded-2xl object-contain shadow-sm" />
@@ -389,7 +410,7 @@
   <!-- ITEM CUSTOMIZATION MODAL -->
   <div id="item-modal" onclick="if(event.target===this) closeItemModal()" class="fixed inset-0 z-50 bg-[#1E201D]/55 hidden items-center justify-center p-4 backdrop-blur-xs">
     <div class="relative bg-[#FAFBF6] w-full max-w-md rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
-      <button onclick="closeItemModal()" aria-label="Close" class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-[#FAFBF6]/90 hover:bg-white text-[#1E201D] shadow-md flex items-center justify-center text-2xl leading-none transition">
+      <button onclick="closeItemModal()" aria-label="Close" class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-[#FAFBF6]/90 hover:bg-white text-[#1E201D] font-semibold shadow-md flex items-center justify-center text-2xl leading-none transition">
         &times;
       </button>
 
@@ -399,42 +420,42 @@
         </div>
 
         <div class="px-6 py-4 bg-[#E8F0DA] border-b border-[#1E201D]/5">
-          <h3 id="modal-title" class="font-brand text-2xl sm:text-3xl leading-tight text-[#1E201D]"></h3>
-          <p id="modal-desc" class="text-sm sm:text-base text-[#1E201D]/80 mt-1 leading-relaxed"></p>
+          <h3 id="modal-title" class="font-brand font-semibold text-2xl sm:text-3xl leading-tight text-[#1E201D]"></h3>
+          <p id="modal-desc" class="text-sm sm:text-base font-normal text-[#1E201D]/80 mt-1 leading-relaxed"></p>
         </div>
 
         <div class="p-6 space-y-5 text-base">
           <div id="milk-section" class="hidden">
-            <p class="text-xs sm:text-sm font-bold tracking-wider uppercase text-[#1E201D]/60 mb-2">Milk Option</p>
+            <p class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#1E201D]/60 mb-2">Milk Option</p>
             <div id="milk-options" class="space-y-2.5"></div>
           </div>
 
           <div id="sugar-section" class="hidden">
-            <p class="text-xs sm:text-sm font-bold tracking-wider uppercase text-[#1E201D]/60 mb-2">Sugar Level</p>
+            <p class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#1E201D]/60 mb-2">Sugar Level</p>
             <div id="sugar-options" class="flex gap-2"></div>
-            <p id="sugar-note" class="text-sm text-[#2B4712] bg-[#F6DFC9] px-3.5 py-2.5 rounded-xl mt-2.5 hidden"></p>
+            <p id="sugar-note" class="text-sm font-normal text-[#2B4712] bg-[#F6DFC9] px-3.5 py-2.5 rounded-xl mt-2.5 hidden"></p>
           </div>
 
-          <div id="coffee-note" class="hidden bg-[#F6DFC9]/80 border border-[#F6DFC9] rounded-2xl px-4 py-3 text-sm text-[#1E201D] leading-relaxed">
+          <div id="coffee-note" class="hidden bg-[#F6DFC9]/80 border border-[#F6DFC9] rounded-2xl px-4 py-3 text-sm font-normal text-[#1E201D] leading-relaxed">
             no sweetness option—we crafted the default recipe for people who usually can’t drink coffee but still want to enjoy it, that’s why it’s super creamy with zero bitterness
           </div>
 
-          <div id="ice-info-box" class="bg-[#E8F0DA] border border-[#82B330]/45 rounded-2xl px-4 py-3 text-sm text-[#1E201D]">
-            🧊 <strong>ice:</strong> comes with 2 large square ice cubes, packed separately
+          <div id="ice-info-box" class="bg-[#E8F0DA] border border-[#82B330]/45 rounded-2xl px-4 py-3 text-sm font-normal text-[#1E201D]">
+            🧊 <strong class="font-semibold">ice:</strong> comes with 2 large square ice cubes, packed separately
           </div>
 
           <div>
-            <p class="text-xs sm:text-sm font-bold tracking-wider uppercase text-[#1E201D]/60 mb-2">Item Note (Optional)</p>
+            <p class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#1E201D]/60 mb-2">Item Note (Optional)</p>
             <input id="item-note" type="text" placeholder="e.g. extra ice, write 'Happy Bday' on sleeve"
-              class="w-full text-sm sm:text-base bg-white border border-[#1E201D]/15 rounded-xl px-4 py-2.5 focus:outline-none focus:border-[#82B330]" />
+              class="w-full text-sm sm:text-base font-normal bg-white border border-[#1E201D]/15 rounded-xl px-4 py-2.5 focus:outline-none focus:border-[#82B330]" />
           </div>
 
           <div class="flex items-center justify-between pt-1">
-            <span class="text-xs sm:text-sm font-bold tracking-wider uppercase text-[#1E201D]/60">Quantity</span>
+            <span class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#1E201D]/60">Quantity</span>
             <div class="flex items-center gap-3.5 bg-white border border-[#1E201D]/10 rounded-full px-3.5 py-1.5">
-              <button onclick="changeQty(-1)" class="w-7 h-7 font-bold text-lg hover:text-[#496F1A]">-</button>
-              <span id="modal-qty" class="font-bold text-base w-5 text-center">1</span>
-              <button onclick="changeQty(1)" class="w-7 h-7 font-bold text-lg hover:text-[#496F1A]">+</button>
+              <button onclick="changeQty(-1)" class="w-7 h-7 font-semibold text-lg hover:text-[#496F1A]">-</button>
+              <span id="modal-qty" class="font-semibold text-base w-5 text-center">1</span>
+              <button onclick="changeQty(1)" class="w-7 h-7 font-semibold text-lg hover:text-[#496F1A]">+</button>
             </div>
           </div>
         </div>
@@ -442,7 +463,7 @@
 
       <div class="p-4 sm:p-5 bg-white border-t border-[#1E201D]/10 flex items-center justify-between gap-4 shrink-0">
         <div>
-          <p class="text-xs sm:text-sm text-[#1E201D]/60">Item Total</p>
+          <p class="text-xs sm:text-sm font-normal text-[#1E201D]/60">Item Total</p>
           <p id="modal-price" class="font-bold text-2xl text-[#496F1A]"></p>
         </div>
         <button id="modal-add-btn" onclick="addToCart()" class="bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] text-base font-semibold px-7 py-3.5 rounded-full transition">
@@ -456,34 +477,34 @@
   <div id="cart-modal" onclick="if(event.target===this) closeCartModal()" class="fixed inset-0 z-50 bg-[#1E201D]/50 hidden items-center justify-center p-4 backdrop-blur-xs">
     <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="p-5 border-b border-[#1E201D]/10 flex justify-between items-center bg-[#E8F0DA]">
-        <h3 class="font-brand text-2xl text-[#1E201D]">Your Order</h3>
-        <button onclick="closeCartModal()" class="text-2xl leading-none px-2 text-[#1E201D]">&times;</button>
+        <h3 class="font-brand font-semibold text-2xl text-[#1E201D]">Your Order</h3>
+        <button onclick="closeCartModal()" class="text-2xl font-semibold leading-none px-2 text-[#1E201D]">&times;</button>
       </div>
       <div id="cart-items-list" class="p-5 overflow-y-auto space-y-3 text-sm flex-1"></div>
       <div class="p-5 border-t border-[#1E201D]/10 bg-[#FAFBF6] space-y-3">
         <input id="customer-note" type="text" oninput="saveCartState()" placeholder="Overall note (your name, preferred time, etc.)"
-          class="w-full text-sm bg-white border border-[#1E201D]/15 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#82B330]" />
+          class="w-full text-sm font-normal bg-white border border-[#1E201D]/15 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#82B330]" />
 
         <div>
-          <p class="text-[11px] font-bold tracking-wider uppercase text-[#1E201D]/60 mb-1.5">Delivery Option</p>
+          <p class="text-[11px] font-semibold tracking-wider uppercase text-[#1E201D]/60 mb-1.5">Delivery Option</p>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" id="delivery-pickup" onclick="selectDelivery('Self Pick-up')"
-              class="text-left px-3 py-2 rounded-xl border border-[#1E201D]/15 bg-white hover:border-[#82B330] transition">
-              <div class="text-xs font-bold text-[#1E201D]">Self Pick-up</div>
-              <div class="text-[11px] text-[#1E201D]/65 leading-tight">pick up by yourself</div>
+              class="text-left px-3 py-2 rounded-xl border border-[#1E201D]/15 bg-white hover:border-[#82B330] font-semibold transition">
+              <div class="text-xs font-semibold text-[#1E201D]">Self Pick-up</div>
+              <div class="text-[11px] font-normal text-[#1E201D]/65 leading-tight">pick up by yourself</div>
             </button>
             <button type="button" id="delivery-courier" onclick="selectDelivery('GoSend / GrabExpress (Self-order)')"
-              class="text-left px-3 py-2 rounded-xl border border-[#1E201D]/15 bg-white hover:border-[#82B330] transition">
-              <div class="text-xs font-bold text-[#1E201D]">GoSend / GrabExpress</div>
-              <div class="text-[11px] text-[#1E201D]/65 leading-tight">you order the courier</div>
+              class="text-left px-3 py-2 rounded-xl border border-[#1E201D]/15 bg-white hover:border-[#82B330] font-semibold transition">
+              <div class="text-xs font-semibold text-[#1E201D]">GoSend / GrabExpress</div>
+              <div class="text-[11px] font-normal text-[#1E201D]/65 leading-tight">you order the courier</div>
             </button>
           </div>
           <p id="delivery-error" class="text-[11px] text-red-600 font-semibold mt-1 hidden">Please choose a delivery option first</p>
         </div>
 
-        <div class="flex justify-between font-bold text-lg text-[#1E201D]">
-          <span>Total</span>
-          <span id="cart-modal-total" class="text-[#496F1A]">Rp 0</span>
+        <div class="flex justify-between items-center text-lg text-[#1E201D]">
+          <span class="font-semibold">Total</span>
+          <span id="cart-modal-total" class="font-bold text-[#496F1A]">Rp 0</span>
         </div>
         <button onclick="sendWhatsApp()" class="w-full bg-[#496F1A] hover:bg-[#2B4712] text-[#FAFBF6] font-semibold py-3.5 rounded-full transition text-base">
           Order via WhatsApp
@@ -496,10 +517,10 @@
   <div id="floating-bar" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 hidden">
     <div onclick="openCartModal()" class="cursor-pointer bg-[#1E201D] text-[#FAFBF6] rounded-full px-3 py-2 shadow-2xl flex items-center gap-4 min-w-[305px] justify-between">
       <div class="flex items-center gap-3 pl-1 text-left">
-        <span id="bar-count" class="bg-[#EDA5BA] text-[#1E201D] text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">0</span>
+        <span id="bar-count" class="bg-[#EDA5BA] text-[#1E201D] text-xs font-semibold w-6 h-6 rounded-full flex items-center justify-center">0</span>
         <div>
           <p class="text-xs font-semibold">My Order</p>
-          <p id="bar-total" class="text-xs text-[#FAFBF6]/80">Rp 0</p>
+          <p id="bar-total" class="text-xs font-bold text-[#FAFBF6]/90">Rp 0</p>
         </div>
       </div>
       <button type="button" class="bg-[#82B330] hover:bg-[#496F1A] text-[#1E201D] hover:text-[#FAFBF6] text-xs font-semibold px-4 py-2.5 rounded-full transition">
@@ -575,7 +596,7 @@
     ];
 
     function fallbackLogo(img, sizeCls) {
-      img.outerHTML = `<span class="font-brand ${sizeCls} tracking-wide lowercase font-bold text-[#1E201D]">piu matcha</span>`;
+      img.outerHTML = `<span class="font-brand font-semibold ${sizeCls} tracking-wide lowercase text-[#1E201D]">piu matcha</span>`;
     }
 
     function normalizeBadgeColor(cls) {
@@ -717,9 +738,9 @@
       const msg = document.getElementById("weekend-item-msg");
       const btn = document.getElementById("weekend-wa-btn");
       if (itemName) {
-        msg.innerHTML = `interested in <strong>${itemName}</strong>? on Saturday &amp; Sunday, orders are <strong>by request only</strong>. please chat on WhatsApp to check if piu is available today!`;
+        msg.innerHTML = `interested in <strong class="font-medium">${itemName}</strong>? on Saturday &amp; Sunday, orders are <strong class="font-semibold">by request only</strong>. please chat on WhatsApp to check if piu is available today!`;
       } else {
-        msg.innerHTML = `on Saturday &amp; Sunday, orders are <strong>by request only</strong>. please chat on WhatsApp to check if piu is open &amp; available today!`;
+        msg.innerHTML = `on Saturday &amp; Sunday, orders are <strong class="font-semibold">by request only</strong>. please chat on WhatsApp to check if piu is open &amp; available today!`;
       }
       const waText = itemName
         ? `hi ${BRAND_NAME}! it's the weekend—is ${itemName} available to order today?`
@@ -751,9 +772,9 @@
             <div class="flex items-center gap-2 mb-2">
               <img src="${item.avatar}" alt="${item.username}" draggable="false" class="w-7 h-7 rounded-full object-cover bg-[#E8F0DA] border border-[#1E201D]/10 shrink-0 pointer-events-none"
                 onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22><rect width=%2240%22 height=%2240%22 fill=%22%23E8F0DA%22/><text x=%2250%%22 y=%2254%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2218%22>🍵</text></svg>'" />
-              <span class="font-brand text-sm text-[#1E201D] truncate">${item.username}</span>
+              <span class="font-medium text-sm text-[#1E201D] truncate">${item.username}</span>
             </div>
-            <p class="text-sm sm:text-base text-[#1E201D]/80 leading-relaxed italic">"${item.review}"</p>
+            <p class="text-sm sm:text-base font-normal text-[#1E201D]/80 leading-relaxed italic">"${item.review}"</p>
           </div>
         </div>`;
     }
@@ -982,7 +1003,7 @@
     function renderMenu() {
       const grid = document.getElementById("menu-grid");
       if (activeCategory === "Snacks" && !searchQuery && !MENU_ITEMS.some(i => i.category === "Snacks")) {
-        grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-12 text-center border border-[#1E201D]/10 shadow-sm"><p class="font-brand text-3xl text-[#496F1A] tracking-wide mb-2">COMING SOON</p><p class="text-base text-[#1E201D]/75 lowercase">something sweet is baking in piu’s kitchen</p></div>`;
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-12 text-center border border-[#1E201D]/10 shadow-sm"><p class="font-brand font-semibold text-3xl text-[#496F1A] tracking-wide mb-2">COMING SOON</p><p class="text-base font-normal text-[#1E201D]/75 lowercase">something sweet is baking in piu’s kitchen</p></div>`;
         return;
       }
       let filtered = activeCategory === "All" ? [...MENU_ITEMS] : MENU_ITEMS.filter(i => i.category === activeCategory);
@@ -990,7 +1011,7 @@
       filtered.sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
 
       if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full bg-white/80 rounded-3xl p-12 text-center border border-[#1E201D]/10"><p class="font-brand text-2xl text-[#1E201D] mb-1">No menu items found</p><p class="text-sm text-[#1E201D]/70">Try searching for "matcha", "coffee", or "chocolate"</p></div>`;
+        grid.innerHTML = `<div class="col-span-full bg-white/80 rounded-3xl p-12 text-center border border-[#1E201D]/10"><p class="font-brand font-semibold text-2xl text-[#1E201D] mb-1">No menu items found</p><p class="text-sm font-normal text-[#1E201D]/70">Try searching for "matcha", "coffee", or "chocolate"</p></div>`;
         return;
       }
 
@@ -1012,7 +1033,7 @@
             <div class="w-24 sm:w-full shrink-0 flex flex-col items-center">
               <div class="relative w-24 h-24 sm:w-full sm:h-auto aspect-square rounded-2xl sm:rounded-none bg-[#E8F0DA] flex items-center justify-center overflow-hidden">
                 ${item.image ? `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover ${isSoldOut ? "grayscale opacity-60" : ""}" />` : `<span class="text-4xl sm:text-5xl">🍵</span>`}
-                ${badgeHTML ? `<span class="hidden sm:inline-block absolute top-3 right-3 ${badgeHTML.cls} text-xs font-bold px-3 py-1 rounded-full tracking-wide shadow-sm">${badgeHTML.text}</span>` : ""}
+                ${badgeHTML ? `<span class="hidden sm:inline-block absolute top-3 right-3 ${badgeHTML.cls} text-xs font-semibold px-3 py-1 rounded-full tracking-wide shadow-sm">${badgeHTML.text}</span>` : ""}
               </div>
               ${isSoldOut
                 ? `<span class="sm:hidden -mt-3.5 relative z-10 bg-[#1E201D]/15 text-[#1E201D]/60 text-xs font-semibold px-4 py-1.5 rounded-full select-none">Sold Out</span>`
@@ -1020,9 +1041,9 @@
             </div>
             <div class="flex-1 min-w-0 sm:p-5 flex flex-col justify-between">
               <div>
-                ${badgeHTML ? `<span class="sm:hidden inline-block ${badgeHTML.cls} text-[10px] font-bold px-2.5 py-0.5 rounded-full tracking-wide mb-1">${badgeHTML.text}</span>` : ""}
-                <h3 class="font-brand text-xl sm:text-2xl leading-snug mb-1.5 text-[#1E201D]">${item.name}</h3>
-                <p class="text-sm sm:text-base text-[#1E201D]/75 line-clamp-2 sm:line-clamp-none mb-3 sm:mb-5 leading-relaxed">${item.desc}</p>
+                ${badgeHTML ? `<span class="sm:hidden inline-block ${badgeHTML.cls} text-[10px] font-semibold px-2.5 py-0.5 rounded-full tracking-wide mb-1">${badgeHTML.text}</span>` : ""}
+                <h3 class="font-medium text-lg sm:text-xl leading-snug mb-1.5 text-[#1E201D]">${item.name}</h3>
+                <p class="font-normal text-sm sm:text-base text-[#1E201D]/75 line-clamp-2 sm:line-clamp-none mb-3 sm:mb-5 leading-relaxed">${item.desc}</p>
               </div>
               <div class="flex items-center justify-between">
                 <span class="font-bold text-base sm:text-lg text-[#496F1A]">${formatRp(item.basePrice)}</span>
@@ -1125,8 +1146,8 @@
         milkSec.classList.remove("hidden");
         noMilkAvailable = MILKS.every(m => m.soldOut);
         document.getElementById("milk-options").innerHTML = MILKS.map((m, idx) => m.soldOut
-          ? `<button disabled class="w-full text-left p-3.5 rounded-2xl border border-[#1E201D]/10 bg-[#1E201D]/5 opacity-55 cursor-not-allowed flex items-center justify-between"><div><div class="font-semibold text-base sm:text-lg line-through">${m.name}</div><div class="text-sm text-[#1E201D]/70">${m.note}</div></div><span class="text-xs font-bold uppercase tracking-wider bg-[#1E201D]/15 text-[#1E201D]/70 px-2.5 py-0.5 rounded-full">Sold Out</span></button>`
-          : `<button onclick="selectedMilk=${idx}; renderModalOptions()" class="w-full text-left p-3.5 rounded-2xl border transition ${selectedMilk === idx ? "bg-[#E8F0DA] border-[#496F1A] ring-1 ring-[#496F1A]" : "bg-white border-[#1E201D]/10"}"><div class="font-semibold text-base sm:text-lg text-[#1E201D]">${m.name}</div><div class="text-sm text-[#1E201D]/75">${m.note}</div></button>`
+          ? `<button disabled class="w-full text-left p-3.5 rounded-2xl border border-[#1E201D]/10 bg-[#1E201D]/5 opacity-55 cursor-not-allowed flex items-center justify-between"><div><div class="font-medium text-base sm:text-lg line-through">${m.name}</div><div class="text-sm font-normal text-[#1E201D]/70">${m.note}</div></div><span class="text-xs font-semibold uppercase tracking-wider bg-[#1E201D]/15 text-[#1E201D]/70 px-2.5 py-0.5 rounded-full">Sold Out</span></button>`
+          : `<button onclick="selectedMilk=${idx}; renderModalOptions()" class="w-full text-left p-3.5 rounded-2xl border transition ${selectedMilk === idx ? "bg-[#E8F0DA] border-[#496F1A] ring-1 ring-[#496F1A]" : "bg-white border-[#1E201D]/10"}"><div class="font-medium text-base sm:text-lg text-[#1E201D]">${m.name}</div><div class="text-sm font-normal text-[#1E201D]/75">${m.note}</div></button>`
         ).join("");
       } else milkSec.classList.add("hidden");
 
@@ -1210,7 +1231,7 @@
       const total = cart.reduce((sum, i) => sum + i.price, 0);
       document.getElementById("cart-modal-total").textContent = formatRp(total);
       if (cart.length === 0) {
-        list.innerHTML = `<p class="text-center text-[#1E201D]/60 py-8">your order is empty—pick something from the menu</p>`;
+        list.innerHTML = `<p class="text-center font-normal text-[#1E201D]/60 py-8">your order is empty—pick something from the menu</p>`;
         return;
       }
       list.innerHTML = cart.map((item, idx) => {
@@ -1218,15 +1239,15 @@
         return `
           <div class="p-3.5 rounded-2xl border border-[#1E201D]/10 flex justify-between items-start gap-3">
             <div class="min-w-0 flex-1">
-              <p class="font-semibold text-base text-[#1E201D]">${item.qty}x ${item.name}</p>
-              ${details ? `<p class="text-xs text-[#1E201D]/70">${details}</p>` : ""}
-              ${!item.isSnack ? `<p class="text-xs text-[#1E201D]/60 mt-0.5">🧊 2 large square ice cubes (separate)</p>` : ""}
-              ${item.note ? `<p class="text-xs text-[#2B4712] bg-[#F6DFC9]/80 px-2.5 py-1 rounded-lg mt-1.5 inline-block break-words">📝 Note: ${item.note}</p>` : ""}
+              <p class="font-medium text-base text-[#1E201D]">${item.qty}x ${item.name}</p>
+              ${details ? `<p class="text-xs font-normal text-[#1E201D]/70">${details}</p>` : ""}
+              ${!item.isSnack ? `<p class="text-xs font-normal text-[#1E201D]/60 mt-0.5">🧊 2 large square ice cubes (separate)</p>` : ""}
+              ${item.note ? `<p class="text-xs font-normal text-[#2B4712] bg-[#F6DFC9]/80 px-2.5 py-1 rounded-lg mt-1.5 inline-block break-words">📝 Note: ${item.note}</p>` : ""}
               <p class="text-sm font-bold text-[#496F1A] mt-1.5">${formatRp(item.price)}</p>
             </div>
             <div class="flex flex-col items-end gap-1.5 shrink-0">
               <button onclick="editCartItem(${idx})" class="text-xs font-semibold text-[#1E201D] bg-[#E8F0DA] hover:bg-[#82B330]/35 px-2.5 py-1 rounded-full transition">Edit</button>
-              <button onclick="removeFromCart(${idx})" class="text-xs text-red-700 hover:underline px-1">Remove</button>
+              <button onclick="removeFromCart(${idx})" class="text-xs font-semibold text-red-700 hover:underline px-1">Remove</button>
             </div>
           </div>`;
       }).join("");
@@ -1235,8 +1256,8 @@
     function selectDelivery(option, skipSave = false) {
       selectedDelivery = option;
       document.getElementById("delivery-error").classList.add("hidden");
-      const activeCls = "text-left px-3 py-2 rounded-xl border border-[#496F1A] bg-[#E8F0DA] ring-1 ring-[#496F1A] transition";
-      const normalCls = "text-left px-3 py-2 rounded-xl border border-[#1E201D]/15 bg-white hover:border-[#82B330] transition";
+      const activeCls = "text-left px-3 py-2 rounded-xl border border-[#496F1A] bg-[#E8F0DA] ring-1 ring-[#496F1A] font-semibold transition";
+      const normalCls = "text-left px-3 py-2 rounded-xl border border-[#1E201D]/15 bg-white hover:border-[#82B330] font-semibold transition";
       document.getElementById("delivery-pickup").className = option === "Self Pick-up" ? activeCls : normalCls;
       document.getElementById("delivery-courier").className = option.includes("GoSend") ? activeCls : normalCls;
       if (!skipSave) saveCartState();
@@ -1291,9 +1312,9 @@
       document.getElementById("today-label").textContent = `Today · ${todayName}`;
       document.getElementById("today-hours").textContent = todayEntry.hours;
       document.getElementById("hours-list").innerHTML = schedule.map(entry => `
-        <div class="rounded-xl px-5 py-3 flex items-center justify-between text-sm md:text-base border ${entry.day === todayName ? "bg-[#FAFBF6] border-[#496F1A]/40 font-semibold text-[#1E201D]" : "bg-[#FAFBF6]/70 border-[#1E201D]/5 text-[#1E201D]/75"}">
+        <div class="rounded-xl px-5 py-3 flex items-center justify-between text-sm md:text-base border ${entry.day === todayName ? "bg-[#FAFBF6] border-[#496F1A]/40 font-semibold text-[#1E201D]" : "bg-[#FAFBF6]/70 border-[#1E201D]/5 font-normal text-[#1E201D]/75"}">
           <span>${entry.day}</span>
-          <span class="${entry.hours.includes('request') ? 'text-xs md:text-sm font-medium italic text-[#496F1A] text-right' : ''}">${entry.hours}</span>
+          <span class="${entry.hours.includes('request') ? 'text-xs md:text-sm font-normal italic text-[#496F1A] text-right' : ''}">${entry.hours}</span>
         </div>`).join("");
     }
 
@@ -1305,19 +1326,19 @@
     function updateStoreStatus() {
       const dot = document.getElementById("status-dot"), text = document.getElementById("status-text");
       if (!statusLoaded) {
-        dot.className = "w-2 h-2 rounded-full bg-[#1E201D]/25 animate-pulse";
+        dot.className = "w-2 h-2 rounded-full bg-[#1E201D]/25 animate-pulse shrink-0";
         text.textContent = "Checking...";
         text.className = "text-[#1E201D]/60 text-[11px] sm:text-xs font-semibold whitespace-nowrap";
         return;
       }
 
       const setOpen = () => {
-        dot.className = "w-2 h-2 rounded-full bg-[#496F1A] animate-pulse";
+        dot.className = "w-2 h-2 rounded-full bg-[#496F1A] animate-pulse shrink-0";
         text.textContent = "Open";
         text.className = "text-[#2B4712] text-[11px] sm:text-xs font-semibold whitespace-nowrap";
       };
       const setClosed = () => {
-        dot.className = "w-2 h-2 rounded-full bg-[#1E201D]/50";
+        dot.className = "w-2 h-2 rounded-full bg-[#1E201D]/50 shrink-0";
         text.textContent = "Closed";
         text.className = "text-[#1E201D]/70 text-[11px] sm:text-xs font-semibold whitespace-nowrap";
       };
@@ -1332,8 +1353,8 @@
 
       if (!isWeekend && hour >= 10 && hour < 22) setOpen();
       else if (isWeekend) {
-        dot.className = "w-2 h-2 rounded-full bg-[#EDA5BA]";
-        text.textContent = "By Request";
+        dot.className = "w-2 h-2 rounded-full bg-[#EDA5BA] shrink-0";
+        text.textContent = "Sat / Sun: By Request";
         text.className = "text-[#1E201D] text-[11px] sm:text-xs font-semibold whitespace-nowrap";
       } else setClosed();
       renderMenu();
