@@ -82,7 +82,6 @@
           </div>
         </div>
 
-        <!-- Financial Summary -->
         <div>
           <p class="text-xs font-bold uppercase tracking-widest text-[#D64500] mb-3">FINANCIAL SUMMARY</p>
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -109,7 +108,6 @@
           </div>
         </div>
 
-        <!-- 4-Step Funnel -->
         <div>
           <p class="text-xs font-bold uppercase tracking-widest text-[#00CBB9] mb-3">VISITOR FUNNEL &amp; CTR (UNIQUE SESSIONS)</p>
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -136,7 +134,6 @@
           </div>
         </div>
 
-        <!-- Breakdowns Grid -->
         <div class="grid md:grid-cols-2 gap-4">
           <div class="bg-white rounded-2xl p-5 border border-black/10 shadow-xs">
             <h3 class="font-brand text-xl mb-3">Top 3 Best-Selling Items</h3>
@@ -183,6 +180,21 @@
             <h3 class="font-brand text-xl mb-3">Milk Stock</h3>
             <div id="admin-milk-list" class="space-y-2.5"></div>
           </div>
+        </div>
+
+        <!-- HERO SLIDES MANAGER -->
+        <div class="bg-white rounded-2xl p-5 border border-black/10 shadow-xs space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-brand text-xl">Hero Banner / Promo Slides</h3>
+              <p class="text-sm text-[#1F1815]/65">Auto-slides every 2s on your homepage. Put files in your GitHub <code>images/</code> folder.</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="addHeroSlide()" class="bg-[#1F1815] text-white text-sm font-semibold px-4 py-2 rounded-full">+ Add Slide</button>
+              <button onclick="saveHeroSlides()" id="save-hero-btn" class="bg-[#25D366] text-white text-sm font-semibold px-4 py-2 rounded-full">Save Slides</button>
+            </div>
+          </div>
+          <div id="admin-hero-list" class="space-y-2.5"></div>
         </div>
 
         <div>
@@ -314,9 +326,13 @@
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby32HSmFAVGZjhE2qiplP-uiB8ZKvWSV7EGiIY-JYAQbO8EcML-9Hu34PXWLCe1mdga/exec";
     const FIXED_CATEGORIES = ["Matcha", "Non-Matcha", "Snacks"];
+    const DEFAULT_HERO = [
+      { type: "image", src: "images/hero-illustration.jpeg", alt: "piu matcha illustration" },
+      { type: "video", src: "images/hero-video.mp4", alt: "piu matcha video" }
+    ];
 
     let adminPassword = sessionStorage.getItem("piu_admin_pw") || "";
-    let dashData = { status: "auto", categories: FIXED_CATEGORIES, menu: [], milks: [], analytics: [], orders: [] };
+    let dashData = { status: "auto", categories: FIXED_CATEGORIES, hero_slides: [...DEFAULT_HERO], menu: [], milks: [], analytics: [], orders: [] };
     let currentRange = "today";
     let adminMenuCategory = "All";
     let builderRows = [];
@@ -354,6 +370,7 @@
         } else {
           sessionStorage.setItem("piu_admin_pw", pw);
           dashData = res;
+          if (!Array.isArray(dashData.hero_slides) || !dashData.hero_slides.length) dashData.hero_slides = [...DEFAULT_HERO];
           document.getElementById("login-screen").classList.add("hidden");
           document.getElementById("dashboard-screen").classList.remove("hidden");
           renderAll();
@@ -370,7 +387,11 @@
       btn.textContent = "Loading...";
       try {
         const res = await apiPost({ action: "admin_dashboard" });
-        if (res.ok) { dashData = res; renderAll(); showToast("Dashboard updated"); }
+        if (res.ok) {
+          dashData = res;
+          if (!Array.isArray(dashData.hero_slides) || !dashData.hero_slides.length) dashData.hero_slides = [...DEFAULT_HERO];
+          renderAll(); showToast("Dashboard updated");
+        }
       } finally { btn.textContent = "↻ Refresh"; }
     }
 
@@ -483,7 +504,7 @@
         : `<p class="text-[#1F1815]/50">No data yet.</p>`;
     }
 
-    // ORDERS TAB (ONE SINGLE LIST)
+    // ORDERS TAB
     function renderOrders() {
       const list = [...(dashData.orders || [])].filter(o => o.status === "paid").reverse();
       const container = document.getElementById("orders-list");
@@ -603,12 +624,8 @@
             total_amount: total
           }
         });
-        if (res.ok) {
-          closeOrderModal();
-          await refreshDashboard();
-        } else {
-          alert("Could not save order: " + (res.error || "Please make sure Code.gs is deployed as a New Version."));
-        }
+        if (res.ok) { closeOrderModal(); await refreshDashboard(); }
+        else alert("Could not save order: " + (res.error || "Redeploy Code.gs New Version."));
       } catch (err) {
         alert("Connection error while saving order.");
       } finally {
@@ -623,12 +640,67 @@
         dashData.orders = dashData.orders.filter(o => o.order_code !== code);
         renderAll();
         showToast("Order deleted");
-      } else {
-        alert("Could not delete: " + (res.error || "Make sure Code.gs is deployed as a New Version."));
+      } else alert("Could not delete: " + (res.error || "Redeploy Code.gs New Version."));
+    }
+
+    // HERO SLIDES MANAGER
+    function renderHeroSlidesAdmin() {
+      const slides = dashData.hero_slides || [];
+      document.getElementById("admin-hero-list").innerHTML = slides.map((sl, idx) => `
+        <div class="bg-[#FFFDF7] p-3 rounded-2xl border border-black/10 flex flex-wrap sm:flex-nowrap gap-2 items-center">
+          <span class="text-xs font-bold text-[#1F1815]/50 w-6 text-center shrink-0">#${idx + 1}</span>
+          <select onchange="updateHeroSlide(${idx},'type',this.value)" class="custom-select w-28 shrink-0 text-sm border border-black/15 rounded-xl px-3 py-2 bg-white">
+            <option value="image" ${sl.type === "image" ? "selected" : ""}>Image</option>
+            <option value="video" ${sl.type === "video" ? "selected" : ""}>Video</option>
+          </select>
+          <input type="text" value="${esc(sl.src)}" oninput="updateHeroSlide(${idx},'src',this.value)" placeholder="images/promo-1.jpg"
+            class="flex-1 min-w-[160px] text-sm border border-black/15 rounded-xl px-3 py-2 bg-white" />
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="moveHeroSlide(${idx},-1)" class="px-2 py-1 text-xs bg-white border border-black/10 rounded-lg">&uarr;</button>
+            <button type="button" onclick="moveHeroSlide(${idx},1)" class="px-2 py-1 text-xs bg-white border border-black/10 rounded-lg">&darr;</button>
+            ${slides.length > 1 ? `<button type="button" onclick="removeHeroSlide(${idx})" class="px-2 py-1 text-sm font-bold text-rose-600">&times;</button>` : ""}
+          </div>
+        </div>`).join("");
+    }
+
+    function addHeroSlide() {
+      dashData.hero_slides.push({ type: "image", src: "images/", alt: "piu matcha promo" });
+      renderHeroSlidesAdmin();
+    }
+
+    function removeHeroSlide(idx) {
+      if (dashData.hero_slides.length <= 1) return;
+      dashData.hero_slides.splice(idx, 1);
+      renderHeroSlidesAdmin();
+    }
+
+    function moveHeroSlide(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= dashData.hero_slides.length) return;
+      const arr = dashData.hero_slides;
+      [arr[idx], arr[target]] = [arr[target], arr[idx]];
+      renderHeroSlidesAdmin();
+    }
+
+    function updateHeroSlide(idx, field, val) {
+      dashData.hero_slides[idx][field] = val;
+    }
+
+    async function saveHeroSlides() {
+      const btn = document.getElementById("save-hero-btn");
+      btn.disabled = true; btn.textContent = "Saving...";
+      try {
+        const clean = dashData.hero_slides.filter(s => s.src && s.src.trim() !== "images/");
+        if (!clean.length) return alert("Keep at least 1 valid slide.");
+        const res = await apiPost({ action: "save_hero_slides", hero_slides: clean });
+        if (res.ok) { dashData.hero_slides = clean; renderHeroSlidesAdmin(); showToast("Hero slides saved!"); }
+        else alert("Could not save slides: " + (res.error || "Redeploy Code.gs New Version."));
+      } finally {
+        btn.disabled = false; btn.textContent = "Save Slides";
       }
     }
 
-    // MENU & STORE TAB (SORTED BY CATEGORY THEN TITLE A-Z)
+    // MENU & STORE TAB
     function renderMenuTab() {
       ["auto", "open", "closed"].forEach(s => {
         document.getElementById("st-" + s).className = dashData.status === s
@@ -643,6 +715,8 @@
             ${m.soldOut ? "Sold Out" : "Available"}
           </button>
         </div>`).join("");
+
+      renderHeroSlidesAdmin();
 
       const allTabs = ["All", ...FIXED_CATEGORIES];
       document.getElementById("admin-menu-tabs").innerHTML = allTabs.map(c => `
@@ -764,6 +838,7 @@
       apiPost({ action: "admin_dashboard" }).then(res => {
         if (res.ok) {
           dashData = res;
+          if (!Array.isArray(dashData.hero_slides) || !dashData.hero_slides.length) dashData.hero_slides = [...DEFAULT_HERO];
           document.getElementById("login-screen").classList.add("hidden");
           document.getElementById("dashboard-screen").classList.remove("hidden");
           renderAll();
