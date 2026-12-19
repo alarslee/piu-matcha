@@ -795,13 +795,13 @@
       window.addEventListener("resize", measureRePiuBounds);
     }
 
-    // DYNAMIC AUTO-SLIDING HERO SWIPER (2s images, full-duration videos)
+    // DYNAMIC AUTO-SLIDING HERO SWIPER (2s images, full-duration videos, ALWAYS starts on Slide 1)
     let heroAdjusting = false, heroScrollTimeout = null, heroPrevPos = 1, heroAutoTimer = null, heroPaused = false, heroBound = false;
 
     function buildHeroSlideHTML(slide, singleSlide) {
       if (slide.type === "video") {
         return `
-          <div class="min-w-full w-full snap-center flex items-center justify-center p-1">
+          <div class="min-w-full w-full shrink-0 snap-center flex items-center justify-center p-1">
             <video autoplay muted ${singleSlide ? "loop" : ""} playsinline webkit-playsinline preload="auto" poster="images/hero-illustration.jpeg"
               class="hero-slide-video w-auto min-h-[260px] h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md">
               <source src="${slide.src}" type="video/mp4">
@@ -809,7 +809,7 @@
           </div>`;
       }
       return `
-        <div class="min-w-full w-full snap-center flex items-center justify-center p-1">
+        <div class="min-w-full w-full shrink-0 snap-center flex items-center justify-center p-1">
           <img src="${slide.src}" alt="${slide.alt || 'piu matcha'}" draggable="false"
             class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md pointer-events-none" />
         </div>`;
@@ -820,17 +820,22 @@
       const dots = document.getElementById("hero-dots");
       if (!slider) return;
 
+      clearTimeout(heroAutoTimer);
+      clearTimeout(heroScrollTimeout);
+
       const slides = HERO_SLIDES.length ? HERO_SLIDES : [{ type: "image", src: "images/hero-illustration.jpeg", alt: "piu matcha" }];
       const n = slides.length;
 
       if (n === 1) {
         slider.innerHTML = buildHeroSlideHTML(slides[0], true);
         dots.innerHTML = "";
-        clearTimeout(heroAutoTimer);
         return;
       }
 
       const clonedList = [slides[n - 1], ...slides, slides[0]];
+      heroAdjusting = true;
+      slider.style.scrollSnapType = "none";
+      slider.classList.remove("scroll-smooth");
       slider.innerHTML = clonedList.map(s => buildHeroSlideHTML(s, false)).join("");
       dots.innerHTML = slides.map((_, i) => `
         <button onclick="jumpToRealSlide(${i})" id="hero-dot-${i}" aria-label="Slide ${i + 1}"
@@ -838,14 +843,15 @@
       `).join("");
 
       heroPrevPos = 1;
-      heroAdjusting = true;
-      slider.classList.remove("scroll-smooth");
       slider.scrollLeft = slider.offsetWidth;
-      requestAnimationFrame(() => {
+
+      setTimeout(() => {
+        slider.scrollLeft = slider.offsetWidth;
+        slider.style.scrollSnapType = "";
         slider.classList.add("scroll-smooth");
         heroAdjusting = false;
         syncHeroMediaAndSchedule(1);
-      });
+      }, 60);
 
       if (!heroBound) {
         heroBound = true;
@@ -853,10 +859,7 @@
         slider.addEventListener("mouseenter", () => { heroPaused = true; clearTimeout(heroAutoTimer); });
         slider.addEventListener("mouseleave", () => { heroPaused = false; resumeHeroSchedule(); });
         slider.addEventListener("touchstart", () => { heroPaused = true; clearTimeout(heroAutoTimer); }, { passive: true });
-        slider.addEventListener("touchend", () => {
-          heroPaused = false;
-          resumeHeroSchedule();
-        }, { passive: true });
+        slider.addEventListener("touchend", () => { heroPaused = false; resumeHeroSchedule(); }, { passive: true });
       }
     }
 
@@ -950,12 +953,14 @@
           const prevTime = prevVid ? prevVid.currentTime : null;
 
           heroAdjusting = true;
+          slider.style.scrollSnapType = "none";
           slider.classList.remove("scroll-smooth");
           const targetPos = finalPos === 0 ? n : 1;
           slider.scrollLeft = width * targetPos;
           heroPrevPos = targetPos;
           syncHeroMediaAndSchedule(targetPos, prevTime);
           setTimeout(() => {
+            slider.style.scrollSnapType = "";
             slider.classList.add("scroll-smooth");
             heroAdjusting = false;
           }, 40);
