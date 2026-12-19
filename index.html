@@ -136,12 +136,10 @@
         </div>
       </div>
 
-      <!-- DYNAMIC GLITCH-FREE HERO SLIDER -->
+      <!-- GLITCH-FREE STACKED CROSSFADE HERO SLIDER -->
       <div class="flex flex-col items-center justify-center w-full">
-        <div id="hero-slider" class="relative w-full max-w-lg lg:max-w-xl overflow-hidden cursor-grab active:cursor-grabbing select-none">
-          <div id="hero-track" class="flex transition-transform duration-500 ease-out will-change-transform">
-            <!-- Populated by JS -->
-          </div>
+        <div id="hero-slider" class="relative w-full max-w-lg lg:max-w-xl h-[52vh] md:h-[64vh] overflow-hidden cursor-grab active:cursor-grabbing select-none">
+          <!-- Populated by JS -->
         </div>
 
         <div id="hero-dots" class="flex items-center gap-2 mt-4">
@@ -795,40 +793,38 @@
       window.addEventListener("resize", measureRePiuBounds);
     }
 
-    // GLITCH-FREE TRANSLATEX HERO SLIDER (DOM index 0 = Admin Slide #1!)
+    // GLITCH-FREE STACKED CROSSFADE HERO SLIDER (ALWAYS STARTS ON ADMIN #1, ZERO FLASH)
     let currentHeroIdx = 0, heroAutoTimer = null, heroPaused = false, heroEventsBound = false;
 
-    function buildHeroSlideHTML(slide, singleSlide) {
+    function buildHeroSlideHTML(slide, idx, singleSlide) {
+      const activeCls = idx === 0 ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none";
       if (slide.type === "video") {
         return `
-          <div class="w-full shrink-0 flex items-center justify-center p-1">
-            <video autoplay muted ${singleSlide ? "loop" : ""} playsinline webkit-playsinline preload="auto" poster="images/hero-illustration.jpeg"
-              class="hero-slide-video w-auto min-h-[260px] h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md">
+          <div class="hero-slide-item absolute inset-0 flex items-center justify-center p-1 transition-opacity duration-500 ${activeCls}">
+            <video autoplay muted ${singleSlide ? "loop" : ""} playsinline webkit-playsinline preload="auto"
+              class="w-auto h-full max-w-full rounded-3xl object-contain drop-shadow-md">
               <source src="${slide.src}" type="video/mp4">
             </video>
           </div>`;
       }
       return `
-        <div class="w-full shrink-0 flex items-center justify-center p-1">
+        <div class="hero-slide-item absolute inset-0 flex items-center justify-center p-1 transition-opacity duration-500 ${activeCls}">
           <img src="${slide.src}" alt="${slide.alt || 'piu matcha'}" draggable="false"
-            class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md pointer-events-none" />
+            class="w-auto h-full max-w-full rounded-3xl object-contain drop-shadow-md pointer-events-none" />
         </div>`;
     }
 
     function renderHeroSlider() {
       const slider = document.getElementById("hero-slider");
-      const track = document.getElementById("hero-track");
       const dots = document.getElementById("hero-dots");
-      if (!slider || !track) return;
+      if (!slider) return;
 
       clearTimeout(heroAutoTimer);
       const slides = HERO_SLIDES.length ? HERO_SLIDES : [{ type: "image", src: "images/hero-illustration.jpeg", alt: "piu matcha" }];
       const n = slides.length;
 
-      track.style.transition = "none";
-      track.style.transform = "translateX(0%)";
-      track.innerHTML = slides.map(s => buildHeroSlideHTML(s, n === 1)).join("");
       currentHeroIdx = 0;
+      slider.innerHTML = slides.map((s, i) => buildHeroSlideHTML(s, i, n === 1)).join("");
 
       if (n <= 1) {
         dots.innerHTML = "";
@@ -840,10 +836,7 @@
           class="w-2.5 h-2.5 rounded-full ${i === 0 ? "bg-[#D64500]" : "bg-black/20 hover:bg-black/40"} transition"></button>
       `).join("");
 
-      requestAnimationFrame(() => {
-        track.style.transition = "";
-        applyHeroSlideState();
-      });
+      applyHeroSlideState();
 
       if (!heroEventsBound) {
         heroEventsBound = true;
@@ -873,14 +866,13 @@
       const n = HERO_SLIDES.length;
       if (n <= 1) return;
       currentHeroIdx = (idx + n) % n;
-      document.getElementById("hero-track").style.transform = `translateX(-${currentHeroIdx * 100}%)`;
       applyHeroSlideState();
     }
 
     function applyHeroSlideState() {
-      const track = document.getElementById("hero-track");
+      const slider = document.getElementById("hero-slider");
       const n = HERO_SLIDES.length;
-      if (!track || n <= 1) return;
+      if (!slider || n <= 1) return;
 
       for (let i = 0; i < n; i++) {
         const d = document.getElementById("hero-dot-" + i);
@@ -888,8 +880,11 @@
       }
 
       clearTimeout(heroAutoTimer);
-      Array.from(track.children).forEach((child, i) => {
-        const v = child.querySelector("video");
+      Array.from(slider.querySelectorAll(".hero-slide-item")).forEach((el, i) => {
+        el.className = `hero-slide-item absolute inset-0 flex items-center justify-center p-1 transition-opacity duration-500 ${
+          i === currentHeroIdx ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
+        }`;
+        const v = el.querySelector("video");
         if (!v) return;
         v.onended = null;
         if (i === currentHeroIdx) {
@@ -911,13 +906,13 @@
     }
 
     function scheduleHeroAdvance() {
-      const track = document.getElementById("hero-track");
+      const slider = document.getElementById("hero-slider");
       const n = HERO_SLIDES.length;
-      if (!track || n <= 1) return;
+      if (!slider || n <= 1) return;
       clearTimeout(heroAutoTimer);
       const slide = HERO_SLIDES[currentHeroIdx];
       if (slide && slide.type === "video") {
-        const v = track.children[currentHeroIdx]?.querySelector("video");
+        const v = slider.querySelectorAll(".hero-slide-item")[currentHeroIdx]?.querySelector("video");
         if (v && v.ended) goToHeroSlide(currentHeroIdx + 1);
         else if (v && v.paused) v.play().catch(() => { heroAutoTimer = setTimeout(() => goToHeroSlide(currentHeroIdx + 1), 2500); });
       } else {
