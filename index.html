@@ -795,7 +795,7 @@
       window.addEventListener("resize", measureRePiuBounds);
     }
 
-    // DYNAMIC AUTO-SLIDING HERO SWIPER (2s images, full-duration videos, ALWAYS starts on Slide 1)
+    // DYNAMIC AUTO-SLIDING HERO SWIPER (2s images, full-duration videos, ZERO glitch on load)
     let heroAdjusting = false, heroScrollTimeout = null, heroPrevPos = 1, heroAutoTimer = null, heroPaused = false, heroBound = false;
 
     function buildHeroSlideHTML(slide, singleSlide) {
@@ -828,12 +828,14 @@
 
       if (n === 1) {
         slider.innerHTML = buildHeroSlideHTML(slides[0], true);
+        slider.style.opacity = "1";
         dots.innerHTML = "";
         return;
       }
 
       const clonedList = [slides[n - 1], ...slides, slides[0]];
       heroAdjusting = true;
+      slider.style.opacity = "0";
       slider.style.scrollSnapType = "none";
       slider.classList.remove("scroll-smooth");
       slider.innerHTML = clonedList.map(s => buildHeroSlideHTML(s, false)).join("");
@@ -842,16 +844,18 @@
           class="w-2.5 h-2.5 rounded-full ${i === 0 ? "bg-[#D64500]" : "bg-black/20 hover:bg-black/40"} transition"></button>
       `).join("");
 
+      void slider.offsetWidth;
       heroPrevPos = 1;
       slider.scrollLeft = slider.offsetWidth;
 
-      setTimeout(() => {
+      requestAnimationFrame(() => {
         slider.scrollLeft = slider.offsetWidth;
         slider.style.scrollSnapType = "";
         slider.classList.add("scroll-smooth");
+        slider.style.opacity = "1";
         heroAdjusting = false;
         syncHeroMediaAndSchedule(1);
-      }, 60);
+      });
 
       if (!heroBound) {
         heroBound = true;
@@ -859,7 +863,10 @@
         slider.addEventListener("mouseenter", () => { heroPaused = true; clearTimeout(heroAutoTimer); });
         slider.addEventListener("mouseleave", () => { heroPaused = false; resumeHeroSchedule(); });
         slider.addEventListener("touchstart", () => { heroPaused = true; clearTimeout(heroAutoTimer); }, { passive: true });
-        slider.addEventListener("touchend", () => { heroPaused = false; resumeHeroSchedule(); }, { passive: true });
+        slider.addEventListener("touchend", () => {
+          heroPaused = false;
+          resumeHeroSchedule();
+        }, { passive: true });
       }
     }
 
@@ -1344,7 +1351,6 @@
       }
     });
 
-    // AUTO-SYNC LIVE UPDATES EVERY 15s & WHEN RETURNING TO TAB
     setInterval(() => {
       if (!document.hidden) loadLiveBackend();
     }, 15000);
@@ -1359,6 +1365,7 @@
     renderOpeningHours();
     updateStoreStatus();
     loadCartState();
+    renderHeroSlider();
     loadLiveBackend();
     setTimeout(() => { if (!statusLoaded) { statusLoaded = true; updateStoreStatus(); } }, 2500);
 
@@ -1368,7 +1375,6 @@
     }
 
     window.addEventListener("load", () => {
-      renderHeroSlider();
       initRePiuSlider();
     });
   </script>
