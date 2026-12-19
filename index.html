@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>piu matcha — home café Bogor</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Font: Afacad -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,14 +70,14 @@
           <a href="#re-piu" class="hover:text-[#D64500] transition">Re-piu</a>
           <a href="#find-us" class="hover:text-[#D64500] transition">Find Us</a>
         </nav>
-        <a href="#" class="sm:hidden font-brand text-2xl tracking-wide lowercase font-bold text-[#1F1815]">
-          piu matcha
+        <a href="#" class="sm:hidden flex items-center">
+          <img src="images/logo.png" alt="piu matcha" class="h-9 w-auto object-contain" onerror="fallbackLogo(this, 'text-2xl')" />
         </a>
       </div>
 
       <!-- CENTER: Desktop Brand Logo -->
-      <a href="#" class="hidden sm:block text-center font-brand text-2xl md:text-3xl tracking-wide lowercase font-bold text-[#1F1815]">
-        piu matcha
+      <a href="#" class="hidden sm:flex justify-center items-center">
+        <img src="images/logo.png" alt="piu matcha" class="h-10 md:h-11 w-auto object-contain" onerror="fallbackLogo(this, 'text-2xl md:text-3xl')" />
       </a>
 
       <!-- RIGHT: Status Pill + Actions -->
@@ -104,7 +105,7 @@
       <a href="#about" onclick="toggleMobileNav()" class="hover:text-[#D64500]">About Us</a>
       <a href="#re-piu" onclick="toggleMobileNav()" class="hover:text-[#D64500]">Re-piu</a>
       <a href="#find-us" onclick="toggleMobileNav()" class="hover:text-[#D64500]">Find Us</a>
-      <button onclick="toggleMobileNav(); openCartModal();" class="text-[#D64500] font-bold">My Order</button>
+      <button onclick="toggleMobileNav(); isWeekendByRequest() ? openWeekendModal('') : openCartModal();" class="text-[#D64500] font-bold">My Order</button>
     </div>
   </header>
 
@@ -135,50 +136,17 @@
         </div>
       </div>
 
-      <!-- TRUE INFINITE BIDIRECTIONAL HERO SWIPER -->
+      <!-- DYNAMIC AUTO-SLIDING HERO SWIPER -->
       <div class="flex flex-col items-center justify-center w-full">
         <div 
           id="hero-slider"
           class="no-scrollbar flex w-full max-w-lg lg:max-w-xl overflow-x-auto snap-x snap-mandatory cursor-grab active:cursor-grabbing select-none"
         >
-          <!-- Clone of Slide 2 -->
-          <div class="min-w-full w-full snap-center flex items-center justify-center p-1">
-            <video 
-              id="hero-clone-video"
-              autoplay muted loop playsinline webkit-playsinline preload="auto"
-              poster="images/hero-illustration.jpeg"
-              class="w-auto min-h-[260px] h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md"
-            >
-              <source src="images/hero-video.mp4" type="video/mp4">
-            </video>
-          </div>
-
-          <!-- Real Slide 1: Image -->
-          <div class="min-w-full w-full snap-center flex items-center justify-center p-1">
-            <img src="images/hero-illustration.jpeg" alt="piu matcha illustration" draggable="false" class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md pointer-events-none" />
-          </div>
-
-          <!-- Real Slide 2: Video -->
-          <div class="min-w-full w-full snap-center flex items-center justify-center p-1">
-            <video 
-              id="hero-media-video"
-              autoplay muted loop playsinline webkit-playsinline preload="auto"
-              poster="images/hero-illustration.jpeg"
-              class="w-auto min-h-[260px] h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md"
-            >
-              <source src="images/hero-video.mp4" type="video/mp4">
-            </video>
-          </div>
-
-          <!-- Clone of Slide 1 -->
-          <div class="min-w-full w-full snap-center flex items-center justify-center p-1">
-            <img src="images/hero-illustration.jpeg" alt="piu matcha illustration" draggable="false" class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md pointer-events-none" />
-          </div>
+          <!-- Populated dynamically by JS -->
         </div>
 
-        <div class="flex items-center gap-2 mt-4">
-          <button onclick="jumpToRealSlide(0)" id="hero-dot-0" aria-label="Slide 1" class="w-2.5 h-2.5 rounded-full bg-[#D64500] transition"></button>
-          <button onclick="jumpToRealSlide(1)" id="hero-dot-1" aria-label="Slide 2" class="w-2.5 h-2.5 rounded-full bg-black/20 hover:bg-black/40 transition"></button>
+        <div id="hero-dots" class="flex items-center gap-2 mt-4">
+          <!-- Populated dynamically by JS -->
         </div>
       </div>
     </div>
@@ -387,6 +355,23 @@
     </div>
   </footer>
 
+  <!-- WEEKEND BY REQUEST MODAL -->
+  <div id="weekend-modal" onclick="if(event.target===this) closeWeekendModal()" class="fixed inset-0 z-50 bg-black/55 hidden items-center justify-center p-4 backdrop-blur-xs">
+    <div class="relative bg-[#FFFDF7] w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden text-center p-7">
+      <button onclick="closeWeekendModal()" aria-label="Close" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-black/5 hover:bg-black/10 text-[#1F1815] flex items-center justify-center text-xl leading-none transition">&times;</button>
+      <div class="inline-flex items-center gap-1.5 bg-[#FF7613]/15 text-[#D64500] text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full mb-3">
+        <span>Weekend • By Request</span>
+      </div>
+      <h3 class="font-brand text-2xl sm:text-3xl text-[#1F1815] mb-2 lowercase">ask piu first!</h3>
+      <p id="weekend-item-msg" class="text-base text-[#1F1815]/80 leading-relaxed mb-6">
+        on Saturday &amp; Sunday, orders are <strong>by request only</strong>. please chat on WhatsApp to check if piu is open &amp; available today!
+      </p>
+      <button id="weekend-wa-btn" type="button" class="w-full bg-[#25D366] hover:opacity-95 text-white text-base font-semibold py-3.5 rounded-full shadow-sm transition">
+        Chat via WhatsApp
+      </button>
+    </div>
+  </div>
+
   <!-- MENU OVERVIEW MODAL (Click outside to close) -->
   <div id="menu-overview-modal" onclick="if(event.target===this) closeMenuOverviewModal()" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-4 backdrop-blur-xs">
     <div class="relative bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col">
@@ -403,25 +388,20 @@
   <!-- ITEM CUSTOMIZATION MODAL (With Photo, Bigger Fonts, Click Outside to Close) -->
   <div id="item-modal" onclick="if(event.target===this) closeItemModal()" class="fixed inset-0 z-50 bg-black/55 hidden items-center justify-center p-4 backdrop-blur-xs">
     <div class="relative bg-[#FFFDF7] w-full max-w-md rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
-      <!-- Floating Close Button -->
       <button onclick="closeItemModal()" aria-label="Close" class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#1F1815] shadow-md flex items-center justify-center text-2xl leading-none transition">
         &times;
       </button>
 
-      <!-- Scrollable Photo + Title + Options -->
       <div class="overflow-y-auto flex-1">
-        <!-- Photo Banner -->
         <div id="modal-img-wrap" class="w-full h-60 sm:h-64 bg-[#CBFDF8]/70 overflow-hidden">
           <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
         </div>
 
-        <!-- Title & Description -->
         <div class="px-6 py-4 bg-[#CBFDF8] border-b border-black/5">
           <h3 id="modal-title" class="font-brand text-2xl sm:text-3xl leading-tight"></h3>
           <p id="modal-desc" class="text-sm sm:text-base text-[#1F1815]/80 mt-1 leading-relaxed"></p>
         </div>
 
-        <!-- Options -->
         <div class="p-6 space-y-5 text-base">
           <div id="milk-section" class="hidden">
             <p class="text-xs sm:text-sm font-bold tracking-wider uppercase text-[#1F1815]/60 mb-2">Milk Option</p>
@@ -439,7 +419,7 @@
           </div>
 
           <div id="ice-info-box" class="bg-[#CBFDF8]/70 border border-[#00CBB9]/40 rounded-2xl px-4 py-3 text-sm text-[#1F1815]">
-            🧊 <strong>ice packing:</strong> comes with 2 big square ice cubes, packed separately
+            🧊 <strong>ice:</strong> comes with 2 large square ice cubes, packed separately
           </div>
 
           <div>
@@ -459,7 +439,6 @@
         </div>
       </div>
 
-      <!-- Sticky Bottom Price + Add Button -->
       <div class="p-4 sm:p-5 bg-white border-t border-black/5 flex items-center justify-between gap-4 shrink-0">
         <div>
           <p class="text-xs sm:text-sm text-[#1F1815]/60">Item Total</p>
@@ -536,6 +515,11 @@
     let MANUAL_STORE_STATUS = "auto";
     let CATEGORIES = ["All", "Matcha", "Non-Matcha", "Snacks"];
 
+    let HERO_SLIDES = [
+      { type: "image", src: "images/hero-illustration.jpeg", alt: "piu matcha illustration" },
+      { type: "video", src: "images/hero-video.mp4", alt: "piu matcha video" }
+    ];
+
     let MENU_ITEMS = [
       {
         id: 1, name: "Piu Signature Matcha Latte", category: "Matcha", badge: "MOST LIKED",
@@ -587,6 +571,10 @@
       { username: "@_nadyaakiki_", avatar: "images/ava-9.jpeg", photo: "images/repiu-9.jpeg", review: "Overall aku suka bgttt" }
     ];
 
+    function fallbackLogo(img, sizeCls) {
+      img.outerHTML = `<span class="font-brand ${sizeCls} tracking-wide lowercase font-bold text-[#1F1815]">piu matcha</span>`;
+    }
+
     function getSessionId() {
       let sid = sessionStorage.getItem("piu_sid");
       if (!sid) {
@@ -629,6 +617,13 @@
           localStorage.setItem("piu_cats_cache", JSON.stringify(CATEGORIES));
           renderCategories();
         }
+        if (Array.isArray(data.hero_slides) && data.hero_slides.length) {
+          if (JSON.stringify(data.hero_slides) !== JSON.stringify(HERO_SLIDES)) {
+            HERO_SLIDES = data.hero_slides;
+            localStorage.setItem("piu_hero_cache", JSON.stringify(HERO_SLIDES));
+            renderHeroSlider();
+          }
+        }
         if (Array.isArray(data.menu) && data.menu.length) {
           MENU_ITEMS = data.menu;
           localStorage.setItem("piu_menu_cache", JSON.stringify(data.menu));
@@ -645,6 +640,8 @@
       if (cachedMenu) MENU_ITEMS = JSON.parse(cachedMenu);
       const cachedCats = localStorage.getItem("piu_cats_cache");
       if (cachedCats) CATEGORIES = JSON.parse(cachedCats);
+      const cachedHero = localStorage.getItem("piu_hero_cache");
+      if (cachedHero) HERO_SLIDES = JSON.parse(cachedHero);
     } catch (_) {}
 
     let activeCategory = "All";
@@ -658,6 +655,36 @@
     let selectedDelivery = "";
 
     const formatRp = (num) => "Rp " + num.toLocaleString("id-ID");
+
+    function isWeekendByRequest() {
+      if (MANUAL_STORE_STATUS !== "auto") return false;
+      const now = new Date();
+      const wibDate = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (3600000 * 7));
+      const day = wibDate.getDay();
+      return day === 0 || day === 6;
+    }
+
+    function openWeekendModal(itemName = "") {
+      const msg = document.getElementById("weekend-item-msg");
+      const btn = document.getElementById("weekend-wa-btn");
+      if (itemName) {
+        msg.innerHTML = `interested in <strong>${itemName}</strong>? on Saturday &amp; Sunday, orders are <strong>by request only</strong>. please chat on WhatsApp to check if piu is available today!`;
+      } else {
+        msg.innerHTML = `on Saturday &amp; Sunday, orders are <strong>by request only</strong>. please chat on WhatsApp to check if piu is open &amp; available today!`;
+      }
+      const waText = itemName
+        ? `hi ${BRAND_NAME}! it's the weekend—is ${itemName} available to order today?`
+        : `hi ${BRAND_NAME}! it's the weekend—are you available for an order today?`;
+      btn.onclick = () => window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}`, "_blank");
+
+      const modal = document.getElementById("weekend-modal");
+      modal.classList.remove("hidden"); modal.classList.add("flex");
+    }
+
+    function closeWeekendModal() {
+      const modal = document.getElementById("weekend-modal");
+      modal.classList.add("hidden"); modal.classList.remove("flex");
+    }
 
     function toggleMobileNav() {
       document.getElementById("mobile-nav").classList.toggle("hidden");
@@ -728,60 +755,145 @@
       window.addEventListener("resize", measureRePiuBounds);
     }
 
-    // HERO SWIPER
-    let isAdjusting = false, scrollTimeout = null, previousSlideIndex = 1;
-    function initHeroSlider() {
+    // DYNAMIC AUTO-SLIDING HERO SWIPER
+    let heroAdjusting = false, heroScrollTimeout = null, heroPrevPos = 1, heroAutoTimer = null, heroPaused = false, heroBound = false;
+
+    function buildHeroSlideHTML(slide) {
+      if (slide.type === "video") {
+        return `
+          <div class="min-w-full w-full snap-center flex items-center justify-center p-1">
+            <video autoplay muted loop playsinline webkit-playsinline preload="auto" poster="images/hero-illustration.jpeg"
+              class="hero-slide-video w-auto min-h-[260px] h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md">
+              <source src="${slide.src}" type="video/mp4">
+            </video>
+          </div>`;
+      }
+      return `
+        <div class="min-w-full w-full snap-center flex items-center justify-center p-1">
+          <img src="${slide.src}" alt="${slide.alt || 'piu matcha'}" draggable="false"
+            class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md pointer-events-none" />
+        </div>`;
+    }
+
+    function renderHeroSlider() {
+      const slider = document.getElementById("hero-slider");
+      const dots = document.getElementById("hero-dots");
+      if (!slider) return;
+
+      const slides = HERO_SLIDES.length ? HERO_SLIDES : [{ type: "image", src: "images/hero-illustration.jpeg", alt: "piu matcha" }];
+      const n = slides.length;
+
+      if (n === 1) {
+        slider.innerHTML = buildHeroSlideHTML(slides[0]);
+        dots.innerHTML = "";
+        clearInterval(heroAutoTimer);
+        return;
+      }
+
+      const clonedList = [slides[n - 1], ...slides, slides[0]];
+      slider.innerHTML = clonedList.map(buildHeroSlideHTML).join("");
+      dots.innerHTML = slides.map((_, i) => `
+        <button onclick="jumpToRealSlide(${i})" id="hero-dot-${i}" aria-label="Slide ${i + 1}"
+          class="w-2.5 h-2.5 rounded-full ${i === 0 ? "bg-[#D64500]" : "bg-black/20 hover:bg-black/40"} transition"></button>
+      `).join("");
+
+      heroPrevPos = 1;
+      heroAdjusting = true;
+      slider.classList.remove("scroll-smooth");
+      slider.scrollLeft = slider.offsetWidth;
+      requestAnimationFrame(() => {
+        slider.classList.add("scroll-smooth");
+        heroAdjusting = false;
+        syncHeroVideos(1);
+      });
+
+      if (!heroBound) {
+        heroBound = true;
+        slider.addEventListener("scroll", handleHeroSliderScroll, { passive: true });
+        slider.addEventListener("mouseenter", () => heroPaused = true);
+        slider.addEventListener("mouseleave", () => heroPaused = false);
+        slider.addEventListener("touchstart", () => heroPaused = true, { passive: true });
+        slider.addEventListener("touchend", () => {
+          heroPaused = false;
+          const idx = Math.round(slider.scrollLeft / slider.offsetWidth);
+          syncHeroVideos(idx);
+        }, { passive: true });
+      }
+      startHeroAutoSlide();
+    }
+
+    function startHeroAutoSlide() {
+      clearInterval(heroAutoTimer);
+      if (HERO_SLIDES.length <= 1) return;
+      heroAutoTimer = setInterval(() => {
+        if (heroPaused) return;
+        const slider = document.getElementById("hero-slider");
+        if (!slider || !slider.offsetWidth) return;
+        const width = slider.offsetWidth;
+        const currentPos = Math.round(slider.scrollLeft / width);
+        slider.scrollTo({ left: (currentPos + 1) * width, behavior: "smooth" });
+      }, 4500);
+    }
+
+    function syncHeroVideos(activeSlidePos) {
       const slider = document.getElementById("hero-slider");
       if (!slider) return;
-      slider.scrollLeft = slider.offsetWidth;
-      slider.addEventListener("scroll", handleHeroSliderScroll, { passive: true });
-      slider.addEventListener("touchend", () => {
-        const idx = Math.round(slider.scrollLeft / slider.offsetWidth);
-        if (idx === 2) playVideoSafely(document.getElementById("hero-media-video"));
-        if (idx === 0) playVideoSafely(document.getElementById("hero-clone-video"));
-      }, { passive: true });
+      Array.from(slider.children).forEach((child, i) => {
+        const v = child.querySelector("video");
+        if (!v) return;
+        if (i === activeSlidePos) {
+          v.muted = true;
+          v.currentTime = 0;
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+          v.currentTime = 0;
+        }
+      });
     }
-    function playVideoSafely(v) {
-      if (!v) return;
-      v.muted = true;
-      v.play().catch(() => {});
-    }
-    function resetAndPlayVideo(v) { if (v) { v.currentTime = 0; playVideoSafely(v); } }
-    function pauseAndResetVideo(v) { if (v) { v.pause(); v.currentTime = 0; } }
-    function handleHeroSliderScroll() {
-      if (isAdjusting) return;
-      const slider = document.getElementById("hero-slider");
-      const dot0 = document.getElementById("hero-dot-0"), dot1 = document.getElementById("hero-dot-1");
-      const realV = document.getElementById("hero-media-video"), cloneV = document.getElementById("hero-clone-video");
-      const width = slider.offsetWidth, idx = Math.round(slider.scrollLeft / width);
 
-      if ((idx === 2 || idx === 0) && previousSlideIndex !== idx) {
-        dot0.className = "w-2.5 h-2.5 rounded-full bg-black/20 hover:bg-black/40 transition";
-        dot1.className = "w-2.5 h-2.5 rounded-full bg-[#D64500] transition";
-        if (idx === 2) { resetAndPlayVideo(realV); pauseAndResetVideo(cloneV); } else { resetAndPlayVideo(cloneV); pauseAndResetVideo(realV); }
-        previousSlideIndex = idx;
-      } else if ((idx === 1 || idx === 3) && previousSlideIndex !== idx) {
-        dot0.className = "w-2.5 h-2.5 rounded-full bg-[#D64500] transition";
-        dot1.className = "w-2.5 h-2.5 rounded-full bg-black/20 hover:bg-black/40 transition";
-        pauseAndResetVideo(realV); pauseAndResetVideo(cloneV);
-        previousSlideIndex = idx;
+    function handleHeroSliderScroll() {
+      if (heroAdjusting) return;
+      const slider = document.getElementById("hero-slider");
+      const n = HERO_SLIDES.length;
+      if (n <= 1) return;
+
+      const width = slider.offsetWidth;
+      if (!width) return;
+      const pos = Math.round(slider.scrollLeft / width);
+
+      const realIdx = pos === 0 ? n - 1 : pos === n + 1 ? 0 : pos - 1;
+      for (let i = 0; i < n; i++) {
+        const d = document.getElementById("hero-dot-" + i);
+        if (d) d.className = i === realIdx ? "w-2.5 h-2.5 rounded-full bg-[#D64500] transition" : "w-2.5 h-2.5 rounded-full bg-black/20 hover:bg-black/40 transition";
       }
-      clearTimeout(scrollTimeout);
-      scrollTimeout = setTimeout(() => {
-        const finalIdx = Math.round(slider.scrollLeft / width);
-        if (finalIdx === 0 || finalIdx === 3) {
-          isAdjusting = true;
+
+      if (pos !== heroPrevPos) {
+        syncHeroVideos(pos);
+        heroPrevPos = pos;
+      }
+
+      clearTimeout(heroScrollTimeout);
+      heroScrollTimeout = setTimeout(() => {
+        const finalPos = Math.round(slider.scrollLeft / width);
+        if (finalPos === 0 || finalPos === n + 1) {
+          heroAdjusting = true;
           slider.classList.remove("scroll-smooth");
-          slider.scrollLeft = width * (finalIdx === 0 ? 2 : 1);
-          previousSlideIndex = finalIdx === 0 ? 2 : 1;
-          setTimeout(() => { slider.classList.add("scroll-smooth"); isAdjusting = false; }, 40);
+          const targetPos = finalPos === 0 ? n : 1;
+          slider.scrollLeft = width * targetPos;
+          heroPrevPos = targetPos;
+          setTimeout(() => {
+            slider.classList.add("scroll-smooth");
+            heroAdjusting = false;
+          }, 40);
         }
       }, 90);
     }
+
     function jumpToRealSlide(realIdx) {
       const slider = document.getElementById("hero-slider");
       slider.scrollTo({ left: (realIdx + 1) * slider.offsetWidth, behavior: "smooth" });
-      if (realIdx === 1) playVideoSafely(document.getElementById("hero-media-video"));
+      startHeroAutoSlide();
     }
 
     function openMenuOverviewModal() { const m = document.getElementById("menu-overview-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
@@ -810,6 +922,10 @@
         grid.innerHTML = `<div class="col-span-full bg-white/80 rounded-3xl p-12 text-center border border-black/10"><p class="font-brand text-2xl text-[#1F1815] mb-1">No menu items found</p><p class="text-sm text-[#1F1815]/70">Try searching for "matcha", "coffee", or "chocolate"</p></div>`;
         return;
       }
+
+      const byRequestMode = isWeekendByRequest();
+      const btnText = byRequestMode ? "By Request" : "+ Order";
+
       grid.innerHTML = filtered.map(item => {
         const isSoldOut = item.soldOut;
         const badgeHTML = isSoldOut ? { text: "SOLD OUT", cls: "bg-[#1F1815]/80 text-white" } : (item.badge ? { text: item.badge, cls: item.badgeColor } : null);
@@ -827,7 +943,7 @@
               </div>
               ${isSoldOut
                 ? `<span class="sm:hidden -mt-3.5 relative z-10 bg-black/20 text-[#1F1815]/60 text-xs font-semibold px-4 py-1.5 rounded-full select-none">Sold Out</span>`
-                : `<button type="button" onclick="event.stopPropagation(); openItemModal(${item.id})" class="sm:hidden -mt-3.5 relative z-10 bg-[#D64500] hover:bg-[#FD5200] text-white text-xs font-semibold px-4 py-1.5 rounded-full shadow-sm transition">+ Order</button>`}
+                : `<button type="button" onclick="event.stopPropagation(); openItemModal(${item.id})" class="sm:hidden -mt-3.5 relative z-10 bg-[#D64500] hover:bg-[#FD5200] text-white text-xs font-semibold px-4 py-1.5 rounded-full shadow-sm transition">${btnText}</button>`}
             </div>
             <div class="flex-1 min-w-0 sm:p-5 flex flex-col justify-between">
               <div>
@@ -839,7 +955,7 @@
                 <span class="font-bold text-base sm:text-lg text-[#D64500]">${formatRp(item.basePrice)}</span>
                 ${isSoldOut
                   ? `<span class="hidden sm:inline-block bg-black/15 text-[#1F1815]/50 text-sm font-semibold px-4 py-2 rounded-full cursor-not-allowed select-none">Sold Out</span>`
-                  : `<button type="button" onclick="event.stopPropagation(); openItemModal(${item.id})" class="hidden sm:inline-block bg-[#D64500] hover:bg-[#FD5200] text-white text-sm font-semibold px-4 py-2 rounded-full transition">+ Order</button>`}
+                  : `<button type="button" onclick="event.stopPropagation(); openItemModal(${item.id})" class="hidden sm:inline-block bg-[#D64500] hover:bg-[#FD5200] text-white text-sm font-semibold px-4 py-2 rounded-full transition">${btnText}</button>`}
               </div>
             </div>
           </div>`;
@@ -862,6 +978,11 @@
       currentItem = MENU_ITEMS.find(i => i.id === id);
       if (!currentItem || currentItem.soldOut) return;
       trackEvent("item_click", currentItem.name);
+
+      if (isWeekendByRequest()) {
+        openWeekendModal(currentItem.name);
+        return;
+      }
 
       editingCartIndex = null;
       const firstAvailMilk = MILKS.findIndex(m => !m.soldOut);
@@ -1020,7 +1141,7 @@
             <div class="min-w-0 flex-1">
               <p class="font-semibold text-base">${item.qty}x ${item.name}</p>
               ${details ? `<p class="text-xs text-[#1F1815]/70">${details}</p>` : ""}
-              ${!item.isSnack ? `<p class="text-xs text-[#1F1815]/60 mt-0.5">🧊 2 big square ice cubes (separate)</p>` : ""}
+              ${!item.isSnack ? `<p class="text-xs text-[#1F1815]/60 mt-0.5">🧊 2 large square ice cubes (separate)</p>` : ""}
               ${item.note ? `<p class="text-xs text-[#D64500] bg-[#FF7613]/10 px-2.5 py-1 rounded-lg mt-1.5 inline-block break-words">📝 Note: ${item.note}</p>` : ""}
               <p class="text-sm font-bold text-[#D64500] mt-1.5">${formatRp(item.price)}</p>
             </div>
@@ -1059,7 +1180,7 @@
         lines.push(`${idx + 1}. *${item.qty}x ${item.name}* (${formatRp(item.price)})`);
         if (item.milk) lines.push(`   - Milk: ${item.milk}`);
         if (item.sugar) lines.push(`   - Sugar: ${item.sugar}`);
-        if (!item.isSnack) lines.push(`   - Ice: 2 big cubes (separate)`);
+        if (!item.isSnack) lines.push(`   - Ice: 2 large cubes (separate)`);
         if (item.note) lines.push(`   - Note: ${item.note}`);
         lines.push("");
       });
@@ -1106,8 +1227,8 @@
       const setOpen = () => { dot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse"; text.textContent = "Open"; text.className = "text-emerald-700 text-[11px] sm:text-xs font-semibold whitespace-nowrap"; };
       const setClosed = () => { dot.className = "w-2 h-2 rounded-full bg-rose-500"; text.textContent = "Closed"; text.className = "text-rose-700 text-[11px] sm:text-xs font-semibold whitespace-nowrap"; };
 
-      if (MANUAL_STORE_STATUS === "closed") return setClosed();
-      if (MANUAL_STORE_STATUS === "open") return setOpen();
+      if (MANUAL_STORE_STATUS === "closed") { renderMenu(); return setClosed(); }
+      if (MANUAL_STORE_STATUS === "open") { renderMenu(); return setOpen(); }
 
       const now = new Date();
       const wibDate = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (3600000 * 7));
@@ -1120,14 +1241,15 @@
         text.textContent = "By Request";
         text.className = "text-[#D64500] text-[11px] sm:text-xs font-semibold whitespace-nowrap";
       } else setClosed();
+      renderMenu();
     }
 
-    // Close modals with Escape key
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeItemModal();
         closeCartModal();
         closeMenuOverviewModal();
+        closeWeekendModal();
       }
     });
 
@@ -1145,7 +1267,7 @@
     }
 
     window.addEventListener("load", () => {
-      initHeroSlider();
+      renderHeroSlider();
       initRePiuSlider();
     });
   </script>
