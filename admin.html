@@ -7,14 +7,33 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Afacad:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Afacad', sans-serif; background-color: #FFFDF7; color: #1F1815; font-size: 17px; }
-    .font-brand { font-family: 'Afacad', sans-serif; font-weight: 700; }
+    :root {
+      --green-deep: #2B4712;
+      --green-olive: #496F1A;
+      --green-matcha: #82B330;
+      --green-sage: #E8F0DA;
+      --cream: #FAFBF6;
+      --peach: #F6DFC9;
+      --pink: #EDA5BA;
+      --ink: #1E201D;
+    }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      background-color: var(--cream);
+      color: var(--ink);
+      font-size: 17px;
+    }
+    .font-brand {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+    }
     select.custom-select {
       appearance: none;
       -webkit-appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%231F1815' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%231E201D' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 0.85rem center;
       background-size: 1rem 1rem;
@@ -25,18 +44,18 @@
 <body class="min-h-screen">
 
   <!-- LOGIN SCREEN -->
-  <div id="login-screen" class="min-h-screen bg-[#CBFDF8] flex items-center justify-center p-5">
-    <div class="bg-white w-full max-w-sm rounded-3xl p-8 shadow-lg border border-black/10">
-      <p class="text-xs font-bold uppercase tracking-widest text-[#D64500] mb-1">ADMIN ACCESS</p>
-      <h1 class="font-brand text-4xl lowercase mb-1">piu matcha</h1>
-      <p class="text-base text-[#1F1815]/70 mb-6">sign in to view analytics, financials &amp; menu</p>
+  <div id="login-screen" class="min-h-screen bg-[#E8F0DA] flex items-center justify-center p-5">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-8 shadow-lg border border-[#1E201D]/10">
+      <p class="text-xs font-semibold uppercase tracking-widest text-[#496F1A] mb-1">ADMIN ACCESS</p>
+      <h1 class="font-brand font-semibold text-4xl lowercase mb-1 text-[#1E201D]">piu matcha</h1>
+      <p class="text-base font-normal text-[#1E201D]/70 mb-6">sign in to view analytics, financials &amp; menu</p>
 
       <form onsubmit="handleLogin(event)" class="space-y-4">
         <input id="login-password" type="password" required placeholder="Enter admin password"
-          class="w-full border border-black/15 rounded-2xl px-4 py-3 text-base focus:outline-none focus:border-[#00CBB9]" />
-        <p id="login-error" class="text-sm text-red-600 font-semibold hidden"></p>
+          class="w-full border border-[#1E201D]/15 rounded-2xl px-4 py-3 text-base font-normal focus:outline-none focus:border-[#82B330]" />
+        <p id="login-error" class="text-sm text-red-700 font-semibold hidden"></p>
         <button id="login-btn" type="submit"
-          class="w-full bg-[#D64500] hover:bg-[#FD5200] text-white font-semibold py-3.5 rounded-full text-base transition">
+          class="w-full bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] font-semibold py-3.5 rounded-full text-base transition">
           Sign In
         </button>
       </form>
@@ -45,26 +64,26 @@
 
   <!-- MAIN DASHBOARD -->
   <div id="dashboard-screen" class="hidden min-h-screen flex flex-col">
-    <header class="sticky top-0 z-30 bg-[#00CBB9] border-b border-black/10 px-4 sm:px-6 py-3.5">
+    <header class="sticky top-0 z-30 bg-[#82B330] border-b border-[#1E201D]/10 px-4 sm:px-6 py-3.5">
       <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <span class="font-brand text-2xl sm:text-3xl lowercase">piu matcha</span>
-          <span class="bg-[#1F1815] text-[#CBFDF8] text-xs font-bold px-3 py-0.5 rounded-full uppercase">Admin</span>
-          <span id="top-status-badge" class="bg-white/90 text-xs sm:text-sm font-semibold px-3 py-0.5 rounded-full border border-black/10">...</span>
+          <span class="font-brand font-semibold text-2xl sm:text-3xl lowercase text-[#1E201D]">piu matcha</span>
+          <span class="bg-[#1E201D] text-[#E8F0DA] text-xs font-semibold px-3 py-0.5 rounded-full uppercase">Admin</span>
+          <span id="top-status-badge" class="bg-[#FAFBF6]/95 text-[#1E201D] text-xs sm:text-sm font-semibold px-3 py-0.5 rounded-full border border-[#1E201D]/10">...</span>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="refreshDashboard()" id="refresh-btn" class="bg-white/85 hover:bg-white text-sm font-semibold px-4 py-1.5 rounded-full border border-black/10 transition">↻ Refresh</button>
-          <a href="index.html" target="_blank" class="bg-white/85 hover:bg-white text-sm font-semibold px-4 py-1.5 rounded-full border border-black/10 transition">Live Site ↗</a>
-          <button onclick="logout()" class="bg-[#1F1815]/10 hover:bg-[#1F1815]/20 text-sm font-semibold px-4 py-1.5 rounded-full transition">Logout</button>
+          <button onclick="refreshDashboard()" id="refresh-btn" class="bg-[#FAFBF6]/90 hover:bg-white text-[#1E201D] text-sm font-semibold px-4 py-1.5 rounded-full border border-[#1E201D]/10 transition">↻ Refresh</button>
+          <a href="index.html" target="_blank" class="bg-[#FAFBF6]/90 hover:bg-white text-[#1E201D] text-sm font-semibold px-4 py-1.5 rounded-full border border-[#1E201D]/10 transition">Live Site ↗</a>
+          <button onclick="logout()" class="bg-[#1E201D]/10 hover:bg-[#1E201D]/20 text-[#1E201D] text-sm font-semibold px-4 py-1.5 rounded-full transition">Logout</button>
         </div>
       </div>
     </header>
 
-    <div class="bg-[#CBFDF8]/60 border-b border-black/10 px-4 sm:px-6 py-3">
+    <div class="bg-[#E8F0DA] border-b border-[#1E201D]/10 px-4 sm:px-6 py-3">
       <div class="max-w-6xl mx-auto flex flex-wrap gap-2">
-        <button onclick="switchTab('overview')" id="tab-overview" class="px-5 py-2 rounded-full text-base font-semibold bg-[#D64500] text-white transition">Overview &amp; Financials</button>
-        <button onclick="switchTab('orders')" id="tab-orders" class="px-5 py-2 rounded-full text-base font-semibold bg-white text-[#1F1815] border border-black/10 transition">Orders</button>
-        <button onclick="switchTab('menu')" id="tab-menu" class="px-5 py-2 rounded-full text-base font-semibold bg-white text-[#1F1815] border border-black/10 transition">Menu &amp; Store</button>
+        <button onclick="switchTab('overview')" id="tab-overview" class="px-5 py-2 rounded-full text-base font-semibold bg-[#2B4712] text-[#FAFBF6] transition">Overview &amp; Financials</button>
+        <button onclick="switchTab('orders')" id="tab-orders" class="px-5 py-2 rounded-full text-base font-semibold bg-[#FAFBF6] text-[#1E201D] border border-[#1E201D]/10 transition">Orders</button>
+        <button onclick="switchTab('menu')" id="tab-menu" class="px-5 py-2 rounded-full text-base font-semibold bg-[#FAFBF6] text-[#1E201D] border border-[#1E201D]/10 transition">Menu &amp; Store</button>
       </div>
     </div>
 
@@ -73,81 +92,81 @@
       <!-- TAB 1: OVERVIEW & FINANCIALS -->
       <section id="panel-overview" class="space-y-7">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 class="font-brand text-3xl lowercase">performance &amp; financial summary</h2>
-          <div class="flex gap-1.5 bg-white p-1.5 rounded-full border border-black/10">
-            <button onclick="setRange('today')" id="rng-today" class="px-3.5 py-1.5 rounded-full text-sm font-semibold bg-[#1F1815] text-white">Today</button>
-            <button onclick="setRange('7d')" id="rng-7d" class="px-3.5 py-1.5 rounded-full text-sm font-semibold text-[#1F1815]">7 Days</button>
-            <button onclick="setRange('month')" id="rng-month" class="px-3.5 py-1.5 rounded-full text-sm font-semibold text-[#1F1815]">This Month</button>
-            <button onclick="setRange('all')" id="rng-all" class="px-3.5 py-1.5 rounded-full text-sm font-semibold text-[#1F1815]">All Time</button>
+          <h2 class="font-brand font-semibold text-3xl lowercase text-[#1E201D]">performance &amp; financial summary</h2>
+          <div class="flex gap-1.5 bg-white p-1.5 rounded-full border border-[#1E201D]/10">
+            <button onclick="setRange('today')" id="rng-today" class="px-3.5 py-1.5 rounded-full text-sm font-semibold bg-[#2B4712] text-[#FAFBF6]">Today</button>
+            <button onclick="setRange('7d')" id="rng-7d" class="px-3.5 py-1.5 rounded-full text-sm font-semibold text-[#1E201D]">7 Days</button>
+            <button onclick="setRange('month')" id="rng-month" class="px-3.5 py-1.5 rounded-full text-sm font-semibold text-[#1E201D]">This Month</button>
+            <button onclick="setRange('all')" id="rng-all" class="px-3.5 py-1.5 rounded-full text-sm font-semibold text-[#1E201D]">All Time</button>
           </div>
         </div>
 
         <div>
-          <p class="text-xs font-bold uppercase tracking-widest text-[#D64500] mb-3">FINANCIAL SUMMARY</p>
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#496F1A] mb-3">FINANCIAL SUMMARY</p>
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-white rounded-2xl p-5 border border-black/10 shadow-xs">
-              <p class="text-sm text-[#1F1815]/70">Revenue (Selected)</p>
-              <p id="fin-revenue" class="font-brand text-3xl sm:text-4xl text-[#D64500] mt-1">Rp 0</p>
-              <p id="fin-cups" class="text-xs text-[#1F1815]/60 mt-1.5">0 cups sold</p>
+            <div class="bg-white rounded-2xl p-5 border border-[#1E201D]/10 shadow-xs">
+              <p class="text-sm font-normal text-[#1E201D]/70">Revenue (Selected)</p>
+              <p id="fin-revenue" class="font-bold text-3xl sm:text-4xl text-[#496F1A] mt-1">Rp 0</p>
+              <p id="fin-cups" class="text-xs font-normal text-[#1E201D]/60 mt-1.5">0 cups sold</p>
             </div>
-            <div class="bg-white rounded-2xl p-5 border border-black/10 shadow-xs">
-              <p class="text-sm text-[#1F1815]/70">Total Orders</p>
-              <p id="fin-order-count" class="font-brand text-3xl sm:text-4xl text-[#1F1815] mt-1">0</p>
-              <p id="fin-avg-cups" class="text-xs text-[#1F1815]/60 mt-1.5">0 cups / order</p>
+            <div class="bg-white rounded-2xl p-5 border border-[#1E201D]/10 shadow-xs">
+              <p class="text-sm font-normal text-[#1E201D]/70">Total Orders</p>
+              <p id="fin-order-count" class="font-brand font-semibold text-3xl sm:text-4xl text-[#1E201D] mt-1">0</p>
+              <p id="fin-avg-cups" class="text-xs font-normal text-[#1E201D]/60 mt-1.5">0 cups / order</p>
             </div>
-            <div class="bg-white rounded-2xl p-5 border border-black/10 shadow-xs">
-              <p class="text-sm text-[#1F1815]/70">Today's Revenue</p>
-              <p id="fin-today" class="font-brand text-3xl sm:text-4xl text-emerald-700 mt-1">Rp 0</p>
-              <p id="fin-alltime" class="text-xs text-[#1F1815]/60 mt-1.5">All-time: Rp 0</p>
+            <div class="bg-white rounded-2xl p-5 border border-[#1E201D]/10 shadow-xs">
+              <p class="text-sm font-normal text-[#1E201D]/70">Today's Revenue</p>
+              <p id="fin-today" class="font-bold text-3xl sm:text-4xl text-[#2B4712] mt-1">Rp 0</p>
+              <p id="fin-alltime" class="text-xs font-normal text-[#1E201D]/60 mt-1.5">All-time: Rp 0</p>
             </div>
-            <div class="bg-white rounded-2xl p-5 border border-black/10 shadow-xs">
-              <p class="text-sm text-[#1F1815]/70">Avg. Order Value</p>
-              <p id="fin-aov" class="font-brand text-3xl sm:text-4xl text-[#1F1815] mt-1">Rp 0</p>
-              <p id="fin-wa-conv" class="text-xs text-[#1F1815]/60 mt-1.5">Orders / WA: 0%</p>
+            <div class="bg-white rounded-2xl p-5 border border-[#1E201D]/10 shadow-xs">
+              <p class="text-sm font-normal text-[#1E201D]/70">Avg. Order Value</p>
+              <p id="fin-aov" class="font-bold text-3xl sm:text-4xl text-[#1E201D] mt-1">Rp 0</p>
+              <p id="fin-wa-conv" class="text-xs font-normal text-[#1E201D]/60 mt-1.5">Orders / WA: 0%</p>
             </div>
           </div>
         </div>
 
         <div>
-          <p class="text-xs font-bold uppercase tracking-widest text-[#00CBB9] mb-3">VISITOR FUNNEL &amp; CTR (UNIQUE SESSIONS)</p>
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#496F1A] mb-3">VISITOR FUNNEL &amp; CTR (UNIQUE SESSIONS)</p>
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-[#CBFDF8]/50 rounded-2xl p-5 border border-[#00CBB9]/30">
-              <p class="text-sm text-[#1F1815]/75">1. Visitors</p>
-              <p id="fun-visitors" class="font-brand text-3xl sm:text-4xl mt-1">0</p>
-              <p class="text-xs text-[#1F1815]/60 mt-1.5">total site visits</p>
+            <div class="bg-[#E8F0DA]/75 rounded-2xl p-5 border border-[#82B330]/35">
+              <p class="text-sm font-normal text-[#1E201D]/75">1. Visitors</p>
+              <p id="fun-visitors" class="font-brand font-semibold text-3xl sm:text-4xl mt-1 text-[#1E201D]">0</p>
+              <p class="text-xs font-normal text-[#1E201D]/60 mt-1.5">total site visits</p>
             </div>
-            <div class="bg-[#CBFDF8]/50 rounded-2xl p-5 border border-[#00CBB9]/30">
-              <p class="text-sm text-[#1F1815]/75">2. Menu Clicks</p>
-              <p id="fun-clicks" class="font-brand text-3xl sm:text-4xl mt-1">0</p>
-              <p id="fun-ctr" class="text-xs font-bold text-[#D64500] mt-1.5">CTR: 0%</p>
+            <div class="bg-[#E8F0DA]/75 rounded-2xl p-5 border border-[#82B330]/35">
+              <p class="text-sm font-normal text-[#1E201D]/75">2. Menu Clicks</p>
+              <p id="fun-clicks" class="font-brand font-semibold text-3xl sm:text-4xl mt-1 text-[#1E201D]">0</p>
+              <p id="fun-ctr" class="text-xs font-semibold text-[#496F1A] mt-1.5">CTR: 0%</p>
             </div>
-            <div class="bg-[#CBFDF8]/50 rounded-2xl p-5 border border-[#00CBB9]/30">
-              <p class="text-sm text-[#1F1815]/75">3. In Cart</p>
-              <p id="fun-cart" class="font-brand text-3xl sm:text-4xl mt-1">0</p>
-              <p id="fun-cart-rate" class="text-xs text-[#1F1815]/60 mt-1.5">0% of visitors</p>
+            <div class="bg-[#E8F0DA]/75 rounded-2xl p-5 border border-[#82B330]/35">
+              <p class="text-sm font-normal text-[#1E201D]/75">3. In Cart</p>
+              <p id="fun-cart" class="font-brand font-semibold text-3xl sm:text-4xl mt-1 text-[#1E201D]">0</p>
+              <p id="fun-cart-rate" class="text-xs font-normal text-[#1E201D]/60 mt-1.5">0% of visitors</p>
             </div>
-            <div class="bg-emerald-50 rounded-2xl p-5 border border-emerald-200">
-              <p class="text-sm text-emerald-800">4. Clicked WhatsApp</p>
-              <p id="fun-wa" class="font-brand text-3xl sm:text-4xl text-emerald-700 mt-1">0</p>
-              <p id="fun-wa-rate" class="text-xs text-emerald-700/80 mt-1.5">0% of visitors • 0 stopped before WA</p>
+            <div class="bg-[#EDA5BA]/30 rounded-2xl p-5 border border-[#EDA5BA]/70">
+              <p class="text-sm font-medium text-[#1E201D]">4. Clicked WhatsApp</p>
+              <p id="fun-wa" class="font-brand font-semibold text-3xl sm:text-4xl text-[#2B4712] mt-1">0</p>
+              <p id="fun-wa-rate" class="text-xs font-normal text-[#1E201D]/75 mt-1.5">0% of visitors • 0 stopped before WA</p>
             </div>
           </div>
         </div>
 
         <div class="grid md:grid-cols-2 gap-4">
-          <div class="bg-white rounded-2xl p-5 border border-black/10 shadow-xs">
-            <h3 class="font-brand text-xl mb-3">Top 3 Best-Selling Items</h3>
+          <div class="bg-white rounded-2xl p-5 border border-[#1E201D]/10 shadow-xs">
+            <h3 class="font-brand font-semibold text-xl mb-3 text-[#1E201D]">Top 3 Best-Selling Items</h3>
             <div id="top-items-list" class="space-y-2.5 text-base"></div>
           </div>
 
-          <div class="bg-white rounded-2xl p-5 border border-black/10 shadow-xs space-y-4">
+          <div class="bg-white rounded-2xl p-5 border border-[#1E201D]/10 shadow-xs space-y-4">
             <div>
-              <h3 class="font-brand text-xl mb-2.5">Most Clicked Items</h3>
+              <h3 class="font-brand font-semibold text-xl mb-2.5 text-[#1E201D]">Most Clicked Items</h3>
               <div id="clicked-items-list" class="space-y-2 text-base"></div>
             </div>
-            <div class="border-t border-black/10 pt-3">
-              <p class="text-xs font-bold uppercase text-[#1F1815]/60 mb-2">Delivery Split</p>
-              <div id="delivery-split" class="space-y-1.5 text-sm"></div>
+            <div class="border-t border-[#1E201D]/10 pt-3">
+              <p class="text-xs font-semibold uppercase text-[#1E201D]/60 mb-2">Delivery Split</p>
+              <div id="delivery-split" class="space-y-1.5 text-sm font-normal"></div>
             </div>
           </div>
         </div>
@@ -156,8 +175,8 @@
       <!-- TAB 2: ORDERS (SINGLE LIST) -->
       <section id="panel-orders" class="hidden space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 class="font-brand text-3xl lowercase">orders recap</h2>
-          <button onclick="openOrderModal(null)" class="bg-[#D64500] hover:bg-[#FD5200] text-white text-sm font-semibold px-5 py-2.5 rounded-full transition">
+          <h2 class="font-brand font-semibold text-3xl lowercase text-[#1E201D]">orders recap</h2>
+          <button onclick="openOrderModal(null)" class="bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] text-sm font-semibold px-5 py-2.5 rounded-full transition">
             + Add Order
           </button>
         </div>
@@ -167,31 +186,31 @@
       <!-- TAB 3: MENU & STORE -->
       <section id="panel-menu" class="hidden space-y-6">
         <div class="grid md:grid-cols-2 gap-4">
-          <div class="bg-white rounded-2xl p-5 border border-black/10 shadow-xs">
-            <h3 class="font-brand text-xl mb-3">Store Open / Closed Status</h3>
+          <div class="bg-white rounded-2xl p-5 border border-[#1E201D]/10 shadow-xs">
+            <h3 class="font-brand font-semibold text-xl mb-3 text-[#1E201D]">Store Open / Closed Status</h3>
             <div class="grid grid-cols-3 gap-2">
-              <button onclick="updateStoreStatus('auto')" id="st-auto" class="py-3 rounded-xl border text-sm font-bold transition">Auto (WIB)</button>
-              <button onclick="updateStoreStatus('open')" id="st-open" class="py-3 rounded-xl border text-sm font-bold transition">Force Open</button>
-              <button onclick="updateStoreStatus('closed')" id="st-closed" class="py-3 rounded-xl border text-sm font-bold transition">Force Closed</button>
+              <button onclick="updateStoreStatus('auto')" id="st-auto" class="py-3 rounded-xl border text-sm font-semibold transition">Auto (WIB)</button>
+              <button onclick="updateStoreStatus('open')" id="st-open" class="py-3 rounded-xl border text-sm font-semibold transition">Force Open</button>
+              <button onclick="updateStoreStatus('closed')" id="st-closed" class="py-3 rounded-xl border text-sm font-semibold transition">Force Closed</button>
             </div>
           </div>
 
-          <div class="bg-white rounded-2xl p-5 border border-black/10 shadow-xs">
-            <h3 class="font-brand text-xl mb-3">Milk Stock</h3>
+          <div class="bg-white rounded-2xl p-5 border border-[#1E201D]/10 shadow-xs">
+            <h3 class="font-brand font-semibold text-xl mb-3 text-[#1E201D]">Milk Stock</h3>
             <div id="admin-milk-list" class="space-y-2.5"></div>
           </div>
         </div>
 
         <!-- HERO SLIDES MANAGER -->
-        <div class="bg-white rounded-2xl p-5 border border-black/10 shadow-xs space-y-3">
+        <div class="bg-white rounded-2xl p-5 border border-[#1E201D]/10 shadow-xs space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="font-brand text-xl">Hero Banner / Promo Slides</h3>
-              <p class="text-sm text-[#1F1815]/65">Auto-slides every 2s on your homepage. Put files in your GitHub <code>images/</code> folder.</p>
+              <h3 class="font-brand font-semibold text-xl text-[#1E201D]">Hero Banner / Promo Slides</h3>
+              <p class="text-sm font-normal text-[#1E201D]/65">Auto-slides every 2s on your homepage. Put files in your GitHub <code>images/</code> folder.</p>
             </div>
             <div class="flex gap-2">
-              <button onclick="addHeroSlide()" class="bg-[#1F1815] text-white text-sm font-semibold px-4 py-2 rounded-full">+ Add Slide</button>
-              <button onclick="saveHeroSlides()" id="save-hero-btn" class="bg-[#25D366] text-white text-sm font-semibold px-4 py-2 rounded-full">Save Slides</button>
+              <button onclick="addHeroSlide()" class="bg-[#1E201D] hover:bg-[#2B4712] text-[#FAFBF6] text-sm font-semibold px-4 py-2 rounded-full transition">+ Add Slide</button>
+              <button onclick="saveHeroSlides()" id="save-hero-btn" class="bg-[#496F1A] hover:bg-[#2B4712] text-[#FAFBF6] text-sm font-semibold px-4 py-2 rounded-full transition">Save Slides</button>
             </div>
           </div>
           <div id="admin-hero-list" class="space-y-2.5"></div>
@@ -200,7 +219,7 @@
         <div>
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div id="admin-menu-tabs" class="flex flex-wrap gap-2"></div>
-            <button onclick="openMenuEditor(null)" class="bg-[#D64500] hover:bg-[#FD5200] text-white text-sm font-semibold px-5 py-2.5 rounded-full transition">
+            <button onclick="openMenuEditor(null)" class="bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] text-sm font-semibold px-5 py-2.5 rounded-full transition">
               + Add New Drink / Snack
             </button>
           </div>
@@ -211,49 +230,49 @@
   </div>
 
   <!-- ADD/EDIT MENU ITEM MODAL -->
-  <div id="menu-editor-modal" class="fixed inset-0 z-50 bg-black/50 hidden items-center justify-center p-4">
-    <div class="bg-[#FFFDF7] w-full max-w-md rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
-      <div class="p-5 bg-[#CBFDF8] border-b border-black/10 flex justify-between items-center">
-        <h3 id="editor-title" class="font-brand text-2xl">Add Menu Item</h3>
-        <button onclick="closeMenuEditor()" class="text-2xl leading-none px-1">&times;</button>
+  <div id="menu-editor-modal" class="fixed inset-0 z-50 bg-[#1E201D]/55 hidden items-center justify-center p-4">
+    <div class="bg-[#FAFBF6] w-full max-w-md rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="p-5 bg-[#E8F0DA] border-b border-[#1E201D]/10 flex justify-between items-center">
+        <h3 id="editor-title" class="font-brand font-semibold text-2xl text-[#1E201D]">Add Menu Item</h3>
+        <button onclick="closeMenuEditor()" class="text-2xl font-semibold leading-none px-1 text-[#1E201D]">&times;</button>
       </div>
       <form onsubmit="saveMenuItem(event)" class="p-5 overflow-y-auto space-y-3.5 text-base">
         <input type="hidden" id="ed-id" />
         <input type="hidden" id="ed-soldout" value="0" />
         <input type="hidden" id="ed-coffee" value="0" />
         <div>
-          <label class="text-xs font-bold uppercase text-[#1F1815]/60">Item Name</label>
-          <input id="ed-name" required type="text" class="w-full mt-1 bg-white border border-black/15 rounded-xl px-3.5 py-2.5 text-base" />
+          <label class="text-xs font-semibold uppercase text-[#1E201D]/60">Item Name</label>
+          <input id="ed-name" required type="text" class="w-full mt-1 bg-white border border-[#1E201D]/15 rounded-xl px-3.5 py-2.5 text-base font-medium focus:outline-none focus:border-[#82B330]" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="text-xs font-bold uppercase text-[#1F1815]/60">Category</label>
-            <select id="ed-category" class="custom-select w-full mt-1 bg-white border border-black/15 rounded-xl px-3.5 py-2.5 text-base">
+            <label class="text-xs font-semibold uppercase text-[#1E201D]/60">Category</label>
+            <select id="ed-category" class="custom-select w-full mt-1 bg-white border border-[#1E201D]/15 rounded-xl px-3.5 py-2.5 text-base font-normal focus:outline-none focus:border-[#82B330]">
               <option value="Matcha">Matcha</option>
               <option value="Non-Matcha">Non-Matcha</option>
               <option value="Snacks">Snacks</option>
             </select>
           </div>
           <div>
-            <label class="text-xs font-bold uppercase text-[#1F1815]/60">Price (Rp)</label>
-            <input id="ed-price" required type="number" min="0" class="w-full mt-1 bg-white border border-black/15 rounded-xl px-3.5 py-2.5 text-base" />
+            <label class="text-xs font-semibold uppercase text-[#1E201D]/60">Price (Rp)</label>
+            <input id="ed-price" required type="number" min="0" class="w-full mt-1 bg-white border border-[#1E201D]/15 rounded-xl px-3.5 py-2.5 text-base font-bold text-[#496F1A] focus:outline-none focus:border-[#82B330]" />
           </div>
         </div>
         <div>
-          <label class="text-xs font-bold uppercase text-[#1F1815]/60">Description</label>
-          <textarea id="ed-desc" rows="2" class="w-full mt-1 bg-white border border-black/15 rounded-xl px-3.5 py-2.5 text-base"></textarea>
+          <label class="text-xs font-semibold uppercase text-[#1E201D]/60">Description</label>
+          <textarea id="ed-desc" rows="2" class="w-full mt-1 bg-white border border-[#1E201D]/15 rounded-xl px-3.5 py-2.5 text-base font-normal focus:outline-none focus:border-[#82B330]"></textarea>
         </div>
         <div>
-          <label class="text-xs font-bold uppercase text-[#1F1815]/60">Badge (Fixed Colors)</label>
-          <select id="ed-badge" class="custom-select w-full mt-1 bg-white border border-black/15 rounded-xl px-3.5 py-2.5 text-base">
+          <label class="text-xs font-semibold uppercase text-[#1E201D]/60">Badge (Fixed Colors)</label>
+          <select id="ed-badge" class="custom-select w-full mt-1 bg-white border border-[#1E201D]/15 rounded-xl px-3.5 py-2.5 text-base font-normal focus:outline-none focus:border-[#82B330]">
             <option value="">No Badge</option>
-            <option value="NEW">NEW (Mint)</option>
-            <option value="MOST LIKED">MOST LIKED (Orange)</option>
+            <option value="NEW">NEW (Peach)</option>
+            <option value="MOST LIKED">MOST LIKED (Pink)</option>
           </select>
         </div>
         <div>
-          <label class="text-xs font-bold uppercase text-[#1F1815]/60">Sugar Level Option</label>
-          <select id="ed-sugar" class="custom-select w-full mt-1 bg-white border border-black/15 rounded-xl px-3.5 py-2.5 text-sm">
+          <label class="text-xs font-semibold uppercase text-[#1E201D]/60">Sugar Level Option</label>
+          <select id="ed-sugar" class="custom-select w-full mt-1 bg-white border border-[#1E201D]/15 rounded-xl px-3.5 py-2.5 text-sm font-normal focus:outline-none focus:border-[#82B330]">
             <option value="matcha">Normal / Less Sugar / No Sugar (Matcha Note)</option>
             <option value="chocolate">Normal / Less Sugar / No Sugar (Choco Note)</option>
             <option value="standard">Normal / Less Sugar / No Sugar</option>
@@ -261,37 +280,37 @@
           </select>
         </div>
         <div>
-          <label class="text-xs font-bold uppercase text-[#1F1815]/60">Image Path / URL</label>
-          <input id="ed-image" type="text" placeholder="images/drink.jpg" class="w-full mt-1 bg-white border border-black/15 rounded-xl px-3.5 py-2.5 text-base" />
+          <label class="text-xs font-semibold uppercase text-[#1E201D]/60">Image Path / URL</label>
+          <input id="ed-image" type="text" placeholder="images/drink.jpg" class="w-full mt-1 bg-white border border-[#1E201D]/15 rounded-xl px-3.5 py-2.5 text-base font-normal focus:outline-none focus:border-[#82B330]" />
         </div>
-        <div class="pt-1 text-sm bg-white p-3.5 rounded-xl border border-black/10">
+        <div class="pt-1 text-sm bg-white p-3.5 rounded-xl border border-[#1E201D]/10">
           <label class="flex items-center gap-2.5 cursor-pointer">
-            <input id="ed-milk" type="checkbox" class="w-4 h-4" />
-            <span><strong>Has Milk Option</strong> (Fresh Milk / Oat Milk)</span>
+            <input id="ed-milk" type="checkbox" class="w-4 h-4 accent-[#2B4712]" />
+            <span><strong class="font-semibold">Has Milk Option</strong> (Fresh Milk / Oat Milk)</span>
           </label>
         </div>
-        <button id="ed-save-btn" type="submit" class="w-full bg-[#D64500] hover:bg-[#FD5200] text-white font-semibold py-3.5 rounded-full text-base transition">Save Menu Item</button>
+        <button id="ed-save-btn" type="submit" class="w-full bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] font-semibold py-3.5 rounded-full text-base transition">Save Menu Item</button>
       </form>
     </div>
   </div>
 
   <!-- ADD / EDIT ORDER MODAL -->
-  <div id="order-modal" class="fixed inset-0 z-50 bg-black/50 hidden items-center justify-center p-4">
-    <div class="bg-[#FFFDF7] w-full max-w-lg rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
-      <div class="p-5 bg-[#CBFDF8] border-b border-black/10 flex justify-between items-center">
-        <h3 id="ord-modal-title" class="font-brand text-2xl">Add Order</h3>
-        <button onclick="closeOrderModal()" class="text-2xl leading-none px-1">&times;</button>
+  <div id="order-modal" class="fixed inset-0 z-50 bg-[#1E201D]/55 hidden items-center justify-center p-4">
+    <div class="bg-[#FAFBF6] w-full max-w-lg rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="p-5 bg-[#E8F0DA] border-b border-[#1E201D]/10 flex justify-between items-center">
+        <h3 id="ord-modal-title" class="font-brand font-semibold text-2xl text-[#1E201D]">Add Order</h3>
+        <button onclick="closeOrderModal()" class="text-2xl font-semibold leading-none px-1 text-[#1E201D]">&times;</button>
       </div>
       <form onsubmit="saveOrderForm(event)" class="p-5 overflow-y-auto space-y-4 text-base">
         <input type="hidden" id="ord-code" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="text-xs font-bold uppercase text-[#1F1815]/60">Customer Name</label>
-            <input id="ord-cust-name" type="text" placeholder="e.g. Kak Nadia" class="w-full mt-1 bg-white border border-black/15 rounded-xl px-3.5 py-2.5 text-base" />
+            <label class="text-xs font-semibold uppercase text-[#1E201D]/60">Customer Name</label>
+            <input id="ord-cust-name" type="text" placeholder="e.g. Kak Nadia" class="w-full mt-1 bg-white border border-[#1E201D]/15 rounded-xl px-3.5 py-2.5 text-base font-normal focus:outline-none focus:border-[#82B330]" />
           </div>
           <div>
-            <label class="text-xs font-bold uppercase text-[#1F1815]/60">Delivery</label>
-            <select id="ord-delivery" class="custom-select w-full mt-1 bg-white border border-black/15 rounded-xl px-3.5 py-2.5 text-base">
+            <label class="text-xs font-semibold uppercase text-[#1E201D]/60">Delivery</label>
+            <select id="ord-delivery" class="custom-select w-full mt-1 bg-white border border-[#1E201D]/15 rounded-xl px-3.5 py-2.5 text-base font-normal focus:outline-none focus:border-[#82B330]">
               <option value="Self Pick-up">Self Pick-up</option>
               <option value="GoSend / GrabExpress">GoSend / GrabExpress</option>
             </select>
@@ -300,28 +319,28 @@
 
         <div>
           <div class="flex items-center justify-between mb-2">
-            <label class="text-xs font-bold uppercase text-[#1F1815]/60">Menu Items</label>
-            <button type="button" onclick="addBuilderRow()" class="text-sm font-bold text-[#D64500] hover:underline">+ Add Item</button>
+            <label class="text-xs font-semibold uppercase text-[#1E201D]/60">Menu Items</label>
+            <button type="button" onclick="addBuilderRow()" class="text-sm font-semibold text-[#496F1A] hover:underline">+ Add Item</button>
           </div>
           <div id="order-builder-rows" class="space-y-2.5"></div>
         </div>
 
         <div>
-          <label class="text-xs font-bold uppercase text-[#1F1815]/60">Total (Auto)</label>
-          <div id="ord-total-display" class="mt-1 bg-[#CBFDF8]/60 border border-[#00CBB9]/40 rounded-xl px-4 py-2.5 font-brand text-2xl text-[#D64500]">Rp 0</div>
+          <label class="text-xs font-semibold uppercase text-[#1E201D]/60">Total (Auto)</label>
+          <div id="ord-total-display" class="mt-1 bg-[#E8F0DA] border border-[#82B330]/45 rounded-xl px-4 py-2.5 font-bold text-2xl text-[#496F1A]">Rp 0</div>
         </div>
 
         <div>
-          <label class="text-xs font-bold uppercase text-[#1F1815]/60">Order Note (Optional)</label>
-          <input id="ord-note" type="text" placeholder="e.g. QRIS / less ice" class="w-full mt-1 bg-white border border-black/15 rounded-xl px-3.5 py-2.5 text-base" />
+          <label class="text-xs font-semibold uppercase text-[#1E201D]/60">Order Note (Optional)</label>
+          <input id="ord-note" type="text" placeholder="e.g. QRIS / less ice" class="w-full mt-1 bg-white border border-[#1E201D]/15 rounded-xl px-3.5 py-2.5 text-base font-normal focus:outline-none focus:border-[#82B330]" />
         </div>
 
-        <button id="ord-save-btn" type="submit" class="w-full bg-[#25D366] hover:opacity-95 text-white font-semibold py-3.5 rounded-full text-base transition">Save Order</button>
+        <button id="ord-save-btn" type="submit" class="w-full bg-[#496F1A] hover:bg-[#2B4712] text-[#FAFBF6] font-semibold py-3.5 rounded-full text-base transition">Save Order</button>
       </form>
     </div>
   </div>
 
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-[#1F1815] text-white text-sm font-semibold px-5 py-3 rounded-full shadow-lg"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-[#1E201D] text-[#FAFBF6] text-sm font-semibold px-5 py-3 rounded-full shadow-lg"></div>
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby32HSmFAVGZjhE2qiplP-uiB8ZKvWSV7EGiIY-JYAQbO8EcML-9Hu34PXWLCe1mdga/exec";
@@ -399,8 +418,8 @@
       ["overview", "orders", "menu"].forEach(t => {
         document.getElementById("panel-" + t).classList.toggle("hidden", t !== tab);
         document.getElementById("tab-" + t).className = t === tab
-          ? "px-5 py-2 rounded-full text-base font-semibold bg-[#D64500] text-white transition"
-          : "px-5 py-2 rounded-full text-base font-semibold bg-white text-[#1F1815] border border-black/10 transition";
+          ? "px-5 py-2 rounded-full text-base font-semibold bg-[#2B4712] text-[#FAFBF6] transition"
+          : "px-5 py-2 rounded-full text-base font-semibold bg-[#FAFBF6] text-[#1E201D] border border-[#1E201D]/10 transition";
       });
     }
 
@@ -418,7 +437,7 @@
     function setRange(r) {
       currentRange = r;
       ["today", "7d", "month", "all"].forEach(x => {
-        document.getElementById("rng-" + x).className = x === r ? "px-3.5 py-1.5 rounded-full text-sm font-semibold bg-[#1F1815] text-white" : "px-3.5 py-1.5 rounded-full text-sm font-semibold text-[#1F1815]";
+        document.getElementById("rng-" + x).className = x === r ? "px-3.5 py-1.5 rounded-full text-sm font-semibold bg-[#2B4712] text-[#FAFBF6]" : "px-3.5 py-1.5 rounded-full text-sm font-semibold text-[#1E201D]";
       });
       renderOverview();
     }
@@ -490,48 +509,48 @@
 
       const topList = Object.entries(itemStats).sort((a, b) => b[1].qty - a[1].qty).slice(0, 3);
       document.getElementById("top-items-list").innerHTML = topList.length
-        ? topList.map(([name, st], i) => `<div class="flex justify-between items-center py-2 border-b border-black/5"><span><strong class="text-[#D64500]">#${i+1}</strong> <strong>${st.qty}x</strong> ${esc(name)}</span><span class="font-bold text-[#D64500]">${formatRp(st.rev)}</span></div>`).join("")
-        : `<p class="text-sm text-[#1F1815]/50">No orders in this period yet.</p>`;
+        ? topList.map(([name, st], i) => `<div class="flex justify-between items-center py-2 border-b border-[#1E201D]/5"><span><strong class="font-semibold text-[#496F1A]">#${i+1}</strong> <strong class="font-semibold">${st.qty}x</strong> <span class="font-medium">${esc(name)}</span></span><span class="font-bold text-[#496F1A]">${formatRp(st.rev)}</span></div>`).join("")
+        : `<p class="text-sm font-normal text-[#1E201D]/50">No orders in this period yet.</p>`;
 
       const clickList = Object.entries(itemClickCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
       document.getElementById("clicked-items-list").innerHTML = clickList.length
-        ? clickList.map(([name, cnt]) => `<div class="flex justify-between items-center"><span>${esc(name)}</span><span class="text-sm font-bold bg-[#CBFDF8] px-3 py-0.5 rounded-full">${cnt} clicks</span></div>`).join("")
-        : `<p class="text-sm text-[#1F1815]/50">No menu clicks recorded yet.</p>`;
+        ? clickList.map(([name, cnt]) => `<div class="flex justify-between items-center"><span class="font-medium">${esc(name)}</span><span class="text-sm font-semibold bg-[#F6DFC9] text-[#2B4712] px-3 py-0.5 rounded-full">${cnt} clicks</span></div>`).join("")
+        : `<p class="text-sm font-normal text-[#1E201D]/50">No menu clicks recorded yet.</p>`;
 
       const delList = Object.entries(deliveryStats);
       document.getElementById("delivery-split").innerHTML = delList.length
-        ? delList.map(([d, c]) => `<div class="flex justify-between"><span>${esc(d)}</span><strong>${c} orders</strong></div>`).join("")
-        : `<p class="text-[#1F1815]/50">No data yet.</p>`;
+        ? delList.map(([d, c]) => `<div class="flex justify-between"><span>${esc(d)}</span><strong class="font-semibold">${c} orders</strong></div>`).join("")
+        : `<p class="text-[#1E201D]/50">No data yet.</p>`;
     }
 
     // ORDERS TAB
     function renderOrders() {
       const list = [...(dashData.orders || [])].filter(o => o.status === "paid").reverse();
       const container = document.getElementById("orders-list");
-      if (!list.length) { container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-base text-[#1F1815]/60 border border-black/10">No orders yet. Click "+ Add Order" to recap an order.</div>`; return; }
+      if (!list.length) { container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-base font-normal text-[#1E201D]/60 border border-[#1E201D]/10">No orders yet. Click "+ Add Order" to recap an order.</div>`; return; }
 
       container.innerHTML = list.map(o => {
         const dateStr = new Date(o.created_at).toLocaleString("en-GB", { timeZone: "Asia/Jakarta", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
-        const itemsHtml = (o.items || []).map(it => `<div class="text-sm">• <strong>${it.qty}x ${esc(it.name)}</strong> — ${formatRp(it.price)}</div>`).join("");
+        const itemsHtml = (o.items || []).map(it => `<div class="text-sm font-normal">• <strong class="font-medium">${it.qty}x ${esc(it.name)}</strong> — <span class="font-bold text-[#496F1A]">${formatRp(it.price)}</span></div>`).join("");
 
         return `
-          <div class="bg-white rounded-2xl p-5 border border-black/10 shadow-xs flex flex-col sm:flex-row justify-between gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-[#1E201D]/10 shadow-xs flex flex-col sm:flex-row justify-between gap-4">
             <div class="space-y-1.5">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="font-brand text-lg">#${esc(o.order_code)}</span>
-                ${o.customer_name ? `<span class="text-sm font-bold bg-[#CBFDF8] px-3 py-0.5 rounded-full">${esc(o.customer_name)}</span>` : ""}
-                <span class="text-sm text-[#1F1815]/60">${dateStr} WIB</span>
+                <span class="font-brand font-semibold text-lg text-[#1E201D]">#${esc(o.order_code)}</span>
+                ${o.customer_name ? `<span class="text-sm font-semibold bg-[#F6DFC9] text-[#2B4712] px-3 py-0.5 rounded-full">${esc(o.customer_name)}</span>` : ""}
+                <span class="text-sm font-normal text-[#1E201D]/60">${dateStr} WIB</span>
               </div>
               <div class="space-y-0.5">${itemsHtml}</div>
-              <div class="text-sm text-[#1F1815]/75 pt-1">
-                <strong>Delivery:</strong> ${esc(normDelivery(o.delivery_method))}${o.customer_note ? ` • <strong>Note:</strong> ${esc(o.customer_note)}` : ""}
+              <div class="text-sm font-normal text-[#1E201D]/75 pt-1">
+                <strong class="font-semibold">Delivery:</strong> ${esc(normDelivery(o.delivery_method))}${o.customer_note ? ` • <strong class="font-semibold">Note:</strong> ${esc(o.customer_note)}` : ""}
               </div>
             </div>
             <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
-              <span class="font-brand text-2xl text-[#D64500]">${formatRp(o.total_amount)}</span>
+              <span class="font-bold text-2xl text-[#496F1A]">${formatRp(o.total_amount)}</span>
               <div class="flex gap-2">
-                <button onclick="openOrderModal('${esc(o.order_code)}')" class="bg-[#CBFDF8] text-[#1F1815] text-sm font-semibold px-3.5 py-1.5 rounded-full">Edit</button>
-                <button onclick="deleteOrder('${esc(o.order_code)}')" class="text-rose-600 text-sm font-semibold px-2 py-1.5">Delete</button>
+                <button onclick="openOrderModal('${esc(o.order_code)}')" class="bg-[#E8F0DA] hover:bg-[#82B330]/35 text-[#1E201D] text-sm font-semibold px-3.5 py-1.5 rounded-full transition">Edit</button>
+                <button onclick="deleteOrder('${esc(o.order_code)}')" class="text-red-700 hover:underline text-sm font-semibold px-2 py-1.5">Delete</button>
               </div>
             </div>
           </div>`;
@@ -593,13 +612,13 @@
         const menuOpts = sorted.map(it => `<option value="${esc(it.name)}" ${it.name === row.name ? "selected" : ""}>${esc(it.name)} (${formatRp(it.basePrice)})</option>`).join("");
         const hasCustomOption = !m && row.name;
         return `
-          <div class="bg-white p-3 rounded-2xl border border-black/10 flex gap-2 items-center">
-            <select onchange="updateBuilderRow(${idx},'name',this.value)" class="custom-select flex-1 min-w-0 text-sm border border-black/15 rounded-xl px-3 py-2 bg-white">
+          <div class="bg-white p-3 rounded-2xl border border-[#1E201D]/10 flex gap-2 items-center">
+            <select onchange="updateBuilderRow(${idx},'name',this.value)" class="custom-select flex-1 min-w-0 text-sm font-medium border border-[#1E201D]/15 rounded-xl px-3 py-2 bg-white">
               ${hasCustomOption ? `<option value="${esc(row.name)}" selected>${esc(row.name)}</option>` : ""}${menuOpts}
             </select>
-            <input type="number" min="1" value="${row.qty}" onchange="updateBuilderRow(${idx},'qty',this.value)" class="w-16 shrink-0 text-sm border border-black/15 rounded-xl px-2 py-2 text-center" />
-            <span class="text-sm font-bold text-[#D64500] w-24 text-right shrink-0">${formatRp(row.price)}</span>
-            ${builderRows.length > 1 ? `<button type="button" onclick="removeBuilderRow(${idx})" class="text-rose-600 font-bold text-lg px-1 shrink-0">&times;</button>` : ""}
+            <input type="number" min="1" value="${row.qty}" onchange="updateBuilderRow(${idx},'qty',this.value)" class="w-16 shrink-0 text-sm font-semibold border border-[#1E201D]/15 rounded-xl px-2 py-2 text-center" />
+            <span class="text-sm font-bold text-[#496F1A] w-24 text-right shrink-0">${formatRp(row.price)}</span>
+            ${builderRows.length > 1 ? `<button type="button" onclick="removeBuilderRow(${idx})" class="text-red-700 font-semibold text-lg px-1 shrink-0">&times;</button>` : ""}
           </div>`;
       }).join("");
       const total = builderRows.reduce((s, r) => s + Number(r.price || 0), 0);
@@ -647,18 +666,18 @@
     function renderHeroSlidesAdmin() {
       const slides = dashData.hero_slides || [];
       document.getElementById("admin-hero-list").innerHTML = slides.map((sl, idx) => `
-        <div class="bg-[#FFFDF7] p-3 rounded-2xl border border-black/10 flex flex-wrap sm:flex-nowrap gap-2 items-center">
-          <span class="text-xs font-bold text-[#1F1815]/50 w-6 text-center shrink-0">#${idx + 1}</span>
-          <select onchange="updateHeroSlide(${idx},'type',this.value)" class="custom-select w-28 shrink-0 text-sm border border-black/15 rounded-xl px-3 py-2 bg-white">
+        <div class="bg-[#FAFBF6] p-3 rounded-2xl border border-[#1E201D]/10 flex flex-wrap sm:flex-nowrap gap-2 items-center">
+          <span class="text-xs font-semibold text-[#1E201D]/50 w-6 text-center shrink-0">#${idx + 1}</span>
+          <select onchange="updateHeroSlide(${idx},'type',this.value)" class="custom-select w-28 shrink-0 text-sm font-normal border border-[#1E201D]/15 rounded-xl px-3 py-2 bg-white">
             <option value="image" ${sl.type === "image" ? "selected" : ""}>Image</option>
             <option value="video" ${sl.type === "video" ? "selected" : ""}>Video</option>
           </select>
           <input type="text" value="${esc(sl.src)}" oninput="updateHeroSlide(${idx},'src',this.value)" placeholder="images/promo-1.jpg"
-            class="flex-1 min-w-[160px] text-sm border border-black/15 rounded-xl px-3 py-2 bg-white" />
+            class="flex-1 min-w-[160px] text-sm font-normal border border-[#1E201D]/15 rounded-xl px-3 py-2 bg-white focus:outline-none focus:border-[#82B330]" />
           <div class="flex items-center gap-1 shrink-0">
-            <button type="button" onclick="moveHeroSlide(${idx},-1)" class="px-2 py-1 text-xs bg-white border border-black/10 rounded-lg">&uarr;</button>
-            <button type="button" onclick="moveHeroSlide(${idx},1)" class="px-2 py-1 text-xs bg-white border border-black/10 rounded-lg">&darr;</button>
-            ${slides.length > 1 ? `<button type="button" onclick="removeHeroSlide(${idx})" class="px-2 py-1 text-sm font-bold text-rose-600">&times;</button>` : ""}
+            <button type="button" onclick="moveHeroSlide(${idx},-1)" class="px-2 py-1 text-xs font-semibold bg-white border border-[#1E201D]/10 rounded-lg">&uarr;</button>
+            <button type="button" onclick="moveHeroSlide(${idx},1)" class="px-2 py-1 text-xs font-semibold bg-white border border-[#1E201D]/10 rounded-lg">&darr;</button>
+            ${slides.length > 1 ? `<button type="button" onclick="removeHeroSlide(${idx})" class="px-2 py-1 text-sm font-semibold text-red-700">&times;</button>` : ""}
           </div>
         </div>`).join("");
     }
@@ -704,14 +723,14 @@
     function renderMenuTab() {
       ["auto", "open", "closed"].forEach(s => {
         document.getElementById("st-" + s).className = dashData.status === s
-          ? "py-3 rounded-xl border border-[#00CBB9] bg-[#CBFDF8] text-[#1F1815] text-sm font-bold ring-1 ring-[#00CBB9]"
-          : "py-3 rounded-xl border border-black/10 bg-white text-sm font-bold hover:bg-black/5";
+          ? "py-3 rounded-xl border border-[#496F1A] bg-[#E8F0DA] text-[#2B4712] text-sm font-semibold ring-1 ring-[#496F1A]"
+          : "py-3 rounded-xl border border-[#1E201D]/10 bg-white text-sm font-semibold text-[#1E201D] hover:bg-[#FAFBF6]";
       });
 
       document.getElementById("admin-milk-list").innerHTML = (dashData.milks || []).map(m => `
-        <div class="flex items-center justify-between p-3.5 rounded-xl border border-black/10 bg-[#FFFDF7]">
-          <span class="font-semibold text-base ${m.soldOut ? "line-through text-[#1F1815]/50" : ""}">${esc(m.name)}</span>
-          <button onclick="toggleMilk('${esc(m.name)}', ${!m.soldOut})" class="text-sm font-bold px-3.5 py-1 rounded-full ${m.soldOut ? "bg-[#1F1815] text-white" : "bg-emerald-100 text-emerald-800"}">
+        <div class="flex items-center justify-between p-3.5 rounded-xl border border-[#1E201D]/10 bg-[#FAFBF6]">
+          <span class="font-medium text-base ${m.soldOut ? "line-through text-[#1E201D]/50" : "text-[#1E201D]"}">${esc(m.name)}</span>
+          <button onclick="toggleMilk('${esc(m.name)}', ${!m.soldOut})" class="text-sm font-semibold px-3.5 py-1 rounded-full ${m.soldOut ? "bg-[#1E201D] text-[#FAFBF6]" : "bg-[#E8F0DA] text-[#2B4712]"}">
             ${m.soldOut ? "Sold Out" : "Available"}
           </button>
         </div>`).join("");
@@ -720,29 +739,29 @@
 
       const allTabs = ["All", ...FIXED_CATEGORIES];
       document.getElementById("admin-menu-tabs").innerHTML = allTabs.map(c => `
-        <button onclick="adminMenuCategory='${esc(c)}'; renderMenuTab()" class="px-4 py-1.5 rounded-full text-sm font-semibold ${
-          adminMenuCategory === c ? "bg-[#1F1815] text-white" : "bg-white border border-black/10"
+        <button onclick="adminMenuCategory='${esc(c)}'; renderMenuTab()" class="px-4 py-1.5 rounded-full text-sm font-semibold transition ${
+          adminMenuCategory === c ? "bg-[#2B4712] text-[#FAFBF6]" : "bg-white text-[#1E201D] border border-[#1E201D]/10"
         }">${esc(c)}</button>`).join("");
 
       const filtered = (adminMenuCategory === "All" ? [...dashData.menu] : dashData.menu.filter(i => i.category === adminMenuCategory))
         .sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
 
       document.getElementById("admin-menu-list").innerHTML = filtered.map(it => `
-        <div class="bg-white rounded-2xl p-5 border border-black/10 shadow-xs flex flex-col justify-between gap-3">
+        <div class="bg-white rounded-2xl p-5 border border-[#1E201D]/10 shadow-xs flex flex-col justify-between gap-3">
           <div>
             <div class="flex items-start justify-between gap-2">
-              <div><span class="text-xs font-bold uppercase text-[#1F1815]/50">${esc(it.category)}</span><h4 class="font-brand text-xl leading-tight">${esc(it.name)}</h4></div>
-              <span class="font-bold text-base text-[#D64500] shrink-0">${formatRp(it.basePrice)}</span>
+              <div><span class="text-xs font-semibold uppercase text-[#1E201D]/50">${esc(it.category)}</span><h4 class="font-medium text-xl leading-tight text-[#1E201D]">${esc(it.name)}</h4></div>
+              <span class="font-bold text-base text-[#496F1A] shrink-0">${formatRp(it.basePrice)}</span>
             </div>
-            <p class="text-sm text-[#1F1815]/70 mt-1.5 line-clamp-2">${esc(it.desc)}</p>
+            <p class="text-sm font-normal text-[#1E201D]/70 mt-1.5 line-clamp-2">${esc(it.desc)}</p>
           </div>
-          <div class="flex items-center justify-between pt-3 border-t border-black/5">
-            <button onclick="quickToggleSoldOut(${it.id})" class="text-sm font-bold px-3.5 py-1 rounded-full ${it.soldOut ? "bg-[#1F1815] text-white" : "bg-emerald-100 text-emerald-800"}">
+          <div class="flex items-center justify-between pt-3 border-t border-[#1E201D]/5">
+            <button onclick="quickToggleSoldOut(${it.id})" class="text-sm font-semibold px-3.5 py-1 rounded-full ${it.soldOut ? "bg-[#1E201D] text-[#FAFBF6]" : "bg-[#E8F0DA] text-[#2B4712]"}">
               ${it.soldOut ? "Sold Out" : "Available"}
             </button>
             <div class="flex gap-2">
-              <button onclick="openMenuEditor(${it.id})" class="text-sm font-semibold bg-[#CBFDF8] px-3.5 py-1 rounded-full">Edit</button>
-              <button onclick="deleteMenuItem(${it.id})" class="text-sm font-semibold text-rose-600 px-2 py-1">Delete</button>
+              <button onclick="openMenuEditor(${it.id})" class="text-sm font-semibold bg-[#E8F0DA] hover:bg-[#82B330]/35 text-[#1E201D] px-3.5 py-1 rounded-full transition">Edit</button>
+              <button onclick="deleteMenuItem(${it.id})" class="text-sm font-semibold text-red-700 hover:underline px-2 py-1">Delete</button>
             </div>
           </div>
         </div>`).join("");
@@ -798,9 +817,9 @@
         const cat = document.getElementById("ed-category").value;
         const badgeText = document.getElementById("ed-badge").value;
         const badgeColor = badgeText === "NEW"
-          ? "bg-[#CBFDF8] text-[#1F1815] border border-[#00CBB9]/60"
+          ? "bg-[#F6DFC9] text-[#1E201D] border border-[#496F1A]/25"
           : badgeText === "MOST LIKED"
-            ? "bg-[#FD5200] text-white"
+            ? "bg-[#EDA5BA] text-[#1E201D]"
             : "";
 
         const res = await apiPost({
