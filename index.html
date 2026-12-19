@@ -73,6 +73,16 @@
       animation-play-state: paused;
     }
 
+    .repiu-marquee {
+      display: flex;
+      width: max-content;
+      animation: infiniteMarquee 42s linear infinite;
+      will-change: transform;
+    }
+    .repiu-marquee:hover {
+      animation-play-state: paused;
+    }
+
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -308,7 +318,9 @@
     </div>
 
     <div class="max-w-6xl mx-auto md:px-5">
-      <div id="re-piu-slider" class="relative no-scrollbar flex gap-4 overflow-x-auto snap-x snap-proximity px-5 md:px-0 pb-2 cursor-grab active:cursor-grabbing select-none"></div>
+      <div id="re-piu-slider" class="overflow-hidden py-2 select-none">
+        <div id="re-piu-track" class="repiu-marquee"></div>
+      </div>
     </div>
   </section>
 
@@ -760,11 +772,10 @@
       document.getElementById("mobile-nav").classList.toggle("hidden");
     }
 
-    // RE-PIU SLIDER
-    let repiuSetWidth = 0, repiuAdjusting = false, repiuScrollTimeout = null;
+    // RE-PIU NONSTOP MARQUEE SLIDER
     function createRePiuCardHTML(item) {
       return `
-        <div class="repiu-card w-[66vw] sm:w-[230px] md:w-[225px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden border border-[#1E201D]/10 shadow-xs hover:shadow-md transition flex flex-col">
+        <div class="repiu-card w-[66vw] sm:w-[230px] md:w-[225px] shrink-0 bg-white rounded-3xl overflow-hidden border border-[#1E201D]/10 shadow-xs hover:shadow-md transition flex flex-col">
           <div class="aspect-[4/5] w-full bg-[#E8F0DA]/70 overflow-hidden flex items-center justify-center">
             <img src="${item.photo}" alt="${item.username}" draggable="false" class="w-full h-full object-cover pointer-events-none" onerror="this.outerHTML='<span class=\\'text-4xl\\'>🍵</span>'" />
           </div>
@@ -780,49 +791,21 @@
     }
 
     function renderRePiu() {
-      const slider = document.getElementById("re-piu-slider");
+      const track = document.getElementById("re-piu-track");
+      if (!track) return;
       const single = RE_PIU_ITEMS.map(createRePiuCardHTML).join("");
-      slider.innerHTML = single + single + single;
-    }
-
-    function measureRePiuBounds() {
-      const slider = document.getElementById("re-piu-slider");
-      const cards = slider.querySelectorAll(".repiu-card");
-      const count = RE_PIU_ITEMS.length;
-      if (cards.length >= count * 2 + 1) repiuSetWidth = cards[count].offsetLeft - cards[0].offsetLeft;
+      track.innerHTML = `
+        <div class="flex items-stretch gap-4 pr-4 shrink-0">${single}</div>
+        <div class="flex items-stretch gap-4 pr-4 shrink-0" aria-hidden="true">${single}</div>
+      `;
     }
 
     function initRePiuSlider() {
-      const slider = document.getElementById("re-piu-slider");
-      if (!slider) return;
-      measureRePiuBounds();
-      repiuAdjusting = true;
-      slider.style.scrollSnapType = "none";
-      slider.scrollLeft = repiuSetWidth;
-      requestAnimationFrame(() => { slider.style.scrollSnapType = ""; repiuAdjusting = false; });
-
-      const wrapIfNeeded = () => {
-        if (repiuAdjusting || repiuSetWidth === 0) return;
-        if (slider.scrollLeft < repiuSetWidth * 0.5 || slider.scrollLeft > repiuSetWidth * 1.5) {
-          repiuAdjusting = true;
-          slider.style.scrollSnapType = "none";
-          slider.scrollLeft += slider.scrollLeft < repiuSetWidth * 0.5 ? repiuSetWidth : -repiuSetWidth;
-          requestAnimationFrame(() => { slider.style.scrollSnapType = ""; repiuAdjusting = false; });
-        }
-      };
-
-      slider.addEventListener("scroll", () => {
-        if (repiuAdjusting) return;
-        if (slider.scrollLeft <= 10 || slider.scrollLeft >= slider.scrollWidth - slider.clientWidth - 10) { wrapIfNeeded(); return; }
-        clearTimeout(repiuScrollTimeout);
-        repiuScrollTimeout = setTimeout(wrapIfNeeded, 80);
-      }, { passive: true });
-
-      let isDown = false, startX = 0, startScroll = 0;
-      slider.addEventListener("mousedown", (e) => { isDown = true; startX = e.pageX; startScroll = slider.scrollLeft; slider.style.scrollSnapType = "none"; });
-      window.addEventListener("mouseup", () => { if (!isDown) return; isDown = false; slider.style.scrollSnapType = ""; wrapIfNeeded(); });
-      slider.addEventListener("mousemove", (e) => { if (!isDown) return; e.preventDefault(); slider.scrollLeft = startScroll - (e.pageX - startX); });
-      window.addEventListener("resize", measureRePiuBounds);
+      const track = document.getElementById("re-piu-track");
+      if (!track) return;
+      track.addEventListener("touchstart", () => { track.style.animationPlayState = "paused"; }, { passive: true });
+      track.addEventListener("touchend", () => { track.style.animationPlayState = ""; }, { passive: true });
+      track.addEventListener("touchcancel", () => { track.style.animationPlayState = ""; }, { passive: true });
     }
 
     // BULLETPROOF CONTINUOUS SLIDING HERO
