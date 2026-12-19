@@ -12,16 +12,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Afacad:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --hero-bg: #CBFDF8;
-      --menu-bg: #FFFDF7;
-      --teal-bg: #00CBB9;
-      --orange: #FD5200;
-      --red-orange: #D64500;
-      --ink: #1F1815;
+      --green-deep: #2B4712;
+      --green-olive: #496F1A;
+      --green-matcha: #82B330;
+      --green-sage: #E8F0DA;
+      --cream: #FAFBF6;
+      --peach: #F6DFC9;
+      --pink: #EDA5BA;
+      --ink: #1E201D;
     }
     body {
       font-family: 'Afacad', sans-serif;
-      background-color: var(--teal-bg);
+      background-color: var(--green-matcha);
       color: var(--ink);
       font-size: 17px;
     }
@@ -58,17 +60,17 @@
 </head>
 <body class="m-0 p-0">
 
-  <!-- TOP NAVBAR (#00CBB9) -->
-  <header class="sticky top-0 z-30 bg-[#00CBB9]/95 backdrop-blur border-b border-black/10">
+  <!-- TOP NAVBAR (#82B330) -->
+  <header class="sticky top-0 z-30 bg-[#82B330]/95 backdrop-blur border-b border-[#1E201D]/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between sm:grid sm:grid-cols-3">
       
       <!-- LEFT: Desktop Links / Mobile Logo -->
       <div class="flex items-center">
-        <nav class="hidden sm:flex items-center gap-4 md:gap-5 text-sm md:text-base lg:text-lg font-semibold text-[#1F1815] whitespace-nowrap">
-          <a href="#menu" class="hover:text-[#D64500] transition">Menu</a>
-          <a href="#about" class="hover:text-[#D64500] transition">About Us</a>
-          <a href="#re-piu" class="hover:text-[#D64500] transition">Re-piu</a>
-          <a href="#find-us" class="hover:text-[#D64500] transition">Find Us</a>
+        <nav class="hidden sm:flex items-center gap-4 md:gap-5 text-sm md:text-base lg:text-lg font-semibold text-[#1E201D] whitespace-nowrap">
+          <a href="#menu" class="hover:text-[#2B4712] transition">Menu</a>
+          <a href="#about" class="hover:text-[#2B4712] transition">About Us</a>
+          <a href="#re-piu" class="hover:text-[#2B4712] transition">Re-piu</a>
+          <a href="#find-us" class="hover:text-[#2B4712] transition">Find Us</a>
         </nav>
         <a href="#" class="sm:hidden flex items-center">
           <img src="images/logo.png" alt="piu matcha" class="h-9 w-auto object-contain" onerror="fallbackLogo(this, 'text-2xl')" />
@@ -82,16 +84,16 @@
 
       <!-- RIGHT: Status Pill + Actions -->
       <div class="flex items-center justify-end gap-2 sm:gap-3">
-        <div id="store-status-pill" class="flex items-center gap-1.5 bg-white/90 border border-black/10 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-semibold shadow-xs shrink-0 select-none">
-          <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span id="status-text" class="text-emerald-700 text-[11px] sm:text-xs font-semibold whitespace-nowrap">Open</span>
+        <div id="store-status-pill" class="flex items-center gap-1.5 bg-[#FAFBF6]/95 border border-[#1E201D]/10 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-semibold shadow-xs shrink-0 select-none">
+          <span id="status-dot" class="w-2 h-2 rounded-full bg-[#496F1A] animate-pulse"></span>
+          <span id="status-text" class="text-[#2B4712] text-[11px] sm:text-xs font-semibold whitespace-nowrap">Open</span>
         </div>
 
-        <a href="#menu" class="hidden sm:flex bg-[#D64500] hover:bg-[#FD5200] text-white text-sm md:text-base font-semibold px-5 py-2 rounded-full items-center shadow-sm transition shrink-0">
+        <a href="#menu" class="hidden sm:flex bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] text-sm md:text-base font-semibold px-5 py-2 rounded-full items-center shadow-sm transition shrink-0">
           Order Now
         </a>
 
-        <button onclick="toggleMobileNav()" aria-label="Open menu" class="sm:hidden p-1.5 text-[#1F1815] hover:text-[#D64500]">
+        <button onclick="toggleMobileNav()" aria-label="Open menu" class="sm:hidden p-1.5 text-[#1E201D] hover:text-[#2B4712]">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -100,36 +102,36 @@
     </div>
 
     <!-- Mobile Dropdown Links -->
-    <div id="mobile-nav" class="hidden sm:hidden bg-[#00CBB9] border-t border-black/10 px-5 py-3 flex justify-around text-base font-semibold text-[#1F1815]">
-      <a href="#menu" onclick="toggleMobileNav()" class="hover:text-[#D64500]">Menu</a>
-      <a href="#about" onclick="toggleMobileNav()" class="hover:text-[#D64500]">About Us</a>
-      <a href="#re-piu" onclick="toggleMobileNav()" class="hover:text-[#D64500]">Re-piu</a>
-      <a href="#find-us" onclick="toggleMobileNav()" class="hover:text-[#D64500]">Find Us</a>
-      <button onclick="toggleMobileNav(); isWeekendByRequest() ? openWeekendModal('') : openCartModal();" class="text-[#D64500] font-bold">My Order</button>
+    <div id="mobile-nav" class="hidden sm:hidden bg-[#82B330] border-t border-[#1E201D]/10 px-5 py-3 flex justify-around text-base font-semibold text-[#1E201D]">
+      <a href="#menu" onclick="toggleMobileNav()" class="hover:text-[#2B4712]">Menu</a>
+      <a href="#about" onclick="toggleMobileNav()" class="hover:text-[#2B4712]">About Us</a>
+      <a href="#re-piu" onclick="toggleMobileNav()" class="hover:text-[#2B4712]">Re-piu</a>
+      <a href="#find-us" onclick="toggleMobileNav()" class="hover:text-[#2B4712]">Find Us</a>
+      <button onclick="toggleMobileNav(); isWeekendByRequest() ? openWeekendModal('') : openCartModal();" class="text-[#2B4712] font-bold">My Order</button>
     </div>
   </header>
 
-  <!-- HERO SECTION (#CBFDF8) -->
-  <section class="bg-[#CBFDF8] px-5 py-10 md:py-0 md:min-h-[calc(100vh-62px-38px)] flex items-center justify-center">
+  <!-- HERO SECTION (#E8F0DA) -->
+  <section class="bg-[#E8F0DA] px-5 py-10 md:py-0 md:min-h-[calc(100vh-62px-38px)] flex items-center justify-center">
     <div class="max-w-6xl w-full mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center py-6 md:py-10">
       <div>
-        <div class="inline-flex items-center bg-white/85 border border-black/10 text-[#1F1815] text-xs md:text-sm font-semibold px-4 py-1.5 rounded-full mb-4 sm:mb-6 shadow-sm">
+        <div class="inline-flex items-center bg-[#F6DFC9] border border-[#1E201D]/10 text-[#1E201D] text-xs md:text-sm font-semibold px-4 py-1.5 rounded-full mb-4 sm:mb-6 shadow-sm">
           <span>100% Marukyu Koyamaen Ceremonial Matcha</span>
         </div>
 
-        <h1 class="font-brand text-4xl sm:text-5xl lg:text-6xl leading-[1.08] text-[#1F1815] mb-3 sm:mb-5 lowercase">
+        <h1 class="font-brand text-4xl sm:text-5xl lg:text-6xl leading-[1.08] text-[#1E201D] mb-3 sm:mb-5 lowercase">
           for piu-pel in their own little world
         </h1>
-        <p class="text-[#1F1815]/85 text-base md:text-lg mb-6 sm:mb-8 lowercase leading-relaxed max-w-lg">
+        <p class="text-[#1E201D]/85 text-base md:text-lg mb-6 sm:mb-8 lowercase leading-relaxed max-w-lg">
           whisked the way you like it<br>
           customize your cup and order directly via whatsapp
         </p>
 
         <div class="flex flex-wrap items-center gap-3">
-          <a href="#menu" class="bg-[#D64500] hover:bg-[#FD5200] text-white px-8 py-3.5 rounded-full text-base font-semibold shadow-sm transition">
+          <a href="#menu" class="bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] px-8 py-3.5 rounded-full text-base font-semibold shadow-sm transition">
             Order Now
           </a>
-          <button onclick="openMenuOverviewModal()" class="bg-white/85 hover:bg-white border border-[#1F1815]/20 text-[#1F1815] px-7 py-3.5 rounded-full text-base font-semibold transition flex items-center gap-1.5 shadow-2xs">
+          <button onclick="openMenuOverviewModal()" class="bg-[#EDA5BA]/85 hover:bg-[#EDA5BA] border border-[#1E201D]/15 text-[#1E201D] px-7 py-3.5 rounded-full text-base font-semibold transition flex items-center gap-1.5 shadow-2xs">
             <span>Menu Overview</span>
             <span class="text-xs">↗</span>
           </button>
@@ -151,27 +153,27 @@
     </div>
   </section>
 
-  <!-- SCROLLING MARQUEE STRIP -->
-  <div class="bg-[#1F1815] text-[#CBFDF8] py-2.5 overflow-hidden border-y border-black/10 select-none">
+  <!-- SCROLLING MARQUEE STRIP (#1E201D) -->
+  <div class="bg-[#1E201D] text-[#E8F0DA] py-2.5 overflow-hidden border-y border-[#1E201D]/10 select-none">
     <div class="marquee-infinite text-xs sm:text-sm tracking-widest font-semibold uppercase">
       <div class="flex items-center gap-6 shrink-0 pr-6">
         <span>HOME CAFE</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span>BOGOR</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
-        <span class="italic">"PIU PIU PIU"</span>
+        <span class="italic text-[#EDA5BA]">"PIU PIU PIU"</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span>HOME CAFE</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span>BOGOR</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
-        <span class="italic">"PIU PIU PIU"</span>
+        <span class="italic text-[#EDA5BA]">"PIU PIU PIU"</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span>HOME CAFE</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span>BOGOR</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
-        <span class="italic">"PIU PIU PIU"</span>
+        <span class="italic text-[#EDA5BA]">"PIU PIU PIU"</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
       </div>
 
@@ -180,30 +182,30 @@
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span>BOGOR</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
-        <span class="italic">"PIU PIU PIU"</span>
+        <span class="italic text-[#EDA5BA]">"PIU PIU PIU"</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span>HOME CAFE</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span>BOGOR</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
-        <span class="italic">"PIU PIU PIU"</span>
+        <span class="italic text-[#EDA5BA]">"PIU PIU PIU"</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span>HOME CAFE</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span>BOGOR</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
-        <span class="italic">"PIU PIU PIU"</span>
+        <span class="italic text-[#EDA5BA]">"PIU PIU PIU"</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
       </div>
     </div>
   </div>
 
-  <!-- MENU SECTION (#FFFDF7) -->
-  <section id="menu" class="bg-[#FFFDF7] py-12 sm:py-16 px-4 sm:px-5">
+  <!-- MENU SECTION (#FAFBF6) -->
+  <section id="menu" class="bg-[#FAFBF6] py-12 sm:py-16 px-4 sm:px-5">
     <div class="max-w-5xl mx-auto">
       <div class="text-center mb-6 sm:mb-8">
-        <p class="text-xs tracking-widest uppercase text-[#D64500] font-bold mb-1 sm:mb-2">— OUR MENU —</p>
-        <h2 class="font-brand text-3xl md:text-4xl lowercase text-[#1F1815]">did someone say matcha?</h2>
+        <p class="text-xs tracking-widest uppercase text-[#496F1A] font-bold mb-1 sm:mb-2">— OUR MENU —</p>
+        <h2 class="font-brand text-3xl md:text-4xl lowercase text-[#1E201D]">did someone say matcha?</h2>
       </div>
 
       <!-- SEARCH BAR -->
@@ -214,55 +216,55 @@
             id="search-input" 
             oninput="handleSearch(this.value)"
             placeholder="Search menu (e.g. matcha, chocolate, coffee)..." 
-            class="w-full bg-white border border-black/15 rounded-full pl-11 pr-4 py-2.5 text-sm text-[#1F1815] placeholder-[#1F1815]/50 focus:outline-none focus:border-[#00CBB9] focus:ring-1 focus:ring-[#00CBB9] shadow-xs transition"
+            class="w-full bg-white border border-[#1E201D]/15 rounded-full pl-11 pr-4 py-2.5 text-sm text-[#1E201D] placeholder-[#1E201D]/50 focus:outline-none focus:border-[#82B330] focus:ring-1 focus:ring-[#82B330] shadow-xs transition"
           />
-          <svg class="w-4 h-4 text-[#1F1815]/50 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-[#1E201D]/50 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
         </div>
       </div>
 
       <!-- CATEGORY TABS -->
-      <div id="category-tabs" class="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-6 sm:mb-10 bg-[#CBFDF8]/60 p-1.5 sm:p-2 rounded-full w-fit mx-auto border border-[#00CBB9]/30"></div>
+      <div id="category-tabs" class="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-6 sm:mb-10 bg-[#E8F0DA] p-1.5 sm:p-2 rounded-full w-fit mx-auto border border-[#82B330]/35"></div>
 
       <!-- PRODUCT GRID -->
       <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
     </div>
   </section>
 
-  <!-- ABOUT US SECTION (#CBFDF8) -->
-  <section id="about" class="bg-[#CBFDF8] py-14 sm:py-16 px-5 border-t border-black/10">
+  <!-- ABOUT US SECTION (#E8F0DA) -->
+  <section id="about" class="bg-[#E8F0DA] py-14 sm:py-16 px-5 border-t border-[#1E201D]/10">
     <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center">
       <div class="flex justify-center">
         <img src="images/about-illustration.jpeg" alt="about piu matcha" class="w-full max-w-md rounded-3xl object-contain drop-shadow-sm" />
       </div>
 
       <div class="p-2 sm:p-4">
-        <p class="text-xs tracking-widest uppercase text-[#D64500] font-bold mb-2">— ABOUT US —</p>
-        <h2 class="font-brand text-3xl sm:text-4xl mb-5 lowercase">hi, i’m piu!</h2>
-        <div class="space-y-4 text-lg sm:text-xl text-[#1F1815]/90 leading-relaxed mb-7">
+        <p class="text-xs tracking-widest uppercase text-[#496F1A] font-bold mb-2">— ABOUT US —</p>
+        <h2 class="font-brand text-3xl sm:text-4xl mb-5 lowercase text-[#1E201D]">hi, i’m piu!</h2>
+        <div class="space-y-4 text-lg sm:text-xl text-[#1E201D]/90 leading-relaxed mb-7">
           <p>
             to be honest, piu didn’t start with a big business plan—it started casually at home in Bogor, just me wanting to share one matcha recipe i really loved, with zero big expectations
           </p>
           <p>
             after lots of nervous taste tests, messy pours, worrying about ice melting too fast, making silly stories for the cup sleeves, and unexpected love from piu-pel in Bogor who helped shape every detail, piu finally came to life
           </p>
-          <p class="font-semibold text-[#1F1815]">
+          <p class="font-semibold text-[#1E201D]">
             putting a lot of heart into tiny details for every piu-pel &lt;3
           </p>
         </div>
 
-        <div class="pt-5 border-t border-black/10 flex flex-wrap gap-2.5">
+        <div class="pt-5 border-t border-[#1E201D]/10 flex flex-wrap gap-2.5">
           <a href="https://instagram.com/piu.matcha" target="_blank" rel="noopener noreferrer" 
-            class="inline-flex items-center gap-1.5 bg-[#FFFDF7] hover:bg-white border border-[#1F1815]/20 text-[#1F1815] text-sm sm:text-base font-semibold px-4 py-2 rounded-2xl shadow-xs transition">
+            class="inline-flex items-center gap-1.5 bg-[#F6DFC9] hover:bg-[#FAFBF6] border border-[#1E201D]/15 text-[#1E201D] text-sm sm:text-base font-semibold px-4 py-2 rounded-2xl shadow-xs transition">
             <span>Instagram</span><span class="text-xs">↗</span>
           </a>
           <a href="https://threads.net/@piu.matcha" target="_blank" rel="noopener noreferrer" 
-            class="inline-flex items-center gap-1.5 bg-[#FFFDF7] hover:bg-white border border-[#1F1815]/20 text-[#1F1815] text-sm sm:text-base font-semibold px-4 py-2 rounded-2xl shadow-xs transition">
+            class="inline-flex items-center gap-1.5 bg-[#F6DFC9] hover:bg-[#FAFBF6] border border-[#1E201D]/15 text-[#1E201D] text-sm sm:text-base font-semibold px-4 py-2 rounded-2xl shadow-xs transition">
             <span>Threads</span><span class="text-xs">↗</span>
           </a>
           <a href="https://tiktok.com/@piu.matcha" target="_blank" rel="noopener noreferrer" 
-            class="inline-flex items-center gap-1.5 bg-[#FFFDF7] hover:bg-white border border-[#1F1815]/20 text-[#1F1815] text-sm sm:text-base font-semibold px-4 py-2 rounded-2xl shadow-xs transition">
+            class="inline-flex items-center gap-1.5 bg-[#F6DFC9] hover:bg-[#FAFBF6] border border-[#1E201D]/15 text-[#1E201D] text-sm sm:text-base font-semibold px-4 py-2 rounded-2xl shadow-xs transition">
             <span>TikTok</span><span class="text-xs">↗</span>
           </a>
         </div>
@@ -270,16 +272,16 @@
     </div>
   </section>
 
-  <!-- RE-PIU SECTION (#FFFDF7) -->
-  <section id="re-piu" class="bg-[#FFFDF7] py-14 sm:py-16 border-t border-black/10 overflow-hidden">
+  <!-- RE-PIU SECTION (#FAFBF6) -->
+  <section id="re-piu" class="bg-[#FAFBF6] py-14 sm:py-16 border-t border-[#1E201D]/10 overflow-hidden">
     <div class="max-w-6xl mx-auto px-5">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-8">
         <div>
-          <p class="text-xs font-bold tracking-widest text-[#D64500] uppercase mb-1">RE-PIU FROM PIU-PEL</p>
-          <h2 class="font-brand text-3xl sm:text-4xl text-[#1F1815] lowercase">real sips, honest words</h2>
+          <p class="text-xs font-bold tracking-widest text-[#496F1A] uppercase mb-1">RE-PIU FROM PIU-PEL</p>
+          <h2 class="font-brand text-3xl sm:text-4xl text-[#1E201D] lowercase">real sips, honest words</h2>
         </div>
-        <p class="text-xs sm:text-sm text-[#1F1815]/70">
-          tag <span class="font-semibold text-[#1F1815]">@piu.matcha</span> so piu-pel can see your cozy cup moments!
+        <p class="text-xs sm:text-sm text-[#1E201D]/70">
+          tag <span class="font-semibold text-[#1E201D]">@piu.matcha</span> so piu-pel can see your cozy cup moments!
         </p>
       </div>
     </div>
@@ -289,25 +291,25 @@
     </div>
   </section>
 
-  <!-- FIND US & OPENING HOURS (#CBFDF8) -->
-  <section id="find-us" class="bg-[#CBFDF8] pt-14 pb-12 px-5 border-t border-black/10">
+  <!-- FIND US & OPENING HOURS (#E8F0DA) -->
+  <section id="find-us" class="bg-[#E8F0DA] pt-14 pb-12 px-5 border-t border-[#1E201D]/10">
     <div class="max-w-5xl mx-auto space-y-10">
-      <div class="bg-white rounded-3xl p-7 sm:p-10 shadow-sm border border-black/5 text-center max-w-2xl mx-auto">
-        <p class="text-xs tracking-widest uppercase text-[#00CBB9] font-bold mb-2">— FIND US —</p>
-        <h3 class="font-brand text-3xl mb-1 lowercase">Bogor home café</h3>
-        <p class="text-sm font-semibold text-[#D64500] mb-4 uppercase tracking-wider">no dine-in</p>
-        <p class="text-base text-[#1F1815]/80 mb-6 leading-relaxed">
+      <div class="bg-[#FAFBF6] rounded-3xl p-7 sm:p-10 shadow-sm border border-[#1E201D]/10 text-center max-w-2xl mx-auto">
+        <p class="text-xs tracking-widest uppercase text-[#496F1A] font-bold mb-2">— FIND US —</p>
+        <h3 class="font-brand text-3xl mb-2 lowercase text-[#1E201D]">Bogor home café</h3>
+        <span class="inline-block bg-[#EDA5BA]/55 text-[#1E201D] text-xs font-semibold px-3.5 py-1 rounded-full mb-4 uppercase tracking-wider">no dine-in</span>
+        <p class="text-base text-[#1E201D]/80 mb-6 leading-relaxed">
           got questions, bulk events, special hours, or feedback &amp; complaints?<br>
           message piu directly!
         </p>
-        <button onclick="openDirectWhatsApp()" class="inline-flex items-center justify-center bg-[#25D366] hover:opacity-95 text-white text-base font-semibold px-8 py-3.5 rounded-full shadow-sm transition">
+        <button onclick="openDirectWhatsApp()" class="inline-flex items-center justify-center bg-[#496F1A] hover:bg-[#2B4712] text-[#FAFBF6] text-base font-semibold px-8 py-3.5 rounded-full shadow-sm transition">
           Chat via WhatsApp
         </button>
       </div>
 
       <div class="max-w-2xl mx-auto">
-        <p class="text-xs tracking-widest uppercase text-[#1F1815]/75 font-bold mb-3">OPENING HOURS</p>
-        <button onclick="toggleHours()" class="w-full bg-white rounded-2xl px-5 py-4 shadow-sm border border-black/5 flex items-center justify-between text-base font-semibold text-[#1F1815] hover:bg-white/95 transition">
+        <p class="text-xs tracking-widest uppercase text-[#1E201D]/75 font-bold mb-3">OPENING HOURS</p>
+        <button onclick="toggleHours()" class="w-full bg-[#FAFBF6] rounded-2xl px-5 py-4 shadow-sm border border-[#1E201D]/10 flex items-center justify-between text-base font-semibold text-[#1E201D] hover:bg-white transition">
           <span id="today-label">Today</span>
           <div class="flex items-center gap-3 text-sm md:text-base text-right">
             <span id="today-hours">10:00 – 22:00 WIB</span>
@@ -318,34 +320,34 @@
         </button>
 
         <div id="hours-list" class="hidden mt-3 space-y-2"></div>
-        <p class="text-sm text-[#1F1815]/85 mt-3 pl-1">
-          other hours? <button onclick="openDirectWhatsApp()" class="underline font-semibold hover:text-[#D64500]">chat via whatsapp</button>
+        <p class="text-sm text-[#1E201D]/85 mt-3 pl-1">
+          other hours? <button onclick="openDirectWhatsApp()" class="underline font-semibold hover:text-[#2B4712]">chat via whatsapp</button>
         </p>
       </div>
     </div>
   </section>
 
-  <!-- BALANCED FOOTER (#00CBB9) -->
-  <footer class="bg-[#00CBB9] px-5 py-6 border-t border-black/10">
+  <!-- BALANCED FOOTER (#82B330) -->
+  <footer class="bg-[#82B330] px-5 py-6 border-t border-[#1E201D]/10">
     <div class="max-w-5xl mx-auto flex items-center justify-between relative">
       <div class="w-20 hidden md:block"></div>
       <div class="text-center md:absolute md:left-1/2 md:-translate-x-1/2">
-        <p class="font-brand text-xl lowercase tracking-wide text-[#1F1815] leading-tight mb-1">piu matcha</p>
-        <p class="text-xs text-[#1F1815]/80 leading-none">home café • Bogor</p>
+        <p class="font-brand text-xl lowercase tracking-wide text-[#1E201D] leading-tight mb-1">piu matcha</p>
+        <p class="text-xs text-[#1E201D]/80 leading-none">home café • Bogor</p>
       </div>
       <div class="flex items-center gap-4">
-        <a href="https://threads.net/@piu.matcha" target="_blank" rel="noopener noreferrer" aria-label="Threads" class="text-[#1F1815] hover:text-[#D64500] transition flex items-center">
+        <a href="https://threads.net/@piu.matcha" target="_blank" rel="noopener noreferrer" aria-label="Threads" class="text-[#1E201D] hover:text-[#2B4712] transition flex items-center">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"></path>
           </svg>
         </a>
-        <a href="https://instagram.com/piu.matcha" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-[#1F1815] hover:text-[#D64500] transition">
+        <a href="https://instagram.com/piu.matcha" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-[#1E201D] hover:text-[#2B4712] transition">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
             <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
           </svg>
         </a>
-        <a href="https://tiktok.com/@piu.matcha" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="text-[#1F1815] hover:text-[#D64500] transition">
+        <a href="https://tiktok.com/@piu.matcha" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="text-[#1E201D] hover:text-[#2B4712] transition">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
             <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
           </svg>
@@ -355,95 +357,95 @@
   </footer>
 
   <!-- WEEKEND BY REQUEST MODAL -->
-  <div id="weekend-modal" onclick="if(event.target===this) closeWeekendModal()" class="fixed inset-0 z-50 bg-black/55 hidden items-center justify-center p-4 backdrop-blur-xs">
-    <div class="relative bg-[#FFFDF7] w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden text-center p-7">
-      <button onclick="closeWeekendModal()" aria-label="Close" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-black/5 hover:bg-black/10 text-[#1F1815] flex items-center justify-center text-xl leading-none transition">&times;</button>
-      <div class="inline-flex items-center gap-1.5 bg-[#FF7613]/15 text-[#D64500] text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full mb-3">
+  <div id="weekend-modal" onclick="if(event.target===this) closeWeekendModal()" class="fixed inset-0 z-50 bg-[#1E201D]/55 hidden items-center justify-center p-4 backdrop-blur-xs">
+    <div class="relative bg-[#FAFBF6] w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden text-center p-7">
+      <button onclick="closeWeekendModal()" aria-label="Close" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-[#1E201D]/5 hover:bg-[#1E201D]/10 text-[#1E201D] flex items-center justify-center text-xl leading-none transition">&times;</button>
+      <div class="inline-flex items-center gap-1.5 bg-[#F6DFC9] text-[#2B4712] text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full mb-3">
         <span>Weekend • By Request</span>
       </div>
-      <h3 class="font-brand text-2xl sm:text-3xl text-[#1F1815] mb-2 lowercase">ask piu first!</h3>
-      <p id="weekend-item-msg" class="text-base text-[#1F1815]/80 leading-relaxed mb-6">
+      <h3 class="font-brand text-2xl sm:text-3xl text-[#1E201D] mb-2 lowercase">ask piu first!</h3>
+      <p id="weekend-item-msg" class="text-base text-[#1E201D]/80 leading-relaxed mb-6">
         on Saturday &amp; Sunday, orders are <strong>by request only</strong>. please chat on WhatsApp to check if piu is open &amp; available today!
       </p>
-      <button id="weekend-wa-btn" type="button" class="w-full bg-[#25D366] hover:opacity-95 text-white text-base font-semibold py-3.5 rounded-full shadow-sm transition">
+      <button id="weekend-wa-btn" type="button" class="w-full bg-[#496F1A] hover:bg-[#2B4712] text-[#FAFBF6] text-base font-semibold py-3.5 rounded-full shadow-sm transition">
         Chat via WhatsApp
       </button>
     </div>
   </div>
 
   <!-- MENU OVERVIEW MODAL (Click outside to close) -->
-  <div id="menu-overview-modal" onclick="if(event.target===this) closeMenuOverviewModal()" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-4 backdrop-blur-xs">
-    <div class="relative bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col">
-      <div class="p-4 flex items-center justify-between border-b border-black/10 bg-[#FFFDF7]">
-        <h3 class="font-brand text-xl text-[#1F1815]">Menu Overview</h3>
-        <button onclick="closeMenuOverviewModal()" class="w-8 h-8 rounded-full bg-black/5 hover:bg-black/10 text-[#1F1815] flex items-center justify-center text-lg leading-none transition">&times;</button>
+  <div id="menu-overview-modal" onclick="if(event.target===this) closeMenuOverviewModal()" class="fixed inset-0 z-50 bg-[#1E201D]/60 hidden items-center justify-center p-4 backdrop-blur-xs">
+    <div class="relative bg-[#FAFBF6] rounded-3xl max-w-lg w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col">
+      <div class="p-4 flex items-center justify-between border-b border-[#1E201D]/10 bg-[#E8F0DA]">
+        <h3 class="font-brand text-xl text-[#1E201D]">Menu Overview</h3>
+        <button onclick="closeMenuOverviewModal()" class="w-8 h-8 rounded-full bg-[#1E201D]/5 hover:bg-[#1E201D]/10 text-[#1E201D] flex items-center justify-center text-lg leading-none transition">&times;</button>
       </div>
-      <div class="p-4 overflow-y-auto flex items-center justify-center bg-[#FFFDF7]">
+      <div class="p-4 overflow-y-auto flex items-center justify-center bg-[#FAFBF6]">
         <img src="images/menu-overview.jpeg" alt="piu matcha menu overview" class="w-full h-auto rounded-2xl object-contain shadow-sm" />
       </div>
     </div>
   </div>
 
   <!-- ITEM CUSTOMIZATION MODAL -->
-  <div id="item-modal" onclick="if(event.target===this) closeItemModal()" class="fixed inset-0 z-50 bg-black/55 hidden items-center justify-center p-4 backdrop-blur-xs">
-    <div class="relative bg-[#FFFDF7] w-full max-w-md rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
-      <button onclick="closeItemModal()" aria-label="Close" class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#1F1815] shadow-md flex items-center justify-center text-2xl leading-none transition">
+  <div id="item-modal" onclick="if(event.target===this) closeItemModal()" class="fixed inset-0 z-50 bg-[#1E201D]/55 hidden items-center justify-center p-4 backdrop-blur-xs">
+    <div class="relative bg-[#FAFBF6] w-full max-w-md rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <button onclick="closeItemModal()" aria-label="Close" class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-[#FAFBF6]/90 hover:bg-white text-[#1E201D] shadow-md flex items-center justify-center text-2xl leading-none transition">
         &times;
       </button>
 
       <div class="overflow-y-auto flex-1">
-        <div id="modal-img-wrap" class="w-full h-60 sm:h-64 bg-[#CBFDF8]/70 overflow-hidden">
+        <div id="modal-img-wrap" class="w-full h-60 sm:h-64 bg-[#E8F0DA] overflow-hidden">
           <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
         </div>
 
-        <div class="px-6 py-4 bg-[#CBFDF8] border-b border-black/5">
-          <h3 id="modal-title" class="font-brand text-2xl sm:text-3xl leading-tight"></h3>
-          <p id="modal-desc" class="text-sm sm:text-base text-[#1F1815]/80 mt-1 leading-relaxed"></p>
+        <div class="px-6 py-4 bg-[#E8F0DA] border-b border-[#1E201D]/5">
+          <h3 id="modal-title" class="font-brand text-2xl sm:text-3xl leading-tight text-[#1E201D]"></h3>
+          <p id="modal-desc" class="text-sm sm:text-base text-[#1E201D]/80 mt-1 leading-relaxed"></p>
         </div>
 
         <div class="p-6 space-y-5 text-base">
           <div id="milk-section" class="hidden">
-            <p class="text-xs sm:text-sm font-bold tracking-wider uppercase text-[#1F1815]/60 mb-2">Milk Option</p>
+            <p class="text-xs sm:text-sm font-bold tracking-wider uppercase text-[#1E201D]/60 mb-2">Milk Option</p>
             <div id="milk-options" class="space-y-2.5"></div>
           </div>
 
           <div id="sugar-section" class="hidden">
-            <p class="text-xs sm:text-sm font-bold tracking-wider uppercase text-[#1F1815]/60 mb-2">Sugar Level</p>
+            <p class="text-xs sm:text-sm font-bold tracking-wider uppercase text-[#1E201D]/60 mb-2">Sugar Level</p>
             <div id="sugar-options" class="flex gap-2"></div>
-            <p id="sugar-note" class="text-sm text-[#D64500] bg-[#FF7613]/10 px-3.5 py-2.5 rounded-xl mt-2.5 hidden"></p>
+            <p id="sugar-note" class="text-sm text-[#2B4712] bg-[#F6DFC9] px-3.5 py-2.5 rounded-xl mt-2.5 hidden"></p>
           </div>
 
-          <div id="coffee-note" class="hidden bg-[#FF7613]/10 border border-[#FF7613]/30 rounded-2xl px-4 py-3 text-sm text-[#1F1815] leading-relaxed">
+          <div id="coffee-note" class="hidden bg-[#F6DFC9]/80 border border-[#F6DFC9] rounded-2xl px-4 py-3 text-sm text-[#1E201D] leading-relaxed">
             no sweetness option—we crafted the default recipe for people who usually can’t drink coffee but still want to enjoy it, that’s why it’s super creamy with zero bitterness
           </div>
 
-          <div id="ice-info-box" class="bg-[#CBFDF8]/70 border border-[#00CBB9]/40 rounded-2xl px-4 py-3 text-sm text-[#1F1815]">
+          <div id="ice-info-box" class="bg-[#E8F0DA] border border-[#82B330]/45 rounded-2xl px-4 py-3 text-sm text-[#1E201D]">
             🧊 <strong>ice:</strong> comes with 2 large square ice cubes, packed separately
           </div>
 
           <div>
-            <p class="text-xs sm:text-sm font-bold tracking-wider uppercase text-[#1F1815]/60 mb-2">Item Note (Optional)</p>
+            <p class="text-xs sm:text-sm font-bold tracking-wider uppercase text-[#1E201D]/60 mb-2">Item Note (Optional)</p>
             <input id="item-note" type="text" placeholder="e.g. extra ice, write 'Happy Bday' on sleeve"
-              class="w-full text-sm sm:text-base bg-white border border-black/15 rounded-xl px-4 py-2.5 focus:outline-none focus:border-[#00CBB9]" />
+              class="w-full text-sm sm:text-base bg-white border border-[#1E201D]/15 rounded-xl px-4 py-2.5 focus:outline-none focus:border-[#82B330]" />
           </div>
 
           <div class="flex items-center justify-between pt-1">
-            <span class="text-xs sm:text-sm font-bold tracking-wider uppercase text-[#1F1815]/60">Quantity</span>
-            <div class="flex items-center gap-3.5 bg-white border border-black/10 rounded-full px-3.5 py-1.5">
-              <button onclick="changeQty(-1)" class="w-7 h-7 font-bold text-lg hover:text-[#D64500]">-</button>
+            <span class="text-xs sm:text-sm font-bold tracking-wider uppercase text-[#1E201D]/60">Quantity</span>
+            <div class="flex items-center gap-3.5 bg-white border border-[#1E201D]/10 rounded-full px-3.5 py-1.5">
+              <button onclick="changeQty(-1)" class="w-7 h-7 font-bold text-lg hover:text-[#496F1A]">-</button>
               <span id="modal-qty" class="font-bold text-base w-5 text-center">1</span>
-              <button onclick="changeQty(1)" class="w-7 h-7 font-bold text-lg hover:text-[#D64500]">+</button>
+              <button onclick="changeQty(1)" class="w-7 h-7 font-bold text-lg hover:text-[#496F1A]">+</button>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="p-4 sm:p-5 bg-white border-t border-black/5 flex items-center justify-between gap-4 shrink-0">
+      <div class="p-4 sm:p-5 bg-white border-t border-[#1E201D]/10 flex items-center justify-between gap-4 shrink-0">
         <div>
-          <p class="text-xs sm:text-sm text-[#1F1815]/60">Item Total</p>
-          <p id="modal-price" class="font-bold text-2xl text-[#D64500]"></p>
+          <p class="text-xs sm:text-sm text-[#1E201D]/60">Item Total</p>
+          <p id="modal-price" class="font-bold text-2xl text-[#496F1A]"></p>
         </div>
-        <button id="modal-add-btn" onclick="addToCart()" class="bg-[#D64500] hover:bg-[#FD5200] text-white text-base font-semibold px-7 py-3.5 rounded-full transition">
+        <button id="modal-add-btn" onclick="addToCart()" class="bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] text-base font-semibold px-7 py-3.5 rounded-full transition">
           + Add to Order
         </button>
       </div>
@@ -451,39 +453,39 @@
   </div>
 
   <!-- CART REVIEW MODAL -->
-  <div id="cart-modal" onclick="if(event.target===this) closeCartModal()" class="fixed inset-0 z-50 bg-black/50 hidden items-center justify-center p-4 backdrop-blur-xs">
+  <div id="cart-modal" onclick="if(event.target===this) closeCartModal()" class="fixed inset-0 z-50 bg-[#1E201D]/50 hidden items-center justify-center p-4 backdrop-blur-xs">
     <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
-      <div class="p-5 border-b border-black/5 flex justify-between items-center bg-[#CBFDF8]">
-        <h3 class="font-brand text-2xl">Your Order</h3>
-        <button onclick="closeCartModal()" class="text-2xl leading-none px-2">&times;</button>
+      <div class="p-5 border-b border-[#1E201D]/10 flex justify-between items-center bg-[#E8F0DA]">
+        <h3 class="font-brand text-2xl text-[#1E201D]">Your Order</h3>
+        <button onclick="closeCartModal()" class="text-2xl leading-none px-2 text-[#1E201D]">&times;</button>
       </div>
       <div id="cart-items-list" class="p-5 overflow-y-auto space-y-3 text-sm flex-1"></div>
-      <div class="p-5 border-t border-black/5 bg-[#FFFDF7] space-y-3">
+      <div class="p-5 border-t border-[#1E201D]/10 bg-[#FAFBF6] space-y-3">
         <input id="customer-note" type="text" oninput="saveCartState()" placeholder="Overall note (your name, preferred time, etc.)"
-          class="w-full text-sm border border-black/15 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#00CBB9]" />
+          class="w-full text-sm bg-white border border-[#1E201D]/15 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#82B330]" />
 
         <div>
-          <p class="text-[11px] font-bold tracking-wider uppercase text-[#1F1815]/60 mb-1.5">Delivery Option</p>
+          <p class="text-[11px] font-bold tracking-wider uppercase text-[#1E201D]/60 mb-1.5">Delivery Option</p>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" id="delivery-pickup" onclick="selectDelivery('Self Pick-up')"
-              class="text-left px-3 py-2 rounded-xl border border-black/15 bg-white hover:border-[#00CBB9] transition">
-              <div class="text-xs font-bold text-[#1F1815]">Self Pick-up</div>
-              <div class="text-[11px] text-[#1F1815]/65 leading-tight">pick up by yourself</div>
+              class="text-left px-3 py-2 rounded-xl border border-[#1E201D]/15 bg-white hover:border-[#82B330] transition">
+              <div class="text-xs font-bold text-[#1E201D]">Self Pick-up</div>
+              <div class="text-[11px] text-[#1E201D]/65 leading-tight">pick up by yourself</div>
             </button>
             <button type="button" id="delivery-courier" onclick="selectDelivery('GoSend / GrabExpress (Self-order)')"
-              class="text-left px-3 py-2 rounded-xl border border-black/15 bg-white hover:border-[#00CBB9] transition">
-              <div class="text-xs font-bold text-[#1F1815]">GoSend / GrabExpress</div>
-              <div class="text-[11px] text-[#1F1815]/65 leading-tight">you order the courier</div>
+              class="text-left px-3 py-2 rounded-xl border border-[#1E201D]/15 bg-white hover:border-[#82B330] transition">
+              <div class="text-xs font-bold text-[#1E201D]">GoSend / GrabExpress</div>
+              <div class="text-[11px] text-[#1E201D]/65 leading-tight">you order the courier</div>
             </button>
           </div>
           <p id="delivery-error" class="text-[11px] text-red-600 font-semibold mt-1 hidden">Please choose a delivery option first</p>
         </div>
 
-        <div class="flex justify-between font-bold text-lg">
+        <div class="flex justify-between font-bold text-lg text-[#1E201D]">
           <span>Total</span>
-          <span id="cart-modal-total" class="text-[#D64500]">Rp 0</span>
+          <span id="cart-modal-total" class="text-[#496F1A]">Rp 0</span>
         </div>
-        <button onclick="sendWhatsApp()" class="w-full bg-[#25D366] hover:opacity-95 text-white font-semibold py-3.5 rounded-full transition text-base">
+        <button onclick="sendWhatsApp()" class="w-full bg-[#496F1A] hover:bg-[#2B4712] text-[#FAFBF6] font-semibold py-3.5 rounded-full transition text-base">
           Order via WhatsApp
         </button>
       </div>
@@ -492,15 +494,15 @@
 
   <!-- FLOATING BOTTOM CART BAR -->
   <div id="floating-bar" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 hidden">
-    <div onclick="openCartModal()" class="cursor-pointer bg-[#1F1815] text-white rounded-full px-3 py-2 shadow-2xl flex items-center gap-4 min-w-[305px] justify-between">
+    <div onclick="openCartModal()" class="cursor-pointer bg-[#1E201D] text-[#FAFBF6] rounded-full px-3 py-2 shadow-2xl flex items-center gap-4 min-w-[305px] justify-between">
       <div class="flex items-center gap-3 pl-1 text-left">
-        <span id="bar-count" class="bg-[#FF7613] text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">0</span>
+        <span id="bar-count" class="bg-[#EDA5BA] text-[#1E201D] text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">0</span>
         <div>
           <p class="text-xs font-semibold">My Order</p>
-          <p id="bar-total" class="text-xs text-white/80">Rp 0</p>
+          <p id="bar-total" class="text-xs text-[#FAFBF6]/80">Rp 0</p>
         </div>
       </div>
-      <button type="button" class="bg-[#D64500] hover:bg-[#FD5200] text-white text-xs font-semibold px-4 py-2.5 rounded-full transition">
+      <button type="button" class="bg-[#82B330] hover:bg-[#496F1A] text-[#1E201D] hover:text-[#FAFBF6] text-xs font-semibold px-4 py-2.5 rounded-full transition">
         View My Order &uarr;
       </button>
     </div>
@@ -524,7 +526,7 @@
     let MENU_ITEMS = [
       {
         id: 1, name: "Piu Signature Matcha Latte", category: "Matcha", badge: "MOST LIKED",
-        badgeColor: "bg-[#FD5200] text-white", desc: "creamy, umami-rich ceremonial matcha whisked over cold milk",
+        badgeColor: "bg-[#EDA5BA] text-[#1E201D]", desc: "creamy, umami-rich ceremonial matcha whisked over cold milk",
         basePrice: 50000, hasMilk: true, sugarType: "matcha", isCoffee: false, isSnack: false, soldOut: false, image: "images/piu-signature.jpg"
       },
       {
@@ -534,7 +536,7 @@
       },
       {
         id: 3, name: "Milky Way Iced Coffee", category: "Non-Matcha", badge: "NEW",
-        badgeColor: "bg-[#CBFDF8] text-[#1F1815] border border-[#00CBB9]/60", desc: "extra creamy, dreamy milk coffee—soft, sweet, and zero bitterness",
+        badgeColor: "bg-[#F6DFC9] text-[#1E201D] border border-[#496F1A]/25", desc: "extra creamy, dreamy milk coffee—soft, sweet, and zero bitterness",
         basePrice: 30000, hasMilk: false, sugarType: "none", isCoffee: true, isSnack: false, soldOut: false, image: "images/milky-way.jpg"
       },
       {
@@ -573,7 +575,14 @@
     ];
 
     function fallbackLogo(img, sizeCls) {
-      img.outerHTML = `<span class="font-brand ${sizeCls} tracking-wide lowercase font-bold text-[#1F1815]">piu matcha</span>`;
+      img.outerHTML = `<span class="font-brand ${sizeCls} tracking-wide lowercase font-bold text-[#1E201D]">piu matcha</span>`;
+    }
+
+    function normalizeBadgeColor(cls) {
+      if (!cls) return "";
+      if (cls.includes("#FD5200") || cls.includes("#D64500")) return "bg-[#EDA5BA] text-[#1E201D]";
+      if (cls.includes("#CBFDF8")) return "bg-[#F6DFC9] text-[#1E201D] border border-[#496F1A]/25";
+      return cls;
     }
 
     function getSessionId() {
@@ -734,17 +743,17 @@
     let repiuSetWidth = 0, repiuAdjusting = false, repiuScrollTimeout = null;
     function createRePiuCardHTML(item) {
       return `
-        <div class="repiu-card w-[66vw] sm:w-[230px] md:w-[225px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden border border-black/10 shadow-xs hover:shadow-md transition flex flex-col">
-          <div class="aspect-[4/5] w-full bg-[#CBFDF8]/45 overflow-hidden flex items-center justify-center">
+        <div class="repiu-card w-[66vw] sm:w-[230px] md:w-[225px] shrink-0 snap-start bg-white rounded-3xl overflow-hidden border border-[#1E201D]/10 shadow-xs hover:shadow-md transition flex flex-col">
+          <div class="aspect-[4/5] w-full bg-[#E8F0DA]/70 overflow-hidden flex items-center justify-center">
             <img src="${item.photo}" alt="${item.username}" draggable="false" class="w-full h-full object-cover pointer-events-none" onerror="this.outerHTML='<span class=\\'text-4xl\\'>🍵</span>'" />
           </div>
           <div class="p-4 flex-1 flex flex-col">
             <div class="flex items-center gap-2 mb-2">
-              <img src="${item.avatar}" alt="${item.username}" draggable="false" class="w-7 h-7 rounded-full object-cover bg-[#CBFDF8] border border-black/10 shrink-0 pointer-events-none"
-                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22><rect width=%2240%22 height=%2240%22 fill=%22%23CBFDF8%22/><text x=%2250%%22 y=%2254%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2218%22>🍵</text></svg>'" />
-              <span class="font-brand text-sm text-[#1F1815] truncate">${item.username}</span>
+              <img src="${item.avatar}" alt="${item.username}" draggable="false" class="w-7 h-7 rounded-full object-cover bg-[#E8F0DA] border border-[#1E201D]/10 shrink-0 pointer-events-none"
+                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22><rect width=%2240%22 height=%2240%22 fill=%22%23E8F0DA%22/><text x=%2250%%22 y=%2254%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2218%22>🍵</text></svg>'" />
+              <span class="font-brand text-sm text-[#1E201D] truncate">${item.username}</span>
             </div>
-            <p class="text-sm sm:text-base text-[#1F1815]/80 leading-relaxed italic">"${item.review}"</p>
+            <p class="text-sm sm:text-base text-[#1E201D]/80 leading-relaxed italic">"${item.review}"</p>
           </div>
         </div>`;
     }
@@ -795,7 +804,7 @@
       window.addEventListener("resize", measureRePiuBounds);
     }
 
-    // BULLETPROOF CONTINUOUS SLIDING HERO (NO CLONE AT 0 = ZERO FLASH ON LOAD)
+    // BULLETPROOF CONTINUOUS SLIDING HERO
     let currentHeroIdx = 0, heroAutoTimer = null, heroPaused = false, heroEventsBound = false;
 
     function buildHeroSlideHTML(slide, singleSlide) {
@@ -825,7 +834,6 @@
       const slides = HERO_SLIDES.length ? HERO_SLIDES : [{ type: "image", src: "images/hero-illustration.jpeg", alt: "piu matcha" }];
       const n = slides.length;
 
-      // Clean setup: index 0 is genuinely Slide 1!
       const trackSlides = n > 1 ? [...slides, slides[0]] : slides;
       track.style.transition = "none";
       track.style.transform = "translateX(0%)";
@@ -839,7 +847,7 @@
 
       dots.innerHTML = slides.map((_, i) => `
         <button onclick="goToHeroSlide(${i})" id="hero-dot-${i}" aria-label="Slide ${i + 1}"
-          class="w-2.5 h-2.5 rounded-full ${i === 0 ? "bg-[#D64500]" : "bg-black/20 hover:bg-black/40"} transition"></button>
+          class="w-2.5 h-2.5 rounded-full ${i === 0 ? "bg-[#2B4712]" : "bg-[#1E201D]/20 hover:bg-[#1E201D]/40"} transition"></button>
       `).join("");
 
       applyHeroMediaState(0);
@@ -888,13 +896,11 @@
       track.style.transform = `translateX(-${nextPos * 100}%)`;
 
       if (nextPos === n) {
-        // We slid into the Slide 1 clone at the end!
         updateHeroDots(0);
         currentHeroIdx = 0;
-        applyHeroMediaState(n); // play media on clone if video
+        applyHeroMediaState(n);
 
         setTimeout(() => {
-          // Seamless snap back to index 0 (without transition)
           track.style.transition = "none";
           track.style.transform = "translateX(0%)";
           applyHeroMediaState(0);
@@ -910,7 +916,7 @@
       const n = HERO_SLIDES.length;
       for (let i = 0; i < n; i++) {
         const d = document.getElementById("hero-dot-" + i);
-        if (d) d.className = i === activeIdx ? "w-2.5 h-2.5 rounded-full bg-[#D64500] transition" : "w-2.5 h-2.5 rounded-full bg-black/20 hover:bg-black/40 transition";
+        if (d) d.className = i === activeIdx ? "w-2.5 h-2.5 rounded-full bg-[#2B4712] transition" : "w-2.5 h-2.5 rounded-full bg-[#1E201D]/20 hover:bg-[#1E201D]/40 transition";
       }
     }
 
@@ -950,7 +956,6 @@
       if (!track || n <= 1) return;
       clearTimeout(heroAutoTimer);
 
-      const slide = HERO_SLIDES[currentHeroIdx];
       const activeEl = track.children[currentHeroIdx];
       const v = activeEl ? activeEl.querySelector("video") : null;
 
@@ -969,7 +974,7 @@
     function renderCategories() {
       document.getElementById("category-tabs").innerHTML = CATEGORIES.map(cat => `
         <button onclick="setCategory('${cat}')" class="px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition ${
-          activeCategory === cat ? "bg-[#D64500] text-white shadow-sm" : "bg-transparent text-[#1F1815] hover:bg-white/70"
+          activeCategory === cat ? "bg-[#2B4712] text-[#FAFBF6] shadow-sm" : "bg-transparent text-[#1E201D] hover:bg-[#FAFBF6]/80"
         }">${cat}</button>`).join("");
     }
     function setCategory(cat) { activeCategory = cat; renderCategories(); renderMenu(); }
@@ -977,7 +982,7 @@
     function renderMenu() {
       const grid = document.getElementById("menu-grid");
       if (activeCategory === "Snacks" && !searchQuery && !MENU_ITEMS.some(i => i.category === "Snacks")) {
-        grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-12 text-center border border-black/10 shadow-sm"><p class="font-brand text-3xl text-[#D64500] tracking-wide mb-2">COMING SOON</p><p class="text-base text-[#1F1815]/75 lowercase">something sweet is baking in piu’s kitchen</p></div>`;
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-12 text-center border border-[#1E201D]/10 shadow-sm"><p class="font-brand text-3xl text-[#496F1A] tracking-wide mb-2">COMING SOON</p><p class="text-base text-[#1E201D]/75 lowercase">something sweet is baking in piu’s kitchen</p></div>`;
         return;
       }
       let filtered = activeCategory === "All" ? [...MENU_ITEMS] : MENU_ITEMS.filter(i => i.category === activeCategory);
@@ -985,7 +990,7 @@
       filtered.sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
 
       if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full bg-white/80 rounded-3xl p-12 text-center border border-black/10"><p class="font-brand text-2xl text-[#1F1815] mb-1">No menu items found</p><p class="text-sm text-[#1F1815]/70">Try searching for "matcha", "coffee", or "chocolate"</p></div>`;
+        grid.innerHTML = `<div class="col-span-full bg-white/80 rounded-3xl p-12 text-center border border-[#1E201D]/10"><p class="font-brand text-2xl text-[#1E201D] mb-1">No menu items found</p><p class="text-sm text-[#1E201D]/70">Try searching for "matcha", "coffee", or "chocolate"</p></div>`;
         return;
       }
 
@@ -994,34 +999,36 @@
 
       grid.innerHTML = filtered.map(item => {
         const isSoldOut = item.soldOut;
-        const badgeHTML = isSoldOut ? { text: "SOLD OUT", cls: "bg-[#1F1815]/80 text-white" } : (item.badge ? { text: item.badge, cls: item.badgeColor } : null);
+        const badgeHTML = isSoldOut
+          ? { text: "SOLD OUT", cls: "bg-[#1E201D]/85 text-[#FAFBF6]" }
+          : (item.badge ? { text: item.badge, cls: normalizeBadgeColor(item.badgeColor) } : null);
         const cardInteractive = isSoldOut
           ? "opacity-80 cursor-not-allowed"
-          : "cursor-pointer hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-xl hover:border-[#00CBB9] transition-all duration-200";
+          : "cursor-pointer hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-xl hover:border-[#82B330] transition-all duration-200";
         const cardClick = isSoldOut ? "" : `onclick="openItemModal(${item.id})"`;
 
         return `
-          <div ${cardClick} class="bg-white rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm border border-black/10 flex flex-row-reverse sm:flex-col items-center sm:items-stretch justify-between sm:justify-start p-3.5 sm:p-0 gap-3.5 sm:gap-0 ${cardInteractive}">
+          <div ${cardClick} class="bg-white rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm border border-[#1E201D]/10 flex flex-row-reverse sm:flex-col items-center sm:items-stretch justify-between sm:justify-start p-3.5 sm:p-0 gap-3.5 sm:gap-0 ${cardInteractive}">
             <div class="w-24 sm:w-full shrink-0 flex flex-col items-center">
-              <div class="relative w-24 h-24 sm:w-full sm:h-auto aspect-square rounded-2xl sm:rounded-none bg-[#CBFDF8]/70 flex items-center justify-center overflow-hidden">
+              <div class="relative w-24 h-24 sm:w-full sm:h-auto aspect-square rounded-2xl sm:rounded-none bg-[#E8F0DA] flex items-center justify-center overflow-hidden">
                 ${item.image ? `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover ${isSoldOut ? "grayscale opacity-60" : ""}" />` : `<span class="text-4xl sm:text-5xl">🍵</span>`}
                 ${badgeHTML ? `<span class="hidden sm:inline-block absolute top-3 right-3 ${badgeHTML.cls} text-xs font-bold px-3 py-1 rounded-full tracking-wide shadow-sm">${badgeHTML.text}</span>` : ""}
               </div>
               ${isSoldOut
-                ? `<span class="sm:hidden -mt-3.5 relative z-10 bg-black/20 text-[#1F1815]/60 text-xs font-semibold px-4 py-1.5 rounded-full select-none">Sold Out</span>`
-                : `<button type="button" onclick="event.stopPropagation(); openItemModal(${item.id})" class="sm:hidden -mt-3.5 relative z-10 bg-[#D64500] hover:bg-[#FD5200] text-white text-xs font-semibold px-4 py-1.5 rounded-full shadow-sm transition">${btnText}</button>`}
+                ? `<span class="sm:hidden -mt-3.5 relative z-10 bg-[#1E201D]/15 text-[#1E201D]/60 text-xs font-semibold px-4 py-1.5 rounded-full select-none">Sold Out</span>`
+                : `<button type="button" onclick="event.stopPropagation(); openItemModal(${item.id})" class="sm:hidden -mt-3.5 relative z-10 bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] text-xs font-semibold px-4 py-1.5 rounded-full shadow-sm transition">${btnText}</button>`}
             </div>
             <div class="flex-1 min-w-0 sm:p-5 flex flex-col justify-between">
               <div>
                 ${badgeHTML ? `<span class="sm:hidden inline-block ${badgeHTML.cls} text-[10px] font-bold px-2.5 py-0.5 rounded-full tracking-wide mb-1">${badgeHTML.text}</span>` : ""}
-                <h3 class="font-brand text-xl sm:text-2xl leading-snug mb-1.5">${item.name}</h3>
-                <p class="text-sm sm:text-base text-[#1F1815]/75 line-clamp-2 sm:line-clamp-none mb-3 sm:mb-5 leading-relaxed">${item.desc}</p>
+                <h3 class="font-brand text-xl sm:text-2xl leading-snug mb-1.5 text-[#1E201D]">${item.name}</h3>
+                <p class="text-sm sm:text-base text-[#1E201D]/75 line-clamp-2 sm:line-clamp-none mb-3 sm:mb-5 leading-relaxed">${item.desc}</p>
               </div>
               <div class="flex items-center justify-between">
-                <span class="font-bold text-base sm:text-lg text-[#D64500]">${formatRp(item.basePrice)}</span>
+                <span class="font-bold text-base sm:text-lg text-[#496F1A]">${formatRp(item.basePrice)}</span>
                 ${isSoldOut
-                  ? `<span class="hidden sm:inline-block bg-black/15 text-[#1F1815]/50 text-sm font-semibold px-4 py-2 rounded-full cursor-not-allowed select-none">Sold Out</span>`
-                  : `<button type="button" onclick="event.stopPropagation(); openItemModal(${item.id})" class="hidden sm:inline-block bg-[#D64500] hover:bg-[#FD5200] text-white text-sm font-semibold px-4 py-2 rounded-full transition">${btnText}</button>`}
+                  ? `<span class="hidden sm:inline-block bg-[#1E201D]/15 text-[#1E201D]/50 text-sm font-semibold px-4 py-2 rounded-full cursor-not-allowed select-none">Sold Out</span>`
+                  : `<button type="button" onclick="event.stopPropagation(); openItemModal(${item.id})" class="hidden sm:inline-block bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] text-sm font-semibold px-4 py-2 rounded-full transition">${btnText}</button>`}
               </div>
             </div>
           </div>`;
@@ -1118,24 +1125,24 @@
         milkSec.classList.remove("hidden");
         noMilkAvailable = MILKS.every(m => m.soldOut);
         document.getElementById("milk-options").innerHTML = MILKS.map((m, idx) => m.soldOut
-          ? `<button disabled class="w-full text-left p-3.5 rounded-2xl border border-black/10 bg-black/5 opacity-55 cursor-not-allowed flex items-center justify-between"><div><div class="font-semibold text-base sm:text-lg line-through">${m.name}</div><div class="text-sm text-[#1F1815]/70">${m.note}</div></div><span class="text-xs font-bold uppercase tracking-wider bg-black/15 text-[#1F1815]/70 px-2.5 py-0.5 rounded-full">Sold Out</span></button>`
-          : `<button onclick="selectedMilk=${idx}; renderModalOptions()" class="w-full text-left p-3.5 rounded-2xl border transition ${selectedMilk === idx ? "bg-[#CBFDF8] border-[#00CBB9] ring-1 ring-[#00CBB9]" : "bg-white border-black/10"}"><div class="font-semibold text-base sm:text-lg">${m.name}</div><div class="text-sm text-[#1F1815]/75">${m.note}</div></button>`
+          ? `<button disabled class="w-full text-left p-3.5 rounded-2xl border border-[#1E201D]/10 bg-[#1E201D]/5 opacity-55 cursor-not-allowed flex items-center justify-between"><div><div class="font-semibold text-base sm:text-lg line-through">${m.name}</div><div class="text-sm text-[#1E201D]/70">${m.note}</div></div><span class="text-xs font-bold uppercase tracking-wider bg-[#1E201D]/15 text-[#1E201D]/70 px-2.5 py-0.5 rounded-full">Sold Out</span></button>`
+          : `<button onclick="selectedMilk=${idx}; renderModalOptions()" class="w-full text-left p-3.5 rounded-2xl border transition ${selectedMilk === idx ? "bg-[#E8F0DA] border-[#496F1A] ring-1 ring-[#496F1A]" : "bg-white border-[#1E201D]/10"}"><div class="font-semibold text-base sm:text-lg text-[#1E201D]">${m.name}</div><div class="text-sm text-[#1E201D]/75">${m.note}</div></button>`
         ).join("");
       } else milkSec.classList.add("hidden");
 
       if (noMilkAvailable) {
         addBtn.disabled = true; addBtn.textContent = "Milk Sold Out";
-        addBtn.className = "bg-black/20 text-[#1F1815]/50 font-semibold px-7 py-3.5 rounded-full cursor-not-allowed text-base";
+        addBtn.className = "bg-[#1E201D]/20 text-[#1E201D]/50 font-semibold px-7 py-3.5 rounded-full cursor-not-allowed text-base";
       } else {
         addBtn.disabled = false; addBtn.textContent = editingCartIndex !== null ? "Update Order" : "+ Add to Order";
-        addBtn.className = "bg-[#D64500] hover:bg-[#FD5200] text-white font-semibold px-7 py-3.5 rounded-full transition text-base";
+        addBtn.className = "bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] font-semibold px-7 py-3.5 rounded-full transition text-base";
       }
 
       const sugarSec = document.getElementById("sugar-section"), sugarNote = document.getElementById("sugar-note");
       if (currentItem.sugarType !== "none") {
         sugarSec.classList.remove("hidden");
         document.getElementById("sugar-options").innerHTML = SUGARS.map(s => `
-          <button onclick="selectedSugar='${s}'; renderModalOptions()" class="flex-1 py-3 px-3 rounded-xl border text-sm sm:text-base font-semibold transition ${selectedSugar === s ? "bg-[#D64500] text-white border-[#D64500]" : "bg-white border-black/10"}">${s}</button>`).join("");
+          <button onclick="selectedSugar='${s}'; renderModalOptions()" class="flex-1 py-3 px-3 rounded-xl border text-sm sm:text-base font-semibold transition ${selectedSugar === s ? "bg-[#2B4712] text-[#FAFBF6] border-[#2B4712]" : "bg-white border-[#1E201D]/10 text-[#1E201D]"}">${s}</button>`).join("");
         if (selectedSugar === "No Sugar" && NO_SUGAR_NOTES[currentItem.sugarType]) {
           sugarNote.textContent = NO_SUGAR_NOTES[currentItem.sugarType]; sugarNote.classList.remove("hidden");
         } else sugarNote.classList.add("hidden");
@@ -1203,23 +1210,23 @@
       const total = cart.reduce((sum, i) => sum + i.price, 0);
       document.getElementById("cart-modal-total").textContent = formatRp(total);
       if (cart.length === 0) {
-        list.innerHTML = `<p class="text-center text-[#1F1815]/60 py-8">your order is empty—pick something from the menu</p>`;
+        list.innerHTML = `<p class="text-center text-[#1E201D]/60 py-8">your order is empty—pick something from the menu</p>`;
         return;
       }
       list.innerHTML = cart.map((item, idx) => {
         const details = [item.milk, item.sugar].filter(Boolean).join(" • ");
         return `
-          <div class="p-3.5 rounded-2xl border border-black/10 flex justify-between items-start gap-3">
+          <div class="p-3.5 rounded-2xl border border-[#1E201D]/10 flex justify-between items-start gap-3">
             <div class="min-w-0 flex-1">
-              <p class="font-semibold text-base">${item.qty}x ${item.name}</p>
-              ${details ? `<p class="text-xs text-[#1F1815]/70">${details}</p>` : ""}
-              ${!item.isSnack ? `<p class="text-xs text-[#1F1815]/60 mt-0.5">🧊 2 large square ice cubes (separate)</p>` : ""}
-              ${item.note ? `<p class="text-xs text-[#D64500] bg-[#FF7613]/10 px-2.5 py-1 rounded-lg mt-1.5 inline-block break-words">📝 Note: ${item.note}</p>` : ""}
-              <p class="text-sm font-bold text-[#D64500] mt-1.5">${formatRp(item.price)}</p>
+              <p class="font-semibold text-base text-[#1E201D]">${item.qty}x ${item.name}</p>
+              ${details ? `<p class="text-xs text-[#1E201D]/70">${details}</p>` : ""}
+              ${!item.isSnack ? `<p class="text-xs text-[#1E201D]/60 mt-0.5">🧊 2 large square ice cubes (separate)</p>` : ""}
+              ${item.note ? `<p class="text-xs text-[#2B4712] bg-[#F6DFC9]/80 px-2.5 py-1 rounded-lg mt-1.5 inline-block break-words">📝 Note: ${item.note}</p>` : ""}
+              <p class="text-sm font-bold text-[#496F1A] mt-1.5">${formatRp(item.price)}</p>
             </div>
             <div class="flex flex-col items-end gap-1.5 shrink-0">
-              <button onclick="editCartItem(${idx})" class="text-xs font-semibold text-[#1F1815] bg-[#CBFDF8] hover:bg-[#00CBB9]/40 px-2.5 py-1 rounded-full transition">Edit</button>
-              <button onclick="removeFromCart(${idx})" class="text-xs text-red-600 hover:underline px-1">Remove</button>
+              <button onclick="editCartItem(${idx})" class="text-xs font-semibold text-[#1E201D] bg-[#E8F0DA] hover:bg-[#82B330]/35 px-2.5 py-1 rounded-full transition">Edit</button>
+              <button onclick="removeFromCart(${idx})" class="text-xs text-red-700 hover:underline px-1">Remove</button>
             </div>
           </div>`;
       }).join("");
@@ -1228,8 +1235,8 @@
     function selectDelivery(option, skipSave = false) {
       selectedDelivery = option;
       document.getElementById("delivery-error").classList.add("hidden");
-      const activeCls = "text-left px-3 py-2 rounded-xl border border-[#00CBB9] bg-[#CBFDF8] ring-1 ring-[#00CBB9] transition";
-      const normalCls = "text-left px-3 py-2 rounded-xl border border-black/15 bg-white hover:border-[#00CBB9] transition";
+      const activeCls = "text-left px-3 py-2 rounded-xl border border-[#496F1A] bg-[#E8F0DA] ring-1 ring-[#496F1A] transition";
+      const normalCls = "text-left px-3 py-2 rounded-xl border border-[#1E201D]/15 bg-white hover:border-[#82B330] transition";
       document.getElementById("delivery-pickup").className = option === "Self Pick-up" ? activeCls : normalCls;
       document.getElementById("delivery-courier").className = option.includes("GoSend") ? activeCls : normalCls;
       if (!skipSave) saveCartState();
@@ -1284,9 +1291,9 @@
       document.getElementById("today-label").textContent = `Today · ${todayName}`;
       document.getElementById("today-hours").textContent = todayEntry.hours;
       document.getElementById("hours-list").innerHTML = schedule.map(entry => `
-        <div class="rounded-xl px-5 py-3 flex items-center justify-between text-sm md:text-base border ${entry.day === todayName ? "bg-white border-[#1F1815]/30 font-semibold text-[#1F1815]" : "bg-white/60 border-black/5 text-[#1F1815]/75"}">
+        <div class="rounded-xl px-5 py-3 flex items-center justify-between text-sm md:text-base border ${entry.day === todayName ? "bg-[#FAFBF6] border-[#496F1A]/40 font-semibold text-[#1E201D]" : "bg-[#FAFBF6]/70 border-[#1E201D]/5 text-[#1E201D]/75"}">
           <span>${entry.day}</span>
-          <span class="${entry.hours.includes('request') ? 'text-xs md:text-sm font-medium italic text-[#D64500] text-right' : ''}">${entry.hours}</span>
+          <span class="${entry.hours.includes('request') ? 'text-xs md:text-sm font-medium italic text-[#496F1A] text-right' : ''}">${entry.hours}</span>
         </div>`).join("");
     }
 
@@ -1298,14 +1305,22 @@
     function updateStoreStatus() {
       const dot = document.getElementById("status-dot"), text = document.getElementById("status-text");
       if (!statusLoaded) {
-        dot.className = "w-2 h-2 rounded-full bg-black/25 animate-pulse";
+        dot.className = "w-2 h-2 rounded-full bg-[#1E201D]/25 animate-pulse";
         text.textContent = "Checking...";
-        text.className = "text-[#1F1815]/60 text-[11px] sm:text-xs font-semibold whitespace-nowrap";
+        text.className = "text-[#1E201D]/60 text-[11px] sm:text-xs font-semibold whitespace-nowrap";
         return;
       }
 
-      const setOpen = () => { dot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse"; text.textContent = "Open"; text.className = "text-emerald-700 text-[11px] sm:text-xs font-semibold whitespace-nowrap"; };
-      const setClosed = () => { dot.className = "w-2 h-2 rounded-full bg-rose-500"; text.textContent = "Closed"; text.className = "text-rose-700 text-[11px] sm:text-xs font-semibold whitespace-nowrap"; };
+      const setOpen = () => {
+        dot.className = "w-2 h-2 rounded-full bg-[#496F1A] animate-pulse";
+        text.textContent = "Open";
+        text.className = "text-[#2B4712] text-[11px] sm:text-xs font-semibold whitespace-nowrap";
+      };
+      const setClosed = () => {
+        dot.className = "w-2 h-2 rounded-full bg-[#1E201D]/50";
+        text.textContent = "Closed";
+        text.className = "text-[#1E201D]/70 text-[11px] sm:text-xs font-semibold whitespace-nowrap";
+      };
 
       if (MANUAL_STORE_STATUS === "closed") { renderMenu(); return setClosed(); }
       if (MANUAL_STORE_STATUS === "open") { renderMenu(); return setOpen(); }
@@ -1317,9 +1332,9 @@
 
       if (!isWeekend && hour >= 10 && hour < 22) setOpen();
       else if (isWeekend) {
-        dot.className = "w-2 h-2 rounded-full bg-[#FF7613]";
+        dot.className = "w-2 h-2 rounded-full bg-[#EDA5BA]";
         text.textContent = "By Request";
-        text.className = "text-[#D64500] text-[11px] sm:text-xs font-semibold whitespace-nowrap";
+        text.className = "text-[#1E201D] text-[11px] sm:text-xs font-semibold whitespace-nowrap";
       } else setClosed();
       renderMenu();
     }
