@@ -210,6 +210,7 @@
 
       <!-- TAB 3: MENU & STORE -->
       <section id="panel-menu" class="hidden space-y-6">
+        <!-- MILK STOCK -->
         <div class="bg-white rounded-2xl p-5 border border-[#1E201D]/10 shadow-xs">
           <h3 class="font-brand font-semibold text-xl mb-3 text-[#1E201D]">Milk Stock</h3>
           <div id="admin-milk-list" class="grid sm:grid-cols-2 gap-3"></div>
@@ -230,21 +231,43 @@
           <div id="admin-hero-list" class="space-y-2.5"></div>
         </div>
 
-        <div>
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <!-- UNIFIED MENU MANAGEMENT (SEARCH + SOLD OUT FILTER + QUICK STOCK MODE) -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
             <div id="admin-menu-tabs" class="flex flex-wrap gap-2"></div>
-            <button onclick="openMenuEditor(null)" class="bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] text-sm font-semibold px-5 py-2.5 rounded-full transition">
-              + Add New Drink / Snack
-            </button>
+            <div class="flex flex-wrap items-center justify-end gap-2 ml-auto">
+              <button type="button" onclick="toggleQuickStockMode()" id="quick-stock-btn"
+                class="px-4 py-2 rounded-full text-sm font-semibold border whitespace-nowrap transition"></button>
+              <button type="button" onclick="restockAllMenu()" id="restock-all-btn"
+                class="hidden bg-[#E8F0DA] hover:bg-[#82B330]/40 text-[#2B4712] text-sm font-semibold px-4 py-2 rounded-full border border-[#82B330]/40 whitespace-nowrap transition">
+                ✓ Restock All
+              </button>
+              <button onclick="openMenuEditor(null)" class="bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] text-sm font-semibold px-5 py-2 rounded-full whitespace-nowrap transition">
+                + Add New Drink / Snack
+              </button>
+            </div>
           </div>
+
+          <!-- SEARCH BAR -->
+          <div class="relative max-w-md">
+            <input type="text" id="admin-menu-search" oninput="adminMenuSearch=this.value.trim().toLowerCase(); renderMenuGridOnly();"
+              placeholder="Search menu items..."
+              class="w-full bg-white border border-[#1E201D]/15 rounded-full pl-10 pr-9 py-2 text-sm font-normal text-[#1E201D] placeholder-[#1E201D]/50 focus:outline-none focus:border-[#82B330] focus:ring-1 focus:ring-[#82B330]" />
+            <svg class="w-4 h-4 text-[#1E201D]/50 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <button type="button" id="admin-search-clear" onclick="clearAdminSearch()" aria-label="Clear search"
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-base font-semibold text-[#1E201D]/50 hover:text-[#1E201D]">&times;</button>
+          </div>
+
           <div id="admin-menu-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- ADD/EDIT MENU ITEM MODAL -->
-  <div id="menu-editor-modal" class="fixed inset-0 z-50 bg-[#1E201D]/55 hidden items-center justify-center p-4">
+  <!-- ADD/EDIT MENU ITEM MODAL (Click outside to close) -->
+  <div id="menu-editor-modal" onclick="if(event.target===this) closeMenuEditor()" class="fixed inset-0 z-50 bg-[#1E201D]/55 hidden items-center justify-center p-4">
     <div class="bg-[#FAFBF6] w-full max-w-md rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="p-5 bg-[#E8F0DA] border-b border-[#1E201D]/10 flex justify-between items-center">
         <h3 id="editor-title" class="font-brand font-semibold text-2xl text-[#1E201D]">Add Menu Item</h3>
@@ -308,8 +331,8 @@
     </div>
   </div>
 
-  <!-- ADD / EDIT ORDER MODAL -->
-  <div id="order-modal" class="fixed inset-0 z-50 bg-[#1E201D]/55 hidden items-center justify-center p-4">
+  <!-- ADD / EDIT ORDER MODAL (Click outside to close) -->
+  <div id="order-modal" onclick="if(event.target===this) closeOrderModal()" class="fixed inset-0 z-50 bg-[#1E201D]/55 hidden items-center justify-center p-4">
     <div class="bg-[#FAFBF6] w-full max-w-lg rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="p-5 bg-[#E8F0DA] border-b border-[#1E201D]/10 flex justify-between items-center">
         <h3 id="ord-modal-title" class="font-brand font-semibold text-2xl text-[#1E201D]">Add Order</h3>
@@ -368,6 +391,8 @@
     let dashData = { status: "auto", categories: FIXED_CATEGORIES, hero_slides: [...DEFAULT_HERO], menu: [], milks: [], analytics: [], orders: [] };
     let currentRange = "today";
     let adminMenuCategory = "All";
+    let adminMenuSearch = "";
+    let quickStockMode = false;
     let builderRows = [];
 
     const formatRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
@@ -446,6 +471,14 @@
     document.addEventListener("click", (e) => {
       const wrap = document.getElementById("status-switcher-wrap");
       if (wrap && !wrap.contains(e.target)) closeStatusMenu();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeMenuEditor();
+        closeOrderModal();
+        closeStatusMenu();
+      }
     });
 
     async function handleLogin(e) {
@@ -792,6 +825,29 @@
     }
 
     // MENU & STORE TAB
+    function toggleQuickStockMode() {
+      quickStockMode = !quickStockMode;
+      renderMenuGridOnly();
+    }
+
+    function clearAdminSearch() {
+      adminMenuSearch = "";
+      document.getElementById("admin-menu-search").value = "";
+      renderMenuGridOnly();
+    }
+
+    async function restockAllMenu() {
+      const soldOutItems = (dashData.menu || []).filter(i => i.soldOut);
+      if (!soldOutItems.length) return;
+      if (!confirm(`Mark all ${soldOutItems.length} sold-out item(s) as Available?`)) return;
+
+      soldOutItems.forEach(it => { it.soldOut = false; });
+      renderMenuGridOnly();
+      showToast("Restocking all items...");
+      await Promise.all(soldOutItems.map(it => apiPost({ action: "save_menu_item", item: it })));
+      showToast("All menu items available!");
+    }
+
     function renderMenuTab() {
       document.getElementById("admin-milk-list").innerHTML = (dashData.milks || []).map(m => `
         <div class="flex items-center justify-between p-3.5 rounded-xl border border-[#1E201D]/10 bg-[#FAFBF6]">
@@ -802,17 +858,72 @@
         </div>`).join("");
 
       renderHeroSlidesAdmin();
+      renderMenuGridOnly();
+    }
 
-      const allTabs = ["All", ...FIXED_CATEGORIES];
-      document.getElementById("admin-menu-tabs").innerHTML = allTabs.map(c => `
-        <button onclick="adminMenuCategory='${esc(c)}'; renderMenuTab()" class="px-4 py-1.5 rounded-full text-sm font-semibold transition ${
-          adminMenuCategory === c ? "bg-[#2B4712] text-[#FAFBF6]" : "bg-white text-[#1E201D] border border-[#1E201D]/10"
-        }">${esc(c)}</button>`).join("");
+    function renderMenuGridOnly() {
+      const menu = dashData.menu || [];
+      const soldOutCount = menu.filter(i => i.soldOut).length;
 
-      const filtered = (adminMenuCategory === "All" ? [...dashData.menu] : dashData.menu.filter(i => i.category === adminMenuCategory))
-        .sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
+      // Tabs: All, Matcha, Non-Matcha, Snacks, Sold Out (N)
+      const allTabs = ["All", ...FIXED_CATEGORIES, "Sold Out"];
+      document.getElementById("admin-menu-tabs").innerHTML = allTabs.map(c => {
+        const isActive = adminMenuCategory === c;
+        const label = c === "Sold Out" ? `Sold Out (${soldOutCount})` : c;
+        const activeCls = c === "Sold Out" ? "bg-[#1E201D] text-[#FAFBF6]" : "bg-[#2B4712] text-[#FAFBF6]";
+        return `
+          <button onclick="adminMenuCategory='${esc(c)}'; renderMenuGridOnly()" class="px-4 py-1.5 rounded-full text-sm font-semibold transition ${
+            isActive ? activeCls : "bg-white text-[#1E201D] border border-[#1E201D]/10 hover:bg-[#E8F0DA]/60"
+          }">${esc(label)}</button>`;
+      }).join("");
 
-      document.getElementById("admin-menu-list").innerHTML = filtered.map(it => `
+      // Quick Stock Mode button + Restock All visibility + Clear search icon
+      const qsBtn = document.getElementById("quick-stock-btn");
+      qsBtn.textContent = quickStockMode ? "⚡ Quick Stock: ON" : "⚡ Quick Stock";
+      qsBtn.className = quickStockMode
+        ? "bg-[#496F1A] text-[#FAFBF6] border-[#496F1A] px-4 py-2 rounded-full text-sm font-semibold border whitespace-nowrap transition"
+        : "bg-white hover:bg-[#E8F0DA]/60 text-[#1E201D] border-[#1E201D]/15 px-4 py-2 rounded-full text-sm font-semibold border whitespace-nowrap transition";
+
+      document.getElementById("restock-all-btn").classList.toggle("hidden", soldOutCount === 0);
+      document.getElementById("admin-search-clear").classList.toggle("hidden", !adminMenuSearch);
+
+      // Filter & sort items
+      let filtered = [...menu];
+      if (adminMenuCategory === "Sold Out") filtered = filtered.filter(i => i.soldOut);
+      else if (adminMenuCategory !== "All") filtered = filtered.filter(i => i.category === adminMenuCategory);
+
+      if (adminMenuSearch) filtered = filtered.filter(i => i.name.toLowerCase().includes(adminMenuSearch));
+      filtered.sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
+
+      const listEl = document.getElementById("admin-menu-list");
+      if (!filtered.length) {
+        listEl.className = "grid grid-cols-1";
+        listEl.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-base font-normal text-[#1E201D]/60 border border-[#1E201D]/10">${
+          adminMenuCategory === "Sold Out" && !adminMenuSearch
+            ? "All items are currently available!"
+            : "No matching menu items found."
+        }</div>`;
+        return;
+      }
+
+      if (quickStockMode) {
+        listEl.className = "grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5";
+        listEl.innerHTML = filtered.map(it => `
+          <button type="button" onclick="quickToggleSoldOut(${it.id})"
+            class="w-full text-left bg-white hover:border-[#82B330] rounded-xl px-4 py-3 border ${it.soldOut ? "border-[#1E201D]/25 bg-[#FAFBF6]" : "border-[#1E201D]/10"} shadow-xs flex items-center justify-between gap-2.5 transition cursor-pointer">
+            <div class="min-w-0">
+              <span class="block text-[10px] font-semibold uppercase tracking-wider text-[#1E201D]/50">${esc(it.category)}</span>
+              <span class="block font-medium text-sm sm:text-base truncate ${it.soldOut ? "line-through text-[#1E201D]/50" : "text-[#1E201D]"}">${esc(it.name)}</span>
+            </div>
+            <span class="shrink-0 text-xs font-semibold px-3 py-1 rounded-full ${it.soldOut ? "bg-[#1E201D] text-[#FAFBF6]" : "bg-[#E8F0DA] text-[#2B4712]"}">
+              ${it.soldOut ? "Sold Out" : "Available"}
+            </span>
+          </button>`).join("");
+        return;
+      }
+
+      listEl.className = "grid sm:grid-cols-2 lg:grid-cols-3 gap-4";
+      listEl.innerHTML = filtered.map(it => `
         <div class="bg-white rounded-2xl p-5 border border-[#1E201D]/10 shadow-xs flex flex-col justify-between gap-3">
           <div>
             <div class="flex items-start justify-between gap-2">
@@ -850,7 +961,7 @@
     async function quickToggleSoldOut(id) {
       const it = dashData.menu.find(x => x.id === id);
       if (!it) return;
-      it.soldOut = !it.soldOut; renderMenuTab();
+      it.soldOut = !it.soldOut; renderMenuGridOnly();
       await apiPost({ action: "save_menu_item", item: it });
       showToast(it.name + (it.soldOut ? " Sold Out" : " available"));
     }
@@ -916,7 +1027,7 @@
     async function deleteMenuItem(id) {
       if (!confirm("Delete this menu item?")) return;
       const res = await apiPost({ action: "delete_menu_item", id });
-      if (res.ok) { dashData.menu = dashData.menu.filter(x => x.id !== id); renderMenuTab(); showToast("Item deleted"); }
+      if (res.ok) { dashData.menu = dashData.menu.filter(x => x.id !== id); renderMenuGridOnly(); showToast("Item deleted"); }
     }
 
     if (adminPassword) {
