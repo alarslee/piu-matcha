@@ -210,6 +210,7 @@
 
       <!-- TAB 3: MENU & STORE -->
       <section id="panel-menu" class="hidden space-y-6">
+        <!-- MILK STOCK -->
         <div class="bg-white rounded-2xl p-5 border border-[#1E201D]/10 shadow-xs">
           <h3 class="font-brand font-semibold text-xl mb-3 text-[#1E201D]">Milk Stock</h3>
           <div id="admin-milk-list" class="grid sm:grid-cols-2 gap-3"></div>
@@ -230,13 +231,41 @@
           <div id="admin-hero-list" class="space-y-2.5"></div>
         </div>
 
-        <div>
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <!-- MENU ITEMS + SEARCH + SOLD OUT FILTER + QUICK STOCK MODE -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
             <div id="admin-menu-tabs" class="flex flex-wrap gap-2"></div>
             <button onclick="openMenuEditor(null)" class="bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] text-sm font-semibold px-5 py-2.5 rounded-full transition">
               + Add New Drink / Snack
             </button>
           </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="relative flex-1 min-w-[220px] max-w-md">
+              <input
+                type="text"
+                id="admin-menu-search"
+                oninput="adminMenuSearch = this.value; renderMenuListOnly()"
+                placeholder="Search menu item..."
+                class="w-full bg-white border border-[#1E201D]/15 rounded-full pl-10 pr-4 py-2 text-sm font-normal text-[#1E201D] placeholder-[#1E201D]/50 focus:outline-none focus:border-[#82B330] focus:ring-1 focus:ring-[#82B330]"
+              />
+              <svg class="w-4 h-4 text-[#1E201D]/50 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="restock-all-btn" onclick="restockAllMenu()"
+                class="hidden bg-[#F6DFC9] hover:bg-[#EDA5BA]/60 text-[#2B4712] text-sm font-semibold px-4 py-2 rounded-full border border-[#1E201D]/10 transition">
+                Restock All
+              </button>
+              <button type="button" id="quick-stock-btn" onclick="toggleQuickStockMode()"
+                class="bg-white hover:bg-[#E8F0DA]/60 text-[#1E201D] text-sm font-semibold px-4 py-2 rounded-full border border-[#1E201D]/15 transition">
+                Quick Stock Mode
+              </button>
+            </div>
+          </div>
+
           <div id="admin-menu-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
       </section>
@@ -368,6 +397,8 @@
     let dashData = { status: "auto", categories: FIXED_CATEGORIES, hero_slides: [...DEFAULT_HERO], menu: [], milks: [], analytics: [], orders: [] };
     let currentRange = "today";
     let adminMenuCategory = "All";
+    let adminMenuSearch = "";
+    let quickStockMode = false;
     let builderRows = [];
 
     const formatRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
@@ -792,6 +823,31 @@
     }
 
     // MENU & STORE TAB
+    function toggleQuickStockMode() {
+      quickStockMode = !quickStockMode;
+      renderMenuTab();
+    }
+
+    async function restockAllMenu() {
+      const soldOuts = (dashData.menu || []).filter(i => i.soldOut);
+      if (!soldOuts.length) return;
+      if (!confirm(`Mark all ${soldOuts.length} sold-out item(s) as Available?`)) return;
+
+      const btn = document.getElementById("restock-all-btn");
+      btn.disabled = true; btn.textContent = "Restocking...";
+      try {
+        for (const it of soldOuts) {
+          it.soldOut = false;
+          await apiPost({ action: "save_menu_item", item: it });
+        }
+        renderMenuTab();
+        showToast("All items marked Available!");
+      } finally {
+        btn.disabled = false;
+        renderMenuTab();
+      }
+    }
+
     function renderMenuTab() {
       document.getElementById("admin-milk-list").innerHTML = (dashData.milks || []).map(m => `
         <div class="flex items-center justify-between p-3.5 rounded-xl border border-[#1E201D]/10 bg-[#FAFBF6]">
@@ -802,17 +858,96 @@
         </div>`).join("");
 
       renderHeroSlidesAdmin();
+      renderMenuTabsAndList();
+    }
 
-      const allTabs = ["All", ...FIXED_CATEGORIES];
-      document.getElementById("admin-menu-tabs").innerHTML = allTabs.map(c => `
-        <button onclick="adminMenuCategory='${esc(c)}'; renderMenuTab()" class="px-4 py-1.5 rounded-full text-sm font-semibold transition ${
-          adminMenuCategory === c ? "bg-[#2B4712] text-[#FAFBF6]" : "bg-white text-[#1E201D] border border-[#1E201D]/10"
-        }">${esc(c)}</button>`).join("");
+    function renderMenuTabsAndList() {
+      const soldOutCount = (dashData.menu || []).filter(i => i.soldOut).length;
+      const allTabs = ["All", ...FIXED_CATEGORIES, "Sold Out"];
 
-      const filtered = (adminMenuCategory === "All" ? [...dashData.menu] : dashData.menu.filter(i => i.category === adminMenuCategory))
-        .sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
+      document.getElementById("admin-menu-tabs").innerHTML = allTabs.map(c => {
+        const isSoldTab = c === "Sold Out";
+        const label = isSoldTab ? `Sold Out (${soldOutCount})` : c;
+        const active = adminMenuCategory === c;
+        let cls = "";
+        if (active) {
+          cls = isSoldTab && soldOutCount > 0
+            ? "bg-[#1E201D] text-[#FAFBF6]"
+            : "bg-[#2B4712] text-[#FAFBF6]";
+        } else {
+          cls = isSoldTab && soldOutCount > 0
+            ? "bg-[#EDA5BA]/45 text-[#1E201D] border border-[#EDA5BA]"
+            : "bg-white text-[#1E201D] border border-[#1E201D]/10 hover:bg-[#FAFBF6]";
+        }
+        return `<button onclick="adminMenuCategory='${esc(c)}'; renderMenuTabsAndList()" class="px-4 py-1.5 rounded-full text-sm font-semibold transition ${cls}">${esc(label)}</button>`;
+      }).join("");
 
-      document.getElementById("admin-menu-list").innerHTML = filtered.map(it => `
+      const restockBtn = document.getElementById("restock-all-btn");
+      if (soldOutCount > 0) {
+        restockBtn.classList.remove("hidden");
+        restockBtn.textContent = `Restock All (${soldOutCount})`;
+      } else {
+        restockBtn.classList.add("hidden");
+      }
+
+      const quickBtn = document.getElementById("quick-stock-btn");
+      if (quickStockMode) {
+        quickBtn.textContent = "✓ Quick Stock Mode";
+        quickBtn.className = "bg-[#2B4712] text-[#FAFBF6] text-sm font-semibold px-4 py-2 rounded-full border border-[#2B4712] transition";
+      } else {
+        quickBtn.textContent = "Quick Stock Mode";
+        quickBtn.className = "bg-white hover:bg-[#E8F0DA]/60 text-[#1E201D] text-sm font-semibold px-4 py-2 rounded-full border border-[#1E201D]/15 transition";
+      }
+
+      renderMenuListOnly();
+    }
+
+    function renderMenuListOnly() {
+      let filtered = [...(dashData.menu || [])];
+      if (adminMenuCategory === "Sold Out") {
+        filtered = filtered.filter(i => i.soldOut);
+      } else if (adminMenuCategory !== "All") {
+        filtered = filtered.filter(i => i.category === adminMenuCategory);
+      }
+
+      const q = adminMenuSearch.trim().toLowerCase();
+      if (q) {
+        filtered = filtered.filter(i =>
+          (i.name || "").toLowerCase().includes(q) ||
+          (i.desc || "").toLowerCase().includes(q)
+        );
+      }
+
+      filtered.sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
+
+      const container = document.getElementById("admin-menu-list");
+      container.className = quickStockMode
+        ? "grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5"
+        : "grid sm:grid-cols-2 lg:grid-cols-3 gap-4";
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-sm font-normal text-[#1E201D]/60 border border-[#1E201D]/10">${
+          adminMenuCategory === "Sold Out" && !q ? "Everything is currently available!" : "No menu items match your filter."
+        }</div>`;
+        return;
+      }
+
+      if (quickStockMode) {
+        container.innerHTML = filtered.map(it => `
+          <button type="button" onclick="quickToggleSoldOut(${it.id})"
+            class="w-full text-left bg-white hover:border-[#82B330] rounded-2xl px-4 py-3 border border-[#1E201D]/10 shadow-xs flex items-center justify-between gap-2.5 transition">
+            <div class="min-w-0">
+              <span class="block text-[10px] font-semibold uppercase tracking-wider text-[#1E201D]/45">${esc(it.category)}</span>
+              <span class="block font-medium text-base truncate ${it.soldOut ? "line-through text-[#1E201D]/45" : "text-[#1E201D]"}">${esc(it.name)}</span>
+            </div>
+            <span class="shrink-0 text-xs font-semibold px-3 py-1 rounded-full ${it.soldOut ? "bg-[#1E201D] text-[#FAFBF6]" : "bg-[#E8F0DA] text-[#2B4712]"}">
+              ${it.soldOut ? "Sold Out" : "Available"}
+            </span>
+          </button>`).join("");
+        return;
+      }
+
+      container.innerHTML = filtered.map(it => `
         <div class="bg-white rounded-2xl p-5 border border-[#1E201D]/10 shadow-xs flex flex-col justify-between gap-3">
           <div>
             <div class="flex items-start justify-between gap-2">
@@ -850,7 +985,7 @@
     async function quickToggleSoldOut(id) {
       const it = dashData.menu.find(x => x.id === id);
       if (!it) return;
-      it.soldOut = !it.soldOut; renderMenuTab();
+      it.soldOut = !it.soldOut; renderMenuTabsAndList();
       await apiPost({ action: "save_menu_item", item: it });
       showToast(it.name + (it.soldOut ? " Sold Out" : " available"));
     }
