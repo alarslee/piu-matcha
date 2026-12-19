@@ -69,7 +69,32 @@
         <div class="flex items-center gap-3">
           <span class="font-brand font-semibold text-2xl sm:text-3xl lowercase text-[#1E201D]">piu matcha</span>
           <span class="bg-[#1E201D] text-[#E8F0DA] text-xs font-semibold px-3 py-0.5 rounded-full uppercase">Admin</span>
-          <span id="top-status-badge" class="bg-[#FAFBF6]/95 text-[#1E201D] text-xs sm:text-sm font-semibold px-3 py-0.5 rounded-full border border-[#1E201D]/10">...</span>
+
+          <!-- TOP STORE STATUS SWITCHER -->
+          <div class="relative" id="status-switcher-wrap">
+            <button type="button" onclick="toggleStatusMenu()" id="top-status-btn"
+              class="flex items-center gap-1.5 bg-[#FAFBF6]/95 hover:bg-white text-[#1E201D] text-xs sm:text-sm font-semibold px-3 py-1 rounded-full border border-[#1E201D]/10 transition cursor-pointer">
+              <span id="top-status-dot" class="w-2 h-2 rounded-full bg-[#496F1A]"></span>
+              <span id="top-status-badge">Store: ...</span>
+              <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="top-status-menu" class="hidden absolute left-0 mt-2 w-44 bg-[#FAFBF6] rounded-2xl shadow-xl border border-[#1E201D]/10 p-1.5 z-40">
+              <button type="button" onclick="selectTopStatus('auto')" id="st-auto" class="w-full text-left px-3 py-2 rounded-xl text-sm font-semibold flex items-center justify-between transition">
+                <span>Auto (WIB)</span>
+                <span class="w-2 h-2 rounded-full bg-[#82B330]"></span>
+              </button>
+              <button type="button" onclick="selectTopStatus('open')" id="st-open" class="w-full text-left px-3 py-2 rounded-xl text-sm font-semibold flex items-center justify-between transition">
+                <span>Force Open</span>
+                <span class="w-2 h-2 rounded-full bg-[#496F1A]"></span>
+              </button>
+              <button type="button" onclick="selectTopStatus('closed')" id="st-closed" class="w-full text-left px-3 py-2 rounded-xl text-sm font-semibold flex items-center justify-between transition">
+                <span>Force Closed</span>
+                <span class="w-2 h-2 rounded-full bg-[#1E201D]/55"></span>
+              </button>
+            </div>
+          </div>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="refreshDashboard()" id="refresh-btn" class="bg-[#FAFBF6]/90 hover:bg-white text-[#1E201D] text-sm font-semibold px-4 py-1.5 rounded-full border border-[#1E201D]/10 transition">↻ Refresh</button>
@@ -185,20 +210,9 @@
 
       <!-- TAB 3: MENU & STORE -->
       <section id="panel-menu" class="hidden space-y-6">
-        <div class="grid md:grid-cols-2 gap-4">
-          <div class="bg-white rounded-2xl p-5 border border-[#1E201D]/10 shadow-xs">
-            <h3 class="font-brand font-semibold text-xl mb-3 text-[#1E201D]">Store Open / Closed Status</h3>
-            <div class="grid grid-cols-3 gap-2">
-              <button onclick="updateStoreStatus('auto')" id="st-auto" class="py-3 rounded-xl border text-sm font-semibold transition">Auto (WIB)</button>
-              <button onclick="updateStoreStatus('open')" id="st-open" class="py-3 rounded-xl border text-sm font-semibold transition">Force Open</button>
-              <button onclick="updateStoreStatus('closed')" id="st-closed" class="py-3 rounded-xl border text-sm font-semibold transition">Force Closed</button>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl p-5 border border-[#1E201D]/10 shadow-xs">
-            <h3 class="font-brand font-semibold text-xl mb-3 text-[#1E201D]">Milk Stock</h3>
-            <div id="admin-milk-list" class="space-y-2.5"></div>
-          </div>
+        <div class="bg-white rounded-2xl p-5 border border-[#1E201D]/10 shadow-xs">
+          <h3 class="font-brand font-semibold text-xl mb-3 text-[#1E201D]">Milk Stock</h3>
+          <div id="admin-milk-list" class="grid sm:grid-cols-2 gap-3"></div>
         </div>
 
         <!-- HERO SLIDES MANAGER -->
@@ -229,8 +243,8 @@
     </main>
   </div>
 
-  <!-- ADD/EDIT MENU ITEM MODAL (Click outside to close) -->
-  <div id="menu-editor-modal" onclick="if(event.target===this) closeMenuEditor()" class="fixed inset-0 z-50 bg-[#1E201D]/55 hidden items-center justify-center p-4 backdrop-blur-xs">
+  <!-- ADD/EDIT MENU ITEM MODAL -->
+  <div id="menu-editor-modal" class="fixed inset-0 z-50 bg-[#1E201D]/55 hidden items-center justify-center p-4">
     <div class="bg-[#FAFBF6] w-full max-w-md rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="p-5 bg-[#E8F0DA] border-b border-[#1E201D]/10 flex justify-between items-center">
         <h3 id="editor-title" class="font-brand font-semibold text-2xl text-[#1E201D]">Add Menu Item</h3>
@@ -255,7 +269,7 @@
           </div>
           <div>
             <label class="text-xs font-semibold uppercase text-[#1E201D]/60">Price (Rp)</label>
-            <input id="ed-price" required type="number" min="0" class="w-full mt-1 bg-white border border-[#1E201D]/15 rounded-xl px-3.5 py-2.5 text-base font-bold text-[#496F1A] focus:outline-none focus:border-[#82B330]" />
+            <input id="ed-price" required type="text" inputmode="numeric" placeholder="50.000" oninput="formatPriceField(this)" class="w-full mt-1 bg-white border border-[#1E201D]/15 rounded-xl px-3.5 py-2.5 text-base font-bold text-[#496F1A] focus:outline-none focus:border-[#82B330]" />
           </div>
         </div>
         <div>
@@ -294,8 +308,8 @@
     </div>
   </div>
 
-  <!-- ADD / EDIT ORDER MODAL (Click outside to close) -->
-  <div id="order-modal" onclick="if(event.target===this) closeOrderModal()" class="fixed inset-0 z-50 bg-[#1E201D]/55 hidden items-center justify-center p-4 backdrop-blur-xs">
+  <!-- ADD / EDIT ORDER MODAL -->
+  <div id="order-modal" class="fixed inset-0 z-50 bg-[#1E201D]/55 hidden items-center justify-center p-4">
     <div class="bg-[#FAFBF6] w-full max-w-lg rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="p-5 bg-[#E8F0DA] border-b border-[#1E201D]/10 flex justify-between items-center">
         <h3 id="ord-modal-title" class="font-brand font-semibold text-2xl text-[#1E201D]">Add Order</h3>
@@ -361,6 +375,31 @@
     const normDelivery = (d) => String(d || "").includes("GoSend") ? "GoSend / GrabExpress" : (d || "Self Pick-up");
     const getSortedMenu = () => [...(dashData.menu || [])].sort((a, b) => a.name.localeCompare(b.name));
 
+    function formatRpDots(val) {
+      const digits = String(val ?? "").replace(/\D/g, "");
+      if (!digits) return "";
+      return Number(digits).toLocaleString("id-ID");
+    }
+
+    function parseRpDots(val) {
+      const digits = String(val ?? "").replace(/\D/g, "");
+      return digits ? Number(digits) : 0;
+    }
+
+    function formatPriceField(input) {
+      const selStart = input.selectionStart || 0;
+      const digitsBeforeCursor = input.value.slice(0, selStart).replace(/\D/g, "").length;
+      const formatted = formatRpDots(input.value);
+      input.value = formatted;
+
+      let pos = 0, seen = 0;
+      while (pos < formatted.length && seen < digitsBeforeCursor) {
+        if (/\d/.test(formatted[pos])) seen++;
+        pos++;
+      }
+      if (input.setSelectionRange) input.setSelectionRange(pos, pos);
+    }
+
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg; t.classList.remove("hidden");
@@ -375,6 +414,39 @@
       });
       return res.json();
     }
+
+    // TOP STATUS SWITCHER
+    function toggleStatusMenu() {
+      document.getElementById("top-status-menu").classList.toggle("hidden");
+    }
+    function closeStatusMenu() {
+      document.getElementById("top-status-menu").classList.add("hidden");
+    }
+    function selectTopStatus(status) {
+      closeStatusMenu();
+      updateStoreStatus(status);
+    }
+    function renderTopStatusBadge() {
+      const st = dashData.status || "auto";
+      document.getElementById("top-status-badge").textContent = "Store: " + st.toUpperCase();
+      const dot = document.getElementById("top-status-dot");
+      dot.className = st === "open"
+        ? "w-2 h-2 rounded-full bg-[#496F1A] animate-pulse"
+        : st === "closed"
+          ? "w-2 h-2 rounded-full bg-[#1E201D]/55"
+          : "w-2 h-2 rounded-full bg-[#82B330]";
+
+      ["auto", "open", "closed"].forEach(s => {
+        document.getElementById("st-" + s).className = st === s
+          ? "w-full text-left px-3 py-2 rounded-xl text-sm font-semibold flex items-center justify-between bg-[#E8F0DA] text-[#2B4712] transition"
+          : "w-full text-left px-3 py-2 rounded-xl text-sm font-semibold flex items-center justify-between text-[#1E201D] hover:bg-[#E8F0DA]/50 transition";
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      const wrap = document.getElementById("status-switcher-wrap");
+      if (wrap && !wrap.contains(e.target)) closeStatusMenu();
+    });
 
     async function handleLogin(e) {
       e.preventDefault();
@@ -443,7 +515,7 @@
     }
 
     function renderAll() {
-      document.getElementById("top-status-badge").textContent = "Store: " + (dashData.status || "auto").toUpperCase();
+      renderTopStatusBadge();
       renderOverview();
       renderOrders();
       renderMenuTab();
@@ -721,12 +793,6 @@
 
     // MENU & STORE TAB
     function renderMenuTab() {
-      ["auto", "open", "closed"].forEach(s => {
-        document.getElementById("st-" + s).className = dashData.status === s
-          ? "py-3 rounded-xl border border-[#496F1A] bg-[#E8F0DA] text-[#2B4712] text-sm font-semibold ring-1 ring-[#496F1A]"
-          : "py-3 rounded-xl border border-[#1E201D]/10 bg-white text-sm font-semibold text-[#1E201D] hover:bg-[#FAFBF6]";
-      });
-
       document.getElementById("admin-milk-list").innerHTML = (dashData.milks || []).map(m => `
         <div class="flex items-center justify-between p-3.5 rounded-xl border border-[#1E201D]/10 bg-[#FAFBF6]">
           <span class="font-medium text-base ${m.soldOut ? "line-through text-[#1E201D]/50" : "text-[#1E201D]"}">${esc(m.name)}</span>
@@ -768,9 +834,9 @@
     }
 
     async function updateStoreStatus(status) {
-      dashData.status = status; renderMenuTab();
+      dashData.status = status;
+      renderTopStatusBadge();
       await apiPost({ action: "update_status", status });
-      document.getElementById("top-status-badge").textContent = "Store: " + status.toUpperCase();
       showToast("Store status: " + status);
     }
 
@@ -797,7 +863,7 @@
       document.getElementById("ed-coffee").value = (it && it.isCoffee) ? "1" : "0";
       document.getElementById("ed-name").value = it ? it.name : "";
       document.getElementById("ed-category").value = (it && FIXED_CATEGORIES.includes(it.category)) ? it.category : "Matcha";
-      document.getElementById("ed-price").value = it ? it.basePrice : "";
+      document.getElementById("ed-price").value = it ? formatRpDots(it.basePrice) : "";
       document.getElementById("ed-desc").value = it ? it.desc : "";
       document.getElementById("ed-badge").value = (it && (it.badge === "NEW" || it.badge === "MOST LIKED")) ? it.badge : "";
       document.getElementById("ed-sugar").value = it ? it.sugarType : "matcha";
@@ -828,7 +894,7 @@
             id: idVal ? Number(idVal) : null,
             name: document.getElementById("ed-name").value.trim(),
             category: cat,
-            basePrice: Number(document.getElementById("ed-price").value || 0),
+            basePrice: parseRpDots(document.getElementById("ed-price").value),
             desc: document.getElementById("ed-desc").value.trim(),
             badge: badgeText,
             badgeColor: badgeColor,
@@ -852,13 +918,6 @@
       const res = await apiPost({ action: "delete_menu_item", id });
       if (res.ok) { dashData.menu = dashData.menu.filter(x => x.id !== id); renderMenuTab(); showToast("Item deleted"); }
     }
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeMenuEditor();
-        closeOrderModal();
-      }
-    });
 
     if (adminPassword) {
       apiPost({ action: "admin_dashboard" }).then(res => {
