@@ -760,9 +760,10 @@
       document.getElementById("mobile-nav").classList.toggle("hidden");
     }
 
-    // RE-PIU NONSTOP AUTO-GLIDE + MANUAL DRAG/SWIPE SLIDER
+    // RE-PIU PAUSE-ON-HOVER + MANUAL DRAG/SWIPE + CONTINUOUS GLIDE SLIDER
     let repiuSetWidth = 0;
     let repiuExactScroll = 0;
+    let repiuHovering = false;
     let repiuDragging = false;
     let repiuTouching = false;
     let repiuWheeling = false;
@@ -834,8 +835,8 @@
         const dt = Math.min(0.05, (now - repiuLastFrame) / 1000);
         repiuLastFrame = now;
 
-        if (!repiuDragging && !repiuTouching && !repiuWheeling && repiuSetWidth > 0 && !document.hidden) {
-          repiuExactScroll += 52 * dt; // smooth nonstop glide (never pauses on cursor hover)
+        if (!repiuHovering && !repiuDragging && !repiuTouching && !repiuWheeling && repiuSetWidth > 0 && !document.hidden) {
+          repiuExactScroll += 52 * dt;
           wrapRePiuPosition(slider);
           slider.scrollLeft = repiuExactScroll;
         }
@@ -843,7 +844,18 @@
       };
       repiuRafId = requestAnimationFrame(step);
 
-      // Mouse drag to slide manually
+      // Pause while cursor is over the cards, resume when cursor leaves
+      slider.addEventListener("mouseenter", () => {
+        repiuHovering = true;
+      });
+      slider.addEventListener("mouseleave", () => {
+        repiuHovering = false;
+        repiuExactScroll = slider.scrollLeft;
+        wrapRePiuPosition(slider);
+        repiuLastFrame = performance.now();
+      });
+
+      // Mouse drag to slide manually anytime (even while paused on hover)
       let dragStartX = 0, dragStartScroll = 0;
       slider.addEventListener("mousedown", (e) => {
         repiuDragging = true;
@@ -899,9 +911,9 @@
         }
       }, { passive: true });
 
-      // Keep wrap seamless during native touch/trackpad momentum scrolling
+      // Keep seamless loop synced during manual scroll/swipe/wheel
       slider.addEventListener("scroll", () => {
-        if (repiuTouching || repiuWheeling) {
+        if (repiuTouching || repiuWheeling || repiuHovering) {
           repiuExactScroll = slider.scrollLeft;
           wrapRePiuPosition(slider);
         }
