@@ -385,7 +385,7 @@
     </div>
   </div>
 
-  <!-- ITEM CUSTOMIZATION MODAL (With Photo, Bigger Fonts, Click Outside to Close) -->
+  <!-- ITEM CUSTOMIZATION MODAL -->
   <div id="item-modal" onclick="if(event.target===this) closeItemModal()" class="fixed inset-0 z-50 bg-black/55 hidden items-center justify-center p-4 backdrop-blur-xs">
     <div class="relative bg-[#FFFDF7] w-full max-w-md rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <button onclick="closeItemModal()" aria-label="Close" class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#1F1815] shadow-md flex items-center justify-center text-2xl leading-none transition">
@@ -451,7 +451,7 @@
     </div>
   </div>
 
-  <!-- CART REVIEW MODAL (Click outside to close) -->
+  <!-- CART REVIEW MODAL -->
   <div id="cart-modal" onclick="if(event.target===this) closeCartModal()" class="fixed inset-0 z-50 bg-black/50 hidden items-center justify-center p-4 backdrop-blur-xs">
     <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="p-5 border-b border-black/5 flex justify-between items-center bg-[#CBFDF8]">
@@ -795,14 +795,14 @@
       window.addEventListener("resize", measureRePiuBounds);
     }
 
-    // DYNAMIC AUTO-SLIDING HERO SWIPER (2s)
+    // DYNAMIC AUTO-SLIDING HERO SWIPER (2s images, full-duration videos)
     let heroAdjusting = false, heroScrollTimeout = null, heroPrevPos = 1, heroAutoTimer = null, heroPaused = false, heroBound = false;
 
-    function buildHeroSlideHTML(slide) {
+    function buildHeroSlideHTML(slide, singleSlide) {
       if (slide.type === "video") {
         return `
           <div class="min-w-full w-full snap-center flex items-center justify-center p-1">
-            <video autoplay muted loop playsinline webkit-playsinline preload="auto" poster="images/hero-illustration.jpeg"
+            <video autoplay muted ${singleSlide ? "loop" : ""} playsinline webkit-playsinline preload="auto" poster="images/hero-illustration.jpeg"
               class="hero-slide-video w-auto min-h-[260px] h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-3xl object-contain drop-shadow-md">
               <source src="${slide.src}" type="video/mp4">
             </video>
@@ -824,14 +824,14 @@
       const n = slides.length;
 
       if (n === 1) {
-        slider.innerHTML = buildHeroSlideHTML(slides[0]);
+        slider.innerHTML = buildHeroSlideHTML(slides[0], true);
         dots.innerHTML = "";
-        clearInterval(heroAutoTimer);
+        clearTimeout(heroAutoTimer);
         return;
       }
 
       const clonedList = [slides[n - 1], ...slides, slides[0]];
-      slider.innerHTML = clonedList.map(buildHeroSlideHTML).join("");
+      slider.innerHTML = clonedList.map(s => buildHeroSlideHTML(s, false)).join("");
       dots.innerHTML = slides.map((_, i) => `
         <button onclick="jumpToRealSlide(${i})" id="hero-dot-${i}" aria-label="Slide ${i + 1}"
           class="w-2.5 h-2.5 rounded-full ${i === 0 ? "bg-[#D64500]" : "bg-black/20 hover:bg-black/40"} transition"></button>
@@ -844,52 +844,81 @@
       requestAnimationFrame(() => {
         slider.classList.add("scroll-smooth");
         heroAdjusting = false;
-        syncHeroVideos(1);
+        syncHeroMediaAndSchedule(1);
       });
 
       if (!heroBound) {
         heroBound = true;
         slider.addEventListener("scroll", handleHeroSliderScroll, { passive: true });
-        slider.addEventListener("mouseenter", () => heroPaused = true);
-        slider.addEventListener("mouseleave", () => heroPaused = false);
-        slider.addEventListener("touchstart", () => heroPaused = true, { passive: true });
+        slider.addEventListener("mouseenter", () => { heroPaused = true; clearTimeout(heroAutoTimer); });
+        slider.addEventListener("mouseleave", () => { heroPaused = false; resumeHeroSchedule(); });
+        slider.addEventListener("touchstart", () => { heroPaused = true; clearTimeout(heroAutoTimer); }, { passive: true });
         slider.addEventListener("touchend", () => {
           heroPaused = false;
-          const idx = Math.round(slider.scrollLeft / slider.offsetWidth);
-          syncHeroVideos(idx);
+          resumeHeroSchedule();
         }, { passive: true });
       }
-      startHeroAutoSlide();
     }
 
-    function startHeroAutoSlide() {
-      clearInterval(heroAutoTimer);
-      if (HERO_SLIDES.length <= 1) return;
-      heroAutoTimer = setInterval(() => {
-        if (heroPaused) return;
-        const slider = document.getElementById("hero-slider");
-        if (!slider || !slider.offsetWidth) return;
-        const width = slider.offsetWidth;
-        const currentPos = Math.round(slider.scrollLeft / width);
-        slider.scrollTo({ left: (currentPos + 1) * width, behavior: "smooth" });
-      }, 2000);
-    }
-
-    function syncHeroVideos(activeSlidePos) {
+    function goNextHeroSlide() {
+      if (heroPaused || HERO_SLIDES.length <= 1) return;
       const slider = document.getElementById("hero-slider");
-      if (!slider) return;
+      if (!slider || !slider.offsetWidth) return;
+      const width = slider.offsetWidth;
+      const currentPos = Math.round(slider.scrollLeft / width);
+      slider.scrollTo({ left: (currentPos + 1) * width, behavior: "smooth" });
+    }
+
+    function resumeHeroSchedule() {
+      const slider = document.getElementById("hero-slider");
+      if (!slider || !slider.offsetWidth || HERO_SLIDES.length <= 1) return;
+      const pos = Math.round(slider.scrollLeft / slider.offsetWidth);
+      const n = HERO_SLIDES.length;
+      const realIdx = pos === 0 ? n - 1 : pos === n + 1 ? 0 : pos - 1;
+      const slide = HERO_SLIDES[realIdx];
+      clearTimeout(heroAutoTimer);
+
+      if (slide && slide.type === "video") {
+        const v = slider.children[pos]?.querySelector("video");
+        if (v && v.ended) goNextHeroSlide();
+        else if (v && v.paused) v.play().catch(() => { heroAutoTimer = setTimeout(goNextHeroSlide, 2500); });
+      } else {
+        heroAutoTimer = setTimeout(goNextHeroSlide, 2000);
+      }
+    }
+
+    function syncHeroMediaAndSchedule(activeSlidePos, preserveVideoTimeFrom = null) {
+      const slider = document.getElementById("hero-slider");
+      const n = HERO_SLIDES.length;
+      if (!slider || n <= 1) return;
+
+      clearTimeout(heroAutoTimer);
+      const realIdx = activeSlidePos === 0 ? n - 1 : activeSlidePos === n + 1 ? 0 : activeSlidePos - 1;
+      const activeSlide = HERO_SLIDES[realIdx];
+
       Array.from(slider.children).forEach((child, i) => {
         const v = child.querySelector("video");
         if (!v) return;
+        v.onended = null;
         if (i === activeSlidePos) {
           v.muted = true;
-          v.currentTime = 0;
-          v.play().catch(() => {});
+          v.currentTime = preserveVideoTimeFrom !== null ? preserveVideoTimeFrom : 0;
+          v.onended = () => { if (!heroPaused) goNextHeroSlide(); };
+          const p = v.play();
+          if (p && p.catch) {
+            p.catch(() => {
+              if (!heroPaused) heroAutoTimer = setTimeout(goNextHeroSlide, 2500);
+            });
+          }
         } else {
           v.pause();
           v.currentTime = 0;
         }
       });
+
+      if (activeSlide && activeSlide.type !== "video" && !heroPaused) {
+        heroAutoTimer = setTimeout(goNextHeroSlide, 2000);
+      }
     }
 
     function handleHeroSliderScroll() {
@@ -909,7 +938,7 @@
       }
 
       if (pos !== heroPrevPos) {
-        syncHeroVideos(pos);
+        syncHeroMediaAndSchedule(pos);
         heroPrevPos = pos;
       }
 
@@ -917,11 +946,15 @@
       heroScrollTimeout = setTimeout(() => {
         const finalPos = Math.round(slider.scrollLeft / width);
         if (finalPos === 0 || finalPos === n + 1) {
+          const prevVid = slider.children[finalPos]?.querySelector("video");
+          const prevTime = prevVid ? prevVid.currentTime : null;
+
           heroAdjusting = true;
           slider.classList.remove("scroll-smooth");
           const targetPos = finalPos === 0 ? n : 1;
           slider.scrollLeft = width * targetPos;
           heroPrevPos = targetPos;
+          syncHeroMediaAndSchedule(targetPos, prevTime);
           setTimeout(() => {
             slider.classList.add("scroll-smooth");
             heroAdjusting = false;
@@ -933,7 +966,6 @@
     function jumpToRealSlide(realIdx) {
       const slider = document.getElementById("hero-slider");
       slider.scrollTo({ left: (realIdx + 1) * slider.offsetWidth, behavior: "smooth" });
-      startHeroAutoSlide();
     }
 
     function openMenuOverviewModal() { const m = document.getElementById("menu-overview-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
