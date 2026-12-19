@@ -460,7 +460,7 @@
       </div>
       <div id="cart-items-list" class="p-5 overflow-y-auto space-y-3 text-sm flex-1"></div>
       <div class="p-5 border-t border-black/5 bg-[#FFFDF7] space-y-3">
-        <input id="customer-note" type="text" placeholder="Overall note (your name, preferred time, etc.)"
+        <input id="customer-note" type="text" oninput="saveCartState()" placeholder="Overall note (your name, preferred time, etc.)"
           class="w-full text-sm border border-black/15 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#00CBB9]" />
 
         <div>
@@ -602,11 +602,18 @@
       });
     }
 
+    let lastBackendSnap = "";
     async function loadLiveBackend() {
       try {
         const res = await fetch(APPS_SCRIPT_URL + "?t=" + Date.now(), { cache: "no-store" });
         const data = await res.json();
         if (!data.ok) return;
+
+        const snap = JSON.stringify({
+          s: data.status, c: data.categories, h: data.hero_slides, m: data.menu, mk: data.milks
+        });
+        if (snap === lastBackendSnap) return; // Nothing changed -> zero flicker
+        lastBackendSnap = snap;
 
         if (data.status) {
           MANUAL_STORE_STATUS = data.status;
@@ -655,6 +662,29 @@
     let selectedDelivery = "";
 
     const formatRp = (num) => "Rp " + num.toLocaleString("id-ID");
+
+    function saveCartState() {
+      try {
+        localStorage.setItem("piu_cart", JSON.stringify(cart));
+        localStorage.setItem("piu_delivery", selectedDelivery);
+        localStorage.setItem("piu_cust_note", document.getElementById("customer-note").value || "");
+      } catch (_) {}
+    }
+
+    function loadCartState() {
+      try {
+        const savedCart = localStorage.getItem("piu_cart");
+        if (savedCart) {
+          const parsed = JSON.parse(savedCart);
+          if (Array.isArray(parsed)) cart = parsed;
+        }
+        const savedDel = localStorage.getItem("piu_delivery");
+        if (savedDel) selectDelivery(savedDel, true);
+        const savedNote = localStorage.getItem("piu_cust_note");
+        if (savedNote) document.getElementById("customer-note").value = savedNote;
+      } catch (_) {}
+      updateCartUI();
+    }
 
     function isWeekendByRequest() {
       if (MANUAL_STORE_STATUS !== "auto") return false;
@@ -755,7 +785,7 @@
       window.addEventListener("resize", measureRePiuBounds);
     }
 
-    // DYNAMIC AUTO-SLIDING HERO SWIPER
+    // DYNAMIC AUTO-SLIDING HERO SWIPER (2s)
     let heroAdjusting = false, heroScrollTimeout = null, heroPrevPos = 1, heroAutoTimer = null, heroPaused = false, heroBound = false;
 
     function buildHeroSlideHTML(slide) {
@@ -832,7 +862,7 @@
         const width = slider.offsetWidth;
         const currentPos = Math.round(slider.scrollLeft / width);
         slider.scrollTo({ left: (currentPos + 1) * width, behavior: "smooth" });
-      }, 4500);
+      }, 2000);
     }
 
     function syncHeroVideos(activeSlidePos) {
@@ -1099,12 +1129,18 @@
         cart.push(entry);
         trackEvent("add_to_cart", currentItem.name);
       }
+      saveCartState();
       closeItemModal();
       updateCartUI();
       if (wasEditing) openCartModal();
     }
 
-    function removeFromCart(idx) { cart.splice(idx, 1); updateCartUI(); renderCartModal(); }
+    function removeFromCart(idx) {
+      cart.splice(idx, 1);
+      saveCartState();
+      updateCartUI();
+      renderCartModal();
+    }
 
     function updateCartUI() {
       const total = cart.reduce((sum, i) => sum + i.price, 0);
@@ -1153,13 +1189,14 @@
       }).join("");
     }
 
-    function selectDelivery(option) {
+    function selectDelivery(option, skipSave = false) {
       selectedDelivery = option;
       document.getElementById("delivery-error").classList.add("hidden");
       const activeCls = "text-left px-3 py-2 rounded-xl border border-[#00CBB9] bg-[#CBFDF8] ring-1 ring-[#00CBB9] transition";
       const normalCls = "text-left px-3 py-2 rounded-xl border border-black/15 bg-white hover:border-[#00CBB9] transition";
       document.getElementById("delivery-pickup").className = option === "Self Pick-up" ? activeCls : normalCls;
       document.getElementById("delivery-courier").className = option.includes("GoSend") ? activeCls : normalCls;
+      if (!skipSave) saveCartState();
     }
 
     function sendWhatsApp() {
@@ -1253,12 +1290,21 @@
       }
     });
 
+    // AUTO-SYNC LIVE UPDATES EVERY 15s & WHEN RETURNING TO TAB
+    setInterval(() => {
+      if (!document.hidden) loadLiveBackend();
+    }, 15000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) loadLiveBackend();
+    });
+
     // INITIALIZE ALL
     renderCategories();
     renderMenu();
     renderRePiu();
     renderOpeningHours();
     updateStoreStatus();
+    loadCartState();
     loadLiveBackend();
 
     if (!sessionStorage.getItem("piu_visited")) {
