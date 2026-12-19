@@ -133,7 +133,7 @@
   </header>
 
   <!-- HERO SECTION (#E8F0DA) -->
-  <section class="bg-[#E8F0DA] px-5 py-10 md:py-0 md:min-h-[calc(100vh-62px-38px)] flex items-center justify-center">
+  <section class="bg-[#E8F0DA] px-5 py-10 md:py-0 md:min-h-[calc(100vh-73px-38px)] flex items-center justify-center">
     <div class="max-w-6xl w-full mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center py-6 md:py-10">
       <div>
         <div class="inline-flex items-center bg-[#F6DFC9] border border-[#1E201D]/10 text-[#1E201D] text-xs md:text-sm font-semibold px-4 py-1.5 rounded-full mb-4 sm:mb-6 shadow-sm">
@@ -514,16 +514,16 @@
   </div>
 
   <!-- FLOATING BOTTOM CART BAR -->
-  <div id="floating-bar" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 hidden">
-    <div onclick="openCartModal()" class="cursor-pointer bg-[#1E201D] text-[#FAFBF6] rounded-full px-3 py-2 shadow-2xl flex items-center gap-4 min-w-[305px] justify-between">
+  <div id="floating-bar" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 hidden w-max max-w-[calc(100vw-24px)]">
+    <div onclick="openCartModal()" class="cursor-pointer bg-[#1E201D] border-2 border-[#FAFBF6]/85 text-[#FAFBF6] rounded-full px-3 py-2 shadow-2xl flex items-center gap-3 sm:gap-4 min-w-[285px] sm:min-w-[310px] justify-between">
       <div class="flex items-center gap-3 pl-1 text-left">
-        <span id="bar-count" class="bg-[#EDA5BA] text-[#1E201D] text-xs font-semibold w-6 h-6 rounded-full flex items-center justify-center">0</span>
+        <span id="bar-count" class="bg-[#EDA5BA] text-[#1E201D] text-xs font-semibold w-6 h-6 rounded-full flex items-center justify-center shrink-0">0</span>
         <div>
           <p class="text-xs font-semibold">My Order</p>
           <p id="bar-total" class="text-xs font-bold text-[#FAFBF6]/90">Rp 0</p>
         </div>
       </div>
-      <button type="button" class="bg-[#82B330] hover:bg-[#496F1A] text-[#1E201D] hover:text-[#FAFBF6] text-xs font-semibold px-4 py-2.5 rounded-full transition">
+      <button type="button" class="bg-[#82B330] hover:bg-[#496F1A] text-[#1E201D] hover:text-[#FAFBF6] text-xs font-semibold px-4 py-2.5 rounded-full whitespace-nowrap transition">
         View My Order &uarr;
       </button>
     </div>
