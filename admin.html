@@ -51,7 +51,7 @@
       <p class="text-base font-normal text-[#1E201D]/70 mb-6">sign in to view analytics, financials &amp; menu</p>
 
       <form onsubmit="handleLogin(event)" class="space-y-4">
-        <input id="login-password" type="password" required placeholder="Enter admin password"
+        <input id="login-password" type="password" required autocomplete="off" placeholder="Enter admin password"
           class="w-full border border-[#1E201D]/15 rounded-2xl px-4 py-3 text-base font-normal focus:outline-none focus:border-[#82B330]" />
         <p id="login-error" class="text-sm text-red-700 font-semibold hidden"></p>
         <button id="login-btn" type="submit"
@@ -387,7 +387,9 @@
       { type: "video", src: "images/hero-video.mp4", alt: "piu matcha video" }
     ];
 
-    let adminPassword = sessionStorage.getItem("piu_admin_pw") || "";
+    // Always require explicit Sign In on page load
+    sessionStorage.removeItem("piu_admin_pw");
+    let adminPassword = "";
     let dashData = { status: "auto", categories: FIXED_CATEGORIES, hero_slides: [...DEFAULT_HERO], menu: [], milks: [], analytics: [], orders: [] };
     let currentRange = "today";
     let adminMenuCategory = "All";
@@ -431,11 +433,12 @@
       setTimeout(() => t.classList.add("hidden"), 2500);
     }
 
-    async function apiPost(payload) {
+    async function apiPost(payload, customPassword) {
+      const pw = customPassword !== undefined ? customPassword : adminPassword;
       const res = await fetch(APPS_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ ...payload, password: adminPassword })
+        body: JSON.stringify({ ...payload, password: pw })
       });
       return res.json();
     }
@@ -485,14 +488,14 @@
       e.preventDefault();
       const pw = document.getElementById("login-password").value;
       const err = document.getElementById("login-error"), btn = document.getElementById("login-btn");
+      if (!pw) return;
       err.classList.add("hidden"); btn.disabled = true; btn.textContent = "Checking...";
-      adminPassword = pw;
       try {
-        const res = await apiPost({ action: "admin_dashboard" });
+        const res = await apiPost({ action: "admin_dashboard" }, pw);
         if (!res.ok) {
           adminPassword = ""; err.textContent = res.error || "Invalid password"; err.classList.remove("hidden");
         } else {
-          sessionStorage.setItem("piu_admin_pw", pw);
+          adminPassword = pw;
           dashData = res;
           if (!Array.isArray(dashData.hero_slides) || !dashData.hero_slides.length) dashData.hero_slides = [...DEFAULT_HERO];
           document.getElementById("login-screen").classList.add("hidden");
@@ -500,11 +503,16 @@
           renderAll();
         }
       } catch (ex) {
+        adminPassword = "";
         err.textContent = "Connection failed. Check APPS_SCRIPT_URL."; err.classList.remove("hidden");
       } finally { btn.disabled = false; btn.textContent = "Sign In"; }
     }
 
-    function logout() { sessionStorage.removeItem("piu_admin_pw"); location.reload(); }
+    function logout() {
+      adminPassword = "";
+      sessionStorage.removeItem("piu_admin_pw");
+      location.reload();
+    }
 
     async function refreshDashboard() {
       const btn = document.getElementById("refresh-btn");
@@ -1028,18 +1036,6 @@
       if (!confirm("Delete this menu item?")) return;
       const res = await apiPost({ action: "delete_menu_item", id });
       if (res.ok) { dashData.menu = dashData.menu.filter(x => x.id !== id); renderMenuGridOnly(); showToast("Item deleted"); }
-    }
-
-    if (adminPassword) {
-      apiPost({ action: "admin_dashboard" }).then(res => {
-        if (res.ok) {
-          dashData = res;
-          if (!Array.isArray(dashData.hero_slides) || !dashData.hero_slides.length) dashData.hero_slides = [...DEFAULT_HERO];
-          document.getElementById("login-screen").classList.add("hidden");
-          document.getElementById("dashboard-screen").classList.remove("hidden");
-          renderAll();
-        }
-      }).catch(() => {});
     }
   </script>
 </body>
