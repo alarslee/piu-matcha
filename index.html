@@ -136,17 +136,15 @@
         </div>
       </div>
 
-      <!-- DYNAMIC SLIDING HERO (ROUNDED OVAL CORNERS) -->
+      <!-- TRUE SLIDING HERO (ORIGINAL OVAL SHAPE + SHADOW) -->
       <div class="flex flex-col items-center justify-center w-full">
-        <div 
-          id="hero-slider" 
-          style="border-radius: 2rem; -webkit-mask-image: -webkit-radial-gradient(white, black);"
-          class="relative w-full max-w-lg lg:max-w-xl h-[52vh] md:h-[64vh] overflow-hidden rounded-[2rem] drop-shadow-md cursor-grab active:cursor-grabbing select-none"
-        >
-          <!-- Populated by JS -->
+        <div id="hero-slider" class="relative w-full max-w-lg lg:max-w-xl overflow-hidden py-3 select-none">
+          <div id="hero-track" class="flex will-change-transform">
+            <!-- Populated by JS -->
+          </div>
         </div>
 
-        <div id="hero-dots" class="flex items-center gap-2 mt-4">
+        <div id="hero-dots" class="flex items-center gap-2 mt-2">
           <!-- Populated by JS -->
         </div>
       </div>
@@ -797,56 +795,42 @@
       window.addEventListener("resize", measureRePiuBounds);
     }
 
-    // CLEAN SLIDING HERO WITH CLIPPED OVAL CORNERS
-    let currentHeroIdx = 0, heroAutoTimer = null, heroPaused = false, heroEventsBound = false, heroAnimating = false;
+    // BULLETPROOF CONTINUOUS SLIDING HERO (NO CLONE AT 0 = ZERO FLASH ON LOAD)
+    let currentHeroIdx = 0, heroAutoTimer = null, heroPaused = false, heroEventsBound = false;
 
-    function buildHeroSlideEl(slide, singleSlide) {
-      const wrap = document.createElement("div");
-      wrap.style.cssText = "border-radius: 2rem; overflow: hidden; -webkit-mask-image: -webkit-radial-gradient(white, black); clip-path: inset(0 round 2rem);";
-      wrap.className = "hero-slide-item absolute inset-0 w-full h-full flex items-center justify-center p-1";
+    function buildHeroSlideHTML(slide, singleSlide) {
       if (slide.type === "video") {
-        const v = document.createElement("video");
-        v.autoplay = true;
-        v.muted = true;
-        if (singleSlide) v.loop = true;
-        v.playsInline = true;
-        v.setAttribute("webkit-playsinline", "");
-        v.preload = "auto";
-        v.style.cssText = "border-radius: 2rem; overflow: hidden;";
-        v.className = "w-auto h-full max-w-full rounded-[2rem] object-contain drop-shadow-md";
-        const src = document.createElement("source");
-        src.src = slide.src;
-        src.type = "video/mp4";
-        v.appendChild(src);
-        wrap.appendChild(v);
-      } else {
-        const img = document.createElement("img");
-        img.src = slide.src;
-        img.alt = slide.alt || "piu matcha";
-        img.draggable = false;
-        img.style.cssText = "border-radius: 2rem; overflow: hidden;";
-        img.className = "w-auto h-full max-w-full rounded-[2rem] object-contain drop-shadow-md pointer-events-none";
-        wrap.appendChild(img);
+        return `
+          <div class="min-w-full w-full shrink-0 flex items-center justify-center p-2">
+            <video autoplay muted ${singleSlide ? "loop" : ""} playsinline webkit-playsinline preload="auto"
+              class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md">
+              <source src="${slide.src}" type="video/mp4">
+            </video>
+          </div>`;
       }
-      return wrap;
+      return `
+        <div class="min-w-full w-full shrink-0 flex items-center justify-center p-2">
+          <img src="${slide.src}" alt="${slide.alt || 'piu matcha'}" draggable="false"
+            class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md pointer-events-none" />
+        </div>`;
     }
 
     function renderHeroSlider() {
       const slider = document.getElementById("hero-slider");
+      const track = document.getElementById("hero-track");
       const dots = document.getElementById("hero-dots");
-      if (!slider) return;
+      if (!slider || !track) return;
 
       clearTimeout(heroAutoTimer);
       const slides = HERO_SLIDES.length ? HERO_SLIDES : [{ type: "image", src: "images/hero-illustration.jpeg", alt: "piu matcha" }];
       const n = slides.length;
 
+      // Clean setup: index 0 is genuinely Slide 1!
+      const trackSlides = n > 1 ? [...slides, slides[0]] : slides;
+      track.style.transition = "none";
+      track.style.transform = "translateX(0%)";
+      track.innerHTML = trackSlides.map(s => buildHeroSlideHTML(s, n === 1)).join("");
       currentHeroIdx = 0;
-      slider.innerHTML = "";
-
-      const firstEl = buildHeroSlideEl(slides[0], n === 1);
-      firstEl.style.transform = "translateX(0%)";
-      firstEl.style.zIndex = "2";
-      slider.appendChild(firstEl);
 
       if (n <= 1) {
         dots.innerHTML = "";
@@ -854,11 +838,11 @@
       }
 
       dots.innerHTML = slides.map((_, i) => `
-        <button onclick="slideHeroTo(${i})" id="hero-dot-${i}" aria-label="Slide ${i + 1}"
+        <button onclick="goToHeroSlide(${i})" id="hero-dot-${i}" aria-label="Slide ${i + 1}"
           class="w-2.5 h-2.5 rounded-full ${i === 0 ? "bg-[#D64500]" : "bg-black/20 hover:bg-black/40"} transition"></button>
       `).join("");
 
-      bindHeroSlideVideoEvents(firstEl, 0);
+      applyHeroMediaState(0);
 
       if (!heroEventsBound) {
         heroEventsBound = true;
@@ -869,8 +853,8 @@
         slider.addEventListener("touchend", (e) => {
           heroPaused = false;
           const diff = e.changedTouches[0].clientX - dragStartX;
-          if (diff < -40) slideHeroTo((currentHeroIdx + 1) % HERO_SLIDES.length, 1);
-          else if (diff > 40) slideHeroTo((currentHeroIdx - 1 + HERO_SLIDES.length) % HERO_SLIDES.length, -1);
+          if (diff < -40) goToHeroSlide((currentHeroIdx + 1) % HERO_SLIDES.length);
+          else if (diff > 40) goToHeroSlide((currentHeroIdx - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
           else scheduleHeroSlide();
         }, { passive: true });
       }
@@ -878,87 +862,103 @@
       scheduleHeroSlide();
     }
 
-    function bindHeroSlideVideoEvents(slideEl, idx) {
+    function goToHeroSlide(idx) {
+      const track = document.getElementById("hero-track");
+      const n = HERO_SLIDES.length;
+      if (!track || n <= 1) return;
+
       clearTimeout(heroAutoTimer);
-      const slide = HERO_SLIDES[idx];
-      const v = slideEl.querySelector("video");
-      if (v) {
-        v.muted = true;
-        v.currentTime = 0;
-        v.onended = () => { if (!heroPaused) slideHeroTo((currentHeroIdx + 1) % HERO_SLIDES.length, 1); };
-        const p = v.play();
-        if (p && p.catch) p.catch(() => {
-          if (!heroPaused) heroAutoTimer = setTimeout(() => slideHeroTo((currentHeroIdx + 1) % HERO_SLIDES.length, 1), 2500);
-        });
-      } else if (slide && slide.type !== "video" && !heroPaused) {
-        heroAutoTimer = setTimeout(() => slideHeroTo((currentHeroIdx + 1) % HERO_SLIDES.length, 1), 2000);
+      currentHeroIdx = (idx + n) % n;
+
+      track.style.transition = "transform 450ms ease-out";
+      track.style.transform = `translateX(-${currentHeroIdx * 100}%)`;
+      updateHeroDots(currentHeroIdx);
+      applyHeroMediaState(currentHeroIdx);
+    }
+
+    function advanceHeroSlide() {
+      const track = document.getElementById("hero-track");
+      const n = HERO_SLIDES.length;
+      if (!track || n <= 1 || heroPaused) return;
+
+      clearTimeout(heroAutoTimer);
+      const nextPos = currentHeroIdx + 1;
+
+      track.style.transition = "transform 450ms ease-out";
+      track.style.transform = `translateX(-${nextPos * 100}%)`;
+
+      if (nextPos === n) {
+        // We slid into the Slide 1 clone at the end!
+        updateHeroDots(0);
+        currentHeroIdx = 0;
+        applyHeroMediaState(n); // play media on clone if video
+
+        setTimeout(() => {
+          // Seamless snap back to index 0 (without transition)
+          track.style.transition = "none";
+          track.style.transform = "translateX(0%)";
+          applyHeroMediaState(0);
+        }, 460);
+      } else {
+        currentHeroIdx = nextPos;
+        updateHeroDots(currentHeroIdx);
+        applyHeroMediaState(currentHeroIdx);
       }
     }
 
-    function slideHeroTo(targetIdx, forceDirection = null) {
-      const slider = document.getElementById("hero-slider");
+    function updateHeroDots(activeIdx) {
       const n = HERO_SLIDES.length;
-      if (!slider || n <= 1 || heroAnimating) return;
-      if (targetIdx === currentHeroIdx) return;
-
-      heroAnimating = true;
-      clearTimeout(heroAutoTimer);
-
-      const direction = forceDirection !== null ? forceDirection : (targetIdx > currentHeroIdx ? 1 : -1);
-      const currentEl = slider.firstElementChild;
-      const nextSlideData = HERO_SLIDES[targetIdx];
-      const nextEl = buildHeroSlideEl(nextSlideData, false);
-
-      nextEl.style.transform = `translateX(${direction * 100}%)`;
-      nextEl.style.transition = "transform 450ms ease-out";
-      nextEl.style.zIndex = "2";
-      if (currentEl) {
-        currentEl.style.transition = "transform 450ms ease-out";
-        currentEl.style.zIndex = "1";
-      }
-
-      slider.appendChild(nextEl);
-
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          if (currentEl) currentEl.style.transform = `translateX(${-direction * 100}%)`;
-          nextEl.style.transform = "translateX(0%)";
-        });
-      });
-
-      currentHeroIdx = targetIdx;
       for (let i = 0; i < n; i++) {
         const d = document.getElementById("hero-dot-" + i);
-        if (d) d.className = i === currentHeroIdx ? "w-2.5 h-2.5 rounded-full bg-[#D64500] transition" : "w-2.5 h-2.5 rounded-full bg-black/20 hover:bg-black/40 transition";
+        if (d) d.className = i === activeIdx ? "w-2.5 h-2.5 rounded-full bg-[#D64500] transition" : "w-2.5 h-2.5 rounded-full bg-black/20 hover:bg-black/40 transition";
       }
+    }
 
-      setTimeout(() => {
-        if (currentEl && currentEl.parentNode === slider) {
-          const oldV = currentEl.querySelector("video");
-          if (oldV) oldV.pause();
-          slider.removeChild(currentEl);
+    function applyHeroMediaState(trackPosition) {
+      const track = document.getElementById("hero-track");
+      const n = HERO_SLIDES.length;
+      if (!track) return;
+
+      clearTimeout(heroAutoTimer);
+      const realIdx = trackPosition % n;
+      const slide = HERO_SLIDES[realIdx];
+
+      Array.from(track.children).forEach((child, i) => {
+        const v = child.querySelector("video");
+        if (!v) return;
+        v.onended = null;
+        if (i === trackPosition) {
+          v.muted = true;
+          v.currentTime = 0;
+          v.onended = () => { if (!heroPaused) advanceHeroSlide(); };
+          const p = v.play();
+          if (p && p.catch) p.catch(() => { if (!heroPaused) heroAutoTimer = setTimeout(advanceHeroSlide, 2500); });
+        } else {
+          v.pause();
+          v.currentTime = 0;
         }
-        nextEl.style.transition = "";
-        heroAnimating = false;
-        bindHeroSlideVideoEvents(nextEl, currentHeroIdx);
-      }, 480);
+      });
+
+      if (slide && slide.type !== "video" && !heroPaused) {
+        heroAutoTimer = setTimeout(advanceHeroSlide, 2000);
+      }
     }
 
     function scheduleHeroSlide() {
-      const slider = document.getElementById("hero-slider");
+      const track = document.getElementById("hero-track");
       const n = HERO_SLIDES.length;
-      if (!slider || n <= 1) return;
+      if (!track || n <= 1) return;
       clearTimeout(heroAutoTimer);
 
-      const currentSlide = HERO_SLIDES[currentHeroIdx];
-      const currentEl = slider.firstElementChild;
-      const v = currentEl ? currentEl.querySelector("video") : null;
+      const slide = HERO_SLIDES[currentHeroIdx];
+      const activeEl = track.children[currentHeroIdx];
+      const v = activeEl ? activeEl.querySelector("video") : null;
 
       if (v) {
-        if (v.ended) slideHeroTo((currentHeroIdx + 1) % n, 1);
-        else if (v.paused) v.play().catch(() => { heroAutoTimer = setTimeout(() => slideHeroTo((currentHeroIdx + 1) % n, 1), 2500); });
+        if (v.ended) advanceHeroSlide();
+        else if (v.paused) v.play().catch(() => { heroAutoTimer = setTimeout(advanceHeroSlide, 2500); });
       } else {
-        heroAutoTimer = setTimeout(() => slideHeroTo((currentHeroIdx + 1) % n, 1), 2000);
+        heroAutoTimer = setTimeout(advanceHeroSlide, 2000);
       }
     }
 
@@ -1118,4 +1118,250 @@
         milkSec.classList.remove("hidden");
         noMilkAvailable = MILKS.every(m => m.soldOut);
         document.getElementById("milk-options").innerHTML = MILKS.map((m, idx) => m.soldOut
-          ? `<button disabled class="w-full text-left p-3.5 rounded-2xl border border-black/10 bg-black/5 opacity-55 cursor-not-allowed flex items-center justify-between"><div><div class="font-semibold text-base sm:text-lg line-through">${m.name}</div><div class="text-sm text-[#1F1815]/70">${m.note}</div></div><span class
+          ? `<button disabled class="w-full text-left p-3.5 rounded-2xl border border-black/10 bg-black/5 opacity-55 cursor-not-allowed flex items-center justify-between"><div><div class="font-semibold text-base sm:text-lg line-through">${m.name}</div><div class="text-sm text-[#1F1815]/70">${m.note}</div></div><span class="text-xs font-bold uppercase tracking-wider bg-black/15 text-[#1F1815]/70 px-2.5 py-0.5 rounded-full">Sold Out</span></button>`
+          : `<button onclick="selectedMilk=${idx}; renderModalOptions()" class="w-full text-left p-3.5 rounded-2xl border transition ${selectedMilk === idx ? "bg-[#CBFDF8] border-[#00CBB9] ring-1 ring-[#00CBB9]" : "bg-white border-black/10"}"><div class="font-semibold text-base sm:text-lg">${m.name}</div><div class="text-sm text-[#1F1815]/75">${m.note}</div></button>`
+        ).join("");
+      } else milkSec.classList.add("hidden");
+
+      if (noMilkAvailable) {
+        addBtn.disabled = true; addBtn.textContent = "Milk Sold Out";
+        addBtn.className = "bg-black/20 text-[#1F1815]/50 font-semibold px-7 py-3.5 rounded-full cursor-not-allowed text-base";
+      } else {
+        addBtn.disabled = false; addBtn.textContent = editingCartIndex !== null ? "Update Order" : "+ Add to Order";
+        addBtn.className = "bg-[#D64500] hover:bg-[#FD5200] text-white font-semibold px-7 py-3.5 rounded-full transition text-base";
+      }
+
+      const sugarSec = document.getElementById("sugar-section"), sugarNote = document.getElementById("sugar-note");
+      if (currentItem.sugarType !== "none") {
+        sugarSec.classList.remove("hidden");
+        document.getElementById("sugar-options").innerHTML = SUGARS.map(s => `
+          <button onclick="selectedSugar='${s}'; renderModalOptions()" class="flex-1 py-3 px-3 rounded-xl border text-sm sm:text-base font-semibold transition ${selectedSugar === s ? "bg-[#D64500] text-white border-[#D64500]" : "bg-white border-black/10"}">${s}</button>`).join("");
+        if (selectedSugar === "No Sugar" && NO_SUGAR_NOTES[currentItem.sugarType]) {
+          sugarNote.textContent = NO_SUGAR_NOTES[currentItem.sugarType]; sugarNote.classList.remove("hidden");
+        } else sugarNote.classList.add("hidden");
+      } else sugarSec.classList.add("hidden");
+
+      const coffeeNote = document.getElementById("coffee-note");
+      if (currentItem.isCoffee) coffeeNote.classList.remove("hidden"); else coffeeNote.classList.add("hidden");
+      document.getElementById("modal-price").textContent = formatRp(calculateCurrentPrice());
+    }
+
+    function calculateCurrentPrice() { return currentItem.basePrice * itemQty; }
+
+    function addToCart() {
+      if (currentItem.hasMilk && MILKS[selectedMilk]?.soldOut) return;
+      const noteVal = document.getElementById("item-note").value.trim();
+      const wasEditing = editingCartIndex !== null;
+
+      const entry = {
+        itemId: currentItem.id, name: currentItem.name, qty: itemQty,
+        milk: currentItem.hasMilk ? MILKS[selectedMilk].name : null,
+        sugar: currentItem.sugarType !== "none" ? selectedSugar : null,
+        isSnack: Boolean(currentItem.isSnack), note: noteVal, price: calculateCurrentPrice()
+      };
+
+      if (wasEditing) cart[editingCartIndex] = entry;
+      else {
+        cart.push(entry);
+        trackEvent("add_to_cart", currentItem.name);
+      }
+      saveCartState();
+      closeItemModal();
+      updateCartUI();
+      if (wasEditing) openCartModal();
+    }
+
+    function removeFromCart(idx) {
+      cart.splice(idx, 1);
+      saveCartState();
+      updateCartUI();
+      renderCartModal();
+    }
+
+    function updateCartUI() {
+      const total = cart.reduce((sum, i) => sum + i.price, 0);
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById("bar-count").textContent = count;
+      document.getElementById("bar-total").textContent = formatRp(total);
+      document.getElementById("floating-bar").classList.toggle("hidden", count === 0);
+    }
+
+    function openCartModal() {
+      if (cart.length > 0) trackEvent("view_cart");
+      renderCartModal();
+      const modal = document.getElementById("cart-modal");
+      modal.classList.remove("hidden"); modal.classList.add("flex");
+    }
+
+    function closeCartModal() {
+      const modal = document.getElementById("cart-modal");
+      modal.classList.add("hidden"); modal.classList.remove("flex");
+    }
+
+    function renderCartModal() {
+      const list = document.getElementById("cart-items-list");
+      const total = cart.reduce((sum, i) => sum + i.price, 0);
+      document.getElementById("cart-modal-total").textContent = formatRp(total);
+      if (cart.length === 0) {
+        list.innerHTML = `<p class="text-center text-[#1F1815]/60 py-8">your order is empty—pick something from the menu</p>`;
+        return;
+      }
+      list.innerHTML = cart.map((item, idx) => {
+        const details = [item.milk, item.sugar].filter(Boolean).join(" • ");
+        return `
+          <div class="p-3.5 rounded-2xl border border-black/10 flex justify-between items-start gap-3">
+            <div class="min-w-0 flex-1">
+              <p class="font-semibold text-base">${item.qty}x ${item.name}</p>
+              ${details ? `<p class="text-xs text-[#1F1815]/70">${details}</p>` : ""}
+              ${!item.isSnack ? `<p class="text-xs text-[#1F1815]/60 mt-0.5">🧊 2 large square ice cubes (separate)</p>` : ""}
+              ${item.note ? `<p class="text-xs text-[#D64500] bg-[#FF7613]/10 px-2.5 py-1 rounded-lg mt-1.5 inline-block break-words">📝 Note: ${item.note}</p>` : ""}
+              <p class="text-sm font-bold text-[#D64500] mt-1.5">${formatRp(item.price)}</p>
+            </div>
+            <div class="flex flex-col items-end gap-1.5 shrink-0">
+              <button onclick="editCartItem(${idx})" class="text-xs font-semibold text-[#1F1815] bg-[#CBFDF8] hover:bg-[#00CBB9]/40 px-2.5 py-1 rounded-full transition">Edit</button>
+              <button onclick="removeFromCart(${idx})" class="text-xs text-red-600 hover:underline px-1">Remove</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function selectDelivery(option, skipSave = false) {
+      selectedDelivery = option;
+      document.getElementById("delivery-error").classList.add("hidden");
+      const activeCls = "text-left px-3 py-2 rounded-xl border border-[#00CBB9] bg-[#CBFDF8] ring-1 ring-[#00CBB9] transition";
+      const normalCls = "text-left px-3 py-2 rounded-xl border border-black/15 bg-white hover:border-[#00CBB9] transition";
+      document.getElementById("delivery-pickup").className = option === "Self Pick-up" ? activeCls : normalCls;
+      document.getElementById("delivery-courier").className = option.includes("GoSend") ? activeCls : normalCls;
+      if (!skipSave) saveCartState();
+    }
+
+    function sendWhatsApp() {
+      if (cart.length === 0) return;
+      if (!selectedDelivery) {
+        document.getElementById("delivery-error").classList.remove("hidden");
+        return;
+      }
+
+      const total = cart.reduce((sum, i) => sum + i.price, 0);
+      const note = document.getElementById("customer-note").value.trim();
+      const orderCode = "PIU-" + Math.floor(1000 + Math.random() * 9000);
+
+      trackEvent("wa_click", orderCode);
+
+      let lines = [`hi ${BRAND_NAME}! i'd like to order (Order #${orderCode}):\n`];
+      cart.forEach((item, idx) => {
+        lines.push(`${idx + 1}. *${item.qty}x ${item.name}* (${formatRp(item.price)})`);
+        if (item.milk) lines.push(`   - Milk: ${item.milk}`);
+        if (item.sugar) lines.push(`   - Sugar: ${item.sugar}`);
+        if (!item.isSnack) lines.push(`   - Ice: 2 large cubes (separate)`);
+        if (item.note) lines.push(`   - Note: ${item.note}`);
+        lines.push("");
+      });
+      lines.push(`*Delivery:* ${selectedDelivery}`);
+      if (note) lines.push(`*Note:* ${note}`);
+      lines.push(`\n*Total: ${formatRp(total)}*`);
+
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+    }
+
+    function openDirectWhatsApp() {
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`hi ${BRAND_NAME}! i have a question about an order`)}`, "_blank");
+    }
+
+    function renderOpeningHours() {
+      const schedule = [
+        { day: "Monday", hours: "10:00 – 22:00 WIB" },
+        { day: "Tuesday", hours: "10:00 – 22:00 WIB" },
+        { day: "Wednesday", hours: "10:00 – 22:00 WIB" },
+        { day: "Thursday", hours: "10:00 – 22:00 WIB" },
+        { day: "Friday", hours: "10:00 – 22:00 WIB" },
+        { day: "Saturday", hours: "by request (please message via whatsapp first)" },
+        { day: "Sunday", hours: "by request (please message via whatsapp first)" }
+      ];
+      const jsDays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const todayName = jsDays[new Date().getDay()];
+      const todayEntry = schedule.find(s => s.day === todayName);
+      document.getElementById("today-label").textContent = `Today · ${todayName}`;
+      document.getElementById("today-hours").textContent = todayEntry.hours;
+      document.getElementById("hours-list").innerHTML = schedule.map(entry => `
+        <div class="rounded-xl px-5 py-3 flex items-center justify-between text-sm md:text-base border ${entry.day === todayName ? "bg-white border-[#1F1815]/30 font-semibold text-[#1F1815]" : "bg-white/60 border-black/5 text-[#1F1815]/75"}">
+          <span>${entry.day}</span>
+          <span class="${entry.hours.includes('request') ? 'text-xs md:text-sm font-medium italic text-[#D64500] text-right' : ''}">${entry.hours}</span>
+        </div>`).join("");
+    }
+
+    function toggleHours() {
+      document.getElementById("hours-list").classList.toggle("hidden");
+      document.getElementById("hours-chevron").classList.toggle("rotate-180");
+    }
+
+    function updateStoreStatus() {
+      const dot = document.getElementById("status-dot"), text = document.getElementById("status-text");
+      if (!statusLoaded) {
+        dot.className = "w-2 h-2 rounded-full bg-black/25 animate-pulse";
+        text.textContent = "Checking...";
+        text.className = "text-[#1F1815]/60 text-[11px] sm:text-xs font-semibold whitespace-nowrap";
+        return;
+      }
+
+      const setOpen = () => { dot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse"; text.textContent = "Open"; text.className = "text-emerald-700 text-[11px] sm:text-xs font-semibold whitespace-nowrap"; };
+      const setClosed = () => { dot.className = "w-2 h-2 rounded-full bg-rose-500"; text.textContent = "Closed"; text.className = "text-rose-700 text-[11px] sm:text-xs font-semibold whitespace-nowrap"; };
+
+      if (MANUAL_STORE_STATUS === "closed") { renderMenu(); return setClosed(); }
+      if (MANUAL_STORE_STATUS === "open") { renderMenu(); return setOpen(); }
+
+      const now = new Date();
+      const wibDate = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (3600000 * 7));
+      const day = wibDate.getDay(), hour = wibDate.getHours();
+      const isWeekend = (day === 0 || day === 6);
+
+      if (!isWeekend && hour >= 10 && hour < 22) setOpen();
+      else if (isWeekend) {
+        dot.className = "w-2 h-2 rounded-full bg-[#FF7613]";
+        text.textContent = "By Request";
+        text.className = "text-[#D64500] text-[11px] sm:text-xs font-semibold whitespace-nowrap";
+      } else setClosed();
+      renderMenu();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeItemModal();
+        closeCartModal();
+        closeMenuOverviewModal();
+        closeWeekendModal();
+      }
+    });
+
+    setInterval(() => {
+      if (!document.hidden) loadLiveBackend();
+    }, 15000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) loadLiveBackend();
+    });
+
+    // INITIALIZE ALL
+    renderCategories();
+    renderMenu();
+    renderRePiu();
+    renderOpeningHours();
+    updateStoreStatus();
+    loadCartState();
+    if (heroLoaded) renderHeroSlider();
+    loadLiveBackend();
+    setTimeout(() => {
+      if (!statusLoaded) { statusLoaded = true; updateStoreStatus(); }
+      if (!heroLoaded) { heroLoaded = true; renderHeroSlider(); }
+    }, 2000);
+
+    if (!sessionStorage.getItem("piu_visited")) {
+      sessionStorage.setItem("piu_visited", "1");
+      trackEvent("visit");
+    }
+
+    window.addEventListener("load", () => {
+      initRePiuSlider();
+    });
+  </script>
+</body>
+</html>
