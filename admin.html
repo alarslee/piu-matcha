@@ -168,7 +168,7 @@
             <div class="bg-[#E8F0DA]/75 rounded-2xl p-5 border border-[#82B330]/35">
               <p class="text-sm font-normal text-[#1E201D]/75">3. In Cart</p>
               <p id="fun-cart" class="font-brand font-semibold text-3xl sm:text-4xl mt-1 text-[#1E201D]">0</p>
-              <p id="fun-cart-rate" class="text-xs font-normal text-[#1E201D]/60 mt-1.5">0% of visitors</p>
+              <p class="text-xs font-normal text-[#1E201D]/60 mt-1.5">0% of visitors</p>
             </div>
             <div class="bg-[#EDA5BA]/30 rounded-2xl p-5 border border-[#EDA5BA]/70">
               <p class="text-sm font-medium text-[#1E201D]">4. Clicked WhatsApp</p>
@@ -272,8 +272,8 @@
     </main>
   </div>
 
-  <!-- ADD/EDIT MENU ITEM MODAL -->
-  <div id="menu-editor-modal" class="fixed inset-0 z-50 bg-[#1E201D]/55 hidden items-center justify-center p-4">
+  <!-- ADD/EDIT MENU ITEM MODAL (Click outside to close) -->
+  <div id="menu-editor-modal" onmousedown="if(event.target===this) closeMenuEditor()" class="fixed inset-0 z-50 bg-[#1E201D]/55 hidden items-center justify-center p-4">
     <div class="bg-[#FAFBF6] w-full max-w-md rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="p-5 bg-[#E8F0DA] border-b border-[#1E201D]/10 flex justify-between items-center">
         <h3 id="editor-title" class="font-brand font-semibold text-2xl text-[#1E201D]">Add Menu Item</h3>
@@ -337,8 +337,8 @@
     </div>
   </div>
 
-  <!-- ADD / EDIT ORDER MODAL -->
-  <div id="order-modal" class="fixed inset-0 z-50 bg-[#1E201D]/55 hidden items-center justify-center p-4">
+  <!-- ADD / EDIT ORDER MODAL (Click outside to close) -->
+  <div id="order-modal" onmousedown="if(event.target===this) closeOrderModal()" class="fixed inset-0 z-50 bg-[#1E201D]/55 hidden items-center justify-center p-4">
     <div class="bg-[#FAFBF6] w-full max-w-lg rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="p-5 bg-[#E8F0DA] border-b border-[#1E201D]/10 flex justify-between items-center">
         <h3 id="ord-modal-title" class="font-brand font-semibold text-2xl text-[#1E201D]">Add Order</h3>
@@ -477,6 +477,14 @@
     document.addEventListener("click", (e) => {
       const wrap = document.getElementById("status-switcher-wrap");
       if (wrap && !wrap.contains(e.target)) closeStatusMenu();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeMenuEditor();
+        closeOrderModal();
+        closeStatusMenu();
+      }
     });
 
     async function handleLogin(e) {
