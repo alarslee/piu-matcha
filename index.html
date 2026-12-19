@@ -513,6 +513,7 @@
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby32HSmFAVGZjhE2qiplP-uiB8ZKvWSV7EGiIY-JYAQbO8EcML-9Hu34PXWLCe1mdga/exec";
 
     let MANUAL_STORE_STATUS = "auto";
+    let statusLoaded = false;
     let CATEGORIES = ["All", "Matcha", "Non-Matcha", "Snacks"];
 
     let HERO_SLIDES = [
@@ -612,11 +613,13 @@
         const snap = JSON.stringify({
           s: data.status, c: data.categories, h: data.hero_slides, m: data.menu, mk: data.milks
         });
-        if (snap === lastBackendSnap) return; // Nothing changed -> zero flicker
+        if (snap === lastBackendSnap) return;
         lastBackendSnap = snap;
 
         if (data.status) {
           MANUAL_STORE_STATUS = data.status;
+          localStorage.setItem("piu_status_cache", data.status);
+          statusLoaded = true;
           updateStoreStatus();
         }
         if (Array.isArray(data.categories) && data.categories.length) {
@@ -639,10 +642,17 @@
           MILKS = data.milks;
         }
         renderMenu();
-      } catch (_) {}
+      } catch (_) {
+        if (!statusLoaded) {
+          statusLoaded = true;
+          updateStoreStatus();
+        }
+      }
     }
 
     try {
+      const cachedStatus = localStorage.getItem("piu_status_cache");
+      if (cachedStatus) { MANUAL_STORE_STATUS = cachedStatus; statusLoaded = true; }
       const cachedMenu = localStorage.getItem("piu_menu_cache");
       if (cachedMenu) MENU_ITEMS = JSON.parse(cachedMenu);
       const cachedCats = localStorage.getItem("piu_cats_cache");
@@ -687,7 +697,7 @@
     }
 
     function isWeekendByRequest() {
-      if (MANUAL_STORE_STATUS !== "auto") return false;
+      if (!statusLoaded || MANUAL_STORE_STATUS !== "auto") return false;
       const now = new Date();
       const wibDate = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (3600000 * 7));
       const day = wibDate.getDay();
@@ -1261,6 +1271,13 @@
 
     function updateStoreStatus() {
       const dot = document.getElementById("status-dot"), text = document.getElementById("status-text");
+      if (!statusLoaded) {
+        dot.className = "w-2 h-2 rounded-full bg-black/25 animate-pulse";
+        text.textContent = "...";
+        text.className = "text-[#1F1815]/60 text-[11px] sm:text-xs font-semibold whitespace-nowrap";
+        return;
+      }
+
       const setOpen = () => { dot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse"; text.textContent = "Open"; text.className = "text-emerald-700 text-[11px] sm:text-xs font-semibold whitespace-nowrap"; };
       const setClosed = () => { dot.className = "w-2 h-2 rounded-full bg-rose-500"; text.textContent = "Closed"; text.className = "text-rose-700 text-[11px] sm:text-xs font-semibold whitespace-nowrap"; };
 
@@ -1306,6 +1323,7 @@
     updateStoreStatus();
     loadCartState();
     loadLiveBackend();
+    setTimeout(() => { if (!statusLoaded) { statusLoaded = true; updateStoreStatus(); } }, 2500);
 
     if (!sessionStorage.getItem("piu_visited")) {
       sessionStorage.setItem("piu_visited", "1");
