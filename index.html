@@ -583,17 +583,19 @@
       chocolate: "for dark chocolate lovers who enjoy a deep, bittersweet cocoa kick"
     };
 
-    const RE_PIU_ITEMS = [
-      { username: "@liaulia___", avatar: "images/ava-1.jpeg", photo: "images/repiu-1.jpeg", review: "lahhhh ketemu matcha seenak seumami iniiii terharu banget, semuanya pas, creamy, manisnya, umami, gurih, duh mantep balance banget 100/100 akan pesen lagiii!" },
-      { username: "@fdaviyaa__", avatar: "images/ava-2.jpeg", photo: "images/repiu-2.jpeg", review: "after tastenya enak, ga yg bikin haus, dan ga nempel banget gtu" },
-      { username: "@gheaerest", avatar: "images/ava-3.jpeg", photo: "images/repiu-3.jpeg", review: "lagi acara keluarga besar di Bogor dan iseng order aja, ganyangka enak banget?mau beli lagi kalo pas ke rumah sepupu yuhuu" },
-      { username: "@cindycyrano", avatar: "images/ava-4.jpeg", photo: "images/repiu-4.jpeg", review: "rasa creamynya kita approve & suka krn berasa blend in creamy tp gak enek samsek 😋✨ sleeve km jg bagus bgt bs dibikin jd bookmark hahahah sm aku mau di jadiin bookmark 😆🙏🏻" },
-      { username: "Fauzan H.", avatar: "images/ava-5.jpeg", photo: "images/repiu-5.jpeg", review: "Creamynya 9/10 manisnya pas" },
-      { username: "@dolce_catto", avatar: "images/ava-6.jpeg", photo: "images/repiu-6.jpeg", review: "Matchanya super creamy (kentel konsistensinya) jd pas dicampur es rasanya gak langsung hilang. I'd like to try yang tidak pakai pemanis. ☺️" },
-      { username: "@muthiamuthia02", avatar: "images/ava-7.jpeg", photo: "images/repiu-7.jpeg", review: "setelah beberapa kali lewat timeline akhirnya baru kesempatan untuk beli @piu.matcha, creamy banget matchanya passsssss banget" },
-      { username: "@ayukemalaptr", avatar: "images/ava-8.jpeg", photo: "images/repiu-8.jpeg", review: "jujur aku gaboong, ini matcha yg aku cari2 selama ini di bogor🫶🏻🫶🏻 rasanya mirip2 matcha arabica di kyoto kak enak bangettt ini creamy parah HUHUU" },
-      { username: "@_nadyaakiki_", avatar: "images/ava-9.jpeg", photo: "images/repiu-9.jpeg", review: "Overall aku suka bgttt" }
+    let RE_PIU_ITEMS = [
+      { id: 1, username: "@liaulia___", avatar: "images/ava-1.jpeg", photo: "images/repiu-1.jpeg", review: "lahhhh ketemu matcha seenak seumami iniiii terharu banget, semuanya pas, creamy, manisnya, umami, gurih, duh mantep balance banget 100/100 akan pesen lagiii!" },
+      { id: 2, username: "@fdaviyaa__", avatar: "images/ava-2.jpeg", photo: "images/repiu-2.jpeg", review: "after tastenya enak, ga yg bikin haus, dan ga nempel banget gtu" },
+      { id: 3, username: "@gheaerest", avatar: "images/ava-3.jpeg", photo: "images/repiu-3.jpeg", review: "lagi acara keluarga besar di Bogor dan iseng order aja, ganyangka enak banget?mau beli lagi kalo pas ke rumah sepupu yuhuu" },
+      { id: 4, username: "@cindycyrano", avatar: "images/ava-4.jpeg", photo: "images/repiu-4.jpeg", review: "rasa creamynya kita approve & suka krn berasa blend in creamy tp gak enek samsek 😋✨ sleeve km jg bagus bgt bs dibikin jd bookmark hahahah sm aku mau di jadiin bookmark 😆🙏🏻" },
+      { id: 5, username: "Fauzan H.", avatar: "images/ava-5.jpeg", photo: "images/repiu-5.jpeg", review: "Creamynya 9/10 manisnya pas" },
+      { id: 6, username: "@dolce_catto", avatar: "images/ava-6.jpeg", photo: "images/repiu-6.jpeg", review: "Matchanya super creamy (kentel konsistensinya) jd pas dicampur es rasanya gak langsung hilang. I'd like to try yang tidak pakai pemanis. ☺️" },
+      { id: 7, username: "@muthiamuthia02", avatar: "images/ava-7.jpeg", photo: "images/repiu-7.jpeg", review: "setelah beberapa kali lewat timeline akhirnya baru kesempatan untuk beli @piu.matcha, creamy banget matchanya passsssss banget" },
+      { id: 8, username: "@ayukemalaptr", avatar: "images/ava-8.jpeg", photo: "images/repiu-8.jpeg", review: "jujur aku gaboong, ini matcha yg aku cari2 selama ini di bogor🫶🏻🫶🏻 rasanya mirip2 matcha arabica di kyoto kak enak bangettt ini creamy parah HUHUU" },
+      { id: 9, username: "@_nadyaakiki_", avatar: "images/ava-9.jpeg", photo: "images/repiu-9.jpeg", review: "Overall aku suka bgttt" }
     ];
+
+    const escHtml = (s) => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 
     function fallbackLogo(img, sizeCls) {
       img.outerHTML = `<span class="font-brand font-semibold ${sizeCls} tracking-wide lowercase text-[#1E201D]">piu matcha</span>`;
@@ -641,7 +643,7 @@
         if (!data.ok) return;
 
         const snap = JSON.stringify({
-          s: data.status, c: data.categories, h: data.hero_slides, m: data.menu, mk: data.milks
+          s: data.status, c: data.categories, h: data.hero_slides, m: data.menu, mk: data.milks, r: data.re_piu
         });
         if (snap === lastBackendSnap) return;
         lastBackendSnap = snap;
@@ -673,6 +675,16 @@
         if (Array.isArray(data.milks) && data.milks.length) {
           MILKS = data.milks;
         }
+        if (Array.isArray(data.re_piu) && data.re_piu.length) {
+          const repiuChanged = JSON.stringify(data.re_piu) !== JSON.stringify(RE_PIU_ITEMS);
+          RE_PIU_ITEMS = data.re_piu;
+          localStorage.setItem("piu_repiu_cache", JSON.stringify(RE_PIU_ITEMS));
+          if (repiuChanged) {
+            renderRePiu();
+            repiuExactScroll = 0;
+            requestAnimationFrame(() => initRePiuSlider());
+          }
+        }
         renderMenu();
       } catch (_) {
         if (!statusLoaded) { statusLoaded = true; updateStoreStatus(); }
@@ -689,6 +701,8 @@
       if (cachedCats) CATEGORIES = JSON.parse(cachedCats);
       const cachedHero = localStorage.getItem("piu_hero_cache");
       if (cachedHero) { HERO_SLIDES = JSON.parse(cachedHero); heroLoaded = true; }
+      const cachedRePiu = localStorage.getItem("piu_repiu_cache");
+      if (cachedRePiu) RE_PIU_ITEMS = JSON.parse(cachedRePiu);
     } catch (_) {}
 
     let activeCategory = "All";
@@ -774,18 +788,27 @@
     let repiuInited = false;
 
     function createRePiuCardHTML(item) {
+      const uname = escHtml(item.username || "piu-pel");
+      const initial = escHtml((item.username || "P").replace(/^@/, "").charAt(0).toUpperCase() || "P");
+      const avatarHtml = item.avatar
+        ? `<img src="${escHtml(item.avatar)}" alt="${uname}" draggable="false" class="w-7 h-7 rounded-full object-cover bg-[#E8F0DA] border border-[#1E201D]/10 shrink-0 pointer-events-none"
+            onerror="this.outerHTML='<span class=\\'w-7 h-7 rounded-full bg-[#E8F0DA] border border-[#1E201D]/10 shrink-0 flex items-center justify-center text-xs font-semibold text-[#2B4712]\\'>${initial}</span>'" />`
+        : `<span class="w-7 h-7 rounded-full bg-[#E8F0DA] border border-[#1E201D]/10 shrink-0 flex items-center justify-center text-xs font-semibold text-[#2B4712]">${initial}</span>`;
+      const photoHtml = item.photo
+        ? `<img src="${escHtml(item.photo)}" alt="${uname}" draggable="false" class="w-full h-full object-cover pointer-events-none" onerror="this.outerHTML='<span class=\\'text-4xl\\'>🍵</span>'" />`
+        : `<span class="text-4xl">🍵</span>`;
+
       return `
         <div class="repiu-card w-[66vw] sm:w-[230px] md:w-[225px] shrink-0 bg-white rounded-3xl overflow-hidden border border-[#1E201D]/10 shadow-xs hover:shadow-md transition flex flex-col">
           <div class="aspect-[4/5] w-full bg-[#E8F0DA]/70 overflow-hidden flex items-center justify-center">
-            <img src="${item.photo}" alt="${item.username}" draggable="false" class="w-full h-full object-cover pointer-events-none" onerror="this.outerHTML='<span class=\\'text-4xl\\'>🍵</span>'" />
+            ${photoHtml}
           </div>
           <div class="p-4 flex-1 flex flex-col">
             <div class="flex items-center gap-2 mb-2">
-              <img src="${item.avatar}" alt="${item.username}" draggable="false" class="w-7 h-7 rounded-full object-cover bg-[#E8F0DA] border border-[#1E201D]/10 shrink-0 pointer-events-none"
-                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22><rect width=%2240%22 height=%2240%22 fill=%22%23E8F0DA%22/><text x=%2250%%22 y=%2254%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2218%22>🍵</text></svg>'" />
-              <span class="font-medium text-sm text-[#1E201D] truncate">${item.username}</span>
+              ${avatarHtml}
+              <span class="font-medium text-sm text-[#1E201D] truncate">${uname}</span>
             </div>
-            <p class="text-sm sm:text-base font-normal text-[#1E201D]/80 leading-relaxed italic">"${item.review}"</p>
+            <p class="text-sm sm:text-base font-normal text-[#1E201D]/80 leading-relaxed italic">"${escHtml(item.review)}"</p>
           </div>
         </div>`;
     }
@@ -1079,7 +1102,6 @@
           finishHeroSwipe(dragDeltaX, baseTrackPos);
         };
 
-        // Mouse hover + drag
         slider.addEventListener("mouseenter", () => {
           heroMouseHovering = true;
           heroPaused = true;
@@ -1099,7 +1121,6 @@
         window.addEventListener("mousemove", (e) => moveDrag(e.clientX, e.clientY, e));
         window.addEventListener("mouseup", endDrag);
 
-        // Touch swipe
         slider.addEventListener("touchstart", (e) => {
           const t = e.touches[0];
           beginDrag(t.clientX, t.clientY);
@@ -1111,7 +1132,6 @@
         slider.addEventListener("touchend", endDrag, { passive: true });
         slider.addEventListener("touchcancel", endDrag, { passive: true });
 
-        // Trackpad horizontal swipe: live 1:1 tracking even at slow speeds
         slider.addEventListener("wheel", (e) => {
           const nSlides = HERO_SLIDES.length;
           if (nSlides <= 1) return;
