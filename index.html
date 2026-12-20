@@ -1081,7 +1081,7 @@
       });
     }
 
-    // BULLETPROOF CONTINUOUS SLIDING HERO (MOBILE-SAFE VIDEO + 1:1 DRAG/SWIPE/TRACKPAD)
+    // BULLETPROOF CONTINUOUS SLIDING HERO (MOBILE AUTOPLAY + 1:1 DRAG/SWIPE/TRACKPAD)
     let currentHeroIdx = 0;
     let heroAutoTimer = null;
     let heroSnapTimer = null;
@@ -1092,11 +1092,10 @@
     function buildHeroSlideHTML(slide, singleSlide, isClone = false) {
       if (slide.type === "video") {
         const src = String(slide.src || "");
-        const vSrc = src.includes("#") ? src : `${src}#t=0.001`;
         return `
           <div class="min-w-full w-full shrink-0 flex items-center justify-center p-2">
-            <video src="${escHtml(vSrc)}" muted ${singleSlide ? "loop" : ""} playsinline webkit-playsinline preload="${isClone ? "metadata" : "auto"}"
-              class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md bg-[#FAFBF6]/50 pointer-events-none"></video>
+            <video src="${escHtml(src)}" ${!isClone ? "autoplay" : ""} muted ${singleSlide ? "loop" : ""} playsinline webkit-playsinline preload="${isClone ? "metadata" : "auto"}"
+              class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md pointer-events-none"></video>
           </div>`;
       }
       return `
@@ -1385,6 +1384,7 @@
         if (!v) return;
         v.onended = null;
         if (i === trackPosition) {
+          v._isActiveHero = true;
           v.muted = true;
           v.defaultMuted = true;
           v.playsInline = true;
@@ -1393,30 +1393,38 @@
           }
           v.onended = () => { if (!heroPaused) advanceHeroSlide(); };
 
+          const tryPlay = () => {
+            if (!v._isActiveHero || heroPaused) return;
+            v.muted = true;
+            v.defaultMuted = true;
+            const p = v.play();
+            if (p && p.catch) {
+              p.catch(() => {
+                if (!heroPaused && v._isActiveHero) {
+                  clearTimeout(heroAutoTimer);
+                  heroAutoTimer = setTimeout(advanceHeroSlide, 4500);
+                }
+              });
+            }
+          };
+
           v.addEventListener("playing", () => clearTimeout(heroAutoTimer), { once: true });
+          v.addEventListener("loadedmetadata", tryPlay, { once: true });
+          v.addEventListener("canplay", tryPlay, { once: true });
           v.addEventListener("error", () => {
-            if (!heroPaused) {
+            if (!heroPaused && v._isActiveHero) {
               clearTimeout(heroAutoTimer);
               heroAutoTimer = setTimeout(advanceHeroSlide, 2000);
             }
           }, { once: true });
 
-          const p = v.play();
-          if (p && p.catch) {
-            p.catch(() => {
-              if (!heroPaused) {
-                clearTimeout(heroAutoTimer);
-                heroAutoTimer = setTimeout(advanceHeroSlide, 4500);
-              }
-            });
-          }
+          tryPlay();
 
-          if (v.paused) {
-            heroAutoTimer = setTimeout(() => {
-              if (!heroPaused && v.paused && v.readyState < 2) advanceHeroSlide();
-            }, 6000);
-          }
+          heroAutoTimer = setTimeout(() => {
+            if (!heroPaused && v._isActiveHero && v.paused) advanceHeroSlide();
+          }, 6000);
         } else {
+          v._isActiveHero = false;
           if (!v.paused) v.pause();
           if (v.readyState >= 2 && v.currentTime > 0.1) {
             try { v.currentTime = 0; } catch (_) {}
@@ -1441,6 +1449,8 @@
       if (v) {
         if (v.ended) advanceHeroSlide();
         else if (v.paused) {
+          v.muted = true;
+          v.defaultMuted = true;
           v.play().catch(() => {
             if (!heroPaused) heroAutoTimer = setTimeout(advanceHeroSlide, 4500);
           });
@@ -1449,6 +1459,19 @@
         heroAutoTimer = setTimeout(advanceHeroSlide, 2000);
       }
     }
+
+    // Safety net for strict mobile WebViews that block autoplay before first touch anywhere
+    document.addEventListener("touchstart", () => {
+      const track = document.getElementById("hero-track");
+      if (!track) return;
+      const activeEl = track.children[currentHeroIdx];
+      const v = activeEl ? activeEl.querySelector("video") : null;
+      if (v && v.paused && !heroPaused) {
+        v.muted = true;
+        v.defaultMuted = true;
+        v.play().catch(() => {});
+      }
+    }, { passive: true, once: true });
 
     function openMenuOverviewModal() { const m = document.getElementById("menu-overview-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
     function closeMenuOverviewModal() { const m = document.getElementById("menu-overview-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
