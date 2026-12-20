@@ -21,6 +21,10 @@
       --pink: #EDA5BA;
       --ink: #1E201D;
     }
+    html, body {
+      overflow-x: clip;
+      max-width: 100%;
+    }
     body {
       font-family: 'DM Sans', sans-serif;
       font-weight: 400;
@@ -154,14 +158,14 @@
   </header>
 
   <!-- HERO SECTION (#E8F0DA) -->
-  <section class="bg-[#E8F0DA] px-5 py-10 md:py-0 md:min-h-[calc(100vh-73px-38px)] flex items-center justify-center">
-    <div class="max-w-6xl w-full mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center py-6 md:py-10">
-      <div>
-        <div class="inline-flex items-center bg-[#F6DFC9] border border-[#1E201D]/10 text-[#1E201D] text-xs md:text-sm font-semibold px-4 py-1.5 rounded-full mb-4 sm:mb-6 shadow-sm">
-          <span>100% Marukyu Koyamaen Ceremonial Matcha</span>
+  <section class="bg-[#E8F0DA] px-5 py-8 md:py-0 md:min-h-[calc(100vh-73px-38px)] flex items-center justify-center overflow-x-clip">
+    <div class="max-w-6xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center py-4 md:py-10">
+      <div class="min-w-0">
+        <div class="inline-flex items-center bg-[#F6DFC9] border border-[#1E201D]/10 text-[#1E201D] text-xs md:text-sm font-semibold px-4 py-1.5 rounded-full mb-4 sm:mb-6 shadow-sm max-w-full">
+          <span class="truncate">100% Marukyu Koyamaen Ceremonial Matcha</span>
         </div>
 
-        <h1 class="font-brand font-semibold text-4xl sm:text-5xl lg:text-6xl leading-[1.1] text-[#1E201D] mb-3 sm:mb-5 lowercase tracking-tight">
+        <h1 class="font-brand font-semibold text-[34px] sm:text-5xl lg:text-6xl leading-[1.1] text-[#1E201D] mb-3 sm:mb-5 lowercase tracking-tight break-words">
           for <span class="whitespace-nowrap">piu-pel</span> in their own little world
         </h1>
         <p class="font-normal text-[#1E201D]/85 text-base md:text-lg mb-6 sm:mb-8 lowercase leading-relaxed max-w-lg">
@@ -182,10 +186,10 @@
         </div>
       </div>
 
-      <!-- TRUE SLIDING HERO (MOBILE-SAFE AUTOPLAY + FULL VIDEO DURATION) -->
-      <div class="flex flex-col items-center justify-center w-full">
+      <!-- TRUE SLIDING HERO -->
+      <div class="min-w-0 flex flex-col items-center justify-center w-full">
         <div id="hero-slider" class="relative w-full max-w-lg lg:max-w-xl overflow-hidden py-3 select-none">
-          <div id="hero-track" class="flex will-change-transform">
+          <div id="hero-track" class="flex">
             <!-- Populated by JS -->
           </div>
         </div>
@@ -278,12 +282,12 @@
 
   <!-- ABOUT US SECTION (#E8F0DA) -->
   <section id="about" class="bg-[#E8F0DA] py-14 sm:py-16 px-5 border-t border-[#1E201D]/10">
-    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
       <div class="flex justify-center">
-        <img src="images/about-illustration.jpeg" alt="about piu matcha" class="w-full max-w-md rounded-3xl object-contain drop-shadow-sm" />
+        <img src="images/about-illustration.jpeg" alt="about piu matcha" class="w-full max-w-md rounded-3xl object-contain shadow-sm" />
       </div>
 
-      <div class="p-2 sm:p-4">
+      <div class="p-2 sm:p-4 min-w-0">
         <p class="text-xs tracking-widest uppercase text-[#496F1A] font-semibold mb-2">— ABOUT US —</p>
         <h2 class="font-brand font-semibold text-3xl sm:text-4xl mb-5 lowercase text-[#1E201D] tracking-tight">hi, i’m piu!</h2>
         <div class="space-y-4 text-base sm:text-lg font-normal text-[#1E201D]/90 leading-relaxed text-justify mb-7">
@@ -362,7 +366,7 @@
     <div class="max-w-5xl mx-auto space-y-10">
 
       <!-- SIDE-BY-SIDE: GOOGLE MAPS (LEFT) + FIND US (RIGHT) -->
-      <div class="bg-[#FAFBF6] rounded-3xl overflow-hidden shadow-sm border border-[#1E201D]/10 grid md:grid-cols-2">
+      <div class="bg-[#FAFBF6] rounded-3xl overflow-hidden shadow-sm border border-[#1E201D]/10 grid grid-cols-1 md:grid-cols-2">
         <div class="relative w-full min-h-[300px] sm:min-h-[360px] md:min-h-[420px] bg-[#E8F0DA]">
           <iframe
             title="piu matcha Bogor location map"
@@ -1090,7 +1094,7 @@
     }
 
     // =======================================================================
-    // HERO SLIDER — MOBILE-SAFE VIDEO AUTOPLAY + FULL-DURATION AUTO-ADVANCE
+    // HERO SLIDER — MOBILE-SAFE AUTOPLAY + FULL VIDEO DURATION
     // =======================================================================
     let currentHeroIdx = 0;
     let heroAutoTimer = null;
@@ -1104,40 +1108,38 @@
     function getHeroVideoSrc(src) {
       const clean = String(src || "").trim();
       if (!clean) return "";
-      // #t=0.001 makes iOS Safari render the first video frame immediately instead of blank!
       return clean.includes("#") ? clean : clean + "#t=0.001";
     }
 
-    function buildHeroSlideHTML(slide, singleSlide) {
+    function buildHeroSlideEl(slide, singleSlide) {
+      const wrap = document.createElement("div");
+      wrap.className = "min-w-full w-full shrink-0 flex items-center justify-center p-2";
       if (slide.type === "video") {
-        const vSrc = escHtml(getHeroVideoSrc(slide.src));
-        return `
-          <div class="min-w-full w-full shrink-0 flex items-center justify-center p-2">
-            <video src="${vSrc}" autoplay muted ${singleSlide ? "loop" : ""} playsinline webkit-playsinline preload="auto" disableRemotePlayback
-              class="hero-video w-auto h-auto min-w-[180px] min-h-[220px] max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md">
-            </video>
-          </div>`;
-      }
-      return `
-        <div class="min-w-full w-full shrink-0 flex items-center justify-center p-2">
-          <img src="${escHtml(slide.src)}" alt="${escHtml(slide.alt || 'piu matcha')}" draggable="false"
-            class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md pointer-events-none" />
-        </div>`;
-    }
-
-    function initHeroVideoElements() {
-      const track = document.getElementById("hero-track");
-      if (!track) return;
-      Array.from(track.querySelectorAll("video")).forEach(v => {
+        const v = document.createElement("video");
+        // Set properties BEFORE src so iOS Safari immediately allows muted inline autoplay
         v.muted = true;
         v.defaultMuted = true;
+        v.autoplay = true;
         v.playsInline = true;
+        if (singleSlide) v.loop = true;
+        v.preload = "auto";
+        v.disableRemotePlayback = true;
         v.setAttribute("muted", "");
+        v.setAttribute("autoplay", "");
         v.setAttribute("playsinline", "");
         v.setAttribute("webkit-playsinline", "");
-        v.setAttribute("autoplay", "");
-        try { v.load(); } catch (_) {}
-      });
+        v.className = "w-auto h-auto min-w-[180px] min-h-[220px] max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain shadow-md bg-[#E8F0DA]";
+        v.src = getHeroVideoSrc(slide.src);
+        wrap.appendChild(v);
+      } else {
+        const img = document.createElement("img");
+        img.src = slide.src;
+        img.alt = slide.alt || "piu matcha";
+        img.draggable = false;
+        img.className = "w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain shadow-md pointer-events-none";
+        wrap.appendChild(img);
+      }
+      return wrap;
     }
 
     function bindMobileVideoUnlock() {
@@ -1172,11 +1174,11 @@
       const trackSlides = n > 1 ? [...slides, slides[0]] : slides;
       track.style.transition = "none";
       track.style.transform = "translateX(0%)";
-      track.innerHTML = trackSlides.map(s => buildHeroSlideHTML(s, n === 1)).join("");
+      track.innerHTML = "";
+      trackSlides.forEach(s => track.appendChild(buildHeroSlideEl(s, n === 1)));
       currentHeroIdx = 0;
       heroActivePos = 0;
 
-      initHeroVideoElements();
       bindMobileVideoUnlock();
 
       if (n <= 1) {
@@ -1184,6 +1186,7 @@
         const singleVid = track.querySelector("video");
         if (singleVid) {
           singleVid.muted = true;
+          singleVid.defaultMuted = true;
           singleVid.play().catch(() => {});
         }
         return;
@@ -1241,7 +1244,6 @@
       track.style.transform = `translateX(-${nextPos * 100}%)`;
 
       if (nextPos === n) {
-        // Slid into Slide 1 clone at end -> start playing it cleanly, then snap seamlessly to index 0
         updateHeroDots(0);
         currentHeroIdx = 0;
         heroActivePos = n;
@@ -1299,13 +1301,11 @@
           v.muted = true;
           v.defaultMuted = true;
 
-          // Only reset currentTime when metadata is loaded (prevents stalling iOS Safari!)
           if (v.readyState >= 1) {
             try { v.currentTime = preserveTime !== null ? preserveTime : 0; } catch (_) {}
           }
 
           v.onended = advanceOnce;
-          // Backup in case a mobile browser misses firing "ended" right at the last frame
           v.ontimeupdate = () => {
             if (v.duration && isFinite(v.duration) && v.duration > 0.5 && v.currentTime >= v.duration - 0.15) {
               advanceOnce();
@@ -1321,9 +1321,8 @@
             const p = v.play();
             if (p && typeof p.catch === "function") {
               p.catch((err) => {
-                // Only fall back quickly if autoplay is explicitly blocked (e.g. Low Power Mode)
-                if (err && err.name === "NotAllowedError") {
-                  if (!heroPaused) heroAutoTimer = setTimeout(advanceOnce, 3500);
+                if (err && err.name === "NotAllowedError" && !heroPaused) {
+                  heroAutoTimer = setTimeout(advanceOnce, 3500);
                 }
               });
             }
