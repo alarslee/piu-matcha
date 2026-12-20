@@ -452,7 +452,7 @@
     const formatRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
     const esc = (s) => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     const normDelivery = (d) => String(d || "").includes("GoSend") ? "GoSend / GrabExpress" : (d || "Self Pick-up");
-    const getSortedMenu = () => [...(dashData.menu || [])].sort((a, b) => a.name.localeCompare(b.name));
+    const getSortedMenu = () => [...(dashData.menu || [])].sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
 
     function formatRpDots(val) {
       const digits = String(val ?? "").replace(/\D/g, "");
@@ -567,12 +567,7 @@
         if (!Array.isArray(dashData.re_piu)) dashData.re_piu = [];
         document.getElementById("login-screen").classList.add("hidden");
         document.getElementById("dashboard-screen").classList.remove("hidden");
-        try {
-          renderAll();
-        } catch (renderErr) {
-          console.error(renderErr);
-          showToast("Warning: " + renderErr.message);
-        }
+        renderAll();
       }
       btn.disabled = false; btn.textContent = "Sign In";
     }
@@ -605,6 +600,10 @@
           ? "px-5 py-2 rounded-full text-base font-semibold bg-[#2B4712] text-[#FAFBF6] transition"
           : "px-5 py-2 rounded-full text-base font-semibold bg-[#FAFBF6] text-[#1E201D] border border-[#1E201D]/10 transition";
       });
+      if (tab === "repiu") renderRePiuTab();
+      if (tab === "orders") renderOrders();
+      if (tab === "menu") renderMenuTab();
+      if (tab === "overview") renderOverview();
     }
 
     function toWibDateStr(iso) {
@@ -634,11 +633,11 @@
     }
 
     function renderAll() {
-      renderTopStatusBadge();
-      renderOverview();
-      renderOrders();
-      renderMenuTab();
-      renderRePiuTab();
+      try { renderTopStatusBadge(); } catch (e) { console.error(e); }
+      try { renderOverview(); } catch (e) { console.error(e); }
+      try { renderOrders(); } catch (e) { console.error(e); }
+      try { renderMenuTab(); } catch (e) { console.error(e); }
+      try { renderRePiuTab(); } catch (e) { console.error(e); }
     }
 
     function renderOverview() {
@@ -656,7 +655,7 @@
       rangeOrders.forEach(o => {
         const del = normDelivery(o.delivery_method);
         deliveryStats[del] = (deliveryStats[del] || 0) + 1;
-        (o.items || []).forEach(it => {
+        (Array.isArray(o.items) ? o.items : []).forEach(it => {
           const qty = Number(it.qty || 1);
           cupsSold += qty;
           if (!itemStats[it.name]) itemStats[it.name] = { qty: 0, rev: 0 };
@@ -724,7 +723,7 @@
       container.innerHTML = list.map(o => {
         const dt = new Date(o.created_at);
         const dateStr = isNaN(dt.getTime()) ? "-" : dt.toLocaleString("en-GB", { timeZone: "Asia/Jakarta", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
-        const itemsHtml = (o.items || []).map(it => `<div class="text-sm font-normal">• <strong class="font-medium">${it.qty}x ${esc(it.name)}</strong> — <span class="font-bold text-[#496F1A]">${formatRp(it.price)}</span></div>`).join("");
+        const itemsHtml = (Array.isArray(o.items) ? o.items : []).map(it => `<div class="text-sm font-normal">• <strong class="font-medium">${it.qty}x ${esc(it.name)}</strong> — <span class="font-bold text-[#496F1A]">${formatRp(it.price)}</span></div>`).join("");
 
         return `
           <div class="bg-white rounded-2xl p-5 border border-[#1E201D]/10 shadow-xs flex flex-col sm:flex-row justify-between gap-4">
@@ -977,8 +976,8 @@
       if (adminMenuCategory === "Sold Out") filtered = filtered.filter(i => i.soldOut);
       else if (adminMenuCategory !== "All") filtered = filtered.filter(i => i.category === adminMenuCategory);
 
-      if (adminMenuSearch) filtered = filtered.filter(i => i.name.toLowerCase().includes(adminMenuSearch));
-      filtered.sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
+      if (adminMenuSearch) filtered = filtered.filter(i => String(i.name || "").toLowerCase().includes(adminMenuSearch));
+      filtered.sort((a, b) => String(a.category || "").localeCompare(String(b.category || "")) || String(a.name || "").localeCompare(String(b.name || "")));
 
       const listEl = document.getElementById("admin-menu-list");
       if (!filtered.length) {
@@ -1117,60 +1116,64 @@
 
     // RE-PIU TAB (COMPACT LIST)
     function renderRePiuTab() {
-      const list = dashData.re_piu || [];
       const container = document.getElementById("admin-repiu-list");
-      if (!backendHasRePiu) {
-        container.className = "";
-        container.innerHTML = `<div class="bg-[#F6DFC9]/70 rounded-2xl p-6 text-center text-base font-medium text-[#2B4712] border border-[#496F1A]/20">Re-piu data was not returned by Google Apps Script yet. Please double-check that <code>Code.gs</code> was saved &amp; deployed as a <strong>New version</strong>, then click Refresh.</div>`;
-        return;
-      }
-      if (!list.length) {
-        container.className = "";
-        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-base font-normal text-[#1E201D]/60 border border-[#1E201D]/10">No Re-piu posts yet. Click "+ Add Re-piu Post" to add one!</div>`;
-        return;
-      }
+      if (!container) return;
+      try {
+        const list = dashData.re_piu || [];
+        if (!backendHasRePiu) {
+          container.className = "";
+          container.innerHTML = `<div class="bg-[#F6DFC9]/70 rounded-2xl p-6 text-center text-base font-medium text-[#2B4712] border border-[#496F1A]/20">Re-piu data was not returned by Google Apps Script yet. Please double-check that <code>Code.gs</code> was saved &amp; deployed as a <strong>New version</strong>, then click Refresh.</div>`;
+          return;
+        }
+        if (!list.length) {
+          container.className = "";
+          container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-base font-normal text-[#1E201D]/60 border border-[#1E201D]/10">No Re-piu posts yet. Click "+ Add Re-piu Post" to add one!</div>`;
+          return;
+        }
 
-      container.className = "bg-white rounded-2xl border border-[#1E201D]/10 shadow-xs divide-y divide-[#1E201D]/10 overflow-hidden";
-      container.innerHTML = list.map((it, idx) => {
-        const initial = esc((it.username || "P").replace(/^@/, "").charAt(0).toUpperCase() || "P");
-        const avatarHtml = it.avatar
-          ? `<img src="${esc(it.avatar)}" alt="${esc(it.username)}" class="w-8 h-8 rounded-full object-cover bg-[#E8F0DA] border border-[#1E201D]/10 shrink-0"
-              onerror="this.outerHTML='<span class=\\'w-8 h-8 rounded-full bg-[#E8F0DA] border border-[#1E201D]/10 shrink-0 flex items-center justify-center text-xs font-semibold text-[#2B4712]\\'>${initial}</span>'" />`
-          : `<span class="w-8 h-8 rounded-full bg-[#E8F0DA] border border-[#1E201D]/10 shrink-0 flex items-center justify-center text-xs font-semibold text-[#2B4712]">${initial}</span>`;
-        const photoHtml = it.photo
-          ? `<img src="${esc(it.photo)}" alt="${esc(it.username)}" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\\'text-lg\\'>🍵</span>'" />`
-          : `<span class="text-lg">🍵</span>`;
+        container.className = "bg-white rounded-2xl border border-[#1E201D]/10 shadow-xs divide-y divide-[#1E201D]/10 overflow-hidden";
+        container.innerHTML = list.map((it, idx) => {
+          const unameStr = String(it.username || "P");
+          const initial = esc(unameStr.replace(/^@/, "").charAt(0).toUpperCase() || "P");
+          const hasAvatar = Boolean(it.avatar && String(it.avatar).trim());
+          const hasPhoto = Boolean(it.photo && String(it.photo).trim());
 
-        return `
-          <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-3 hover:bg-[#FAFBF6]/80 transition">
-            <!-- Left: Avatar + Username -->
-            <div class="flex items-center gap-2.5 sm:w-48 shrink-0 min-w-0">
-              ${avatarHtml}
-              <div class="min-w-0">
-                <p class="font-medium text-sm text-[#1E201D] truncate">${esc(it.username)}</p>
-                <p class="text-[11px] font-normal text-[#1E201D]/50">#${idx + 1}</p>
+          return `
+            <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-3 hover:bg-[#FAFBF6]/80 transition">
+              <!-- Left: Avatar + Username -->
+              <div class="flex items-center gap-2.5 sm:w-48 shrink-0 min-w-0">
+                ${hasAvatar ? `<img src="${esc(it.avatar)}" alt="${esc(unameStr)}" class="w-8 h-8 rounded-full object-cover bg-[#E8F0DA] border border-[#1E201D]/10 shrink-0" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />` : ""}
+                <span class="${hasAvatar ? "hidden" : ""} w-8 h-8 rounded-full bg-[#E8F0DA] border border-[#1E201D]/10 shrink-0 flex items-center justify-center text-xs font-semibold text-[#2B4712]">${initial}</span>
+                <div class="min-w-0">
+                  <p class="font-medium text-sm text-[#1E201D] truncate">${esc(it.username || "piu-pel")}</p>
+                  <p class="text-[11px] font-normal text-[#1E201D]/50">#${idx + 1}</p>
+                </div>
               </div>
-            </div>
 
-            <!-- Middle: Thumbnail + Review -->
-            <div class="flex items-center gap-3 flex-1 min-w-0">
-              <div class="w-14 h-14 rounded-xl bg-[#E8F0DA]/70 flex items-center justify-center overflow-hidden shrink-0 border border-[#1E201D]/5">
-                ${photoHtml}
+              <!-- Middle: Thumbnail + Review -->
+              <div class="flex items-center gap-3 flex-1 min-w-0">
+                <div class="w-14 h-14 rounded-xl bg-[#E8F0DA]/70 flex items-center justify-center overflow-hidden shrink-0 border border-[#1E201D]/5">
+                  ${hasPhoto ? `<img src="${esc(it.photo)}" alt="${esc(unameStr)}" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />` : ""}
+                  <span class="${hasPhoto ? "hidden" : ""} text-lg">🍵</span>
+                </div>
+                <p class="text-sm font-normal text-[#1E201D]/85 line-clamp-2 leading-snug min-w-0">"${esc(it.review)}"</p>
               </div>
-              <p class="text-sm font-normal text-[#1E201D]/85 line-clamp-2 leading-snug min-w-0">"${esc(it.review)}"</p>
-            </div>
 
-            <!-- Right: Reorder + Edit + Delete -->
-            <div class="flex items-center justify-end gap-1.5 shrink-0 sm:pl-2">
-              <button type="button" onclick="moveRePiuPost(${idx}, -1)" ${idx === 0 ? "disabled" : ""}
-                class="px-2 py-1 text-xs font-semibold bg-[#FAFBF6] hover:bg-[#E8F0DA] border border-[#1E201D]/10 rounded-lg disabled:opacity-35 transition">&uarr;</button>
-              <button type="button" onclick="moveRePiuPost(${idx}, 1)" ${idx === list.length - 1 ? "disabled" : ""}
-                class="px-2 py-1 text-xs font-semibold bg-[#FAFBF6] hover:bg-[#E8F0DA] border border-[#1E201D]/10 rounded-lg disabled:opacity-35 transition">&darr;</button>
-              <button onclick="openRePiuModal(${it.id})" class="text-xs sm:text-sm font-semibold bg-[#E8F0DA] hover:bg-[#82B330]/35 text-[#1E201D] px-3.5 py-1.5 rounded-full transition">Edit</button>
-              <button onclick="deleteRePiuPost(${it.id})" class="text-xs sm:text-sm font-semibold text-red-700 hover:underline px-2 py-1.5">Delete</button>
-            </div>
-          </div>`;
-      }).join("");
+              <!-- Right: Reorder + Edit + Delete -->
+              <div class="flex items-center justify-end gap-1.5 shrink-0 sm:pl-2">
+                <button type="button" onclick="moveRePiuPost(${idx}, -1)" ${idx === 0 ? "disabled" : ""}
+                  class="px-2 py-1 text-xs font-semibold bg-[#FAFBF6] hover:bg-[#E8F0DA] border border-[#1E201D]/10 rounded-lg disabled:opacity-35 transition">&uarr;</button>
+                <button type="button" onclick="moveRePiuPost(${idx}, 1)" ${idx === list.length - 1 ? "disabled" : ""}
+                  class="px-2 py-1 text-xs font-semibold bg-[#FAFBF6] hover:bg-[#E8F0DA] border border-[#1E201D]/10 rounded-lg disabled:opacity-35 transition">&darr;</button>
+                <button onclick="openRePiuModal(${it.id})" class="text-xs sm:text-sm font-semibold bg-[#E8F0DA] hover:bg-[#82B330]/35 text-[#1E201D] px-3.5 py-1.5 rounded-full transition">Edit</button>
+                <button onclick="deleteRePiuPost(${it.id})" class="text-xs sm:text-sm font-semibold text-red-700 hover:underline px-2 py-1.5">Delete</button>
+              </div>
+            </div>`;
+        }).join("");
+      } catch (err) {
+        container.className = "";
+        container.innerHTML = `<div class="bg-[#F6DFC9] rounded-2xl p-6 text-sm font-medium text-[#2B4712]">Error rendering Re-piu list: ${esc(err.message)}</div>`;
+      }
     }
 
     function openRePiuModal(id) {
