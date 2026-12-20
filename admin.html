@@ -169,7 +169,7 @@
             <div class="bg-[#E8F0DA]/75 rounded-2xl p-5 border border-[#82B330]/35">
               <p class="text-sm font-normal text-[#1E201D]/75">3. In Cart</p>
               <p id="fun-cart" class="font-brand font-semibold text-3xl sm:text-4xl mt-1 text-[#1E201D]">0</p>
-              <p class="text-xs font-normal text-[#1E201D]/60 mt-1.5">0% of visitors</p>
+              <p id="fun-cart-rate" class="text-xs font-normal text-[#1E201D]/60 mt-1.5">0% of visitors</p>
             </div>
             <div class="bg-[#EDA5BA]/30 rounded-2xl p-5 border border-[#EDA5BA]/70">
               <p class="text-sm font-medium text-[#1E201D]">4. Clicked WhatsApp</p>
@@ -442,6 +442,7 @@
     sessionStorage.removeItem("piu_admin_pw");
     let adminPassword = "";
     let dashData = { status: "auto", categories: FIXED_CATEGORIES, hero_slides: [...DEFAULT_HERO], menu: [], milks: [], re_piu: [], analytics: [], orders: [] };
+    let backendHasRePiu = false;
     let currentRange = "today";
     let adminMenuCategory = "All";
     let adminMenuSearch = "";
@@ -542,23 +543,38 @@
       const err = document.getElementById("login-error"), btn = document.getElementById("login-btn");
       if (!pw) return;
       err.classList.add("hidden"); btn.disabled = true; btn.textContent = "Checking...";
+
+      let res;
       try {
-        const res = await apiPost({ action: "admin_dashboard" }, pw);
-        if (!res.ok) {
-          adminPassword = ""; err.textContent = res.error || "Invalid password"; err.classList.remove("hidden");
-        } else {
-          adminPassword = pw;
-          dashData = res;
-          if (!Array.isArray(dashData.hero_slides) || !dashData.hero_slides.length) dashData.hero_slides = [...DEFAULT_HERO];
-          if (!Array.isArray(dashData.re_piu)) dashData.re_piu = [];
-          document.getElementById("login-screen").classList.add("hidden");
-          document.getElementById("dashboard-screen").classList.remove("hidden");
-          renderAll();
-        }
+        res = await apiPost({ action: "admin_dashboard" }, pw);
       } catch (ex) {
         adminPassword = "";
-        err.textContent = "Connection failed. Check APPS_SCRIPT_URL."; err.classList.remove("hidden");
-      } finally { btn.disabled = false; btn.textContent = "Sign In"; }
+        err.textContent = "Connection failed. Check APPS_SCRIPT_URL.";
+        err.classList.remove("hidden");
+        btn.disabled = false; btn.textContent = "Sign In";
+        return;
+      }
+
+      if (!res || !res.ok) {
+        adminPassword = "";
+        err.textContent = (res && res.error) || "Invalid password";
+        err.classList.remove("hidden");
+      } else {
+        adminPassword = pw;
+        dashData = res;
+        backendHasRePiu = Array.isArray(res.re_piu);
+        if (!Array.isArray(dashData.hero_slides) || !dashData.hero_slides.length) dashData.hero_slides = [...DEFAULT_HERO];
+        if (!Array.isArray(dashData.re_piu)) dashData.re_piu = [];
+        document.getElementById("login-screen").classList.add("hidden");
+        document.getElementById("dashboard-screen").classList.remove("hidden");
+        try {
+          renderAll();
+        } catch (renderErr) {
+          console.error(renderErr);
+          showToast("Warning: " + renderErr.message);
+        }
+      }
+      btn.disabled = false; btn.textContent = "Sign In";
     }
 
     function logout() {
@@ -574,6 +590,7 @@
         const res = await apiPost({ action: "admin_dashboard" });
         if (res.ok) {
           dashData = res;
+          backendHasRePiu = Array.isArray(res.re_piu);
           if (!Array.isArray(dashData.hero_slides) || !dashData.hero_slides.length) dashData.hero_slides = [...DEFAULT_HERO];
           if (!Array.isArray(dashData.re_piu)) dashData.re_piu = [];
           renderAll(); showToast("Dashboard updated");
@@ -590,11 +607,18 @@
       });
     }
 
-    function toWibDateStr(iso) { return new Date(new Date(iso).getTime() + 7 * 3600000).toISOString().slice(0, 10); }
+    function toWibDateStr(iso) {
+      if (!iso) return "";
+      const t = new Date(iso).getTime();
+      if (isNaN(t)) return "";
+      return new Date(t + 7 * 3600000).toISOString().slice(0, 10);
+    }
     function getWibTodayStr() { return new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10); }
     function inSelectedRange(iso, range = currentRange) {
       if (range === "all") return true;
-      const dStr = toWibDateStr(iso), todayStr = getWibTodayStr();
+      const dStr = toWibDateStr(iso);
+      if (!dStr) return false;
+      const todayStr = getWibTodayStr();
       if (range === "today") return dStr === todayStr;
       if (range === "month") return dStr.slice(0, 7) === todayStr.slice(0, 7);
       if (range === "7d") return dStr >= new Date(Date.now() + 7 * 3600000 - 6 * 86400000).toISOString().slice(0, 10);
@@ -698,7 +722,8 @@
       if (!list.length) { container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-base font-normal text-[#1E201D]/60 border border-[#1E201D]/10">No orders yet. Click "+ Add Order" to recap an order.</div>`; return; }
 
       container.innerHTML = list.map(o => {
-        const dateStr = new Date(o.created_at).toLocaleString("en-GB", { timeZone: "Asia/Jakarta", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+        const dt = new Date(o.created_at);
+        const dateStr = isNaN(dt.getTime()) ? "-" : dt.toLocaleString("en-GB", { timeZone: "Asia/Jakarta", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
         const itemsHtml = (o.items || []).map(it => `<div class="text-sm font-normal">• <strong class="font-medium">${it.qty}x ${esc(it.name)}</strong> — <span class="font-bold text-[#496F1A]">${formatRp(it.price)}</span></div>`).join("");
 
         return `
@@ -1094,6 +1119,11 @@
     function renderRePiuTab() {
       const list = dashData.re_piu || [];
       const container = document.getElementById("admin-repiu-list");
+      if (!backendHasRePiu) {
+        container.className = "grid grid-cols-1";
+        container.innerHTML = `<div class="bg-[#F6DFC9]/70 rounded-2xl p-6 text-center text-base font-medium text-[#2B4712] border border-[#496F1A]/20">Re-piu data was not returned by Google Apps Script yet. Please double-check that <code>Code.gs</code> was saved &amp; deployed as a <strong>New version</strong>, then click Refresh.</div>`;
+        return;
+      }
       if (!list.length) {
         container.className = "grid grid-cols-1";
         container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-base font-normal text-[#1E201D]/60 border border-[#1E201D]/10">No Re-piu posts yet. Click "+ Add Re-piu Post" to add one!</div>`;
