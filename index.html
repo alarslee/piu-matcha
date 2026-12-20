@@ -609,8 +609,8 @@
     let CATEGORIES = ["All", "Matcha", "Non-Matcha", "Snacks"];
 
     let HERO_SLIDES = [
-      { type: "image", src: "images/hero-illustration.jpeg", alt: "piu matcha illustration" },
-      { type: "video", src: "images/hero-video.mp4", alt: "piu matcha video" }
+      { type: "video", src: "images/hero-video.mp4", alt: "piu matcha video" },
+      { type: "image", src: "images/hero-illustration.jpeg", alt: "piu matcha illustration" }
     ];
 
     let MENU_ITEMS = [
@@ -749,6 +749,8 @@
           const changed = JSON.stringify(data.hero_slides) !== JSON.stringify(HERO_SLIDES);
           HERO_SLIDES = data.hero_slides;
           localStorage.setItem("piu_hero_cache", JSON.stringify(HERO_SLIDES));
+          // Only re-render when the slides really differ from what is already playing,
+          // so a running video is never torn down for nothing.
           if (!heroLoaded || changed) {
             heroLoaded = true;
             renderHeroSlider();
@@ -774,7 +776,6 @@
         renderMenu();
       } catch (_) {
         if (!statusLoaded) { statusLoaded = true; updateStoreStatus(); }
-        if (!heroLoaded) { heroLoaded = true; renderHeroSlider(); }
       }
     }
 
@@ -786,7 +787,7 @@
       const cachedCats = localStorage.getItem("piu_cats_cache");
       if (cachedCats) CATEGORIES = JSON.parse(cachedCats);
       const cachedHero = localStorage.getItem("piu_hero_cache");
-      if (cachedHero) { HERO_SLIDES = JSON.parse(cachedHero); heroLoaded = true; }
+      if (cachedHero) HERO_SLIDES = JSON.parse(cachedHero);
       const cachedRePiu = localStorage.getItem("piu_repiu_cache");
       if (cachedRePiu) RE_PIU_ITEMS = JSON.parse(cachedRePiu);
     } catch (_) {}
@@ -1093,20 +1094,26 @@
     }
 
     // =======================================================================
-    // HERO SLIDER (mobile-safe video handling)
+    // HERO SLIDER (mobile-safe video: poster, wrapper rounding, safe autoplay)
     // =======================================================================
     let currentHeroIdx = 0, heroAutoTimer = null, heroPaused = false, heroEventsBound = false;
-    let heroVideoWatchdog = null;
 
-    function buildHeroSlideHTML(slide, singleSlide, preload = "metadata") {
+    // poster: use slide.poster if given, else images/hero-video.mp4 -> images/hero-video-poster.jpg
+    function heroPosterFor(slide) {
+      return slide.poster || String(slide.src || "").replace(/\.mp4(\?.*)?$/i, "-poster.jpg");
+    }
+
+    function buildHeroSlideHTML(slide, singleSlide, isClone = false) {
       if (slide.type === "video") {
         return `
           <div class="min-w-full w-full shrink-0 flex items-center justify-center p-2">
-            <video muted playsinline webkit-playsinline preload="${preload}"
-              ${singleSlide ? "autoplay loop" : ""}
-              disablepictureinpicture disableremoteplayback
-              src="${slide.src}#t=0.001"
-              class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md bg-[#E8F0DA]"></video>
+            <div class="rounded-[32px] overflow-hidden shadow-md bg-[#E8F0DA] max-w-full" style="transform: translateZ(0);">
+              <video muted ${singleSlide ? "loop" : ""} playsinline webkit-playsinline
+                preload="${isClone ? "metadata" : "auto"}"
+                poster="${heroPosterFor(slide)}"
+                src="${slide.src}"
+                class="block w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] object-contain"></video>
+            </div>
           </div>`;
       }
       return `
@@ -1123,20 +1130,18 @@
       if (!slider || !track) return;
 
       clearTimeout(heroAutoTimer);
-      clearTimeout(heroVideoWatchdog);
       const slides = HERO_SLIDES.length ? HERO_SLIDES : [{ type: "image", src: "images/hero-illustration.jpeg", alt: "piu matcha" }];
       const n = slides.length;
 
       const trackSlides = n > 1 ? [...slides, slides[0]] : slides;
       track.style.transition = "none";
       track.style.transform = "translateX(0%)";
-      track.innerHTML = trackSlides.map((s, i) =>
-        buildHeroSlideHTML(s, n === 1, i === 0 ? "auto" : "metadata")
-      ).join("");
+      track.innerHTML = trackSlides.map((s, i) => buildHeroSlideHTML(s, n === 1, n > 1 && i === n)).join("");
       currentHeroIdx = 0;
 
       if (n <= 1) {
         dots.innerHTML = "";
+        applyHeroMediaState(0);
         return;
       }
 
@@ -1150,7 +1155,7 @@
       if (!heroEventsBound) {
         heroEventsBound = true;
         let dragStartX = 0;
-        // Only real mouse hovers pause the slider (touch devices emulate mouseenter/leave and would freeze it)
+        // pointer events (mouse only) so a tap on mobile doesn't leave the slider "hovered" and frozen
         slider.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { heroPaused = true; clearTimeout(heroAutoTimer); } });
         slider.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { heroPaused = false; scheduleHeroSlide(); } });
         slider.addEventListener("touchstart", (e) => { heroPaused = true; clearTimeout(heroAutoTimer); dragStartX = e.touches[0].clientX; }, { passive: true });
@@ -1162,8 +1167,6 @@
           else scheduleHeroSlide();
         }, { passive: true });
       }
-
-      scheduleHeroSlide();
     }
 
     function goToHeroSlide(idx) {
@@ -1216,35 +1219,27 @@
       }
     }
 
-    function startHeroVideo(v) {
+    function playHeroVideo(v) {
       v.muted = true;
       v.defaultMuted = true;
-      v.playsInline = true;
+      try { v.currentTime = 0; } catch (_) {}
+      v.onended = () => { if (!heroPaused) advanceHeroSlide(); };
 
-      const goNext = () => { if (!heroPaused) advanceHeroSlide(); };
-      v.onended = goNext;
-      v.onerror = () => { clearTimeout(heroVideoWatchdog); heroVideoWatchdog = setTimeout(goNext, 1000); };
-      v.addEventListener("playing", () => clearTimeout(heroVideoWatchdog), { once: true });
-
-      if (v.currentTime > 0) { try { v.currentTime = 0; } catch (_) {} }
+      clearTimeout(heroAutoTimer);
+      // safety: if it never becomes playable (bad network/codec), don't sit on a blank slide
+      heroAutoTimer = setTimeout(() => {
+        if (v.readyState < 2 && !heroPaused) advanceHeroSlide();
+      }, 8000);
 
       const p = v.play();
-      if (p && p.catch) {
-        p.catch(() => {
-          // Autoplay blocked: wait for the first touch instead of skipping right away
-          const retry = () => v.play().catch(() => {});
-          ["touchstart", "pointerdown", "click"].forEach(evt =>
-            document.addEventListener(evt, retry, { once: true, passive: true }));
-          clearTimeout(heroVideoWatchdog);
-          heroVideoWatchdog = setTimeout(goNext, 4000);
-        });
-      }
-
-      // Safety net: if it still hasn't started after 8s (slow network / bad file), move on
-      clearTimeout(heroVideoWatchdog);
-      heroVideoWatchdog = setTimeout(() => {
-        if (v.paused || v.currentTime === 0) goNext();
-      }, 8000);
+      if (p && p.catch) p.catch(() => {
+        // autoplay blocked: poster stays visible, retry on first touch, and keep the slider moving
+        const retry = () => v.play().catch(() => {});
+        window.addEventListener("touchstart", retry, { once: true, passive: true });
+        window.addEventListener("click", retry, { once: true });
+        clearTimeout(heroAutoTimer);
+        if (!heroPaused) heroAutoTimer = setTimeout(advanceHeroSlide, 3500);
+      });
     }
 
     function applyHeroMediaState(trackPosition) {
@@ -1253,24 +1248,22 @@
       if (!track) return;
 
       clearTimeout(heroAutoTimer);
-      clearTimeout(heroVideoWatchdog);
-      const isClone = trackPosition >= n;
-      const slide = HERO_SLIDES[trackPosition % n];
+      const realIdx = trackPosition % n;
+      const slide = HERO_SLIDES[realIdx];
 
       Array.from(track.children).forEach((child, i) => {
         const v = child.querySelector("video");
         if (!v) return;
         v.onended = null;
-        v.onerror = null;
-        if (i === trackPosition && !isClone) {
-          startHeroVideo(v);
+        if (i === trackPosition) {
+          playHeroVideo(v);
         } else {
           v.pause();
           try { v.currentTime = 0; } catch (_) {}
         }
       });
 
-      if (slide && slide.type !== "video" && !heroPaused) {
+      if (slide && slide.type !== "video" && !heroPaused && n > 1) {
         heroAutoTimer = setTimeout(advanceHeroSlide, 2000);
       }
     }
@@ -1286,7 +1279,7 @@
 
       if (v) {
         if (v.ended) advanceHeroSlide();
-        else if (v.paused) v.play().catch(() => { heroAutoTimer = setTimeout(advanceHeroSlide, 2500); });
+        else if (v.paused) playHeroVideo(v);
       } else {
         heroAutoTimer = setTimeout(advanceHeroSlide, 2000);
       }
@@ -1693,11 +1686,15 @@
     renderOpeningHours();
     updateStoreStatus();
     loadCartState();
-    if (heroLoaded) renderHeroSlider();
+
+    // Render the hero immediately (cached or default slides) so slide 1 is never blank.
+    // The backend only re-renders it if the slides actually changed.
+    heroLoaded = true;
+    renderHeroSlider();
     loadLiveBackend();
+
     setTimeout(() => {
       if (!statusLoaded) { statusLoaded = true; updateStoreStatus(); }
-      if (!heroLoaded) { heroLoaded = true; renderHeroSlider(); }
     }, 2000);
 
     if (!sessionStorage.getItem("piu_visited")) {
