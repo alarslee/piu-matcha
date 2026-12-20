@@ -182,10 +182,10 @@
         </div>
       </div>
 
-      <!-- TRUE SLIDING HERO (MANUAL DRAG/SWIPE/TRACKPAD 1:1 + AUTO-SLIDE) -->
+      <!-- TRUE SLIDING HERO (EXACT ORIGINAL LOGIC RESTORED) -->
       <div class="flex flex-col items-center justify-center w-full">
-        <div id="hero-slider" class="relative w-full max-w-lg lg:max-w-xl overflow-hidden py-3 select-none cursor-grab active:cursor-grabbing">
-          <div id="hero-track" class="flex items-center will-change-transform">
+        <div id="hero-slider" class="relative w-full max-w-lg lg:max-w-xl overflow-hidden py-3 select-none">
+          <div id="hero-track" class="flex will-change-transform">
             <!-- Populated by JS -->
           </div>
         </div>
@@ -317,7 +317,7 @@
             class="inline-flex items-center gap-1.5 bg-[#F6DFC9] hover:bg-[#FAFBF6] border border-[#1E201D]/15 text-[#1E201D] text-sm sm:text-base font-semibold px-4 py-2 rounded-2xl shadow-xs transition">
             <span>TikTok</span>
             <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7H8M17 7v9" />
             </svg>
           </a>
         </div>
@@ -679,7 +679,6 @@
       const now = new Date();
       return new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (3600000 * 7));
     };
-    const heroKey = (arr) => JSON.stringify((arr || []).map(s => [s.type || "image", s.src || ""]));
 
     const grEl = document.getElementById("google-review-link");
     if (grEl && GOOGLE_REVIEW_URL) grEl.href = GOOGLE_REVIEW_URL;
@@ -747,7 +746,7 @@
           renderCategories();
         }
         if (Array.isArray(data.hero_slides) && data.hero_slides.length) {
-          const changed = heroKey(data.hero_slides) !== heroKey(HERO_SLIDES);
+          const changed = JSON.stringify(data.hero_slides) !== JSON.stringify(HERO_SLIDES);
           HERO_SLIDES = data.hero_slides;
           localStorage.setItem("piu_hero_cache", JSON.stringify(HERO_SLIDES));
           if (!heroLoaded || changed) {
@@ -1093,60 +1092,26 @@
       });
     }
 
-    // BULLETPROOF CONTINUOUS SLIDING HERO (MOBILE-SAFE VIDEO + 1:1 DRAG/SWIPE/TRACKPAD)
-    let currentHeroIdx = 0;
-    let heroAutoTimer = null;
-    let heroSnapTimer = null;
-    let heroPaused = false;
-    let heroMouseHovering = false;
-    let heroEventsBound = false;
-
-    function getVideoMime(src) {
-      const ext = String(src || "").split("?")[0].split("#")[0].split(".").pop().toLowerCase();
-      if (ext === "mov") return "video/quicktime";
-      if (ext === "webm") return "video/webm";
-      return "video/mp4";
-    }
+    // =======================================================================
+    // EXACT ORIGINAL HERO SLIDER (RESTORED LINE-FOR-LINE FROM YOUR WORKING PASTE)
+    // =======================================================================
+    let currentHeroIdx = 0, heroAutoTimer = null, heroPaused = false, heroEventsBound = false;
 
     function buildHeroSlideHTML(slide, singleSlide) {
       if (slide.type === "video") {
-        const src = String(slide.src || "");
-        const mime = getVideoMime(src);
         return `
-          <div class="relative min-w-full w-full shrink-0 flex items-center justify-center p-2">
-            <div class="hero-vid-loader absolute inset-4 rounded-[32px] bg-[#FAFBF6]/65 border border-[#1E201D]/5 flex flex-col items-center justify-center gap-2 pointer-events-none">
-              <span class="w-6 h-6 rounded-full border-2 border-[#496F1A]/30 border-t-[#496F1A] animate-spin"></span>
-              <span class="text-xs font-medium text-[#1E201D]/60">loading video...</span>
-            </div>
+          <div class="min-w-full w-full shrink-0 flex items-center justify-center p-2">
             <video autoplay muted ${singleSlide ? "loop" : ""} playsinline webkit-playsinline preload="auto"
-              poster="images/hero-illustration.jpeg"
-              onloadeddata="this.previousElementSibling && (this.previousElementSibling.style.display='none')"
-              oncanplay="this.previousElementSibling && (this.previousElementSibling.style.display='none')"
-              onplaying="this.previousElementSibling && (this.previousElementSibling.style.display='none')"
-              class="relative z-10 w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] min-h-[240px] rounded-[32px] object-contain drop-shadow-md pointer-events-none">
-              <source src="${escHtml(src)}" type="${mime}">
+              class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md">
+              <source src="${slide.src}" type="video/mp4">
             </video>
           </div>`;
       }
       return `
         <div class="min-w-full w-full shrink-0 flex items-center justify-center p-2">
-          <img src="${escHtml(slide.src)}" alt="${escHtml(slide.alt || 'piu matcha')}" draggable="false"
+          <img src="${slide.src}" alt="${slide.alt || 'piu matcha'}" draggable="false"
             class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md pointer-events-none" />
         </div>`;
-    }
-
-    function primeHeroVideos(track) {
-      Array.from(track.querySelectorAll("video")).forEach((v) => {
-        v.muted = true;
-        v.defaultMuted = true;
-        v.playsInline = true;
-        v.setAttribute("muted", "");
-        v.setAttribute("playsinline", "");
-        v.setAttribute("webkit-playsinline", "");
-        if (v.readyState >= 2 && v.previousElementSibling) {
-          v.previousElementSibling.style.display = "none";
-        }
-      });
     }
 
     function renderHeroSlider() {
@@ -1156,7 +1121,6 @@
       if (!slider || !track) return;
 
       clearTimeout(heroAutoTimer);
-      clearTimeout(heroSnapTimer);
       const slides = HERO_SLIDES.length ? HERO_SLIDES : [{ type: "image", src: "images/hero-illustration.jpeg", alt: "piu matcha" }];
       const n = slides.length;
 
@@ -1164,7 +1128,6 @@
       track.style.transition = "none";
       track.style.transform = "translateX(0%)";
       track.innerHTML = trackSlides.map(s => buildHeroSlideHTML(s, n === 1)).join("");
-      primeHeroVideos(track);
       currentHeroIdx = 0;
 
       if (n <= 1) {
@@ -1181,170 +1144,17 @@
 
       if (!heroEventsBound) {
         heroEventsBound = true;
-        let isDragging = false;
         let dragStartX = 0;
-        let dragStartY = 0;
-        let dragDeltaX = 0;
-        let dragLockedAxis = null;
-        let baseTrackPos = 0;
-
-        let isWheeling = false;
-        let wheelDeltaX = 0;
-        let wheelBasePos = 0;
-        let wheelEndTimer = null;
-        let wheelCooldownUntil = 0;
-
-        const finishHeroSwipe = (deltaX, activeBase) => {
-          const nSlides = HERO_SLIDES.length;
-          const threshold = Math.max(28, Math.min(50, (slider.clientWidth || 320) * 0.1));
-
-          if (deltaX < -threshold) {
-            if (currentHeroIdx === nSlides - 1) {
-              track.style.transition = "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)";
-              track.style.transform = `translateX(-${nSlides * 100}%)`;
-              updateHeroDots(0);
-              currentHeroIdx = 0;
-              applyHeroMediaState(nSlides);
-              heroSnapTimer = setTimeout(() => {
-                track.style.transition = "none";
-                track.style.transform = "translateX(0%)";
-                applyHeroMediaState(0);
-              }, 400);
-            } else {
-              goToHeroSlide(currentHeroIdx + 1);
-            }
-          } else if (deltaX > threshold) {
-            if (currentHeroIdx === 0) {
-              track.style.transition = "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)";
-              track.style.transform = `translateX(-${(nSlides - 1) * 100}%)`;
-              currentHeroIdx = nSlides - 1;
-              updateHeroDots(currentHeroIdx);
-              applyHeroMediaState(currentHeroIdx);
-            } else {
-              goToHeroSlide(currentHeroIdx - 1);
-            }
-          } else {
-            track.style.transition = "transform 280ms ease-out";
-            track.style.transform = `translateX(-${activeBase * 100}%)`;
-            if (activeBase === nSlides) {
-              heroSnapTimer = setTimeout(() => {
-                track.style.transition = "none";
-                track.style.transform = "translateX(0%)";
-              }, 290);
-            }
-          }
-
-          heroPaused = heroMouseHovering;
-          if (!heroPaused) scheduleHeroSlide();
-        };
-
-        const beginDrag = (x, y) => {
-          const nSlides = HERO_SLIDES.length;
-          if (nSlides <= 1) return;
-          clearTimeout(heroAutoTimer);
-          clearTimeout(heroSnapTimer);
-          clearTimeout(wheelEndTimer);
-          isWheeling = false;
-          heroPaused = true;
-          isDragging = true;
-          dragStartX = x;
-          dragStartY = y;
-          dragDeltaX = 0;
-          dragLockedAxis = null;
-          baseTrackPos = currentHeroIdx;
-          track.style.transition = "none";
-          track.style.transform = `translateX(-${baseTrackPos * 100}%)`;
-        };
-
-        const moveDrag = (x, y, evt) => {
-          if (!isDragging) return;
-          const nSlides = HERO_SLIDES.length;
-          const dx = x - dragStartX;
-          const dy = y - dragStartY;
-
-          if (!dragLockedAxis && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) {
-            dragLockedAxis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
-          }
-          if (dragLockedAxis === "y") return;
-          if (dragLockedAxis === "x" && evt && evt.cancelable) evt.preventDefault();
-
-          dragDeltaX = dx;
-          const activeBase = (currentHeroIdx === 0 && dragDeltaX > 0) ? nSlides : currentHeroIdx;
-          baseTrackPos = activeBase;
-          track.style.transform = `translateX(calc(-${activeBase * 100}% + ${dragDeltaX}px))`;
-        };
-
-        const endDrag = () => {
-          if (!isDragging) return;
-          isDragging = false;
-          finishHeroSwipe(dragDeltaX, baseTrackPos);
-        };
-
-        slider.addEventListener("pointerenter", (e) => {
-          if (e.pointerType !== "mouse") return;
-          heroMouseHovering = true;
-          heroPaused = true;
-          clearTimeout(heroAutoTimer);
-        });
-        slider.addEventListener("pointerleave", (e) => {
-          if (e.pointerType !== "mouse") return;
-          heroMouseHovering = false;
-          if (!isDragging && !isWheeling) {
-            heroPaused = false;
-            scheduleHeroSlide();
-          }
-        });
-        slider.addEventListener("mousedown", (e) => {
-          if (e.button !== 0) return;
-          beginDrag(e.clientX, e.clientY);
-        });
-        window.addEventListener("mousemove", (e) => moveDrag(e.clientX, e.clientY, e));
-        window.addEventListener("mouseup", endDrag);
-
-        slider.addEventListener("touchstart", (e) => {
-          const t = e.touches[0];
-          heroMouseHovering = false;
-          beginDrag(t.clientX, t.clientY);
+        slider.addEventListener("mouseenter", () => { heroPaused = true; clearTimeout(heroAutoTimer); });
+        slider.addEventListener("mouseleave", () => { heroPaused = false; scheduleHeroSlide(); });
+        slider.addEventListener("touchstart", (e) => { heroPaused = true; clearTimeout(heroAutoTimer); dragStartX = e.touches[0].clientX; }, { passive: true });
+        slider.addEventListener("touchend", (e) => {
+          heroPaused = false;
+          const diff = e.changedTouches[0].clientX - dragStartX;
+          if (diff < -40) goToHeroSlide((currentHeroIdx + 1) % HERO_SLIDES.length);
+          else if (diff > 40) goToHeroSlide((currentHeroIdx - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+          else scheduleHeroSlide();
         }, { passive: true });
-        slider.addEventListener("touchmove", (e) => {
-          const t = e.touches[0];
-          moveDrag(t.clientX, t.clientY, e);
-        }, { passive: false });
-        slider.addEventListener("touchend", endDrag, { passive: true });
-        slider.addEventListener("touchcancel", endDrag, { passive: true });
-
-        slider.addEventListener("wheel", (e) => {
-          const nSlides = HERO_SLIDES.length;
-          if (nSlides <= 1) return;
-          if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || e.deltaX === 0) return;
-
-          e.preventDefault();
-          if (Date.now() < wheelCooldownUntil) return;
-
-          if (!isWheeling) {
-            clearTimeout(heroAutoTimer);
-            clearTimeout(heroSnapTimer);
-            isWheeling = true;
-            heroPaused = true;
-            wheelDeltaX = 0;
-            wheelBasePos = currentHeroIdx;
-            track.style.transition = "none";
-            track.style.transform = `translateX(-${wheelBasePos * 100}%)`;
-          }
-
-          const maxPull = (slider.clientWidth || 400) * 0.95;
-          wheelDeltaX = Math.max(-maxPull, Math.min(maxPull, wheelDeltaX - e.deltaX));
-          wheelBasePos = (currentHeroIdx === 0 && wheelDeltaX > 0) ? nSlides : currentHeroIdx;
-          track.style.transform = `translateX(calc(-${wheelBasePos * 100}% + ${wheelDeltaX}px))`;
-
-          clearTimeout(wheelEndTimer);
-          wheelEndTimer = setTimeout(() => {
-            isWheeling = false;
-            wheelCooldownUntil = Date.now() + 420;
-            finishHeroSwipe(wheelDeltaX, wheelBasePos);
-            wheelDeltaX = 0;
-          }, 120);
-        }, { passive: false });
       }
 
       scheduleHeroSlide();
@@ -1356,25 +1166,23 @@
       if (!track || n <= 1) return;
 
       clearTimeout(heroAutoTimer);
-      clearTimeout(heroSnapTimer);
       currentHeroIdx = (idx + n) % n;
 
-      track.style.transition = "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)";
+      track.style.transition = "transform 450ms ease-out";
       track.style.transform = `translateX(-${currentHeroIdx * 100}%)`;
       updateHeroDots(currentHeroIdx);
       applyHeroMediaState(currentHeroIdx);
     }
 
-    function advanceHeroSlide(forceManual = false) {
+    function advanceHeroSlide() {
       const track = document.getElementById("hero-track");
       const n = HERO_SLIDES.length;
-      if (!track || n <= 1 || (heroPaused && !forceManual)) return;
+      if (!track || n <= 1 || heroPaused) return;
 
       clearTimeout(heroAutoTimer);
-      clearTimeout(heroSnapTimer);
       const nextPos = currentHeroIdx + 1;
 
-      track.style.transition = "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)";
+      track.style.transition = "transform 450ms ease-out";
       track.style.transform = `translateX(-${nextPos * 100}%)`;
 
       if (nextPos === n) {
@@ -1382,11 +1190,11 @@
         currentHeroIdx = 0;
         applyHeroMediaState(n);
 
-        heroSnapTimer = setTimeout(() => {
+        setTimeout(() => {
           track.style.transition = "none";
           track.style.transform = "translateX(0%)";
           applyHeroMediaState(0);
-        }, 440);
+        }, 460);
       } else {
         currentHeroIdx = nextPos;
         updateHeroDots(currentHeroIdx);
@@ -1417,35 +1225,13 @@
         v.onended = null;
         if (i === trackPosition) {
           v.muted = true;
-          v.defaultMuted = true;
-          if (v.readyState >= 1) {
-            try { v.currentTime = 0; } catch (_) {}
-          }
+          v.currentTime = 0;
           v.onended = () => { if (!heroPaused) advanceHeroSlide(); };
-          const tryPlay = () => {
-            if (v.previousElementSibling) v.previousElementSibling.style.display = "none";
-            const p = v.play();
-            if (p && p.catch) {
-              p.catch(() => {
-                if (!heroPaused) heroAutoTimer = setTimeout(advanceHeroSlide, 4500);
-              });
-            }
-          };
-          if (v.readyState >= 2) {
-            tryPlay();
-          } else {
-            v.addEventListener("loadeddata", tryPlay, { once: true });
-            v.addEventListener("canplay", tryPlay, { once: true });
-            heroAutoTimer = setTimeout(() => {
-              if (!heroPaused && v.paused && v.readyState < 2) advanceHeroSlide();
-            }, 6000);
-            v.addEventListener("playing", () => clearTimeout(heroAutoTimer), { once: true });
-          }
+          const p = v.play();
+          if (p && p.catch) p.catch(() => { if (!heroPaused) heroAutoTimer = setTimeout(advanceHeroSlide, 2500); });
         } else {
-          if (!v.paused) v.pause();
-          if (v.readyState >= 2) {
-            try { v.currentTime = 0; } catch (_) {}
-          }
+          v.pause();
+          v.currentTime = 0;
         }
       });
 
@@ -1465,7 +1251,7 @@
 
       if (v) {
         if (v.ended) advanceHeroSlide();
-        else if (v.paused) v.play().catch(() => { heroAutoTimer = setTimeout(advanceHeroSlide, 4500); });
+        else if (v.paused) v.play().catch(() => { heroAutoTimer = setTimeout(advanceHeroSlide, 2500); });
       } else {
         heroAutoTimer = setTimeout(advanceHeroSlide, 2000);
       }
