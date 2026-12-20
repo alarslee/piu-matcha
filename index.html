@@ -334,31 +334,19 @@
       </div>
     </div>
 
-    <!-- GOOGLE REVIEWS CTA -->
-    <div class="max-w-xl mx-auto px-5 mt-10 text-center">
-      <p class="font-semibold text-base sm:text-lg text-[#1E201D] mb-4 lowercase">
+    <!-- GOOGLE REVIEWS CTA (Save your uploaded logo as images/google-reviews.png) -->
+    <div class="max-w-4xl mx-auto px-5 mt-10 text-center">
+      <p class="font-semibold text-base sm:text-lg text-[#1E201D] mb-4 sm:whitespace-nowrap">
         leave a google review so more matcha lovers in Bogor can find piu!
       </p>
       <a id="google-review-link" href="https://www.google.com/maps/search/?api=1&query=piu+matcha+Komp.+BPPB+Perum.+Selakopi+Hijau+B1+Bogor+Barat" target="_blank" rel="noopener noreferrer"
-        class="inline-flex items-center gap-3.5 bg-[#F6DFC9] hover:bg-[#EDA5BA]/60 border border-[#1E201D]/10 text-[#2B4712] px-7 py-4 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
-        <svg class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/>
-        </svg>
-        <div class="flex flex-col items-start leading-none">
-          <span class="font-bold text-2xl sm:text-[26px] tracking-tight text-[#2B4712]">Reviews</span>
-          <div class="flex items-center gap-0.5 mt-1" aria-label="5 out of 5 stars">
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-        </div>
+        class="inline-flex items-center justify-center bg-[#F6DFC9] hover:bg-[#EDA5BA]/55 border border-[#1E201D]/10 px-7 py-4 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+        <img src="images/google-reviews.png" alt="Google Reviews 5 stars" class="h-14 sm:h-16 w-auto object-contain" />
       </a>
     </div>
   </section>
 
-  <!-- FIND US (MAP + CARD) & OPENING HOURS (#E8F0DA) -->
+  <!-- FIND US (MAP + LEFT-ALIGNED CARD) & OPENING HOURS (#E8F0DA) -->
   <section id="find-us" class="bg-[#E8F0DA] pt-14 pb-12 px-5 border-t border-[#1E201D]/10">
     <div class="max-w-5xl mx-auto space-y-10">
 
@@ -366,11 +354,6 @@
       <div class="bg-[#FAFBF6] rounded-3xl overflow-hidden shadow-sm border border-[#1E201D]/10 grid md:grid-cols-2">
         <!-- LEFT: Interactive Scrollable Google Map -->
         <div class="relative w-full min-h-[300px] sm:min-h-[360px] md:min-h-[420px] bg-[#E8F0DA]">
-          <a id="open-maps-link" href="https://www.google.com/maps/search/?api=1&query=Komp.+BPPB,+Perum.+Selakopi+Hijau+B1,+Bogor+Barat" target="_blank" rel="noopener noreferrer"
-            class="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 bg-[#FAFBF6]/95 hover:bg-white border border-[#1E201D]/15 text-[#2B4712] text-xs font-semibold px-3.5 py-2 rounded-full shadow-md transition">
-            <span>Open in Maps</span>
-            <span class="text-[11px]">↗</span>
-          </a>
           <!-- Replace src below with your exact Google Maps Share -> Embed a map URL if needed -->
           <iframe
             title="piu matcha Bogor location map"
@@ -382,17 +365,17 @@
           </iframe>
         </div>
 
-        <!-- RIGHT: Original Find Us Card + Full Address -->
-        <div class="p-7 sm:p-10 md:p-12 flex flex-col items-center justify-center text-center">
+        <!-- RIGHT: Left-aligned Find Us Card + Full Address -->
+        <div class="p-7 sm:p-10 md:p-12 flex flex-col items-start justify-center text-left">
           <p class="text-xs tracking-widest uppercase text-[#496F1A] font-semibold mb-2">— FIND US —</p>
-          <h3 class="font-brand font-semibold text-3xl mb-2 lowercase text-[#1E201D] tracking-tight">Bogor home café</h3>
-          <span class="inline-block bg-[#EDA5BA]/55 text-[#1E201D] text-xs font-semibold px-3.5 py-1 rounded-full mb-4 uppercase tracking-wider">no dine-in</span>
+          <h3 class="font-brand font-semibold text-3xl sm:text-4xl mb-2.5 lowercase text-[#1E201D] tracking-tight">Bogor home café</h3>
+          <span class="inline-block bg-[#EDA5BA]/55 text-[#1E201D] text-xs font-semibold px-3.5 py-1 rounded-full mb-5 uppercase tracking-wider">no dine-in</span>
           <p class="text-sm sm:text-base font-medium text-[#1E201D] mb-4 leading-relaxed">
-            Komp. BPPB, Perum. Selakopi Hijau B1, Bogor Barat
+            Komp. BPPB, Perum. Selakopi Hijau B1,<br>
+            Bogor Barat
           </p>
-          <p class="text-base font-normal text-[#1E201D]/80 mb-6 leading-relaxed">
-            got questions, bulk events, special hours, or feedback &amp; complaints?<br>
-            message piu directly!
+          <p class="text-sm sm:text-base font-normal text-[#1E201D]/75 mb-6 leading-relaxed max-w-sm">
+            got questions, bulk events, special hours, or feedback &amp; complaints? message piu directly!
           </p>
           <button onclick="openDirectWhatsApp()" class="inline-flex items-center justify-center bg-[#496F1A] hover:bg-[#2B4712] text-[#FAFBF6] text-base font-semibold px-8 py-3.5 rounded-full shadow-sm transition">
             Chat via WhatsApp
@@ -606,8 +589,7 @@
     const WA_NUMBER = "6285121003320";
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby32HSmFAVGZjhE2qiplP-uiB8ZKvWSV7EGiIY-JYAQbO8EcML-9Hu34PXWLCe1mdga/exec";
     // Paste your exact Google Review link below (e.g. "https://g.page/r/YOUR_ID/review")
-    const GOOGLE_REVIEW_URL = "https://maps.app.goo.gl/N1XqZxWibDT4QJeq5";
-    const GOOGLE_MAPS_URL = "https://maps.app.goo.gl/N1XqZxWibDT4QJeq5";
+    const GOOGLE_REVIEW_URL = "https://www.google.com/maps/search/?api=1&query=piu+matcha+Komp.+BPPB+Perum.+Selakopi+Hijau+B1+Bogor+Barat";
 
     let MANUAL_STORE_STATUS = "auto";
     let statusLoaded = false;
@@ -687,11 +669,8 @@
     };
     const heroKey = (arr) => JSON.stringify((arr || []).map(s => [s.type || "image", s.src || ""]));
 
-    // Apply Google Review & Maps URLs from config constants
     const grEl = document.getElementById("google-review-link");
     if (grEl && GOOGLE_REVIEW_URL) grEl.href = GOOGLE_REVIEW_URL;
-    const gmEl = document.getElementById("open-maps-link");
-    if (gmEl && GOOGLE_MAPS_URL) gmEl.href = GOOGLE_MAPS_URL;
 
     function fallbackLogo(img, sizeCls) {
       img.outerHTML = `<span class="font-brand font-semibold ${sizeCls} tracking-wide lowercase text-[#1E201D]">piu matcha</span>`;
