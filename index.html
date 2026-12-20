@@ -21,10 +21,6 @@
       --pink: #EDA5BA;
       --ink: #1E201D;
     }
-    html, body {
-      overflow-x: clip;
-      max-width: 100%;
-    }
     body {
       font-family: 'DM Sans', sans-serif;
       font-weight: 400;
@@ -158,14 +154,14 @@
   </header>
 
   <!-- HERO SECTION (#E8F0DA) -->
-  <section class="bg-[#E8F0DA] px-5 py-8 md:py-0 md:min-h-[calc(100vh-73px-38px)] flex items-center justify-center overflow-x-clip">
-    <div class="max-w-6xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center py-4 md:py-10">
-      <div class="min-w-0">
-        <div class="inline-flex items-center bg-[#F6DFC9] border border-[#1E201D]/10 text-[#1E201D] text-xs md:text-sm font-semibold px-4 py-1.5 rounded-full mb-4 sm:mb-6 shadow-sm max-w-full">
-          <span class="truncate">100% Marukyu Koyamaen Ceremonial Matcha</span>
+  <section class="bg-[#E8F0DA] px-5 py-10 md:py-0 md:min-h-[calc(100vh-73px-38px)] flex items-center justify-center">
+    <div class="max-w-6xl w-full mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center py-6 md:py-10">
+      <div>
+        <div class="inline-flex items-center bg-[#F6DFC9] border border-[#1E201D]/10 text-[#1E201D] text-xs md:text-sm font-semibold px-4 py-1.5 rounded-full mb-4 sm:mb-6 shadow-sm">
+          <span>100% Marukyu Koyamaen Ceremonial Matcha</span>
         </div>
 
-        <h1 class="font-brand font-semibold text-[34px] sm:text-5xl lg:text-6xl leading-[1.1] text-[#1E201D] mb-3 sm:mb-5 lowercase tracking-tight break-words">
+        <h1 class="font-brand font-semibold text-4xl sm:text-5xl lg:text-6xl leading-[1.1] text-[#1E201D] mb-3 sm:mb-5 lowercase tracking-tight">
           for <span class="whitespace-nowrap">piu-pel</span> in their own little world
         </h1>
         <p class="font-normal text-[#1E201D]/85 text-base md:text-lg mb-6 sm:mb-8 lowercase leading-relaxed max-w-lg">
@@ -186,10 +182,10 @@
         </div>
       </div>
 
-      <!-- TRUE SLIDING HERO -->
-      <div class="min-w-0 flex flex-col items-center justify-center w-full">
+      <!-- TRUE SLIDING HERO (EXACT ORIGINAL LOGIC RESTORED) -->
+      <div class="flex flex-col items-center justify-center w-full">
         <div id="hero-slider" class="relative w-full max-w-lg lg:max-w-xl overflow-hidden py-3 select-none">
-          <div id="hero-track" class="flex">
+          <div id="hero-track" class="flex will-change-transform">
             <!-- Populated by JS -->
           </div>
         </div>
@@ -282,12 +278,12 @@
 
   <!-- ABOUT US SECTION (#E8F0DA) -->
   <section id="about" class="bg-[#E8F0DA] py-14 sm:py-16 px-5 border-t border-[#1E201D]/10">
-    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center">
       <div class="flex justify-center">
-        <img src="images/about-illustration.jpeg" alt="about piu matcha" class="w-full max-w-md rounded-3xl object-contain shadow-sm" />
+        <img src="images/about-illustration.jpeg" alt="about piu matcha" class="w-full max-w-md rounded-3xl object-contain drop-shadow-sm" />
       </div>
 
-      <div class="p-2 sm:p-4 min-w-0">
+      <div class="p-2 sm:p-4">
         <p class="text-xs tracking-widest uppercase text-[#496F1A] font-semibold mb-2">— ABOUT US —</p>
         <h2 class="font-brand font-semibold text-3xl sm:text-4xl mb-5 lowercase text-[#1E201D] tracking-tight">hi, i’m piu!</h2>
         <div class="space-y-4 text-base sm:text-lg font-normal text-[#1E201D]/90 leading-relaxed text-justify mb-7">
@@ -321,7 +317,7 @@
             class="inline-flex items-center gap-1.5 bg-[#F6DFC9] hover:bg-[#FAFBF6] border border-[#1E201D]/15 text-[#1E201D] text-sm sm:text-base font-semibold px-4 py-2 rounded-2xl shadow-xs transition">
             <span>TikTok</span>
             <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7H8M17 7v9" />
             </svg>
           </a>
         </div>
@@ -366,7 +362,8 @@
     <div class="max-w-5xl mx-auto space-y-10">
 
       <!-- SIDE-BY-SIDE: GOOGLE MAPS (LEFT) + FIND US (RIGHT) -->
-      <div class="bg-[#FAFBF6] rounded-3xl overflow-hidden shadow-sm border border-[#1E201D]/10 grid grid-cols-1 md:grid-cols-2">
+      <div class="bg-[#FAFBF6] rounded-3xl overflow-hidden shadow-sm border border-[#1E201D]/10 grid md:grid-cols-2">
+        <!-- LEFT: Interactive Scrollable Google Map -->
         <div class="relative w-full min-h-[300px] sm:min-h-[360px] md:min-h-[420px] bg-[#E8F0DA]">
           <iframe
             title="piu matcha Bogor location map"
@@ -378,6 +375,7 @@
           </iframe>
         </div>
 
+        <!-- RIGHT: Centered header/button, left-aligned details for easy reading -->
         <div class="p-7 sm:p-10 md:p-12 flex flex-col items-center justify-center text-center">
           <p class="text-xs tracking-widest uppercase text-[#496F1A] font-semibold mb-2">— FIND US —</p>
           <h3 class="font-brand font-semibold text-3xl sm:text-4xl mb-2.5 lowercase text-[#1E201D] tracking-tight">bogor home café</h3>
@@ -602,6 +600,7 @@
     const BRAND_NAME = "piu matcha";
     const WA_NUMBER = "6285121003320";
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby32HSmFAVGZjhE2qiplP-uiB8ZKvWSV7EGiIY-JYAQbO8EcML-9Hu34PXWLCe1mdga/exec";
+    // Paste your exact Google Review link below (e.g. "https://g.page/r/YOUR_ID/review")
     const GOOGLE_REVIEW_URL = "https://www.google.com/maps/search/?api=1&query=piu+matcha+Komp.+BPPB+Perum.+Selakopi+Hijau+B1+Bogor+Barat";
 
     let MANUAL_STORE_STATUS = "auto";
@@ -611,7 +610,7 @@
 
     let HERO_SLIDES = [
       { type: "image", src: "images/hero-illustration.jpeg", alt: "piu matcha illustration" },
-      { type: "video", src: "images/hero-video.mp4", alt: "piu matcha video", poster: "" }
+      { type: "video", src: "images/hero-video.mp4", alt: "piu matcha video" }
     ];
 
     let MENU_ITEMS = [
@@ -1094,110 +1093,25 @@
     }
 
     // =======================================================================
-    // HERO SLIDER — THUMBNAIL FALLBACK + TAP-ANYWHERE TO PLAY + FULL DURATION
+    // EXACT ORIGINAL HERO SLIDER (RESTORED LINE-FOR-LINE FROM YOUR WORKING PASTE)
     // =======================================================================
-    let currentHeroIdx = 0;
-    let heroAutoTimer = null;
-    let heroSnapTimer = null;
-    let heroPaused = false;
-    let heroEventsBound = false;
-    let heroActivePos = 0;
-    let heroSlideAdvanced = false;
-    let heroUnlockBound = false;
+    let currentHeroIdx = 0, heroAutoTimer = null, heroPaused = false, heroEventsBound = false;
 
-    function getHeroVideoSrc(src) {
-      const clean = String(src || "").trim();
-      if (!clean) return "";
-      return clean.includes("#") ? clean : clean + "#t=0.001";
-    }
-
-    function buildHeroSlideEl(slide, singleSlide) {
-      const wrap = document.createElement("div");
-      wrap.className = "min-w-full w-full shrink-0 flex items-center justify-center p-2";
-
+    function buildHeroSlideHTML(slide, singleSlide) {
       if (slide.type === "video") {
-        const box = document.createElement("div");
-        box.className = "relative inline-flex items-center justify-center rounded-[32px] overflow-hidden shadow-md bg-[#FAFBF6]/60";
-
-        const hasPoster = Boolean(slide.poster && String(slide.poster).trim());
-        let thumbImg = null;
-        if (hasPoster) {
-          thumbImg = document.createElement("img");
-          thumbImg.src = slide.poster;
-          thumbImg.alt = slide.alt || "piu matcha video";
-          thumbImg.draggable = false;
-          thumbImg.className = "hero-thumb w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] object-contain block pointer-events-none";
-          box.appendChild(thumbImg);
-        }
-
-        const v = document.createElement("video");
-        v.muted = true;
-        v.defaultMuted = true;
-        v.autoplay = true;
-        v.playsInline = true;
-        if (singleSlide) v.loop = true;
-        v.preload = "auto";
-        v.disableRemotePlayback = true;
-        v.setAttribute("muted", "");
-        v.setAttribute("autoplay", "");
-        v.setAttribute("playsinline", "");
-        v.setAttribute("webkit-playsinline", "");
-
-        if (hasPoster) {
-          // Video sits cleanly over its matching thumbnail & reveals once playing
-          v.className = "hero-vid-el absolute inset-0 w-full h-full object-contain opacity-0 transition-opacity duration-200";
-        } else {
-          v.className = "hero-vid-el w-auto h-auto min-w-[200px] min-h-[240px] max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain";
-        }
-        v.src = getHeroVideoSrc(slide.src);
-
-        // Subtle play pill shown only while waiting for tap on iOS
-        const pill = document.createElement("div");
-        pill.className = "hero-play-pill hidden absolute bottom-3 right-3 bg-[#1E201D]/65 text-[#FAFBF6] text-[11px] font-semibold px-3 py-1 rounded-full pointer-events-none flex items-center gap-1 backdrop-blur-xs";
-        pill.innerHTML = `<span>▶</span><span>Tap to play</span>`;
-
-        v.addEventListener("playing", () => {
-          if (hasPoster) v.classList.remove("opacity-0");
-          pill.classList.add("hidden");
-        });
-
-        box.appendChild(v);
-        box.appendChild(pill);
-        wrap.appendChild(box);
-      } else {
-        const img = document.createElement("img");
-        img.src = slide.src;
-        img.alt = slide.alt || "piu matcha";
-        img.draggable = false;
-        img.className = "w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain shadow-md pointer-events-none";
-        wrap.appendChild(img);
+        return `
+          <div class="min-w-full w-full shrink-0 flex items-center justify-center p-2">
+            <video autoplay muted ${singleSlide ? "loop" : ""} playsinline webkit-playsinline preload="auto"
+              class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md">
+              <source src="${slide.src}" type="video/mp4">
+            </video>
+          </div>`;
       }
-      return wrap;
-    }
-
-    function bindMobileVideoUnlock() {
-      if (heroUnlockBound) return;
-      heroUnlockBound = true;
-      const tryUnlock = () => {
-        const track = document.getElementById("hero-track");
-        if (!track) return;
-        const activeChild = track.children[heroActivePos];
-        const v = activeChild ? activeChild.querySelector("video") : null;
-        if (v && v.paused && !v.ended) {
-          v.muted = true;
-          v.defaultMuted = true;
-          const p = v.play();
-          if (p && typeof p.then === "function") {
-            p.then(() => {
-              // Unlocked! Cancel fallback timer so full video plays until ended
-              clearTimeout(heroAutoTimer);
-            }).catch(() => {});
-          }
-        }
-      };
-      document.addEventListener("touchstart", tryUnlock, { passive: true, capture: true });
-      document.addEventListener("touchend", tryUnlock, { passive: true, capture: true });
-      document.addEventListener("click", tryUnlock, { passive: true, capture: true });
+      return `
+        <div class="min-w-full w-full shrink-0 flex items-center justify-center p-2">
+          <img src="${slide.src}" alt="${slide.alt || 'piu matcha'}" draggable="false"
+            class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md pointer-events-none" />
+        </div>`;
     }
 
     function renderHeroSlider() {
@@ -1207,31 +1121,17 @@
       if (!slider || !track) return;
 
       clearTimeout(heroAutoTimer);
-      clearTimeout(heroSnapTimer);
       const slides = HERO_SLIDES.length ? HERO_SLIDES : [{ type: "image", src: "images/hero-illustration.jpeg", alt: "piu matcha" }];
       const n = slides.length;
 
       const trackSlides = n > 1 ? [...slides, slides[0]] : slides;
       track.style.transition = "none";
       track.style.transform = "translateX(0%)";
-      track.innerHTML = "";
-      trackSlides.forEach(s => track.appendChild(buildHeroSlideEl(s, n === 1)));
+      track.innerHTML = trackSlides.map(s => buildHeroSlideHTML(s, n === 1)).join("");
       currentHeroIdx = 0;
-      heroActivePos = 0;
-
-      bindMobileVideoUnlock();
 
       if (n <= 1) {
         dots.innerHTML = "";
-        const singleVid = track.querySelector("video");
-        const singlePill = track.querySelector(".hero-play-pill");
-        if (singleVid) {
-          singleVid.muted = true;
-          singleVid.defaultMuted = true;
-          singleVid.play().catch(() => {
-            if (singlePill) singlePill.classList.remove("hidden");
-          });
-        }
         return;
       }
 
@@ -1256,6 +1156,8 @@
           else scheduleHeroSlide();
         }, { passive: true });
       }
+
+      scheduleHeroSlide();
     }
 
     function goToHeroSlide(idx) {
@@ -1264,9 +1166,7 @@
       if (!track || n <= 1) return;
 
       clearTimeout(heroAutoTimer);
-      clearTimeout(heroSnapTimer);
       currentHeroIdx = (idx + n) % n;
-      heroActivePos = currentHeroIdx;
 
       track.style.transition = "transform 450ms ease-out";
       track.style.transform = `translateX(-${currentHeroIdx * 100}%)`;
@@ -1280,7 +1180,6 @@
       if (!track || n <= 1 || heroPaused) return;
 
       clearTimeout(heroAutoTimer);
-      clearTimeout(heroSnapTimer);
       const nextPos = currentHeroIdx + 1;
 
       track.style.transition = "transform 450ms ease-out";
@@ -1289,20 +1188,15 @@
       if (nextPos === n) {
         updateHeroDots(0);
         currentHeroIdx = 0;
-        heroActivePos = n;
         applyHeroMediaState(n);
 
-        heroSnapTimer = setTimeout(() => {
-          const cloneVid = track.children[n]?.querySelector("video");
-          const savedTime = cloneVid && isFinite(cloneVid.currentTime) ? cloneVid.currentTime : null;
+        setTimeout(() => {
           track.style.transition = "none";
           track.style.transform = "translateX(0%)";
-          heroActivePos = 0;
-          applyHeroMediaState(0, savedTime);
+          applyHeroMediaState(0);
         }, 460);
       } else {
         currentHeroIdx = nextPos;
-        heroActivePos = nextPos;
         updateHeroDots(currentHeroIdx);
         applyHeroMediaState(currentHeroIdx);
       }
@@ -1316,80 +1210,33 @@
       }
     }
 
-    function applyHeroMediaState(trackPosition, preserveTime = null) {
+    function applyHeroMediaState(trackPosition) {
       const track = document.getElementById("hero-track");
       const n = HERO_SLIDES.length;
       if (!track) return;
 
       clearTimeout(heroAutoTimer);
-      heroSlideAdvanced = false;
       const realIdx = trackPosition % n;
       const slide = HERO_SLIDES[realIdx];
 
-      const advanceOnce = () => {
-        if (heroSlideAdvanced || heroPaused || heroActivePos !== trackPosition) return;
-        heroSlideAdvanced = true;
-        advanceHeroSlide();
-      };
-
       Array.from(track.children).forEach((child, i) => {
         const v = child.querySelector("video");
-        const pill = child.querySelector(".hero-play-pill");
         if (!v) return;
         v.onended = null;
-        v.ontimeupdate = null;
-        v.oncanplay = null;
-        v.onerror = null;
-
         if (i === trackPosition) {
           v.muted = true;
-          v.defaultMuted = true;
-
-          if (v.readyState >= 1) {
-            try { v.currentTime = preserveTime !== null ? preserveTime : 0; } catch (_) {}
-          }
-
-          v.onended = advanceOnce;
-          v.ontimeupdate = () => {
-            if (v.duration && isFinite(v.duration) && v.duration > 0.5 && v.currentTime >= v.duration - 0.15) {
-              advanceOnce();
-            }
-          };
-          v.onerror = () => {
-            if (!heroPaused) heroAutoTimer = setTimeout(advanceOnce, 2500);
-          };
-
-          const tryPlay = () => {
-            if (heroActivePos !== trackPosition || heroSlideAdvanced) return;
-            v.muted = true;
-            const p = v.play();
-            if (p && typeof p.catch === "function") {
-              p.catch((err) => {
-                if (pill) pill.classList.remove("hidden");
-                if (err && err.name === "NotAllowedError" && !heroPaused) {
-                  heroAutoTimer = setTimeout(advanceOnce, 4000);
-                }
-              });
-            }
-          };
-
-          if (v.readyState >= 2) {
-            tryPlay();
-          } else {
-            v.oncanplay = tryPlay;
-            tryPlay();
-          }
+          v.currentTime = 0;
+          v.onended = () => { if (!heroPaused) advanceHeroSlide(); };
+          const p = v.play();
+          if (p && p.catch) p.catch(() => { if (!heroPaused) heroAutoTimer = setTimeout(advanceHeroSlide, 2500); });
         } else {
           v.pause();
-          if (pill) pill.classList.add("hidden");
-          if (v.readyState >= 1) {
-            try { v.currentTime = 0; } catch (_) {}
-          }
+          v.currentTime = 0;
         }
       });
 
       if (slide && slide.type !== "video" && !heroPaused) {
-        heroAutoTimer = setTimeout(advanceOnce, 2000);
+        heroAutoTimer = setTimeout(advanceHeroSlide, 2000);
       }
     }
 
@@ -1399,26 +1246,14 @@
       if (!track || n <= 1) return;
       clearTimeout(heroAutoTimer);
 
-      const slide = HERO_SLIDES[currentHeroIdx];
-      const activeEl = track.children[heroActivePos];
+      const activeEl = track.children[currentHeroIdx];
       const v = activeEl ? activeEl.querySelector("video") : null;
-      const pill = activeEl ? activeEl.querySelector(".hero-play-pill") : null;
 
       if (v) {
-        if (v.ended) {
-          advanceHeroSlide();
-        } else if (v.paused) {
-          v.muted = true;
-          v.defaultMuted = true;
-          v.play().catch((err) => {
-            if (pill) pill.classList.remove("hidden");
-            if (err && err.name === "NotAllowedError" && !heroPaused) {
-              heroAutoTimer = setTimeout(() => { if (!heroPaused) advanceHeroSlide(); }, 4000);
-            }
-          });
-        }
-      } else if (slide && slide.type !== "video") {
-        heroAutoTimer = setTimeout(() => { if (!heroPaused) advanceHeroSlide(); }, 2000);
+        if (v.ended) advanceHeroSlide();
+        else if (v.paused) v.play().catch(() => { heroAutoTimer = setTimeout(advanceHeroSlide, 2500); });
+      } else {
+        heroAutoTimer = setTimeout(advanceHeroSlide, 2000);
       }
     }
 
