@@ -182,7 +182,7 @@
         </div>
       </div>
 
-      <!-- TRUE SLIDING HERO (EXACT ORIGINAL LOGIC RESTORED) -->
+      <!-- TRUE SLIDING HERO -->
       <div class="flex flex-col items-center justify-center w-full">
         <div id="hero-slider" class="relative w-full max-w-lg lg:max-w-xl overflow-hidden py-3 select-none">
           <div id="hero-track" class="flex will-change-transform">
@@ -1093,18 +1093,20 @@
     }
 
     // =======================================================================
-    // EXACT ORIGINAL HERO SLIDER (RESTORED LINE-FOR-LINE FROM YOUR WORKING PASTE)
+    // HERO SLIDER (mobile-safe video handling)
     // =======================================================================
     let currentHeroIdx = 0, heroAutoTimer = null, heroPaused = false, heroEventsBound = false;
+    let heroVideoWatchdog = null;
 
-    function buildHeroSlideHTML(slide, singleSlide) {
+    function buildHeroSlideHTML(slide, singleSlide, preload = "metadata") {
       if (slide.type === "video") {
         return `
           <div class="min-w-full w-full shrink-0 flex items-center justify-center p-2">
-            <video autoplay muted ${singleSlide ? "loop" : ""} playsinline webkit-playsinline preload="auto"
-              class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md">
-              <source src="${slide.src}" type="video/mp4">
-            </video>
+            <video muted playsinline webkit-playsinline preload="${preload}"
+              ${singleSlide ? "autoplay loop" : ""}
+              disablepictureinpicture disableremoteplayback
+              src="${slide.src}#t=0.001"
+              class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md bg-[#E8F0DA]"></video>
           </div>`;
       }
       return `
@@ -1121,13 +1123,16 @@
       if (!slider || !track) return;
 
       clearTimeout(heroAutoTimer);
+      clearTimeout(heroVideoWatchdog);
       const slides = HERO_SLIDES.length ? HERO_SLIDES : [{ type: "image", src: "images/hero-illustration.jpeg", alt: "piu matcha" }];
       const n = slides.length;
 
       const trackSlides = n > 1 ? [...slides, slides[0]] : slides;
       track.style.transition = "none";
       track.style.transform = "translateX(0%)";
-      track.innerHTML = trackSlides.map(s => buildHeroSlideHTML(s, n === 1)).join("");
+      track.innerHTML = trackSlides.map((s, i) =>
+        buildHeroSlideHTML(s, n === 1, i === 0 ? "auto" : "metadata")
+      ).join("");
       currentHeroIdx = 0;
 
       if (n <= 1) {
@@ -1145,8 +1150,9 @@
       if (!heroEventsBound) {
         heroEventsBound = true;
         let dragStartX = 0;
-        slider.addEventListener("mouseenter", () => { heroPaused = true; clearTimeout(heroAutoTimer); });
-        slider.addEventListener("mouseleave", () => { heroPaused = false; scheduleHeroSlide(); });
+        // Only real mouse hovers pause the slider (touch devices emulate mouseenter/leave and would freeze it)
+        slider.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { heroPaused = true; clearTimeout(heroAutoTimer); } });
+        slider.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { heroPaused = false; scheduleHeroSlide(); } });
         slider.addEventListener("touchstart", (e) => { heroPaused = true; clearTimeout(heroAutoTimer); dragStartX = e.touches[0].clientX; }, { passive: true });
         slider.addEventListener("touchend", (e) => {
           heroPaused = false;
@@ -1210,28 +1216,57 @@
       }
     }
 
+    function startHeroVideo(v) {
+      v.muted = true;
+      v.defaultMuted = true;
+      v.playsInline = true;
+
+      const goNext = () => { if (!heroPaused) advanceHeroSlide(); };
+      v.onended = goNext;
+      v.onerror = () => { clearTimeout(heroVideoWatchdog); heroVideoWatchdog = setTimeout(goNext, 1000); };
+      v.addEventListener("playing", () => clearTimeout(heroVideoWatchdog), { once: true });
+
+      if (v.currentTime > 0) { try { v.currentTime = 0; } catch (_) {} }
+
+      const p = v.play();
+      if (p && p.catch) {
+        p.catch(() => {
+          // Autoplay blocked: wait for the first touch instead of skipping right away
+          const retry = () => v.play().catch(() => {});
+          ["touchstart", "pointerdown", "click"].forEach(evt =>
+            document.addEventListener(evt, retry, { once: true, passive: true }));
+          clearTimeout(heroVideoWatchdog);
+          heroVideoWatchdog = setTimeout(goNext, 4000);
+        });
+      }
+
+      // Safety net: if it still hasn't started after 8s (slow network / bad file), move on
+      clearTimeout(heroVideoWatchdog);
+      heroVideoWatchdog = setTimeout(() => {
+        if (v.paused || v.currentTime === 0) goNext();
+      }, 8000);
+    }
+
     function applyHeroMediaState(trackPosition) {
       const track = document.getElementById("hero-track");
       const n = HERO_SLIDES.length;
       if (!track) return;
 
       clearTimeout(heroAutoTimer);
-      const realIdx = trackPosition % n;
-      const slide = HERO_SLIDES[realIdx];
+      clearTimeout(heroVideoWatchdog);
+      const isClone = trackPosition >= n;
+      const slide = HERO_SLIDES[trackPosition % n];
 
       Array.from(track.children).forEach((child, i) => {
         const v = child.querySelector("video");
         if (!v) return;
         v.onended = null;
-        if (i === trackPosition) {
-          v.muted = true;
-          v.currentTime = 0;
-          v.onended = () => { if (!heroPaused) advanceHeroSlide(); };
-          const p = v.play();
-          if (p && p.catch) p.catch(() => { if (!heroPaused) heroAutoTimer = setTimeout(advanceHeroSlide, 2500); });
+        v.onerror = null;
+        if (i === trackPosition && !isClone) {
+          startHeroVideo(v);
         } else {
           v.pause();
-          v.currentTime = 0;
+          try { v.currentTime = 0; } catch (_) {}
         }
       });
 
