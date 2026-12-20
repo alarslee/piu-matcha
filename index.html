@@ -611,7 +611,7 @@
 
     let HERO_SLIDES = [
       { type: "image", src: "images/hero-illustration.jpeg", alt: "piu matcha illustration" },
-      { type: "video", src: "images/hero-video.mp4", alt: "piu matcha video" }
+      { type: "video", src: "images/hero-video.mp4", alt: "piu matcha video", poster: "" }
     ];
 
     let MENU_ITEMS = [
@@ -1094,7 +1094,7 @@
     }
 
     // =======================================================================
-    // HERO SLIDER — THUMBNAIL ALWAYS VISIBLE + TAP-TO-PLAY UNLOCK + FULL DURATION
+    // HERO SLIDER — THUMBNAIL FALLBACK + TAP-ANYWHERE TO PLAY + FULL DURATION
     // =======================================================================
     let currentHeroIdx = 0;
     let heroAutoTimer = null;
@@ -1105,28 +1105,31 @@
     let heroSlideAdvanced = false;
     let heroUnlockBound = false;
 
+    function getHeroVideoSrc(src) {
+      const clean = String(src || "").trim();
+      if (!clean) return "";
+      return clean.includes("#") ? clean : clean + "#t=0.001";
+    }
+
     function buildHeroSlideEl(slide, singleSlide) {
       const wrap = document.createElement("div");
       wrap.className = "min-w-full w-full shrink-0 flex items-center justify-center p-2";
+
       if (slide.type === "video") {
         const box = document.createElement("div");
-        box.className = "relative inline-flex items-center justify-center rounded-[32px] overflow-hidden shadow-md bg-[#E8F0DA]";
+        box.className = "relative inline-flex items-center justify-center rounded-[32px] overflow-hidden shadow-md bg-[#FAFBF6]/60";
 
-        // 1. Crisp thumbnail underneath so mobile NEVER shows blank
-        const thumb = document.createElement("img");
-        const autoThumb = slide.poster || String(slide.src || "").replace(/\.(mp4|mov|webm)(#.*)?$/i, ".jpg");
-        thumb.src = autoThumb;
-        thumb.alt = slide.alt || "piu matcha video";
-        thumb.draggable = false;
-        thumb.className = "w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain block pointer-events-none";
-        thumb.onerror = function () {
-          if (!this.dataset.fb) {
-            this.dataset.fb = "1";
-            this.src = "images/hero-illustration.jpeg";
-          }
-        };
+        const hasPoster = Boolean(slide.poster && String(slide.poster).trim());
+        let thumbImg = null;
+        if (hasPoster) {
+          thumbImg = document.createElement("img");
+          thumbImg.src = slide.poster;
+          thumbImg.alt = slide.alt || "piu matcha video";
+          thumbImg.draggable = false;
+          thumbImg.className = "hero-thumb w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] object-contain block pointer-events-none";
+          box.appendChild(thumbImg);
+        }
 
-        // 2. Video overlaid on top (fades in smoothly as soon as it starts playing)
         const v = document.createElement("video");
         v.muted = true;
         v.defaultMuted = true;
@@ -1139,17 +1142,27 @@
         v.setAttribute("autoplay", "");
         v.setAttribute("playsinline", "");
         v.setAttribute("webkit-playsinline", "");
-        v.className = "hero-video absolute inset-0 w-full h-full object-cover rounded-[32px] opacity-0 transition-opacity duration-200";
-        v.src = slide.src;
 
-        // 3. Subtle play pill shown only if phone blocks autoplay until tap
-        const badge = document.createElement("span");
-        badge.className = "hero-play-badge opacity-0 absolute bottom-3 right-3 bg-[#1E201D]/65 text-[#FAFBF6] text-xs font-semibold px-3 py-1 rounded-full pointer-events-none transition-opacity duration-200";
-        badge.textContent = "▶ Tap to play";
+        if (hasPoster) {
+          // Video sits cleanly over its matching thumbnail & reveals once playing
+          v.className = "hero-vid-el absolute inset-0 w-full h-full object-contain opacity-0 transition-opacity duration-200";
+        } else {
+          v.className = "hero-vid-el w-auto h-auto min-w-[200px] min-h-[240px] max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain";
+        }
+        v.src = getHeroVideoSrc(slide.src);
 
-        box.appendChild(thumb);
+        // Subtle play pill shown only while waiting for tap on iOS
+        const pill = document.createElement("div");
+        pill.className = "hero-play-pill hidden absolute bottom-3 right-3 bg-[#1E201D]/65 text-[#FAFBF6] text-[11px] font-semibold px-3 py-1 rounded-full pointer-events-none flex items-center gap-1 backdrop-blur-xs";
+        pill.innerHTML = `<span>▶</span><span>Tap to play</span>`;
+
+        v.addEventListener("playing", () => {
+          if (hasPoster) v.classList.remove("opacity-0");
+          pill.classList.add("hidden");
+        });
+
         box.appendChild(v);
-        box.appendChild(badge);
+        box.appendChild(pill);
         wrap.appendChild(box);
       } else {
         const img = document.createElement("img");
@@ -1176,11 +1189,13 @@
           const p = v.play();
           if (p && typeof p.then === "function") {
             p.then(() => {
-              clearTimeout(heroAutoTimer); // Let the unlocked video finish playing completely!
+              // Unlocked! Cancel fallback timer so full video plays until ended
+              clearTimeout(heroAutoTimer);
             }).catch(() => {});
           }
         }
       };
+      document.addEventListener("touchstart", tryUnlock, { passive: true, capture: true });
       document.addEventListener("touchend", tryUnlock, { passive: true, capture: true });
       document.addEventListener("click", tryUnlock, { passive: true, capture: true });
     }
@@ -1208,18 +1223,13 @@
 
       if (n <= 1) {
         dots.innerHTML = "";
-        const singleEl = track.firstElementChild;
-        const singleVid = singleEl ? singleEl.querySelector("video") : null;
-        const singleBadge = singleEl ? singleEl.querySelector(".hero-play-badge") : null;
+        const singleVid = track.querySelector("video");
+        const singlePill = track.querySelector(".hero-play-pill");
         if (singleVid) {
-          singleVid.onplaying = () => {
-            singleVid.style.opacity = "1";
-            if (singleBadge) singleBadge.style.opacity = "0";
-          };
           singleVid.muted = true;
           singleVid.defaultMuted = true;
           singleVid.play().catch(() => {
-            if (singleBadge) singleBadge.style.opacity = "1";
+            if (singlePill) singlePill.classList.remove("hidden");
           });
         }
         return;
@@ -1324,12 +1334,11 @@
 
       Array.from(track.children).forEach((child, i) => {
         const v = child.querySelector("video");
-        const badge = child.querySelector(".hero-play-badge");
+        const pill = child.querySelector(".hero-play-pill");
         if (!v) return;
         v.onended = null;
         v.ontimeupdate = null;
         v.oncanplay = null;
-        v.onplaying = null;
         v.onerror = null;
 
         if (i === trackPosition) {
@@ -1340,12 +1349,6 @@
             try { v.currentTime = preserveTime !== null ? preserveTime : 0; } catch (_) {}
           }
 
-          v.onplaying = () => {
-            v.style.opacity = "1";
-            if (badge) badge.style.opacity = "0";
-            clearTimeout(heroAutoTimer); // Video is playing -> wait for duration to finish!
-          };
-
           v.onended = advanceOnce;
           v.ontimeupdate = () => {
             if (v.duration && isFinite(v.duration) && v.duration > 0.5 && v.currentTime >= v.duration - 0.15) {
@@ -1353,7 +1356,7 @@
             }
           };
           v.onerror = () => {
-            if (!heroPaused) heroAutoTimer = setTimeout(advanceOnce, 2000);
+            if (!heroPaused) heroAutoTimer = setTimeout(advanceOnce, 2500);
           };
 
           const tryPlay = () => {
@@ -1362,9 +1365,9 @@
             const p = v.play();
             if (p && typeof p.catch === "function") {
               p.catch((err) => {
-                if (err && err.name === "NotAllowedError") {
-                  if (badge) badge.style.opacity = "1";
-                  if (!heroPaused) heroAutoTimer = setTimeout(advanceOnce, 3500);
+                if (pill) pill.classList.remove("hidden");
+                if (err && err.name === "NotAllowedError" && !heroPaused) {
+                  heroAutoTimer = setTimeout(advanceOnce, 4000);
                 }
               });
             }
@@ -1378,8 +1381,7 @@
           }
         } else {
           v.pause();
-          v.style.opacity = "0";
-          if (badge) badge.style.opacity = "0";
+          if (pill) pill.classList.add("hidden");
           if (v.readyState >= 1) {
             try { v.currentTime = 0; } catch (_) {}
           }
@@ -1400,7 +1402,7 @@
       const slide = HERO_SLIDES[currentHeroIdx];
       const activeEl = track.children[heroActivePos];
       const v = activeEl ? activeEl.querySelector("video") : null;
-      const badge = activeEl ? activeEl.querySelector(".hero-play-badge") : null;
+      const pill = activeEl ? activeEl.querySelector(".hero-play-pill") : null;
 
       if (v) {
         if (v.ended) {
@@ -1409,9 +1411,9 @@
           v.muted = true;
           v.defaultMuted = true;
           v.play().catch((err) => {
-            if (err && err.name === "NotAllowedError") {
-              if (badge) badge.style.opacity = "1";
-              if (!heroPaused) heroAutoTimer = setTimeout(() => { if (!heroPaused) advanceHeroSlide(); }, 3500);
+            if (pill) pill.classList.remove("hidden");
+            if (err && err.name === "NotAllowedError" && !heroPaused) {
+              heroAutoTimer = setTimeout(() => { if (!heroPaused) advanceHeroSlide(); }, 4000);
             }
           });
         }
