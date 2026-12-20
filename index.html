@@ -86,7 +86,7 @@
 
   <!-- TOP NAVBAR (#82B330): Logo Left | Menu Center | Status + Order Right -->
   <header class="sticky top-0 z-30 bg-[#82B330]/95 backdrop-blur border-b border-[#1E201D]/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between sm:grid sm:grid-cols-[1fr_auto_1fr] gap-3 md:gap-4">
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between sm:grid sm:grid-cols-[1fr_auto_1fr] gap-3 md:gap-4">
       
       <!-- LEFT: Brand Logo (Desktop & Mobile) -->
       <div class="flex items-center justify-self-start">
@@ -162,7 +162,7 @@
         </div>
 
         <h1 class="font-brand font-semibold text-4xl sm:text-5xl lg:text-6xl leading-[1.1] text-[#1E201D] mb-3 sm:mb-5 lowercase tracking-tight">
-          for piu-pel in their own little world
+          for <span class="whitespace-nowrap">piu-pel</span> in their own little world
         </h1>
         <p class="font-normal text-[#1E201D]/85 text-base md:text-lg mb-6 sm:mb-8 lowercase leading-relaxed max-w-lg">
           whisked the way you like it<br>
@@ -175,7 +175,9 @@
           </a>
           <button onclick="openMenuOverviewModal()" class="bg-[#EDA5BA]/85 hover:bg-[#EDA5BA] border border-[#1E201D]/15 text-[#1E201D] px-7 py-3.5 rounded-full text-base font-semibold transition flex items-center gap-1.5 shadow-2xs">
             <span>Menu Overview</span>
-            <span class="text-xs">↗</span>
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+            </svg>
           </button>
         </div>
       </div>
@@ -183,7 +185,7 @@
       <!-- TRUE SLIDING HERO (MANUAL DRAG/SWIPE/TRACKPAD 1:1 + AUTO-SLIDE) -->
       <div class="flex flex-col items-center justify-center w-full">
         <div id="hero-slider" class="relative w-full max-w-lg lg:max-w-xl overflow-hidden py-3 select-none cursor-grab active:cursor-grabbing">
-          <div id="hero-track" class="flex will-change-transform">
+          <div id="hero-track" class="flex items-center will-change-transform">
             <!-- Populated by JS -->
           </div>
         </div>
@@ -201,19 +203,19 @@
       <div class="flex items-center gap-6 shrink-0 pr-6">
         <span>HOME CAFE</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
-        <span>Bogor</span>
+        <span>BOGOR</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span class="italic text-[#EDA5BA]">"PIU PIU PIU"</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span>HOME CAFE</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
-        <span>Bogor</span>
+        <span>BOGOR</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span class="italic text-[#EDA5BA]">"PIU PIU PIU"</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span>HOME CAFE</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
-        <span>Bogor</span>
+        <span>BOGOR</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span class="italic text-[#EDA5BA]">"PIU PIU PIU"</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
@@ -222,19 +224,19 @@
       <div class="flex items-center gap-6 shrink-0 pr-6" aria-hidden="true">
         <span>HOME CAFE</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
-        <span>Bogor</span>
+        <span>BOGOR</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span class="italic text-[#EDA5BA]">"PIU PIU PIU"</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span>HOME CAFE</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
-        <span>Bogor</span>
+        <span>BOGOR</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span class="italic text-[#EDA5BA]">"PIU PIU PIU"</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span>HOME CAFE</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
-        <span>Bogor</span>
+        <span>BOGOR</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span class="italic text-[#EDA5BA]">"PIU PIU PIU"</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
@@ -284,30 +286,39 @@
       <div class="p-2 sm:p-4">
         <p class="text-xs tracking-widest uppercase text-[#496F1A] font-semibold mb-2">— ABOUT US —</p>
         <h2 class="font-brand font-semibold text-3xl sm:text-4xl mb-5 lowercase text-[#1E201D] tracking-tight">hi, i’m piu!</h2>
-        <div class="space-y-4 text-base sm:text-lg font-normal text-[#1E201D]/90 leading-relaxed mb-7">
+        <div class="space-y-4 text-base sm:text-lg font-normal text-[#1E201D]/90 leading-relaxed text-justify mb-7">
           <p>
             to be honest, piu didn’t start with a big business plan—it started casually at home in Bogor, just me wanting to share one matcha recipe i really loved, with zero big expectations
           </p>
           <p>
-            after lots of nervous taste tests, messy pours, worrying about ice melting too fast, making silly stories for the cup sleeves, and unexpected love from piu-pel in Bogor who helped shape every detail, piu finally came to life
+            after lots of nervous taste tests, messy pours, worrying about ice melting too fast, making silly stories for the cup sleeves, and unexpected love from <span class="whitespace-nowrap">piu-pel</span> in Bogor who helped shape every detail, piu finally came to life
           </p>
           <p class="font-medium text-[#1E201D]">
-            putting a lot of heart into tiny details for every piu-pel &lt;3
+            putting a lot of heart into tiny details for every <span class="whitespace-nowrap">piu-pel</span> &lt;3
           </p>
         </div>
 
         <div class="pt-5 border-t border-[#1E201D]/10 flex flex-wrap gap-2.5">
           <a href="https://instagram.com/piu.matcha" target="_blank" rel="noopener noreferrer" 
             class="inline-flex items-center gap-1.5 bg-[#F6DFC9] hover:bg-[#FAFBF6] border border-[#1E201D]/15 text-[#1E201D] text-sm sm:text-base font-semibold px-4 py-2 rounded-2xl shadow-xs transition">
-            <span>Instagram</span><span class="text-xs">↗</span>
+            <span>Instagram</span>
+            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+            </svg>
           </a>
           <a href="https://threads.net/@piu.matcha" target="_blank" rel="noopener noreferrer" 
             class="inline-flex items-center gap-1.5 bg-[#F6DFC9] hover:bg-[#FAFBF6] border border-[#1E201D]/15 text-[#1E201D] text-sm sm:text-base font-semibold px-4 py-2 rounded-2xl shadow-xs transition">
-            <span>Threads</span><span class="text-xs">↗</span>
+            <span>Threads</span>
+            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+            </svg>
           </a>
           <a href="https://tiktok.com/@piu.matcha" target="_blank" rel="noopener noreferrer" 
             class="inline-flex items-center gap-1.5 bg-[#F6DFC9] hover:bg-[#FAFBF6] border border-[#1E201D]/15 text-[#1E201D] text-sm sm:text-base font-semibold px-4 py-2 rounded-2xl shadow-xs transition">
-            <span>TikTok</span><span class="text-xs">↗</span>
+            <span>TikTok</span>
+            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+            </svg>
           </a>
         </div>
       </div>
@@ -354,7 +365,6 @@
       <div class="bg-[#FAFBF6] rounded-3xl overflow-hidden shadow-sm border border-[#1E201D]/10 grid md:grid-cols-2">
         <!-- LEFT: Interactive Scrollable Google Map -->
         <div class="relative w-full min-h-[300px] sm:min-h-[360px] md:min-h-[420px] bg-[#E8F0DA]">
-          <!-- Replace src below with your exact Google Maps Share -> Embed a map URL if needed -->
           <iframe
             title="piu matcha Bogor location map"
             src="https://maps.google.com/maps?q=Komp.%20BPPB,%20Perum.%20Selakopi%20Hijau%20B1,%20Bogor%20Barat&t=&z=16&ie=UTF8&iwloc=&output=embed"
@@ -660,7 +670,7 @@
       { id: 5, username: "Fauzan H.", avatar: "images/ava-5.jpeg", photo: "images/repiu-5.jpeg", review: "Creamynya 9/10 manisnya pas" },
       { id: 6, username: "@dolce_catto", avatar: "images/ava-6.jpeg", photo: "images/repiu-6.jpeg", review: "Matchanya super creamy (kentel konsistensinya) jd pas dicampur es rasanya gak langsung hilang. I'd like to try yang tidak pakai pemanis. ☺️" },
       { id: 7, username: "@muthiamuthia02", avatar: "images/ava-7.jpeg", photo: "images/repiu-7.jpeg", review: "setelah beberapa kali lewat timeline akhirnya baru kesempatan untuk beli @piu.matcha, creamy banget matchanya passsssss banget" },
-      { id: 8, username: "@ayukemalaptr", avatar: "images/ava-8.jpeg", photo: "images/repiu-8.jpeg", review: "jujur aku gaboong, ini matcha yg aku cari2 selama ini di Bogor🫶🏻🫶🏻 rasanya mirip2 matcha arabica di kyoto kak enak bangettt ini creamy parah HUHUU" },
+      { id: 8, username: "@ayukemalaptr", avatar: "images/ava-8.jpeg", photo: "images/repiu-8.jpeg", review: "jujur aku gaboong, ini matcha yg aku cari2 selama ini di bogor🫶🏻🫶🏻 rasanya mirip2 matcha arabica di kyoto kak enak bangettt ini creamy parah HUHUU" },
       { id: 9, username: "@_nadyaakiki_", avatar: "images/ava-9.jpeg", photo: "images/repiu-9.jpeg", review: "Overall aku suka bgttt" }
     ];
 
@@ -1091,14 +1101,30 @@
     let heroMouseHovering = false;
     let heroEventsBound = false;
 
+    function getVideoMime(src) {
+      const ext = String(src || "").split("?")[0].split("#")[0].split(".").pop().toLowerCase();
+      if (ext === "mov") return "video/quicktime";
+      if (ext === "webm") return "video/webm";
+      return "video/mp4";
+    }
+
     function buildHeroSlideHTML(slide, singleSlide) {
       if (slide.type === "video") {
         const src = String(slide.src || "");
-        const vSrc = src.includes("#") ? src : `${src}#t=0.001`;
+        const mime = getVideoMime(src);
         return `
-          <div class="min-w-full w-full shrink-0 flex items-center justify-center p-2">
-            <video src="${escHtml(vSrc)}" autoplay muted ${singleSlide ? "loop" : ""} playsinline webkit-playsinline preload="auto"
-              class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md bg-[#FAFBF6]/50 pointer-events-none"></video>
+          <div class="relative min-w-full w-full shrink-0 flex items-center justify-center p-2">
+            <div class="hero-vid-loader absolute inset-4 rounded-[32px] bg-[#FAFBF6]/65 border border-[#1E201D]/5 flex flex-col items-center justify-center gap-2 pointer-events-none">
+              <span class="w-6 h-6 rounded-full border-2 border-[#496F1A]/30 border-t-[#496F1A] animate-spin"></span>
+              <span class="text-xs font-medium text-[#1E201D]/60">loading video...</span>
+            </div>
+            <video autoplay muted ${singleSlide ? "loop" : ""} playsinline webkit-playsinline preload="auto"
+              onloadeddata="this.previousElementSibling && (this.previousElementSibling.style.display='none')"
+              oncanplay="this.previousElementSibling && (this.previousElementSibling.style.display='none')"
+              onplaying="this.previousElementSibling && (this.previousElementSibling.style.display='none')"
+              class="relative z-10 w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] min-h-[240px] rounded-[32px] object-contain drop-shadow-md pointer-events-none">
+              <source src="${escHtml(src)}" type="${mime}">
+            </video>
           </div>`;
       }
       return `
@@ -1109,6 +1135,7 @@
     }
 
     function primeHeroVideos(track) {
+      // Honor muted/playsinline as JS properties without calling v.load() (so buffering isn't restarted!)
       Array.from(track.querySelectorAll("video")).forEach((v) => {
         v.muted = true;
         v.defaultMuted = true;
@@ -1116,9 +1143,9 @@
         v.setAttribute("muted", "");
         v.setAttribute("playsinline", "");
         v.setAttribute("webkit-playsinline", "");
-        try {
-          if (v.readyState === 0) v.load();
-        } catch (_) {}
+        if (v.readyState >= 2 && v.previousElementSibling) {
+          v.previousElementSibling.style.display = "none";
+        }
       });
     }
 
@@ -1396,6 +1423,7 @@
           }
           v.onended = () => { if (!heroPaused) advanceHeroSlide(); };
           const tryPlay = () => {
+            if (v.previousElementSibling) v.previousElementSibling.style.display = "none";
             const p = v.play();
             if (p && p.catch) {
               p.catch(() => {
@@ -1406,6 +1434,7 @@
           if (v.readyState >= 2) {
             tryPlay();
           } else {
+            v.addEventListener("loadeddata", tryPlay, { once: true });
             v.addEventListener("canplay", tryPlay, { once: true });
             heroAutoTimer = setTimeout(() => {
               if (!heroPaused && v.paused && v.readyState < 2) advanceHeroSlide();
