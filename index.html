@@ -1081,7 +1081,7 @@
       });
     }
 
-    // BULLETPROOF CONTINUOUS SLIDING HERO (MOBILE AUTOPLAY + 1:1 DRAG/SWIPE/TRACKPAD)
+    // HYBRID HERO SLIDER (DOM VIDEO AUTOPLAY + AUTOMATIC .WEBP FALLBACK + 1:1 SWIPE)
     let currentHeroIdx = 0;
     let heroAutoTimer = null;
     let heroSnapTimer = null;
@@ -1089,31 +1089,60 @@
     let heroMouseHovering = false;
     let heroEventsBound = false;
 
-    function buildHeroSlideHTML(slide, singleSlide, isClone = false) {
-      if (slide.type === "video") {
-        const src = String(slide.src || "");
-        return `
-          <div class="min-w-full w-full shrink-0 flex items-center justify-center p-2">
-            <video src="${escHtml(src)}" ${!isClone ? "autoplay" : ""} muted ${singleSlide ? "loop" : ""} playsinline webkit-playsinline preload="${isClone ? "metadata" : "auto"}"
-              class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md pointer-events-none"></video>
-          </div>`;
-      }
-      return `
-        <div class="min-w-full w-full shrink-0 flex items-center justify-center p-2">
-          <img src="${escHtml(slide.src)}" alt="${escHtml(slide.alt || 'piu matcha')}" draggable="false"
-            class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md pointer-events-none" />
-        </div>`;
-    }
+    function buildHeroSlideNode(slide, singleSlide, isClone = false) {
+      const wrap = document.createElement("div");
+      wrap.className = "min-w-full w-full shrink-0 flex items-center justify-center p-2";
 
-    function primeHeroVideos(track) {
-      Array.from(track.querySelectorAll("video")).forEach((v) => {
+      if (slide.type === "video") {
+        const v = document.createElement("video");
+        // Set muted & inline BEFORE src so mobile WebKit recognizes autoplay immediately
         v.muted = true;
         v.defaultMuted = true;
         v.playsInline = true;
+        v.autoplay = !isClone;
+        v.loop = Boolean(singleSlide);
+        v.preload = isClone ? "metadata" : "auto";
         v.setAttribute("muted", "");
         v.setAttribute("playsinline", "");
         v.setAttribute("webkit-playsinline", "");
-      });
+        if (!isClone) v.setAttribute("autoplay", "");
+        v.className = "w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain shadow-md pointer-events-none";
+        v.src = String(slide.src || "");
+        wrap.appendChild(v);
+        return wrap;
+      }
+
+      const img = document.createElement("img");
+      img.src = String(slide.src || "");
+      img.alt = String(slide.alt || "piu matcha");
+      img.draggable = false;
+      img.className = "w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md pointer-events-none";
+      wrap.appendChild(img);
+      return wrap;
+    }
+
+    function tryWebpFallback(v, src) {
+      if (!v || v._webpTried) return;
+      v._webpTried = true;
+      const rawSrc = String(src || v.getAttribute("src") || "");
+      if (!/\.(mp4|mov|webm)(\?.*)?$/i.test(rawSrc)) return;
+      const webpSrc = rawSrc.replace(/\.(mp4|mov|webm)(\?.*)?$/i, ".webp$2");
+
+      const probe = new Image();
+      probe.onload = () => {
+        if (!v.parentNode || (!v.paused && !v.error)) return;
+        const img = document.createElement("img");
+        img.src = webpSrc;
+        img.alt = "piu matcha";
+        img.draggable = false;
+        img.className = "w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md pointer-events-none";
+        v.replaceWith(img);
+        if (v._isActiveHero && !heroPaused) {
+          clearTimeout(heroAutoTimer);
+          heroAutoTimer = setTimeout(advanceHeroSlide, 4500);
+        }
+      };
+      probe.src = webpSrc;
     }
 
     function renderHeroSlider() {
@@ -1130,8 +1159,10 @@
       const trackSlides = n > 1 ? [...slides, slides[0]] : slides;
       track.style.transition = "none";
       track.style.transform = "translateX(0%)";
-      track.innerHTML = trackSlides.map((s, idx) => buildHeroSlideHTML(s, n === 1, n > 1 && idx === n)).join("");
-      primeHeroVideos(track);
+      track.innerHTML = "";
+      trackSlides.forEach((s, idx) => {
+        track.appendChild(buildHeroSlideNode(s, n === 1, n > 1 && idx === n));
+      });
       currentHeroIdx = 0;
 
       if (n <= 1) {
@@ -1378,12 +1409,14 @@
       clearTimeout(heroAutoTimer);
       const realIdx = trackPosition % n;
       const slide = HERO_SLIDES[realIdx];
+      let activeHasVideo = false;
 
       Array.from(track.children).forEach((child, i) => {
         const v = child.querySelector("video");
         if (!v) return;
         v.onended = null;
         if (i === trackPosition) {
+          activeHasVideo = true;
           v._isActiveHero = true;
           v.muted = true;
           v.defaultMuted = true;
@@ -1393,6 +1426,7 @@
           }
           v.onended = () => { if (!heroPaused) advanceHeroSlide(); };
 
+          let probeTimer = null;
           const tryPlay = () => {
             if (!v._isActiveHero || heroPaused) return;
             v.muted = true;
@@ -1400,6 +1434,8 @@
             const p = v.play();
             if (p && p.catch) {
               p.catch(() => {
+                clearTimeout(probeTimer);
+                tryWebpFallback(v, slide && slide.src);
                 if (!heroPaused && v._isActiveHero) {
                   clearTimeout(heroAutoTimer);
                   heroAutoTimer = setTimeout(advanceHeroSlide, 4500);
@@ -1408,10 +1444,15 @@
             }
           };
 
-          v.addEventListener("playing", () => clearTimeout(heroAutoTimer), { once: true });
+          v.addEventListener("playing", () => {
+            clearTimeout(probeTimer);
+            clearTimeout(heroAutoTimer);
+          }, { once: true });
           v.addEventListener("loadedmetadata", tryPlay, { once: true });
           v.addEventListener("canplay", tryPlay, { once: true });
           v.addEventListener("error", () => {
+            clearTimeout(probeTimer);
+            tryWebpFallback(v, slide && slide.src);
             if (!heroPaused && v._isActiveHero) {
               clearTimeout(heroAutoTimer);
               heroAutoTimer = setTimeout(advanceHeroSlide, 2000);
@@ -1419,6 +1460,13 @@
           }, { once: true });
 
           tryPlay();
+
+          // If mobile WebView silently stalls paused without rejecting, check .webp fallback
+          probeTimer = setTimeout(() => {
+            if (v._isActiveHero && v.paused) {
+              tryWebpFallback(v, slide && slide.src);
+            }
+          }, 1500);
 
           heroAutoTimer = setTimeout(() => {
             if (!heroPaused && v._isActiveHero && v.paused) advanceHeroSlide();
@@ -1432,8 +1480,9 @@
         }
       });
 
-      if (slide && slide.type !== "video" && !heroPaused) {
-        heroAutoTimer = setTimeout(advanceHeroSlide, 2000);
+      if (!activeHasVideo && !heroPaused) {
+        const delay = slide && slide.type === "video" ? 4500 : 2000;
+        heroAutoTimer = setTimeout(advanceHeroSlide, delay);
       }
     }
 
@@ -1452,15 +1501,18 @@
           v.muted = true;
           v.defaultMuted = true;
           v.play().catch(() => {
+            tryWebpFallback(v, HERO_SLIDES[currentHeroIdx] && HERO_SLIDES[currentHeroIdx].src);
             if (!heroPaused) heroAutoTimer = setTimeout(advanceHeroSlide, 4500);
           });
         }
       } else {
-        heroAutoTimer = setTimeout(advanceHeroSlide, 2000);
+        const slide = HERO_SLIDES[currentHeroIdx];
+        const delay = slide && slide.type === "video" ? 4500 : 2000;
+        heroAutoTimer = setTimeout(advanceHeroSlide, delay);
       }
     }
 
-    // Safety net for strict mobile WebViews that block autoplay before first touch anywhere
+    // Safety net for strict mobile WebViews if .webp wasn't uploaded yet
     document.addEventListener("touchstart", () => {
       const track = document.getElementById("hero-track");
       if (!track) return;
