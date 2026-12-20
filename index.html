@@ -158,26 +158,26 @@
   </header>
 
   <!-- HERO SECTION (#E8F0DA) -->
-  <section class="bg-[#E8F0DA] px-5 py-6 md:py-0 md:min-h-[calc(100vh-73px-38px)] flex items-center justify-center overflow-hidden">
-    <div class="max-w-6xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-center py-2 md:py-10">
+  <section class="bg-[#E8F0DA] px-5 py-8 md:py-0 md:min-h-[calc(100vh-73px-38px)] flex items-center justify-center overflow-x-clip">
+    <div class="max-w-6xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center py-4 md:py-10">
       <div class="min-w-0">
-        <div class="inline-flex items-center bg-[#F6DFC9] border border-[#1E201D]/10 text-[#1E201D] text-xs md:text-sm font-semibold px-4 py-1.5 rounded-full mb-3 sm:mb-6 shadow-sm max-w-full">
+        <div class="inline-flex items-center bg-[#F6DFC9] border border-[#1E201D]/10 text-[#1E201D] text-xs md:text-sm font-semibold px-4 py-1.5 rounded-full mb-4 sm:mb-6 shadow-sm max-w-full">
           <span class="truncate">100% Marukyu Koyamaen Ceremonial Matcha</span>
         </div>
 
-        <h1 class="font-brand font-semibold text-3xl sm:text-5xl lg:text-6xl leading-[1.1] text-[#1E201D] mb-2.5 sm:mb-5 lowercase tracking-tight">
+        <h1 class="font-brand font-semibold text-[34px] sm:text-5xl lg:text-6xl leading-[1.1] text-[#1E201D] mb-3 sm:mb-5 lowercase tracking-tight break-words">
           for <span class="whitespace-nowrap">piu-pel</span> in their own little world
         </h1>
-        <p class="font-normal text-[#1E201D]/85 text-base md:text-lg mb-5 sm:mb-8 lowercase leading-relaxed max-w-lg">
+        <p class="font-normal text-[#1E201D]/85 text-base md:text-lg mb-6 sm:mb-8 lowercase leading-relaxed max-w-lg">
           whisked the way you like it<br>
           customize your cup and order directly via whatsapp
         </p>
 
         <div class="flex flex-wrap items-center gap-3">
-          <a href="#menu" class="bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] px-7 sm:px-8 py-3 sm:py-3.5 rounded-full text-base font-semibold shadow-sm transition">
+          <a href="#menu" class="bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] px-8 py-3.5 rounded-full text-base font-semibold shadow-sm transition">
             Order Now
           </a>
-          <button onclick="openMenuOverviewModal()" class="bg-[#EDA5BA]/85 hover:bg-[#EDA5BA] border border-[#1E201D]/15 text-[#1E201D] px-6 sm:px-7 py-3 sm:py-3.5 rounded-full text-base font-semibold transition flex items-center gap-1.5 shadow-2xs">
+          <button onclick="openMenuOverviewModal()" class="bg-[#EDA5BA]/85 hover:bg-[#EDA5BA] border border-[#1E201D]/15 text-[#1E201D] px-7 py-3.5 rounded-full text-base font-semibold transition flex items-center gap-1.5 shadow-2xs">
             <span>Menu Overview</span>
             <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
@@ -188,7 +188,7 @@
 
       <!-- TRUE SLIDING HERO -->
       <div class="min-w-0 flex flex-col items-center justify-center w-full">
-        <div id="hero-slider" class="relative w-full max-w-lg lg:max-w-xl overflow-hidden py-2 select-none">
+        <div id="hero-slider" class="relative w-full max-w-lg lg:max-w-xl overflow-hidden py-3 select-none">
           <div id="hero-track" class="flex">
             <!-- Populated by JS -->
           </div>
@@ -606,6 +606,7 @@
 
     let MANUAL_STORE_STATUS = "auto";
     let statusLoaded = false;
+    let heroLoaded = false;
     let CATEGORIES = ["All", "Matcha", "Non-Matcha", "Snacks"];
 
     let HERO_SLIDES = [
@@ -749,7 +750,10 @@
           const changed = JSON.stringify(data.hero_slides) !== JSON.stringify(HERO_SLIDES);
           HERO_SLIDES = data.hero_slides;
           localStorage.setItem("piu_hero_cache", JSON.stringify(HERO_SLIDES));
-          if (changed) renderHeroSlider();
+          if (!heroLoaded || changed) {
+            heroLoaded = true;
+            renderHeroSlider();
+          }
         }
         if (Array.isArray(data.menu) && data.menu.length) {
           MENU_ITEMS = data.menu;
@@ -771,6 +775,7 @@
         renderMenu();
       } catch (_) {
         if (!statusLoaded) { statusLoaded = true; updateStoreStatus(); }
+        if (!heroLoaded) { heroLoaded = true; renderHeroSlider(); }
       }
     }
 
@@ -782,7 +787,7 @@
       const cachedCats = localStorage.getItem("piu_cats_cache");
       if (cachedCats) CATEGORIES = JSON.parse(cachedCats);
       const cachedHero = localStorage.getItem("piu_hero_cache");
-      if (cachedHero) HERO_SLIDES = JSON.parse(cachedHero);
+      if (cachedHero) { HERO_SLIDES = JSON.parse(cachedHero); heroLoaded = true; }
       const cachedRePiu = localStorage.getItem("piu_repiu_cache");
       if (cachedRePiu) RE_PIU_ITEMS = JSON.parse(cachedRePiu);
     } catch (_) {}
@@ -1089,7 +1094,7 @@
     }
 
     // =======================================================================
-    // HERO SLIDER — NO CSS FILTER BUG + MOBILE AUTOPLAY + FULL VIDEO DURATION
+    // HERO SLIDER — THUMBNAIL ALWAYS VISIBLE + TAP-TO-PLAY UNLOCK + FULL DURATION
     // =======================================================================
     let currentHeroIdx = 0;
     let heroAutoTimer = null;
@@ -1100,36 +1105,61 @@
     let heroSlideAdvanced = false;
     let heroUnlockBound = false;
 
-    function buildHeroSlideHTML(slide, singleSlide) {
+    function buildHeroSlideEl(slide, singleSlide) {
+      const wrap = document.createElement("div");
+      wrap.className = "min-w-full w-full shrink-0 flex items-center justify-center p-2";
       if (slide.type === "video") {
-        return `
-          <div class="min-w-full w-full shrink-0 flex items-center justify-center p-2">
-            <div class="relative flex items-center justify-center">
-              <video src="${escHtml(slide.src)}" autoplay muted ${singleSlide ? "loop" : ""} playsinline webkit-playsinline preload="auto"
-                class="hero-video w-auto h-auto min-w-[200px] min-h-[240px] max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain shadow-md bg-[#FAFBF6]/45">
-              </video>
-              <button type="button" onclick="tapToPlayVideo(this)"
-                class="hero-play-fallback hidden absolute inset-0 m-auto w-14 h-14 rounded-full bg-[#2B4712]/85 text-[#FAFBF6] flex items-center justify-center shadow-lg">
-                <svg class="w-6 h-6 ml-0.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              </button>
-            </div>
-          </div>`;
-      }
-      return `
-        <div class="min-w-full w-full shrink-0 flex items-center justify-center p-2">
-          <img src="${escHtml(slide.src)}" alt="${escHtml(slide.alt || 'piu matcha')}" draggable="false"
-            class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain shadow-md pointer-events-none" />
-        </div>`;
-    }
+        const box = document.createElement("div");
+        box.className = "relative inline-flex items-center justify-center rounded-[32px] overflow-hidden shadow-md bg-[#E8F0DA]";
 
-    function tapToPlayVideo(btn) {
-      const v = btn.parentElement.querySelector("video");
-      if (!v) return;
-      btn.classList.add("hidden");
-      v.muted = true;
-      v.defaultMuted = true;
-      clearTimeout(heroAutoTimer);
-      v.play().catch(() => {});
+        // 1. Crisp thumbnail underneath so mobile NEVER shows blank
+        const thumb = document.createElement("img");
+        const autoThumb = slide.poster || String(slide.src || "").replace(/\.(mp4|mov|webm)(#.*)?$/i, ".jpg");
+        thumb.src = autoThumb;
+        thumb.alt = slide.alt || "piu matcha video";
+        thumb.draggable = false;
+        thumb.className = "w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain block pointer-events-none";
+        thumb.onerror = function () {
+          if (!this.dataset.fb) {
+            this.dataset.fb = "1";
+            this.src = "images/hero-illustration.jpeg";
+          }
+        };
+
+        // 2. Video overlaid on top (fades in smoothly as soon as it starts playing)
+        const v = document.createElement("video");
+        v.muted = true;
+        v.defaultMuted = true;
+        v.autoplay = true;
+        v.playsInline = true;
+        if (singleSlide) v.loop = true;
+        v.preload = "auto";
+        v.disableRemotePlayback = true;
+        v.setAttribute("muted", "");
+        v.setAttribute("autoplay", "");
+        v.setAttribute("playsinline", "");
+        v.setAttribute("webkit-playsinline", "");
+        v.className = "hero-video absolute inset-0 w-full h-full object-cover rounded-[32px] opacity-0 transition-opacity duration-200";
+        v.src = slide.src;
+
+        // 3. Subtle play pill shown only if phone blocks autoplay until tap
+        const badge = document.createElement("span");
+        badge.className = "hero-play-badge opacity-0 absolute bottom-3 right-3 bg-[#1E201D]/65 text-[#FAFBF6] text-xs font-semibold px-3 py-1 rounded-full pointer-events-none transition-opacity duration-200";
+        badge.textContent = "▶ Tap to play";
+
+        box.appendChild(thumb);
+        box.appendChild(v);
+        box.appendChild(badge);
+        wrap.appendChild(box);
+      } else {
+        const img = document.createElement("img");
+        img.src = slide.src;
+        img.alt = slide.alt || "piu matcha";
+        img.draggable = false;
+        img.className = "w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain shadow-md pointer-events-none";
+        wrap.appendChild(img);
+      }
+      return wrap;
     }
 
     function bindMobileVideoUnlock() {
@@ -1139,19 +1169,19 @@
         const track = document.getElementById("hero-track");
         if (!track) return;
         const activeChild = track.children[heroActivePos];
-        if (!activeChild) return;
-        const v = activeChild.querySelector("video");
-        const fallbackBtn = activeChild.querySelector(".hero-play-fallback");
+        const v = activeChild ? activeChild.querySelector("video") : null;
         if (v && v.paused && !v.ended) {
           v.muted = true;
           v.defaultMuted = true;
-          v.play().then(() => {
-            if (fallbackBtn) fallbackBtn.classList.add("hidden");
-          }).catch(() => {});
+          const p = v.play();
+          if (p && typeof p.then === "function") {
+            p.then(() => {
+              clearTimeout(heroAutoTimer); // Let the unlocked video finish playing completely!
+            }).catch(() => {});
+          }
         }
       };
-      document.addEventListener("touchstart", tryUnlock, { passive: true, capture: true });
-      document.addEventListener("scroll", tryUnlock, { passive: true, capture: true });
+      document.addEventListener("touchend", tryUnlock, { passive: true, capture: true });
       document.addEventListener("click", tryUnlock, { passive: true, capture: true });
     }
 
@@ -1169,28 +1199,27 @@
       const trackSlides = n > 1 ? [...slides, slides[0]] : slides;
       track.style.transition = "none";
       track.style.transform = "translateX(0%)";
-      track.innerHTML = trackSlides.map(s => buildHeroSlideHTML(s, n === 1)).join("");
+      track.innerHTML = "";
+      trackSlides.forEach(s => track.appendChild(buildHeroSlideEl(s, n === 1)));
       currentHeroIdx = 0;
       heroActivePos = 0;
-
-      // Ensure JS mute properties match HTML attributes on all videos
-      Array.from(track.querySelectorAll("video")).forEach(v => {
-        v.muted = true;
-        v.defaultMuted = true;
-        v.playsInline = true;
-      });
 
       bindMobileVideoUnlock();
 
       if (n <= 1) {
         dots.innerHTML = "";
-        const singleVid = track.querySelector("video");
+        const singleEl = track.firstElementChild;
+        const singleVid = singleEl ? singleEl.querySelector("video") : null;
+        const singleBadge = singleEl ? singleEl.querySelector(".hero-play-badge") : null;
         if (singleVid) {
+          singleVid.onplaying = () => {
+            singleVid.style.opacity = "1";
+            if (singleBadge) singleBadge.style.opacity = "0";
+          };
           singleVid.muted = true;
           singleVid.defaultMuted = true;
           singleVid.play().catch(() => {
-            const btn = track.querySelector(".hero-play-fallback");
-            if (btn) btn.classList.remove("hidden");
+            if (singleBadge) singleBadge.style.opacity = "1";
           });
         }
         return;
@@ -1295,7 +1324,7 @@
 
       Array.from(track.children).forEach((child, i) => {
         const v = child.querySelector("video");
-        const fallbackBtn = child.querySelector(".hero-play-fallback");
+        const badge = child.querySelector(".hero-play-badge");
         if (!v) return;
         v.onended = null;
         v.ontimeupdate = null;
@@ -1306,21 +1335,22 @@
         if (i === trackPosition) {
           v.muted = true;
           v.defaultMuted = true;
-          if (fallbackBtn) fallbackBtn.classList.add("hidden");
 
           if (v.readyState >= 1) {
             try { v.currentTime = preserveTime !== null ? preserveTime : 0; } catch (_) {}
           }
+
+          v.onplaying = () => {
+            v.style.opacity = "1";
+            if (badge) badge.style.opacity = "0";
+            clearTimeout(heroAutoTimer); // Video is playing -> wait for duration to finish!
+          };
 
           v.onended = advanceOnce;
           v.ontimeupdate = () => {
             if (v.duration && isFinite(v.duration) && v.duration > 0.5 && v.currentTime >= v.duration - 0.15) {
               advanceOnce();
             }
-          };
-          v.onplaying = () => {
-            clearTimeout(heroAutoTimer);
-            if (fallbackBtn) fallbackBtn.classList.add("hidden");
           };
           v.onerror = () => {
             if (!heroPaused) heroAutoTimer = setTimeout(advanceOnce, 2000);
@@ -1329,13 +1359,12 @@
           const tryPlay = () => {
             if (heroActivePos !== trackPosition || heroSlideAdvanced) return;
             v.muted = true;
-            v.defaultMuted = true;
             const p = v.play();
             if (p && typeof p.catch === "function") {
               p.catch((err) => {
                 if (err && err.name === "NotAllowedError") {
-                  if (fallbackBtn) fallbackBtn.classList.remove("hidden");
-                  if (!heroPaused) heroAutoTimer = setTimeout(advanceOnce, 4000);
+                  if (badge) badge.style.opacity = "1";
+                  if (!heroPaused) heroAutoTimer = setTimeout(advanceOnce, 3500);
                 }
               });
             }
@@ -1345,11 +1374,12 @@
             tryPlay();
           } else {
             v.oncanplay = tryPlay;
-            requestAnimationFrame(tryPlay);
+            tryPlay();
           }
         } else {
           v.pause();
-          if (fallbackBtn) fallbackBtn.classList.add("hidden");
+          v.style.opacity = "0";
+          if (badge) badge.style.opacity = "0";
           if (v.readyState >= 1) {
             try { v.currentTime = 0; } catch (_) {}
           }
@@ -1370,7 +1400,7 @@
       const slide = HERO_SLIDES[currentHeroIdx];
       const activeEl = track.children[heroActivePos];
       const v = activeEl ? activeEl.querySelector("video") : null;
-      const fallbackBtn = activeEl ? activeEl.querySelector(".hero-play-fallback") : null;
+      const badge = activeEl ? activeEl.querySelector(".hero-play-badge") : null;
 
       if (v) {
         if (v.ended) {
@@ -1378,12 +1408,10 @@
         } else if (v.paused) {
           v.muted = true;
           v.defaultMuted = true;
-          v.play().then(() => {
-            if (fallbackBtn) fallbackBtn.classList.add("hidden");
-          }).catch((err) => {
-            if (err && err.name === "NotAllowedError" && !heroPaused) {
-              if (fallbackBtn) fallbackBtn.classList.remove("hidden");
-              heroAutoTimer = setTimeout(() => { if (!heroPaused) advanceHeroSlide(); }, 4000);
+          v.play().catch((err) => {
+            if (err && err.name === "NotAllowedError") {
+              if (badge) badge.style.opacity = "1";
+              if (!heroPaused) heroAutoTimer = setTimeout(() => { if (!heroPaused) advanceHeroSlide(); }, 3500);
             }
           });
         }
@@ -1785,7 +1813,7 @@
       if (!document.hidden) loadLiveBackend();
     });
 
-    // INITIALIZE ALL (Hero renders immediately!)
+    // INITIALIZE ALL
     renderCategories();
     renderMenu();
     renderRePiu();
@@ -1793,10 +1821,11 @@
     renderOpeningHours();
     updateStoreStatus();
     loadCartState();
-    renderHeroSlider();
+    if (heroLoaded) renderHeroSlider();
     loadLiveBackend();
     setTimeout(() => {
       if (!statusLoaded) { statusLoaded = true; updateStoreStatus(); }
+      if (!heroLoaded) { heroLoaded = true; renderHeroSlider(); }
     }, 2000);
 
     if (!sessionStorage.getItem("piu_visited")) {
