@@ -109,6 +109,7 @@
         <button onclick="switchTab('overview')" id="tab-overview" class="px-5 py-2 rounded-full text-base font-semibold bg-[#2B4712] text-[#FAFBF6] transition">Overview &amp; Financials</button>
         <button onclick="switchTab('orders')" id="tab-orders" class="px-5 py-2 rounded-full text-base font-semibold bg-[#FAFBF6] text-[#1E201D] border border-[#1E201D]/10 transition">Orders</button>
         <button onclick="switchTab('menu')" id="tab-menu" class="px-5 py-2 rounded-full text-base font-semibold bg-[#FAFBF6] text-[#1E201D] border border-[#1E201D]/10 transition">Menu &amp; Store</button>
+        <button onclick="switchTab('repiu')" id="tab-repiu" class="px-5 py-2 rounded-full text-base font-semibold bg-[#FAFBF6] text-[#1E201D] border border-[#1E201D]/10 transition">Re-piu</button>
       </div>
     </div>
 
@@ -168,7 +169,7 @@
             <div class="bg-[#E8F0DA]/75 rounded-2xl p-5 border border-[#82B330]/35">
               <p class="text-sm font-normal text-[#1E201D]/75">3. In Cart</p>
               <p id="fun-cart" class="font-brand font-semibold text-3xl sm:text-4xl mt-1 text-[#1E201D]">0</p>
-              <p id="fun-cart-rate" class="text-xs font-normal text-[#1E201D]/60 mt-1.5">0% of visitors</p>
+              <p class="text-xs font-normal text-[#1E201D]/60 mt-1.5">0% of visitors</p>
             </div>
             <div class="bg-[#EDA5BA]/30 rounded-2xl p-5 border border-[#EDA5BA]/70">
               <p class="text-sm font-medium text-[#1E201D]">4. Clicked WhatsApp</p>
@@ -263,6 +264,21 @@
           <div id="admin-menu-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
       </section>
+
+      <!-- TAB 4: RE-PIU POSTS -->
+      <section id="panel-repiu" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-brand font-semibold text-3xl lowercase text-[#1E201D]">re-piu posts</h2>
+            <p class="text-sm font-normal text-[#1E201D]/65 mt-0.5">Customer reviews shown on the homepage slider. Put image files in your GitHub <code>images/</code> folder.</p>
+          </div>
+          <button onclick="openRePiuModal(null)" class="bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] text-sm font-semibold px-5 py-2.5 rounded-full whitespace-nowrap transition">
+            + Add Re-piu Post
+          </button>
+        </div>
+
+        <div id="admin-repiu-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
     </main>
   </div>
 
@@ -331,6 +347,42 @@
     </div>
   </div>
 
+  <!-- ADD / EDIT RE-PIU POST MODAL (Click outside to close) -->
+  <div id="repiu-modal" onclick="if(event.target===this) closeRePiuModal()" class="fixed inset-0 z-50 bg-[#1E201D]/55 hidden items-center justify-center p-4">
+    <div class="bg-[#FAFBF6] w-full max-w-md rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="p-5 bg-[#E8F0DA] border-b border-[#1E201D]/10 flex justify-between items-center">
+        <h3 id="rp-modal-title" class="font-brand font-semibold text-2xl text-[#1E201D]">Add Re-piu Post</h3>
+        <button onclick="closeRePiuModal()" class="text-2xl font-semibold leading-none px-1 text-[#1E201D]">&times;</button>
+      </div>
+      <form onsubmit="saveRePiuForm(event)" class="p-5 overflow-y-auto space-y-3.5 text-base">
+        <input type="hidden" id="rp-id" />
+        <div>
+          <label class="text-xs font-semibold uppercase text-[#1E201D]/60">Customer Username / Name</label>
+          <input id="rp-username" required type="text" placeholder="e.g. @piu.lover or Kak Nadia"
+            class="w-full mt-1 bg-white border border-[#1E201D]/15 rounded-xl px-3.5 py-2.5 text-base font-medium focus:outline-none focus:border-[#82B330]" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold uppercase text-[#1E201D]/60">Post Photo Path / URL</label>
+          <input id="rp-photo" required type="text" placeholder="images/repiu-10.jpeg"
+            class="w-full mt-1 bg-white border border-[#1E201D]/15 rounded-xl px-3.5 py-2.5 text-base font-normal focus:outline-none focus:border-[#82B330]" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold uppercase text-[#1E201D]/60">Avatar Path / URL (Optional)</label>
+          <input id="rp-avatar" type="text" placeholder="images/ava-10.jpeg (or leave empty)"
+            class="w-full mt-1 bg-white border border-[#1E201D]/15 rounded-xl px-3.5 py-2.5 text-base font-normal focus:outline-none focus:border-[#82B330]" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold uppercase text-[#1E201D]/60">Review / Honest Words</label>
+          <textarea id="rp-review" required rows="3" placeholder="e.g. matchanya super creamy dan balance banget!"
+            class="w-full mt-1 bg-white border border-[#1E201D]/15 rounded-xl px-3.5 py-2.5 text-base font-normal focus:outline-none focus:border-[#82B330]"></textarea>
+        </div>
+        <button id="rp-save-btn" type="submit" class="w-full bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] font-semibold py-3.5 rounded-full text-base transition">
+          Save Re-piu Post
+        </button>
+      </form>
+    </div>
+  </div>
+
   <!-- ADD / EDIT ORDER MODAL (Click outside to close) -->
   <div id="order-modal" onclick="if(event.target===this) closeOrderModal()" class="fixed inset-0 z-50 bg-[#1E201D]/55 hidden items-center justify-center p-4">
     <div class="bg-[#FAFBF6] w-full max-w-lg rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
@@ -387,10 +439,9 @@
       { type: "video", src: "images/hero-video.mp4", alt: "piu matcha video" }
     ];
 
-    // Always require explicit Sign In on page load
     sessionStorage.removeItem("piu_admin_pw");
     let adminPassword = "";
-    let dashData = { status: "auto", categories: FIXED_CATEGORIES, hero_slides: [...DEFAULT_HERO], menu: [], milks: [], analytics: [], orders: [] };
+    let dashData = { status: "auto", categories: FIXED_CATEGORIES, hero_slides: [...DEFAULT_HERO], menu: [], milks: [], re_piu: [], analytics: [], orders: [] };
     let currentRange = "today";
     let adminMenuCategory = "All";
     let adminMenuSearch = "";
@@ -480,6 +531,7 @@
       if (e.key === "Escape") {
         closeMenuEditor();
         closeOrderModal();
+        closeRePiuModal();
         closeStatusMenu();
       }
     });
@@ -498,6 +550,7 @@
           adminPassword = pw;
           dashData = res;
           if (!Array.isArray(dashData.hero_slides) || !dashData.hero_slides.length) dashData.hero_slides = [...DEFAULT_HERO];
+          if (!Array.isArray(dashData.re_piu)) dashData.re_piu = [];
           document.getElementById("login-screen").classList.add("hidden");
           document.getElementById("dashboard-screen").classList.remove("hidden");
           renderAll();
@@ -522,13 +575,14 @@
         if (res.ok) {
           dashData = res;
           if (!Array.isArray(dashData.hero_slides) || !dashData.hero_slides.length) dashData.hero_slides = [...DEFAULT_HERO];
+          if (!Array.isArray(dashData.re_piu)) dashData.re_piu = [];
           renderAll(); showToast("Dashboard updated");
         }
       } finally { btn.textContent = "↻ Refresh"; }
     }
 
     function switchTab(tab) {
-      ["overview", "orders", "menu"].forEach(t => {
+      ["overview", "orders", "menu", "repiu"].forEach(t => {
         document.getElementById("panel-" + t).classList.toggle("hidden", t !== tab);
         document.getElementById("tab-" + t).className = t === tab
           ? "px-5 py-2 rounded-full text-base font-semibold bg-[#2B4712] text-[#FAFBF6] transition"
@@ -560,6 +614,7 @@
       renderOverview();
       renderOrders();
       renderMenuTab();
+      renderRePiuTab();
     }
 
     function renderOverview() {
@@ -873,7 +928,6 @@
       const menu = dashData.menu || [];
       const soldOutCount = menu.filter(i => i.soldOut).length;
 
-      // Tabs: All, Matcha, Non-Matcha, Snacks, Sold Out (N)
       const allTabs = ["All", ...FIXED_CATEGORIES, "Sold Out"];
       document.getElementById("admin-menu-tabs").innerHTML = allTabs.map(c => {
         const isActive = adminMenuCategory === c;
@@ -885,7 +939,6 @@
           }">${esc(label)}</button>`;
       }).join("");
 
-      // Quick Stock Mode button + Restock All visibility + Clear search icon
       const qsBtn = document.getElementById("quick-stock-btn");
       qsBtn.textContent = quickStockMode ? "⚡ Quick Stock: ON" : "⚡ Quick Stock";
       qsBtn.className = quickStockMode
@@ -895,7 +948,6 @@
       document.getElementById("restock-all-btn").classList.toggle("hidden", soldOutCount === 0);
       document.getElementById("admin-search-clear").classList.toggle("hidden", !adminMenuSearch);
 
-      // Filter & sort items
       let filtered = [...menu];
       if (adminMenuCategory === "Sold Out") filtered = filtered.filter(i => i.soldOut);
       else if (adminMenuCategory !== "All") filtered = filtered.filter(i => i.category === adminMenuCategory);
@@ -1036,6 +1088,122 @@
       if (!confirm("Delete this menu item?")) return;
       const res = await apiPost({ action: "delete_menu_item", id });
       if (res.ok) { dashData.menu = dashData.menu.filter(x => x.id !== id); renderMenuGridOnly(); showToast("Item deleted"); }
+    }
+
+    // RE-PIU TAB
+    function renderRePiuTab() {
+      const list = dashData.re_piu || [];
+      const container = document.getElementById("admin-repiu-list");
+      if (!list.length) {
+        container.className = "grid grid-cols-1";
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-base font-normal text-[#1E201D]/60 border border-[#1E201D]/10">No Re-piu posts yet. Click "+ Add Re-piu Post" to add one!</div>`;
+        return;
+      }
+
+      container.className = "grid sm:grid-cols-2 lg:grid-cols-3 gap-4";
+      container.innerHTML = list.map((it, idx) => {
+        const initial = esc((it.username || "P").replace(/^@/, "").charAt(0).toUpperCase() || "P");
+        const avatarHtml = it.avatar
+          ? `<img src="${esc(it.avatar)}" alt="${esc(it.username)}" class="w-7 h-7 rounded-full object-cover bg-[#E8F0DA] border border-[#1E201D]/10 shrink-0"
+              onerror="this.outerHTML='<span class=\\'w-7 h-7 rounded-full bg-[#E8F0DA] border border-[#1E201D]/10 shrink-0 flex items-center justify-center text-xs font-semibold text-[#2B4712]\\'>${initial}</span>'" />`
+          : `<span class="w-7 h-7 rounded-full bg-[#E8F0DA] border border-[#1E201D]/10 shrink-0 flex items-center justify-center text-xs font-semibold text-[#2B4712]">${initial}</span>`;
+        const photoHtml = it.photo
+          ? `<img src="${esc(it.photo)}" alt="${esc(it.username)}" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\\'text-3xl\\'>🍵</span>'" />`
+          : `<span class="text-3xl">🍵</span>`;
+
+        return `
+          <div class="bg-white rounded-2xl overflow-hidden border border-[#1E201D]/10 shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="h-44 w-full bg-[#E8F0DA]/70 flex items-center justify-center overflow-hidden">
+                ${photoHtml}
+              </div>
+              <div class="p-4">
+                <div class="flex items-center gap-2 mb-2">
+                  ${avatarHtml}
+                  <span class="font-medium text-sm text-[#1E201D] truncate">${esc(it.username)}</span>
+                </div>
+                <p class="text-sm font-normal text-[#1E201D]/80 leading-relaxed line-clamp-3 italic">"${esc(it.review)}"</p>
+              </div>
+            </div>
+            <div class="px-4 py-3 border-t border-[#1E201D]/5 bg-[#FAFBF6] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="moveRePiuPost(${idx}, -1)" ${idx === 0 ? "disabled" : ""}
+                  class="px-2.5 py-1 text-xs font-semibold bg-white border border-[#1E201D]/10 rounded-lg disabled:opacity-35">&larr;</button>
+                <button type="button" onclick="moveRePiuPost(${idx}, 1)" ${idx === list.length - 1 ? "disabled" : ""}
+                  class="px-2.5 py-1 text-xs font-semibold bg-white border border-[#1E201D]/10 rounded-lg disabled:opacity-35">&rarr;</button>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="openRePiuModal(${it.id})" class="text-sm font-semibold bg-[#E8F0DA] hover:bg-[#82B330]/35 text-[#1E201D] px-3.5 py-1 rounded-full transition">Edit</button>
+                <button onclick="deleteRePiuPost(${it.id})" class="text-sm font-semibold text-red-700 hover:underline px-2 py-1">Delete</button>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function openRePiuModal(id) {
+      const it = id ? (dashData.re_piu || []).find(x => Number(x.id) === Number(id)) : null;
+      document.getElementById("rp-modal-title").textContent = it ? "Edit Re-piu Post" : "Add Re-piu Post";
+      document.getElementById("rp-id").value = it ? it.id : "";
+      document.getElementById("rp-username").value = it ? it.username : "";
+      document.getElementById("rp-photo").value = it ? it.photo : "images/";
+      document.getElementById("rp-avatar").value = it ? it.avatar : "";
+      document.getElementById("rp-review").value = it ? it.review : "";
+      document.getElementById("repiu-modal").classList.replace("hidden", "flex");
+    }
+
+    function closeRePiuModal() {
+      document.getElementById("repiu-modal").classList.replace("flex", "hidden");
+    }
+
+    async function saveRePiuForm(e) {
+      e.preventDefault();
+      const btn = document.getElementById("rp-save-btn");
+      btn.disabled = true; btn.textContent = "Saving...";
+      try {
+        const idVal = document.getElementById("rp-id").value;
+        const res = await apiPost({
+          action: "save_repiu_item",
+          item: {
+            id: idVal ? Number(idVal) : null,
+            username: document.getElementById("rp-username").value.trim(),
+            photo: document.getElementById("rp-photo").value.trim(),
+            avatar: document.getElementById("rp-avatar").value.trim(),
+            review: document.getElementById("rp-review").value.trim()
+          }
+        });
+        if (res.ok) {
+          closeRePiuModal();
+          await refreshDashboard();
+          showToast("Re-piu post saved!");
+        } else {
+          alert("Could not save Re-piu post: " + (res.error || "Unknown error"));
+        }
+      } finally {
+        btn.disabled = false; btn.textContent = "Save Re-piu Post";
+      }
+    }
+
+    async function deleteRePiuPost(id) {
+      if (!confirm("Delete this Re-piu post?")) return;
+      const res = await apiPost({ action: "delete_repiu_item", id });
+      if (res.ok) {
+        dashData.re_piu = (dashData.re_piu || []).filter(x => Number(x.id) !== Number(id));
+        renderRePiuTab();
+        showToast("Re-piu post deleted");
+      } else {
+        alert("Could not delete: " + (res.error || "Unknown error"));
+      }
+    }
+
+    async function moveRePiuPost(idx, dir) {
+      const arr = dashData.re_piu || [];
+      const target = idx + dir;
+      if (target < 0 || target >= arr.length) return;
+      [arr[idx], arr[target]] = [arr[target], arr[idx]];
+      renderRePiuTab();
+      const res = await apiPost({ action: "save_repiu_order", re_piu: arr });
+      if (res.ok) showToast("Order updated");
     }
   </script>
 </body>
