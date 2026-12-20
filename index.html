@@ -308,7 +308,9 @@
     </div>
 
     <div class="max-w-6xl mx-auto md:px-5">
-      <div id="re-piu-slider" style="scroll-behavior: auto;" class="relative no-scrollbar flex items-stretch gap-4 overflow-x-auto px-5 md:px-0 py-2 cursor-grab active:cursor-grabbing select-none"></div>
+      <div id="re-piu-slider" style="touch-action: pan-y;" class="relative overflow-hidden py-2 cursor-grab active:cursor-grabbing select-none">
+        <div id="re-piu-track" class="flex items-stretch will-change-transform"></div>
+      </div>
     </div>
   </section>
 
@@ -681,8 +683,8 @@
           localStorage.setItem("piu_repiu_cache", JSON.stringify(RE_PIU_ITEMS));
           if (repiuChanged) {
             renderRePiu();
-            repiuExactScroll = 0;
-            requestAnimationFrame(() => initRePiuSlider());
+            repiuOffset = 0;
+            requestAnimationFrame(() => measureRePiuBounds());
           }
         }
         renderMenu();
@@ -774,38 +776,32 @@
       document.getElementById("mobile-nav").classList.toggle("hidden");
     }
 
-    // RE-PIU PAUSE-ON-HOVER + MANUAL DRAG/SWIPE + CONTINUOUS GLIDE SLIDER
+    // RE-PIU GPU TRANSLATE3D GLIDE + SMOOTH TOUCH/MOUSE/TRACKPAD DRAG
     let repiuSetWidth = 0;
-    let repiuExactScroll = 0;
+    let repiuOffset = 0;
+    let repiuVelocity = 0;
     let repiuHovering = false;
     let repiuDragging = false;
     let repiuTouching = false;
-    let repiuWheeling = false;
     let repiuLastFrame = 0;
-    let repiuRafId = null;
-    let repiuWheelTimer = null;
-    let repiuTouchTimer = null;
     let repiuInited = false;
 
     function createRePiuCardHTML(item) {
       const uname = escHtml(item.username || "piu-pel");
       const initial = escHtml((item.username || "P").replace(/^@/, "").charAt(0).toUpperCase() || "P");
-      const avatarHtml = item.avatar
-        ? `<img src="${escHtml(item.avatar)}" alt="${uname}" draggable="false" class="w-7 h-7 rounded-full object-cover bg-[#E8F0DA] border border-[#1E201D]/10 shrink-0 pointer-events-none"
-            onerror="this.outerHTML='<span class=\\'w-7 h-7 rounded-full bg-[#E8F0DA] border border-[#1E201D]/10 shrink-0 flex items-center justify-center text-xs font-semibold text-[#2B4712]\\'>${initial}</span>'" />`
-        : `<span class="w-7 h-7 rounded-full bg-[#E8F0DA] border border-[#1E201D]/10 shrink-0 flex items-center justify-center text-xs font-semibold text-[#2B4712]">${initial}</span>`;
-      const photoHtml = item.photo
-        ? `<img src="${escHtml(item.photo)}" alt="${uname}" draggable="false" class="w-full h-full object-cover pointer-events-none" onerror="this.outerHTML='<span class=\\'text-4xl\\'>🍵</span>'" />`
-        : `<span class="text-4xl">🍵</span>`;
+      const hasAvatar = Boolean(item.avatar && String(item.avatar).trim());
+      const hasPhoto = Boolean(item.photo && String(item.photo).trim());
 
       return `
         <div class="repiu-card w-[66vw] sm:w-[230px] md:w-[225px] shrink-0 bg-white rounded-3xl overflow-hidden border border-[#1E201D]/10 shadow-xs hover:shadow-md transition flex flex-col">
           <div class="aspect-[4/5] w-full bg-[#E8F0DA]/70 overflow-hidden flex items-center justify-center">
-            ${photoHtml}
+            ${hasPhoto ? `<img src="${escHtml(item.photo)}" alt="${uname}" draggable="false" class="w-full h-full object-cover pointer-events-none" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />` : ""}
+            <span class="${hasPhoto ? "hidden" : ""} text-4xl">🍵</span>
           </div>
           <div class="p-4 flex-1 flex flex-col">
             <div class="flex items-center gap-2 mb-2">
-              ${avatarHtml}
+              ${hasAvatar ? `<img src="${escHtml(item.avatar)}" alt="${uname}" draggable="false" class="w-7 h-7 rounded-full object-cover bg-[#E8F0DA] border border-[#1E201D]/10 shrink-0 pointer-events-none" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />` : ""}
+              <span class="${hasAvatar ? "hidden" : ""} w-7 h-7 rounded-full bg-[#E8F0DA] border border-[#1E201D]/10 shrink-0 flex items-center justify-center text-xs font-semibold text-[#2B4712]">${initial}</span>
               <span class="font-medium text-sm text-[#1E201D] truncate">${uname}</span>
             </div>
             <p class="text-sm sm:text-base font-normal text-[#1E201D]/80 leading-relaxed italic">"${escHtml(item.review)}"</p>
@@ -814,41 +810,37 @@
     }
 
     function renderRePiu() {
-      const slider = document.getElementById("re-piu-slider");
-      if (!slider) return;
+      const track = document.getElementById("re-piu-track");
+      if (!track) return;
       const single = RE_PIU_ITEMS.map(createRePiuCardHTML).join("");
-      slider.innerHTML = single + single + single;
+      track.innerHTML = `
+        <div class="repiu-group flex items-stretch gap-4 pr-4 shrink-0">${single}</div>
+        <div class="repiu-group flex items-stretch gap-4 pr-4 shrink-0" aria-hidden="true">${single}</div>
+      `;
     }
 
     function measureRePiuBounds() {
-      const slider = document.getElementById("re-piu-slider");
-      if (!slider) return;
-      const cards = slider.querySelectorAll(".repiu-card");
-      const count = RE_PIU_ITEMS.length;
-      if (cards.length >= count * 2 + 1) {
-        repiuSetWidth = cards[count].offsetLeft - cards[0].offsetLeft;
-      }
+      const track = document.getElementById("re-piu-track");
+      if (!track) return;
+      const group = track.querySelector(".repiu-group");
+      if (group) repiuSetWidth = group.offsetWidth;
     }
 
-    function wrapRePiuPosition(slider) {
-      if (repiuSetWidth <= 0) return;
-      if (repiuExactScroll >= repiuSetWidth * 2) {
-        repiuExactScroll -= repiuSetWidth;
-        slider.scrollLeft = repiuExactScroll;
-      } else if (repiuExactScroll < repiuSetWidth * 0.25) {
-        repiuExactScroll += repiuSetWidth;
-        slider.scrollLeft = repiuExactScroll;
+    function applyRePiuTransform() {
+      const track = document.getElementById("re-piu-track");
+      if (!track) return;
+      if (repiuSetWidth > 0) {
+        repiuOffset = ((repiuOffset % repiuSetWidth) + repiuSetWidth) % repiuSetWidth;
       }
+      track.style.transform = `translate3d(${-repiuOffset}px, 0, 0)`;
     }
 
     function initRePiuSlider() {
       const slider = document.getElementById("re-piu-slider");
-      if (!slider) return;
+      const track = document.getElementById("re-piu-track");
+      if (!slider || !track) return;
       measureRePiuBounds();
-      if (repiuSetWidth > 0 && repiuExactScroll === 0) {
-        repiuExactScroll = repiuSetWidth;
-        slider.scrollLeft = repiuExactScroll;
-      }
+      applyRePiuTransform();
 
       if (repiuInited) return;
       repiuInited = true;
@@ -858,92 +850,132 @@
         const dt = Math.min(0.05, (now - repiuLastFrame) / 1000);
         repiuLastFrame = now;
 
-        if (!repiuHovering && !repiuDragging && !repiuTouching && !repiuWheeling && repiuSetWidth > 0 && !document.hidden) {
-          repiuExactScroll += 52 * dt;
-          wrapRePiuPosition(slider);
-          slider.scrollLeft = repiuExactScroll;
+        if (!repiuDragging && !repiuTouching && repiuSetWidth > 0 && !document.hidden) {
+          if (Math.abs(repiuVelocity) > 2) {
+            repiuOffset += repiuVelocity * dt;
+            repiuVelocity *= Math.pow(0.92, dt * 60);
+            applyRePiuTransform();
+          } else {
+            repiuVelocity = 0;
+            if (!repiuHovering) {
+              repiuOffset += 52 * dt;
+              applyRePiuTransform();
+            }
+          }
         }
-        repiuRafId = requestAnimationFrame(step);
+        requestAnimationFrame(step);
       };
-      repiuRafId = requestAnimationFrame(step);
+      requestAnimationFrame(step);
 
-      slider.addEventListener("mouseenter", () => {
-        repiuHovering = true;
+      // Pause ONLY on real mouse hover (never sticky on mobile touch!)
+      slider.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "mouse") repiuHovering = true;
       });
-      slider.addEventListener("mouseleave", () => {
-        repiuHovering = false;
-        repiuExactScroll = slider.scrollLeft;
-        wrapRePiuPosition(slider);
-        repiuLastFrame = performance.now();
+      slider.addEventListener("pointerleave", (e) => {
+        if (e.pointerType === "mouse") {
+          repiuHovering = false;
+          repiuLastFrame = performance.now();
+        }
       });
 
-      let dragStartX = 0, dragStartScroll = 0;
+      // Desktop mouse click & drag
+      let mDown = false, mStartX = 0, mStartOff = 0, mLastX = 0, mLastT = 0;
       slider.addEventListener("mousedown", (e) => {
+        if (e.button !== 0) return;
+        mDown = true;
         repiuDragging = true;
-        dragStartX = e.pageX;
-        dragStartScroll = slider.scrollLeft;
-        repiuExactScroll = dragStartScroll;
+        repiuVelocity = 0;
+        mStartX = e.clientX;
+        mStartOff = repiuOffset;
+        mLastX = e.clientX;
+        mLastT = performance.now();
       });
       window.addEventListener("mousemove", (e) => {
-        if (!repiuDragging) return;
+        if (!mDown) return;
         e.preventDefault();
-        repiuExactScroll = dragStartScroll - (e.pageX - dragStartX);
-        wrapRePiuPosition(slider);
-        slider.scrollLeft = repiuExactScroll;
+        const now = performance.now();
+        const dt = Math.max(8, now - mLastT);
+        repiuVelocity = ((mLastX - e.clientX) / dt) * 1000;
+        mLastX = e.clientX;
+        mLastT = now;
+        repiuOffset = mStartOff - (e.clientX - mStartX);
+        applyRePiuTransform();
       });
-      const stopMouseDrag = () => {
-        if (!repiuDragging) return;
+      window.addEventListener("mouseup", () => {
+        if (!mDown) return;
+        mDown = false;
         repiuDragging = false;
-        repiuExactScroll = slider.scrollLeft;
-        wrapRePiuPosition(slider);
+        repiuVelocity = Math.max(-1200, Math.min(1200, repiuVelocity));
+        if (performance.now() - mLastT > 80) repiuVelocity = 0;
         repiuLastFrame = performance.now();
-      };
-      window.addEventListener("mouseup", stopMouseDrag);
+      });
 
-      slider.addEventListener("touchstart", () => {
-        clearTimeout(repiuTouchTimer);
+      // Mobile touch hold (pauses while finger is down, glides again as soon as finger lifts!) + 1:1 swipe
+      let tStartX = 0, tStartY = 0, tStartOff = 0, tLocked = null, tLastX = 0, tLastT = 0;
+      slider.addEventListener("touchstart", (e) => {
+        const t = e.touches[0];
         repiuTouching = true;
-        repiuExactScroll = slider.scrollLeft;
+        repiuHovering = false;
+        repiuVelocity = 0;
+        tStartX = t.clientX;
+        tStartY = t.clientY;
+        tStartOff = repiuOffset;
+        tLocked = null;
+        tLastX = t.clientX;
+        tLastT = performance.now();
       }, { passive: true });
+
+      slider.addEventListener("touchmove", (e) => {
+        if (!repiuTouching) return;
+        const t = e.touches[0];
+        const dx = t.clientX - tStartX;
+        const dy = t.clientY - tStartY;
+
+        if (!tLocked && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+          tLocked = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+        }
+        if (tLocked === "y") return;
+        if (tLocked === "x" && e.cancelable) e.preventDefault();
+
+        const now = performance.now();
+        const dt = Math.max(8, now - tLastT);
+        repiuVelocity = ((tLastX - t.clientX) / dt) * 1000;
+        tLastX = t.clientX;
+        tLastT = now;
+        repiuOffset = tStartOff - dx;
+        applyRePiuTransform();
+      }, { passive: false });
+
       const endTouch = () => {
-        clearTimeout(repiuTouchTimer);
-        repiuTouchTimer = setTimeout(() => {
-          repiuTouching = false;
-          repiuExactScroll = slider.scrollLeft;
-          wrapRePiuPosition(slider);
-          repiuLastFrame = performance.now();
-        }, 450);
+        if (!repiuTouching) return;
+        repiuTouching = false;
+        repiuHovering = false;
+        if (tLocked !== "x" || performance.now() - tLastT > 90) {
+          repiuVelocity = 0;
+        } else {
+          repiuVelocity = Math.max(-1400, Math.min(1400, repiuVelocity));
+        }
+        repiuLastFrame = performance.now();
       };
       slider.addEventListener("touchend", endTouch, { passive: true });
       slider.addEventListener("touchcancel", endTouch, { passive: true });
 
+      // Trackpad horizontal scroll
       slider.addEventListener("wheel", (e) => {
-        if (Math.abs(e.deltaX) > 0) {
-          repiuWheeling = true;
-          clearTimeout(repiuWheelTimer);
-          repiuWheelTimer = setTimeout(() => {
-            repiuWheeling = false;
-            repiuExactScroll = slider.scrollLeft;
-            wrapRePiuPosition(slider);
-            repiuLastFrame = performance.now();
-          }, 250);
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && e.deltaX !== 0) {
+          e.preventDefault();
+          repiuOffset += e.deltaX;
+          applyRePiuTransform();
         }
-      }, { passive: true });
-
-      slider.addEventListener("scroll", () => {
-        if (repiuTouching || repiuWheeling || repiuHovering) {
-          repiuExactScroll = slider.scrollLeft;
-          wrapRePiuPosition(slider);
-        }
-      }, { passive: true });
+      }, { passive: false });
 
       window.addEventListener("resize", () => {
-        const oldWidth = repiuSetWidth;
+        const oldW = repiuSetWidth;
         measureRePiuBounds();
-        if (oldWidth > 0 && repiuSetWidth > 0) {
-          repiuExactScroll = (repiuExactScroll / oldWidth) * repiuSetWidth;
-          slider.scrollLeft = repiuExactScroll;
+        if (oldW > 0 && repiuSetWidth > 0) {
+          repiuOffset = (repiuOffset / oldW) * repiuSetWidth;
         }
+        applyRePiuTransform();
       });
     }
 
@@ -1102,12 +1134,14 @@
           finishHeroSwipe(dragDeltaX, baseTrackPos);
         };
 
-        slider.addEventListener("mouseenter", () => {
+        slider.addEventListener("pointerenter", (e) => {
+          if (e.pointerType !== "mouse") return;
           heroMouseHovering = true;
           heroPaused = true;
           clearTimeout(heroAutoTimer);
         });
-        slider.addEventListener("mouseleave", () => {
+        slider.addEventListener("pointerleave", (e) => {
+          if (e.pointerType !== "mouse") return;
           heroMouseHovering = false;
           if (!isDragging && !isWheeling) {
             heroPaused = false;
@@ -1123,6 +1157,7 @@
 
         slider.addEventListener("touchstart", (e) => {
           const t = e.touches[0];
+          heroMouseHovering = false;
           beginDrag(t.clientX, t.clientY);
         }, { passive: true });
         slider.addEventListener("touchmove", (e) => {
@@ -1678,7 +1713,6 @@
 
     window.addEventListener("load", () => {
       measureRePiuBounds();
-      initRePiuSlider();
     });
   </script>
 </body>
