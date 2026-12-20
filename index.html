@@ -182,7 +182,7 @@
         </div>
       </div>
 
-      <!-- TRUE SLIDING HERO (MOBILE-SAFE VIDEO FIX) -->
+      <!-- TRUE SLIDING HERO (MOBILE AUTOPLAY UNLOCK) -->
       <div class="flex flex-col items-center justify-center w-full">
         <div id="hero-slider" class="relative w-full max-w-lg lg:max-w-xl overflow-hidden py-3 select-none">
           <div id="hero-track" class="flex">
@@ -1088,9 +1088,30 @@
     }
 
     // =======================================================================
-    // TRUE SLIDING HERO (DOM-BUILT <video> FOR iOS SAFARI & MOBILE CHROME)
+    // TRUE SLIDING HERO (PROPER ATTR ORDER + FIRST-TOUCH UNLOCK FOR MOBILE)
     // =======================================================================
-    let currentHeroIdx = 0, heroAutoTimer = null, heroPaused = false, heroEventsBound = false;
+    let currentHeroIdx = 0, heroAutoTimer = null, heroPaused = false, heroEventsBound = false, heroUnlocked = false;
+
+    function unlockMobileHeroVideos() {
+      if (heroUnlocked) return;
+      heroUnlocked = true;
+      const track = document.getElementById("hero-track");
+      if (!track) return;
+      const activeChild = track.children[currentHeroIdx];
+      const activeV = activeChild ? activeChild.querySelector("video") : null;
+      if (activeV && activeV.paused) {
+        tryPlayHeroVideo(activeChild);
+      }
+      // Prime other videos silently without leaving them paused in a blocked state
+      Array.from(track.querySelectorAll("video")).forEach(v => {
+        if (v !== activeV && v.readyState === 0) {
+          try { v.load(); } catch (_) {}
+        }
+      });
+    }
+    ["touchstart", "pointerdown", "click"].forEach(evt => {
+      document.addEventListener(evt, unlockMobileHeroVideos, { once: true, passive: true });
+    });
 
     function buildHeroSlideEl(slide, singleSlide) {
       const outer = document.createElement("div");
@@ -1098,10 +1119,10 @@
 
       if (slide.type === "video") {
         const frame = document.createElement("div");
-        frame.className = "relative rounded-[32px] overflow-hidden shadow-md bg-[#FAFBF6]/60 max-w-full flex items-center justify-center";
+        frame.className = "relative rounded-[32px] overflow-hidden shadow-md max-w-full flex items-center justify-center";
 
         const v = document.createElement("video");
-        v.src = slide.src;
+        // Set ALL muted/playsinline attributes BEFORE assigning src (critical for iOS Safari!)
         v.defaultMuted = true;
         v.muted = true;
         v.autoplay = true;
@@ -1109,12 +1130,11 @@
         v.preload = "auto";
         if (singleSlide) v.loop = true;
         v.setAttribute("muted", "");
-        v.setAttribute("autoplay", "");
         v.setAttribute("playsinline", "");
         v.setAttribute("webkit-playsinline", "");
-        v.className = "block w-full max-w-[320px] sm:max-w-none sm:w-auto h-auto max-h-[55vh] md:max-h-[68vh] min-h-[260px] object-contain";
+        v.className = "block w-full max-w-[320px] sm:max-w-none sm:w-auto h-auto max-h-[55vh] md:max-h-[68vh] object-contain rounded-[32px]";
+        v.src = slide.src;
 
-        // Tap-to-play pill (ONLY shown if mobile OS blocks autoplay, e.g. Low Power Mode)
         const playBtn = document.createElement("button");
         playBtn.type = "button";
         playBtn.textContent = "▶ Tap to play";
@@ -1161,7 +1181,6 @@
       track.style.transform = "translateX(0%)";
       track.innerHTML = "";
       trackSlides.forEach(s => track.appendChild(buildHeroSlideEl(s, n === 1)));
-      track.querySelectorAll("video").forEach(v => { try { v.load(); } catch (_) {} });
       currentHeroIdx = 0;
 
       if (n <= 1) {
@@ -1248,18 +1267,32 @@
       const v = child.querySelector("video");
       const playBtn = child.querySelector(".hero-tap-play");
       if (!v) return;
+
       v.defaultMuted = true;
       v.muted = true;
       v.playsInline = true;
-      try { if (v.readyState >= 1) v.currentTime = 0; } catch (_) {}
       v.onended = () => { if (!heroPaused) advanceHeroSlide(); };
-      const p = v.play();
-      if (p && p.then) {
-        p.then(() => { if (playBtn) playBtn.classList.add("hidden"); })
-         .catch(() => {
-           if (playBtn) playBtn.classList.remove("hidden");
-           if (!heroPaused) heroAutoTimer = setTimeout(advanceHeroSlide, 3500);
-         });
+
+      const doPlay = () => {
+        try { if (v.readyState >= 1) v.currentTime = 0; } catch (_) {}
+        const p = v.play();
+        if (p && p.then) {
+          p.then(() => {
+            if (playBtn) playBtn.classList.add("hidden");
+          }).catch((err) => {
+            // Ignore AbortError (happens harmlessly if user swipes quickly or still loading)
+            if (err && err.name === "AbortError") return;
+            if (playBtn) playBtn.classList.remove("hidden");
+            if (!heroPaused) heroAutoTimer = setTimeout(advanceHeroSlide, 3500);
+          });
+        }
+      };
+
+      if (v.readyState >= 2) {
+        doPlay();
+      } else {
+        v.addEventListener("canplay", doPlay, { once: true });
+        doPlay();
       }
     }
 
@@ -1278,7 +1311,7 @@
         v.onended = null;
         if (i === trackPosition) {
           tryPlayHeroVideo(child);
-        } else {
+        } else if (!v.paused) {
           try { v.pause(); } catch (_) {}
         }
       });
