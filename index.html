@@ -21,10 +21,6 @@
       --pink: #EDA5BA;
       --ink: #1E201D;
     }
-    html, body {
-      overflow-x: clip;
-      max-width: 100%;
-    }
     body {
       font-family: 'DM Sans', sans-serif;
       font-weight: 400;
@@ -107,17 +103,11 @@
         <a href="#find-us" class="nav-link hover:text-[#2B4712] transition-colors">Find Us</a>
       </nav>
 
-      <!-- RIGHT: Clickable Status Pill + Order Now + Mobile Hamburger -->
+      <!-- RIGHT: Status Pill + Order Now + Mobile Hamburger -->
       <div class="flex items-center justify-end justify-self-end gap-2 sm:gap-2.5 md:gap-3">
-        <div id="status-hours-wrap" class="relative shrink-0">
-          <button type="button" id="store-status-pill" onclick="toggleStatusHours(event)" aria-expanded="false" aria-controls="status-hours-popover"
-            class="flex items-center gap-1.5 bg-[#FAFBF6]/95 hover:bg-white border border-[#1E201D]/10 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-semibold shadow-xs cursor-pointer transition select-none">
-            <span id="status-dot" class="w-2 h-2 rounded-full bg-[#496F1A] animate-pulse shrink-0"></span>
-            <span id="status-text" class="text-[#2B4712] text-[11px] sm:text-xs font-semibold whitespace-nowrap">Open</span>
-            <svg id="status-chevron" class="w-3 h-3 text-[#1E201D]/60 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
+        <div id="store-status-pill" class="flex items-center gap-1.5 bg-[#FAFBF6]/95 border border-[#1E201D]/10 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-semibold shadow-xs shrink-0 select-none">
+          <span id="status-dot" class="w-2 h-2 rounded-full bg-[#496F1A] animate-pulse shrink-0"></span>
+          <span id="status-text" class="text-[#2B4712] text-[11px] sm:text-xs font-semibold whitespace-nowrap">Open</span>
         </div>
 
         <a href="#menu" class="hidden sm:flex bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] text-sm md:text-base font-semibold px-4 md:px-5 py-2 rounded-full items-center shadow-sm transition shrink-0 whitespace-nowrap">
@@ -129,21 +119,6 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
-      </div>
-
-      <!-- OPENING HOURS POPOVER -->
-      <div id="status-hours-popover" class="hidden absolute top-full right-4 sm:right-5 mt-2 z-40 w-[calc(100vw-32px)] max-w-xs bg-[#FAFBF6] rounded-3xl shadow-2xl border border-[#1E201D]/15 overflow-hidden">
-        <div class="px-4 py-3 bg-[#E8F0DA] border-b border-[#1E201D]/10 flex items-center justify-between">
-          <div>
-            <p class="text-[11px] font-semibold tracking-widest uppercase text-[#496F1A] leading-tight">OPENING HOURS</p>
-            <p class="text-xs font-normal text-[#1E201D]/70 leading-tight">Bogor home café • WIB</p>
-          </div>
-          <button type="button" onclick="closeStatusHours()" aria-label="Close hours" class="w-7 h-7 rounded-full bg-[#1E201D]/5 hover:bg-[#1E201D]/10 text-[#1E201D] font-semibold flex items-center justify-center text-lg leading-none transition">&times;</button>
-        </div>
-        <div id="status-hours-list" class="p-3 space-y-1.5"></div>
-        <div class="px-4 py-2.5 bg-white border-t border-[#1E201D]/10 text-center text-xs font-normal text-[#1E201D]/75">
-          other hours? <button type="button" onclick="closeStatusHours(); openDirectWhatsApp();" class="underline font-semibold text-[#2B4712] hover:text-[#496F1A]">chat via whatsapp</button>
-        </div>
       </div>
     </div>
 
@@ -158,15 +133,15 @@
   </header>
 
   <!-- HERO SECTION (#E8F0DA) -->
-  <section class="bg-[#E8F0DA] px-5 py-8 md:py-0 md:min-h-[calc(100vh-73px-38px)] flex items-center justify-center overflow-x-clip">
-    <div class="max-w-6xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center py-4 md:py-10">
-      <div class="min-w-0">
-        <div class="inline-flex items-center bg-[#F6DFC9] border border-[#1E201D]/10 text-[#1E201D] text-xs md:text-sm font-semibold px-4 py-1.5 rounded-full mb-4 sm:mb-6 shadow-sm max-w-full">
-          <span class="truncate">100% Marukyu Koyamaen Ceremonial Matcha</span>
+  <section class="bg-[#E8F0DA] px-5 py-10 md:py-0 md:min-h-[calc(100vh-73px-38px)] flex items-center justify-center">
+    <div class="max-w-6xl w-full mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center py-6 md:py-10">
+      <div>
+        <div class="inline-flex items-center bg-[#F6DFC9] border border-[#1E201D]/10 text-[#1E201D] text-xs md:text-sm font-semibold px-4 py-1.5 rounded-full mb-4 sm:mb-6 shadow-sm">
+          <span>100% Marukyu Koyamaen Ceremonial Matcha</span>
         </div>
 
-        <h1 class="font-brand font-semibold text-[34px] sm:text-5xl lg:text-6xl leading-[1.1] text-[#1E201D] mb-3 sm:mb-5 lowercase tracking-tight break-words">
-          for <span class="whitespace-nowrap">piu-pel</span> in their own little world
+        <h1 class="font-brand font-semibold text-4xl sm:text-5xl lg:text-6xl leading-[1.1] text-[#1E201D] mb-3 sm:mb-5 lowercase tracking-tight">
+          for piu-pel in their own little world
         </h1>
         <p class="font-normal text-[#1E201D]/85 text-base md:text-lg mb-6 sm:mb-8 lowercase leading-relaxed max-w-lg">
           whisked the way you like it<br>
@@ -179,17 +154,15 @@
           </a>
           <button onclick="openMenuOverviewModal()" class="bg-[#EDA5BA]/85 hover:bg-[#EDA5BA] border border-[#1E201D]/15 text-[#1E201D] px-7 py-3.5 rounded-full text-base font-semibold transition flex items-center gap-1.5 shadow-2xs">
             <span>Menu Overview</span>
-            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
-            </svg>
+            <span class="text-xs">↗</span>
           </button>
         </div>
       </div>
 
-      <!-- TRUE SLIDING HERO -->
-      <div class="min-w-0 flex flex-col items-center justify-center w-full">
-        <div id="hero-slider" class="relative w-full max-w-lg lg:max-w-xl overflow-hidden py-3 select-none">
-          <div id="hero-track" class="flex">
+      <!-- TRUE SLIDING HERO (MANUAL DRAG/SWIPE/TRACKPAD 1:1 + AUTO-SLIDE) -->
+      <div class="flex flex-col items-center justify-center w-full">
+        <div id="hero-slider" class="relative w-full max-w-lg lg:max-w-xl overflow-hidden py-3 select-none cursor-grab active:cursor-grabbing">
+          <div id="hero-track" class="flex will-change-transform">
             <!-- Populated by JS -->
           </div>
         </div>
@@ -282,47 +255,38 @@
 
   <!-- ABOUT US SECTION (#E8F0DA) -->
   <section id="about" class="bg-[#E8F0DA] py-14 sm:py-16 px-5 border-t border-[#1E201D]/10">
-    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center">
       <div class="flex justify-center">
-        <img src="images/about-illustration.jpeg" alt="about piu matcha" class="w-full max-w-md rounded-3xl object-contain shadow-sm" />
+        <img src="images/about-illustration.jpeg" alt="about piu matcha" class="w-full max-w-md rounded-3xl object-contain drop-shadow-sm" />
       </div>
 
-      <div class="p-2 sm:p-4 min-w-0">
+      <div class="p-2 sm:p-4">
         <p class="text-xs tracking-widest uppercase text-[#496F1A] font-semibold mb-2">— ABOUT US —</p>
         <h2 class="font-brand font-semibold text-3xl sm:text-4xl mb-5 lowercase text-[#1E201D] tracking-tight">hi, i’m piu!</h2>
-        <div class="space-y-4 text-base sm:text-lg font-normal text-[#1E201D]/90 leading-relaxed text-justify mb-7">
+        <div class="space-y-4 text-base sm:text-lg font-normal text-[#1E201D]/90 leading-relaxed mb-7">
           <p>
             to be honest, piu didn’t start with a big business plan—it started casually at home in Bogor, just me wanting to share one matcha recipe i really loved, with zero big expectations
           </p>
           <p>
-            after lots of nervous taste tests, messy pours, worrying about ice melting too fast, making silly stories for the cup sleeves, and unexpected love from <span class="whitespace-nowrap">piu-pel</span> in Bogor who helped shape every detail, piu finally came to life
+            after lots of nervous taste tests, messy pours, worrying about ice melting too fast, making silly stories for the cup sleeves, and unexpected love from piu-pel in Bogor who helped shape every detail, piu finally came to life
           </p>
           <p class="font-medium text-[#1E201D]">
-            putting a lot of heart into tiny details for every <span class="whitespace-nowrap">piu-pel</span> &lt;3
+            putting a lot of heart into tiny details for every piu-pel &lt;3
           </p>
         </div>
 
         <div class="pt-5 border-t border-[#1E201D]/10 flex flex-wrap gap-2.5">
           <a href="https://instagram.com/piu.matcha" target="_blank" rel="noopener noreferrer" 
             class="inline-flex items-center gap-1.5 bg-[#F6DFC9] hover:bg-[#FAFBF6] border border-[#1E201D]/15 text-[#1E201D] text-sm sm:text-base font-semibold px-4 py-2 rounded-2xl shadow-xs transition">
-            <span>Instagram</span>
-            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
-            </svg>
+            <span>Instagram</span><span class="text-xs">↗</span>
           </a>
           <a href="https://threads.net/@piu.matcha" target="_blank" rel="noopener noreferrer" 
             class="inline-flex items-center gap-1.5 bg-[#F6DFC9] hover:bg-[#FAFBF6] border border-[#1E201D]/15 text-[#1E201D] text-sm sm:text-base font-semibold px-4 py-2 rounded-2xl shadow-xs transition">
-            <span>Threads</span>
-            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
-            </svg>
+            <span>Threads</span><span class="text-xs">↗</span>
           </a>
           <a href="https://tiktok.com/@piu.matcha" target="_blank" rel="noopener noreferrer" 
             class="inline-flex items-center gap-1.5 bg-[#F6DFC9] hover:bg-[#FAFBF6] border border-[#1E201D]/15 text-[#1E201D] text-sm sm:text-base font-semibold px-4 py-2 rounded-2xl shadow-xs transition">
-            <span>TikTok</span>
-            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
-            </svg>
+            <span>TikTok</span><span class="text-xs">↗</span>
           </a>
         </div>
       </div>
@@ -344,57 +308,24 @@
     </div>
 
     <div class="max-w-6xl mx-auto md:px-5">
-      <div id="re-piu-slider" style="touch-action: pan-y;" class="relative overflow-hidden py-2 cursor-grab active:cursor-grabbing select-none">
-        <div id="re-piu-track" class="flex items-stretch will-change-transform"></div>
-      </div>
-    </div>
-
-    <!-- GOOGLE REVIEWS CTA -->
-    <div class="max-w-4xl mx-auto px-5 mt-10 text-center">
-      <p class="font-semibold text-base sm:text-lg text-[#1E201D] mb-4 sm:whitespace-nowrap">
-        leave a google review so more matcha lovers in Bogor can find piu!
-      </p>
-      <a id="google-review-link" href="https://www.google.com/maps/search/?api=1&query=piu+matcha+Komp.+BPPB+Perum.+Selakopi+Hijau+B1+Bogor+Barat" target="_blank" rel="noopener noreferrer"
-        class="inline-flex items-center justify-center bg-[#F6DFC9] hover:bg-[#EDA5BA]/55 border border-[#1E201D]/10 px-7 py-4 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
-        <img src="images/google-reviews.png" alt="Google Reviews 5 stars" class="h-14 sm:h-16 w-auto object-contain" />
-      </a>
+      <div id="re-piu-slider" style="scroll-behavior: auto;" class="relative no-scrollbar flex items-stretch gap-4 overflow-x-auto px-5 md:px-0 py-2 cursor-grab active:cursor-grabbing select-none"></div>
     </div>
   </section>
 
-  <!-- FIND US (MAP + CARD) & OPENING HOURS (#E8F0DA) -->
+  <!-- FIND US & OPENING HOURS (#E8F0DA) -->
   <section id="find-us" class="bg-[#E8F0DA] pt-14 pb-12 px-5 border-t border-[#1E201D]/10">
     <div class="max-w-5xl mx-auto space-y-10">
-
-      <!-- SIDE-BY-SIDE: GOOGLE MAPS (LEFT) + FIND US (RIGHT) -->
-      <div class="bg-[#FAFBF6] rounded-3xl overflow-hidden shadow-sm border border-[#1E201D]/10 grid grid-cols-1 md:grid-cols-2">
-        <div class="relative w-full min-h-[300px] sm:min-h-[360px] md:min-h-[420px] bg-[#E8F0DA]">
-          <iframe
-            title="piu matcha Bogor location map"
-            src="https://maps.google.com/maps?q=Komp.%20BPPB,%20Perum.%20Selakopi%20Hijau%20B1,%20Bogor%20Barat&t=&z=16&ie=UTF8&iwloc=&output=embed"
-            class="w-full h-full min-h-[300px] sm:min-h-[360px] md:min-h-[420px] border-0"
-            loading="lazy"
-            allowfullscreen=""
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
-        </div>
-
-        <div class="p-7 sm:p-10 md:p-12 flex flex-col items-center justify-center text-center">
-          <p class="text-xs tracking-widest uppercase text-[#496F1A] font-semibold mb-2">— FIND US —</p>
-          <h3 class="font-brand font-semibold text-3xl sm:text-4xl mb-2.5 lowercase text-[#1E201D] tracking-tight">bogor home café</h3>
-          <span class="inline-block bg-[#EDA5BA]/55 text-[#1E201D] text-xs font-semibold px-3.5 py-1 rounded-full mb-5 uppercase tracking-wider">no dine-in</span>
-          <div class="w-full max-w-sm text-left space-y-3 mb-6">
-            <p class="text-sm sm:text-base font-medium text-[#1E201D] leading-relaxed">
-              Komp. BPPB, Perum. Selakopi Hijau B1,<br>
-              Bogor Barat
-            </p>
-            <p class="text-sm sm:text-base font-normal text-[#1E201D]/75 leading-relaxed">
-              got questions, bulk events, special hours, or feedback &amp; complaints? message piu directly!
-            </p>
-          </div>
-          <button onclick="openDirectWhatsApp()" class="inline-flex items-center justify-center bg-[#496F1A] hover:bg-[#2B4712] text-[#FAFBF6] text-base font-semibold px-8 py-3.5 rounded-full shadow-sm transition">
-            Chat via WhatsApp
-          </button>
-        </div>
+      <div class="bg-[#FAFBF6] rounded-3xl p-7 sm:p-10 shadow-sm border border-[#1E201D]/10 text-center max-w-2xl mx-auto">
+        <p class="text-xs tracking-widest uppercase text-[#496F1A] font-semibold mb-2">— FIND US —</p>
+        <h3 class="font-brand font-semibold text-3xl mb-2 lowercase text-[#1E201D] tracking-tight">Bogor home café</h3>
+        <span class="inline-block bg-[#EDA5BA]/55 text-[#1E201D] text-xs font-semibold px-3.5 py-1 rounded-full mb-4 uppercase tracking-wider">no dine-in</span>
+        <p class="text-base font-normal text-[#1E201D]/80 mb-6 leading-relaxed">
+          got questions, bulk events, special hours, or feedback &amp; complaints?<br>
+          message piu directly!
+        </p>
+        <button onclick="openDirectWhatsApp()" class="inline-flex items-center justify-center bg-[#496F1A] hover:bg-[#2B4712] text-[#FAFBF6] text-base font-semibold px-8 py-3.5 rounded-full shadow-sm transition">
+          Chat via WhatsApp
+        </button>
       </div>
 
       <div class="max-w-2xl mx-auto">
@@ -602,7 +533,6 @@
     const BRAND_NAME = "piu matcha";
     const WA_NUMBER = "6285121003320";
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby32HSmFAVGZjhE2qiplP-uiB8ZKvWSV7EGiIY-JYAQbO8EcML-9Hu34PXWLCe1mdga/exec";
-    const GOOGLE_REVIEW_URL = "https://www.google.com/maps/search/?api=1&query=piu+matcha+Komp.+BPPB+Perum.+Selakopi+Hijau+B1+Bogor+Barat";
 
     let MANUAL_STORE_STATUS = "auto";
     let statusLoaded = false;
@@ -653,36 +583,17 @@
       chocolate: "for dark chocolate lovers who enjoy a deep, bittersweet cocoa kick"
     };
 
-    const OPENING_SCHEDULE = [
-      { day: "Monday", hours: "10:00 – 22:00 WIB" },
-      { day: "Tuesday", hours: "10:00 – 22:00 WIB" },
-      { day: "Wednesday", hours: "10:00 – 22:00 WIB" },
-      { day: "Thursday", hours: "10:00 – 22:00 WIB" },
-      { day: "Friday", hours: "10:00 – 22:00 WIB" },
-      { day: "Saturday", hours: "by request (please message via whatsapp first)" },
-      { day: "Sunday", hours: "by request (please message via whatsapp first)" }
+    const RE_PIU_ITEMS = [
+      { username: "@liaulia___", avatar: "images/ava-1.jpeg", photo: "images/repiu-1.jpeg", review: "lahhhh ketemu matcha seenak seumami iniiii terharu banget, semuanya pas, creamy, manisnya, umami, gurih, duh mantep balance banget 100/100 akan pesen lagiii!" },
+      { username: "@fdaviyaa__", avatar: "images/ava-2.jpeg", photo: "images/repiu-2.jpeg", review: "after tastenya enak, ga yg bikin haus, dan ga nempel banget gtu" },
+      { username: "@gheaerest", avatar: "images/ava-3.jpeg", photo: "images/repiu-3.jpeg", review: "lagi acara keluarga besar di Bogor dan iseng order aja, ganyangka enak banget?mau beli lagi kalo pas ke rumah sepupu yuhuu" },
+      { username: "@cindycyrano", avatar: "images/ava-4.jpeg", photo: "images/repiu-4.jpeg", review: "rasa creamynya kita approve & suka krn berasa blend in creamy tp gak enek samsek 😋✨ sleeve km jg bagus bgt bs dibikin jd bookmark hahahah sm aku mau di jadiin bookmark 😆🙏🏻" },
+      { username: "Fauzan H.", avatar: "images/ava-5.jpeg", photo: "images/repiu-5.jpeg", review: "Creamynya 9/10 manisnya pas" },
+      { username: "@dolce_catto", avatar: "images/ava-6.jpeg", photo: "images/repiu-6.jpeg", review: "Matchanya super creamy (kentel konsistensinya) jd pas dicampur es rasanya gak langsung hilang. I'd like to try yang tidak pakai pemanis. ☺️" },
+      { username: "@muthiamuthia02", avatar: "images/ava-7.jpeg", photo: "images/repiu-7.jpeg", review: "setelah beberapa kali lewat timeline akhirnya baru kesempatan untuk beli @piu.matcha, creamy banget matchanya passsssss banget" },
+      { username: "@ayukemalaptr", avatar: "images/ava-8.jpeg", photo: "images/repiu-8.jpeg", review: "jujur aku gaboong, ini matcha yg aku cari2 selama ini di bogor🫶🏻🫶🏻 rasanya mirip2 matcha arabica di kyoto kak enak bangettt ini creamy parah HUHUU" },
+      { username: "@_nadyaakiki_", avatar: "images/ava-9.jpeg", photo: "images/repiu-9.jpeg", review: "Overall aku suka bgttt" }
     ];
-
-    let RE_PIU_ITEMS = [
-      { id: 1, username: "@liaulia___", avatar: "images/ava-1.jpeg", photo: "images/repiu-1.jpeg", review: "lahhhh ketemu matcha seenak seumami iniiii terharu banget, semuanya pas, creamy, manisnya, umami, gurih, duh mantep balance banget 100/100 akan pesen lagiii!" },
-      { id: 2, username: "@fdaviyaa__", avatar: "images/ava-2.jpeg", photo: "images/repiu-2.jpeg", review: "after tastenya enak, ga yg bikin haus, dan ga nempel banget gtu" },
-      { id: 3, username: "@gheaerest", avatar: "images/ava-3.jpeg", photo: "images/repiu-3.jpeg", review: "lagi acara keluarga besar di Bogor dan iseng order aja, ganyangka enak banget?mau beli lagi kalo pas ke rumah sepupu yuhuu" },
-      { id: 4, username: "@cindycyrano", avatar: "images/ava-4.jpeg", photo: "images/repiu-4.jpeg", review: "rasa creamynya kita approve & suka krn berasa blend in creamy tp gak enek samsek 😋✨ sleeve km jg bagus bgt bs dibikin jd bookmark hahahah sm aku mau di jadiin bookmark 😆🙏🏻" },
-      { id: 5, username: "Fauzan H.", avatar: "images/ava-5.jpeg", photo: "images/repiu-5.jpeg", review: "Creamynya 9/10 manisnya pas" },
-      { id: 6, username: "@dolce_catto", avatar: "images/ava-6.jpeg", photo: "images/repiu-6.jpeg", review: "Matchanya super creamy (kentel konsistensinya) jd pas dicampur es rasanya gak langsung hilang. I'd like to try yang tidak pakai pemanis. ☺️" },
-      { id: 7, username: "@muthiamuthia02", avatar: "images/ava-7.jpeg", photo: "images/repiu-7.jpeg", review: "setelah beberapa kali lewat timeline akhirnya baru kesempatan untuk beli @piu.matcha, creamy banget matchanya passsssss banget" },
-      { id: 8, username: "@ayukemalaptr", avatar: "images/ava-8.jpeg", photo: "images/repiu-8.jpeg", review: "jujur aku gaboong, ini matcha yg aku cari2 selama ini di bogor🫶🏻🫶🏻 rasanya mirip2 matcha arabica di kyoto kak enak bangettt ini creamy parah HUHUU" },
-      { id: 9, username: "@_nadyaakiki_", avatar: "images/ava-9.jpeg", photo: "images/repiu-9.jpeg", review: "Overall aku suka bgttt" }
-    ];
-
-    const escHtml = (s) => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-    const getWibNow = () => {
-      const now = new Date();
-      return new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (3600000 * 7));
-    };
-
-    const grEl = document.getElementById("google-review-link");
-    if (grEl && GOOGLE_REVIEW_URL) grEl.href = GOOGLE_REVIEW_URL;
 
     function fallbackLogo(img, sizeCls) {
       img.outerHTML = `<span class="font-brand font-semibold ${sizeCls} tracking-wide lowercase text-[#1E201D]">piu matcha</span>`;
@@ -730,7 +641,7 @@
         if (!data.ok) return;
 
         const snap = JSON.stringify({
-          s: data.status, c: data.categories, h: data.hero_slides, m: data.menu, mk: data.milks, r: data.re_piu
+          s: data.status, c: data.categories, h: data.hero_slides, m: data.menu, mk: data.milks
         });
         if (snap === lastBackendSnap) return;
         lastBackendSnap = snap;
@@ -762,16 +673,6 @@
         if (Array.isArray(data.milks) && data.milks.length) {
           MILKS = data.milks;
         }
-        if (Array.isArray(data.re_piu) && data.re_piu.length) {
-          const repiuChanged = JSON.stringify(data.re_piu) !== JSON.stringify(RE_PIU_ITEMS);
-          RE_PIU_ITEMS = data.re_piu;
-          localStorage.setItem("piu_repiu_cache", JSON.stringify(RE_PIU_ITEMS));
-          if (repiuChanged) {
-            renderRePiu();
-            repiuOffset = 0;
-            requestAnimationFrame(() => measureRePiuBounds());
-          }
-        }
         renderMenu();
       } catch (_) {
         if (!statusLoaded) { statusLoaded = true; updateStoreStatus(); }
@@ -788,8 +689,6 @@
       if (cachedCats) CATEGORIES = JSON.parse(cachedCats);
       const cachedHero = localStorage.getItem("piu_hero_cache");
       if (cachedHero) { HERO_SLIDES = JSON.parse(cachedHero); heroLoaded = true; }
-      const cachedRePiu = localStorage.getItem("piu_repiu_cache");
-      if (cachedRePiu) RE_PIU_ITEMS = JSON.parse(cachedRePiu);
     } catch (_) {}
 
     let activeCategory = "All";
@@ -829,7 +728,9 @@
 
     function isWeekendByRequest() {
       if (!statusLoaded || MANUAL_STORE_STATUS !== "auto") return false;
-      const day = getWibNow().getDay();
+      const now = new Date();
+      const wibDate = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (3600000 * 7));
+      const day = wibDate.getDay();
       return day === 0 || day === 6;
     }
 
@@ -859,106 +760,72 @@
       document.getElementById("mobile-nav").classList.toggle("hidden");
     }
 
-    // STATUS PILL -> OPENING HOURS POPOVER
-    function toggleStatusHours(e) {
-      if (e) e.stopPropagation();
-      const pop = document.getElementById("status-hours-popover");
-      const btn = document.getElementById("store-status-pill");
-      const chev = document.getElementById("status-chevron");
-      const willOpen = pop.classList.contains("hidden");
-      if (willOpen) {
-        renderOpeningHours();
-        pop.classList.remove("hidden");
-        btn.setAttribute("aria-expanded", "true");
-        chev.classList.add("rotate-180");
-      } else {
-        closeStatusHours();
-      }
-    }
-
-    function closeStatusHours() {
-      const pop = document.getElementById("status-hours-popover");
-      const btn = document.getElementById("store-status-pill");
-      const chev = document.getElementById("status-chevron");
-      if (!pop) return;
-      pop.classList.add("hidden");
-      if (btn) btn.setAttribute("aria-expanded", "false");
-      if (chev) chev.classList.remove("rotate-180");
-    }
-
-    document.addEventListener("click", (e) => {
-      const pop = document.getElementById("status-hours-popover");
-      const wrap = document.getElementById("status-hours-wrap");
-      if (pop && !pop.classList.contains("hidden") && !pop.contains(e.target) && (!wrap || !wrap.contains(e.target))) {
-        closeStatusHours();
-      }
-    });
-
-    // RE-PIU GPU TRANSLATE3D GLIDE + SMOOTH TOUCH/MOUSE/TRACKPAD DRAG
+    // RE-PIU PAUSE-ON-HOVER + MANUAL DRAG/SWIPE + CONTINUOUS GLIDE SLIDER
     let repiuSetWidth = 0;
-    let repiuOffset = 0;
-    let repiuVelocity = 0;
+    let repiuExactScroll = 0;
     let repiuHovering = false;
     let repiuDragging = false;
     let repiuTouching = false;
+    let repiuWheeling = false;
     let repiuLastFrame = 0;
+    let repiuRafId = null;
+    let repiuWheelTimer = null;
+    let repiuTouchTimer = null;
     let repiuInited = false;
 
     function createRePiuCardHTML(item) {
-      const uname = escHtml(item.username || "piu-pel");
-      const initial = escHtml((item.username || "P").replace(/^@/, "").charAt(0).toUpperCase() || "P");
-      const hasAvatar = Boolean(item.avatar && String(item.avatar).trim());
-      const hasPhoto = Boolean(item.photo && String(item.photo).trim());
-
       return `
         <div class="repiu-card w-[66vw] sm:w-[230px] md:w-[225px] shrink-0 bg-white rounded-3xl overflow-hidden border border-[#1E201D]/10 shadow-xs hover:shadow-md transition flex flex-col">
           <div class="aspect-[4/5] w-full bg-[#E8F0DA]/70 overflow-hidden flex items-center justify-center">
-            ${hasPhoto ? `<img src="${escHtml(item.photo)}" alt="${uname}" draggable="false" class="w-full h-full object-cover pointer-events-none" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />` : ""}
-            <span class="${hasPhoto ? "hidden" : ""} text-4xl">🍵</span>
+            <img src="${item.photo}" alt="${item.username}" draggable="false" class="w-full h-full object-cover pointer-events-none" onerror="this.outerHTML='<span class=\\'text-4xl\\'>🍵</span>'" />
           </div>
           <div class="p-4 flex-1 flex flex-col">
             <div class="flex items-center gap-2 mb-2">
-              ${hasAvatar ? `<img src="${escHtml(item.avatar)}" alt="${uname}" draggable="false" class="w-7 h-7 rounded-full object-cover bg-[#E8F0DA] border border-[#1E201D]/10 shrink-0 pointer-events-none" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />` : ""}
-              <span class="${hasAvatar ? "hidden" : ""} w-7 h-7 rounded-full bg-[#E8F0DA] border border-[#1E201D]/10 shrink-0 flex items-center justify-center text-xs font-semibold text-[#2B4712]">${initial}</span>
-              <span class="font-medium text-sm text-[#1E201D] truncate">${uname}</span>
+              <img src="${item.avatar}" alt="${item.username}" draggable="false" class="w-7 h-7 rounded-full object-cover bg-[#E8F0DA] border border-[#1E201D]/10 shrink-0 pointer-events-none"
+                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22><rect width=%2240%22 height=%2240%22 fill=%22%23E8F0DA%22/><text x=%2250%%22 y=%2254%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2218%22>🍵</text></svg>'" />
+              <span class="font-medium text-sm text-[#1E201D] truncate">${item.username}</span>
             </div>
-            <p class="text-sm sm:text-base font-normal text-[#1E201D]/80 leading-relaxed italic">"${escHtml(item.review)}"</p>
+            <p class="text-sm sm:text-base font-normal text-[#1E201D]/80 leading-relaxed italic">"${item.review}"</p>
           </div>
         </div>`;
     }
 
     function renderRePiu() {
-      const track = document.getElementById("re-piu-track");
-      if (!track) return;
+      const slider = document.getElementById("re-piu-slider");
+      if (!slider) return;
       const single = RE_PIU_ITEMS.map(createRePiuCardHTML).join("");
-      track.innerHTML = `
-        <div class="repiu-group flex items-stretch gap-4 pr-4 shrink-0">${single}</div>
-        <div class="repiu-group flex items-stretch gap-4 pr-4 shrink-0" aria-hidden="true">${single}</div>
-      `;
+      slider.innerHTML = single + single + single;
     }
 
     function measureRePiuBounds() {
-      const track = document.getElementById("re-piu-track");
-      if (!track) return;
-      const group = track.querySelector(".repiu-group");
-      if (group) repiuSetWidth = group.offsetWidth;
+      const slider = document.getElementById("re-piu-slider");
+      if (!slider) return;
+      const cards = slider.querySelectorAll(".repiu-card");
+      const count = RE_PIU_ITEMS.length;
+      if (cards.length >= count * 2 + 1) {
+        repiuSetWidth = cards[count].offsetLeft - cards[0].offsetLeft;
+      }
     }
 
-    function applyRePiuTransform() {
-      const track = document.getElementById("re-piu-track");
-      if (!track) return;
-      if (repiuSetWidth > 0) {
-        repiuOffset = ((repiuOffset % repiuSetWidth) + repiuSetWidth) % repiuSetWidth;
+    function wrapRePiuPosition(slider) {
+      if (repiuSetWidth <= 0) return;
+      if (repiuExactScroll >= repiuSetWidth * 2) {
+        repiuExactScroll -= repiuSetWidth;
+        slider.scrollLeft = repiuExactScroll;
+      } else if (repiuExactScroll < repiuSetWidth * 0.25) {
+        repiuExactScroll += repiuSetWidth;
+        slider.scrollLeft = repiuExactScroll;
       }
-      track.style.transform = `translate3d(${-repiuOffset}px, 0, 0)`;
     }
 
     function initRePiuSlider() {
       const slider = document.getElementById("re-piu-slider");
-      const track = document.getElementById("re-piu-track");
-      if (!slider || !track) return;
+      if (!slider) return;
       measureRePiuBounds();
-      applyRePiuTransform();
+      if (repiuSetWidth > 0 && repiuExactScroll === 0) {
+        repiuExactScroll = repiuSetWidth;
+        slider.scrollLeft = repiuExactScroll;
+      }
 
       if (repiuInited) return;
       repiuInited = true;
@@ -968,196 +835,118 @@
         const dt = Math.min(0.05, (now - repiuLastFrame) / 1000);
         repiuLastFrame = now;
 
-        if (!repiuDragging && !repiuTouching && repiuSetWidth > 0 && !document.hidden) {
-          if (Math.abs(repiuVelocity) > 2) {
-            repiuOffset += repiuVelocity * dt;
-            repiuVelocity *= Math.pow(0.92, dt * 60);
-            applyRePiuTransform();
-          } else {
-            repiuVelocity = 0;
-            if (!repiuHovering) {
-              repiuOffset += 52 * dt;
-              applyRePiuTransform();
-            }
-          }
+        if (!repiuHovering && !repiuDragging && !repiuTouching && !repiuWheeling && repiuSetWidth > 0 && !document.hidden) {
+          repiuExactScroll += 52 * dt;
+          wrapRePiuPosition(slider);
+          slider.scrollLeft = repiuExactScroll;
         }
-        requestAnimationFrame(step);
+        repiuRafId = requestAnimationFrame(step);
       };
-      requestAnimationFrame(step);
+      repiuRafId = requestAnimationFrame(step);
 
-      slider.addEventListener("pointerenter", (e) => {
-        if (e.pointerType === "mouse") repiuHovering = true;
+      slider.addEventListener("mouseenter", () => {
+        repiuHovering = true;
       });
-      slider.addEventListener("pointerleave", (e) => {
-        if (e.pointerType === "mouse") {
-          repiuHovering = false;
-          repiuLastFrame = performance.now();
-        }
+      slider.addEventListener("mouseleave", () => {
+        repiuHovering = false;
+        repiuExactScroll = slider.scrollLeft;
+        wrapRePiuPosition(slider);
+        repiuLastFrame = performance.now();
       });
 
-      let mDown = false, mStartX = 0, mStartOff = 0, mLastX = 0, mLastT = 0;
+      let dragStartX = 0, dragStartScroll = 0;
       slider.addEventListener("mousedown", (e) => {
-        if (e.button !== 0) return;
-        mDown = true;
         repiuDragging = true;
-        repiuVelocity = 0;
-        mStartX = e.clientX;
-        mStartOff = repiuOffset;
-        mLastX = e.clientX;
-        mLastT = performance.now();
+        dragStartX = e.pageX;
+        dragStartScroll = slider.scrollLeft;
+        repiuExactScroll = dragStartScroll;
       });
       window.addEventListener("mousemove", (e) => {
-        if (!mDown) return;
+        if (!repiuDragging) return;
         e.preventDefault();
-        const now = performance.now();
-        const dt = Math.max(8, now - mLastT);
-        repiuVelocity = ((mLastX - e.clientX) / dt) * 1000;
-        mLastX = e.clientX;
-        mLastT = now;
-        repiuOffset = mStartOff - (e.clientX - mStartX);
-        applyRePiuTransform();
+        repiuExactScroll = dragStartScroll - (e.pageX - dragStartX);
+        wrapRePiuPosition(slider);
+        slider.scrollLeft = repiuExactScroll;
       });
-      window.addEventListener("mouseup", () => {
-        if (!mDown) return;
-        mDown = false;
+      const stopMouseDrag = () => {
+        if (!repiuDragging) return;
         repiuDragging = false;
-        repiuVelocity = Math.max(-1200, Math.min(1200, repiuVelocity));
-        if (performance.now() - mLastT > 80) repiuVelocity = 0;
+        repiuExactScroll = slider.scrollLeft;
+        wrapRePiuPosition(slider);
         repiuLastFrame = performance.now();
-      });
+      };
+      window.addEventListener("mouseup", stopMouseDrag);
 
-      let tStartX = 0, tStartY = 0, tStartOff = 0, tLocked = null, tLastX = 0, tLastT = 0;
-      slider.addEventListener("touchstart", (e) => {
-        const t = e.touches[0];
+      slider.addEventListener("touchstart", () => {
+        clearTimeout(repiuTouchTimer);
         repiuTouching = true;
-        repiuHovering = false;
-        repiuVelocity = 0;
-        tStartX = t.clientX;
-        tStartY = t.clientY;
-        tStartOff = repiuOffset;
-        tLocked = null;
-        tLastX = t.clientX;
-        tLastT = performance.now();
+        repiuExactScroll = slider.scrollLeft;
       }, { passive: true });
-
-      slider.addEventListener("touchmove", (e) => {
-        if (!repiuTouching) return;
-        const t = e.touches[0];
-        const dx = t.clientX - tStartX;
-        const dy = t.clientY - tStartY;
-
-        if (!tLocked && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
-          tLocked = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
-        }
-        if (tLocked === "y") return;
-        if (tLocked === "x" && e.cancelable) e.preventDefault();
-
-        const now = performance.now();
-        const dt = Math.max(8, now - tLastT);
-        repiuVelocity = ((tLastX - t.clientX) / dt) * 1000;
-        tLastX = t.clientX;
-        tLastT = now;
-        repiuOffset = tStartOff - dx;
-        applyRePiuTransform();
-      }, { passive: false });
-
       const endTouch = () => {
-        if (!repiuTouching) return;
-        repiuTouching = false;
-        repiuHovering = false;
-        if (tLocked !== "x" || performance.now() - tLastT > 90) {
-          repiuVelocity = 0;
-        } else {
-          repiuVelocity = Math.max(-1400, Math.min(1400, repiuVelocity));
-        }
-        repiuLastFrame = performance.now();
+        clearTimeout(repiuTouchTimer);
+        repiuTouchTimer = setTimeout(() => {
+          repiuTouching = false;
+          repiuExactScroll = slider.scrollLeft;
+          wrapRePiuPosition(slider);
+          repiuLastFrame = performance.now();
+        }, 450);
       };
       slider.addEventListener("touchend", endTouch, { passive: true });
       slider.addEventListener("touchcancel", endTouch, { passive: true });
 
       slider.addEventListener("wheel", (e) => {
-        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && e.deltaX !== 0) {
-          e.preventDefault();
-          repiuOffset += e.deltaX;
-          applyRePiuTransform();
+        if (Math.abs(e.deltaX) > 0) {
+          repiuWheeling = true;
+          clearTimeout(repiuWheelTimer);
+          repiuWheelTimer = setTimeout(() => {
+            repiuWheeling = false;
+            repiuExactScroll = slider.scrollLeft;
+            wrapRePiuPosition(slider);
+            repiuLastFrame = performance.now();
+          }, 250);
         }
-      }, { passive: false });
+      }, { passive: true });
+
+      slider.addEventListener("scroll", () => {
+        if (repiuTouching || repiuWheeling || repiuHovering) {
+          repiuExactScroll = slider.scrollLeft;
+          wrapRePiuPosition(slider);
+        }
+      }, { passive: true });
 
       window.addEventListener("resize", () => {
-        const oldW = repiuSetWidth;
+        const oldWidth = repiuSetWidth;
         measureRePiuBounds();
-        if (oldW > 0 && repiuSetWidth > 0) {
-          repiuOffset = (repiuOffset / oldW) * repiuSetWidth;
+        if (oldWidth > 0 && repiuSetWidth > 0) {
+          repiuExactScroll = (repiuExactScroll / oldWidth) * repiuSetWidth;
+          slider.scrollLeft = repiuExactScroll;
         }
-        applyRePiuTransform();
       });
     }
 
-    // =======================================================================
-    // HERO SLIDER — MOBILE-SAFE AUTOPLAY + FULL VIDEO DURATION
-    // =======================================================================
+    // BULLETPROOF CONTINUOUS SLIDING HERO (LIVE DRAG/SWIPE/TRACKPAD 1:1 + AUTO)
     let currentHeroIdx = 0;
     let heroAutoTimer = null;
     let heroSnapTimer = null;
     let heroPaused = false;
+    let heroMouseHovering = false;
     let heroEventsBound = false;
-    let heroActivePos = 0;
-    let heroSlideAdvanced = false;
-    let heroUnlockBound = false;
 
-    function getHeroVideoSrc(src) {
-      const clean = String(src || "").trim();
-      if (!clean) return "";
-      return clean.includes("#") ? clean : clean + "#t=0.001";
-    }
-
-    function buildHeroSlideEl(slide, singleSlide) {
-      const wrap = document.createElement("div");
-      wrap.className = "min-w-full w-full shrink-0 flex items-center justify-center p-2";
+    function buildHeroSlideHTML(slide, singleSlide) {
       if (slide.type === "video") {
-        const v = document.createElement("video");
-        // Set properties BEFORE src so iOS Safari immediately allows muted inline autoplay
-        v.muted = true;
-        v.defaultMuted = true;
-        v.autoplay = true;
-        v.playsInline = true;
-        if (singleSlide) v.loop = true;
-        v.preload = "auto";
-        v.disableRemotePlayback = true;
-        v.setAttribute("muted", "");
-        v.setAttribute("autoplay", "");
-        v.setAttribute("playsinline", "");
-        v.setAttribute("webkit-playsinline", "");
-        v.className = "w-auto h-auto min-w-[180px] min-h-[220px] max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain shadow-md bg-[#E8F0DA]";
-        v.src = getHeroVideoSrc(slide.src);
-        wrap.appendChild(v);
-      } else {
-        const img = document.createElement("img");
-        img.src = slide.src;
-        img.alt = slide.alt || "piu matcha";
-        img.draggable = false;
-        img.className = "w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain shadow-md pointer-events-none";
-        wrap.appendChild(img);
+        return `
+          <div class="min-w-full w-full shrink-0 flex items-center justify-center p-2">
+            <video autoplay muted ${singleSlide ? "loop" : ""} playsinline webkit-playsinline preload="auto"
+              class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md pointer-events-none">
+              <source src="${slide.src}" type="video/mp4">
+            </video>
+          </div>`;
       }
-      return wrap;
-    }
-
-    function bindMobileVideoUnlock() {
-      if (heroUnlockBound) return;
-      heroUnlockBound = true;
-      const tryUnlock = () => {
-        const track = document.getElementById("hero-track");
-        if (!track) return;
-        const activeChild = track.children[heroActivePos];
-        const v = activeChild ? activeChild.querySelector("video") : null;
-        if (v && v.paused && !v.ended) {
-          v.muted = true;
-          v.defaultMuted = true;
-          v.play().catch(() => {});
-        }
-      };
-      document.addEventListener("touchstart", tryUnlock, { passive: true, capture: true });
-      document.addEventListener("click", tryUnlock, { passive: true, capture: true });
+      return `
+        <div class="min-w-full w-full shrink-0 flex items-center justify-center p-2">
+          <img src="${slide.src}" alt="${slide.alt || 'piu matcha'}" draggable="false"
+            class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md pointer-events-none" />
+        </div>`;
     }
 
     function renderHeroSlider() {
@@ -1174,21 +963,11 @@
       const trackSlides = n > 1 ? [...slides, slides[0]] : slides;
       track.style.transition = "none";
       track.style.transform = "translateX(0%)";
-      track.innerHTML = "";
-      trackSlides.forEach(s => track.appendChild(buildHeroSlideEl(s, n === 1)));
+      track.innerHTML = trackSlides.map(s => buildHeroSlideHTML(s, n === 1)).join("");
       currentHeroIdx = 0;
-      heroActivePos = 0;
-
-      bindMobileVideoUnlock();
 
       if (n <= 1) {
         dots.innerHTML = "";
-        const singleVid = track.querySelector("video");
-        if (singleVid) {
-          singleVid.muted = true;
-          singleVid.defaultMuted = true;
-          singleVid.play().catch(() => {});
-        }
         return;
       }
 
@@ -1201,18 +980,173 @@
 
       if (!heroEventsBound) {
         heroEventsBound = true;
+        let isDragging = false;
         let dragStartX = 0;
-        slider.addEventListener("mouseenter", () => { heroPaused = true; clearTimeout(heroAutoTimer); });
-        slider.addEventListener("mouseleave", () => { heroPaused = false; scheduleHeroSlide(); });
-        slider.addEventListener("touchstart", (e) => { heroPaused = true; clearTimeout(heroAutoTimer); dragStartX = e.touches[0].clientX; }, { passive: true });
-        slider.addEventListener("touchend", (e) => {
-          heroPaused = false;
-          const diff = e.changedTouches[0].clientX - dragStartX;
-          if (diff < -40) goToHeroSlide((currentHeroIdx + 1) % HERO_SLIDES.length);
-          else if (diff > 40) goToHeroSlide((currentHeroIdx - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
-          else scheduleHeroSlide();
+        let dragStartY = 0;
+        let dragDeltaX = 0;
+        let dragLockedAxis = null;
+        let baseTrackPos = 0;
+
+        let isWheeling = false;
+        let wheelDeltaX = 0;
+        let wheelBasePos = 0;
+        let wheelEndTimer = null;
+        let wheelCooldownUntil = 0;
+
+        const finishHeroSwipe = (deltaX, activeBase) => {
+          const nSlides = HERO_SLIDES.length;
+          const threshold = Math.max(28, Math.min(50, (slider.clientWidth || 320) * 0.1));
+
+          if (deltaX < -threshold) {
+            if (currentHeroIdx === nSlides - 1) {
+              track.style.transition = "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)";
+              track.style.transform = `translateX(-${nSlides * 100}%)`;
+              updateHeroDots(0);
+              currentHeroIdx = 0;
+              applyHeroMediaState(nSlides);
+              heroSnapTimer = setTimeout(() => {
+                track.style.transition = "none";
+                track.style.transform = "translateX(0%)";
+                applyHeroMediaState(0);
+              }, 400);
+            } else {
+              goToHeroSlide(currentHeroIdx + 1);
+            }
+          } else if (deltaX > threshold) {
+            if (currentHeroIdx === 0) {
+              track.style.transition = "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)";
+              track.style.transform = `translateX(-${(nSlides - 1) * 100}%)`;
+              currentHeroIdx = nSlides - 1;
+              updateHeroDots(currentHeroIdx);
+              applyHeroMediaState(currentHeroIdx);
+            } else {
+              goToHeroSlide(currentHeroIdx - 1);
+            }
+          } else {
+            track.style.transition = "transform 280ms ease-out";
+            track.style.transform = `translateX(-${activeBase * 100}%)`;
+            if (activeBase === nSlides) {
+              heroSnapTimer = setTimeout(() => {
+                track.style.transition = "none";
+                track.style.transform = "translateX(0%)";
+              }, 290);
+            }
+          }
+
+          heroPaused = heroMouseHovering;
+          if (!heroPaused) scheduleHeroSlide();
+        };
+
+        const beginDrag = (x, y) => {
+          const nSlides = HERO_SLIDES.length;
+          if (nSlides <= 1) return;
+          clearTimeout(heroAutoTimer);
+          clearTimeout(heroSnapTimer);
+          clearTimeout(wheelEndTimer);
+          isWheeling = false;
+          heroPaused = true;
+          isDragging = true;
+          dragStartX = x;
+          dragStartY = y;
+          dragDeltaX = 0;
+          dragLockedAxis = null;
+          baseTrackPos = currentHeroIdx;
+          track.style.transition = "none";
+          track.style.transform = `translateX(-${baseTrackPos * 100}%)`;
+        };
+
+        const moveDrag = (x, y, evt) => {
+          if (!isDragging) return;
+          const nSlides = HERO_SLIDES.length;
+          const dx = x - dragStartX;
+          const dy = y - dragStartY;
+
+          if (!dragLockedAxis && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) {
+            dragLockedAxis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+          }
+          if (dragLockedAxis === "y") return;
+          if (dragLockedAxis === "x" && evt && evt.cancelable) evt.preventDefault();
+
+          dragDeltaX = dx;
+          const activeBase = (currentHeroIdx === 0 && dragDeltaX > 0) ? nSlides : currentHeroIdx;
+          baseTrackPos = activeBase;
+          track.style.transform = `translateX(calc(-${activeBase * 100}% + ${dragDeltaX}px))`;
+        };
+
+        const endDrag = () => {
+          if (!isDragging) return;
+          isDragging = false;
+          finishHeroSwipe(dragDeltaX, baseTrackPos);
+        };
+
+        // Mouse hover + drag
+        slider.addEventListener("mouseenter", () => {
+          heroMouseHovering = true;
+          heroPaused = true;
+          clearTimeout(heroAutoTimer);
+        });
+        slider.addEventListener("mouseleave", () => {
+          heroMouseHovering = false;
+          if (!isDragging && !isWheeling) {
+            heroPaused = false;
+            scheduleHeroSlide();
+          }
+        });
+        slider.addEventListener("mousedown", (e) => {
+          if (e.button !== 0) return;
+          beginDrag(e.clientX, e.clientY);
+        });
+        window.addEventListener("mousemove", (e) => moveDrag(e.clientX, e.clientY, e));
+        window.addEventListener("mouseup", endDrag);
+
+        // Touch swipe
+        slider.addEventListener("touchstart", (e) => {
+          const t = e.touches[0];
+          beginDrag(t.clientX, t.clientY);
         }, { passive: true });
+        slider.addEventListener("touchmove", (e) => {
+          const t = e.touches[0];
+          moveDrag(t.clientX, t.clientY, e);
+        }, { passive: false });
+        slider.addEventListener("touchend", endDrag, { passive: true });
+        slider.addEventListener("touchcancel", endDrag, { passive: true });
+
+        // Trackpad horizontal swipe: live 1:1 tracking even at slow speeds
+        slider.addEventListener("wheel", (e) => {
+          const nSlides = HERO_SLIDES.length;
+          if (nSlides <= 1) return;
+          if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || e.deltaX === 0) return;
+
+          e.preventDefault();
+          if (Date.now() < wheelCooldownUntil) return;
+
+          if (!isWheeling) {
+            clearTimeout(heroAutoTimer);
+            clearTimeout(heroSnapTimer);
+            isWheeling = true;
+            heroPaused = true;
+            wheelDeltaX = 0;
+            wheelBasePos = currentHeroIdx;
+            track.style.transition = "none";
+            track.style.transform = `translateX(-${wheelBasePos * 100}%)`;
+          }
+
+          const maxPull = (slider.clientWidth || 400) * 0.95;
+          wheelDeltaX = Math.max(-maxPull, Math.min(maxPull, wheelDeltaX - e.deltaX));
+          wheelBasePos = (currentHeroIdx === 0 && wheelDeltaX > 0) ? nSlides : currentHeroIdx;
+          track.style.transform = `translateX(calc(-${wheelBasePos * 100}% + ${wheelDeltaX}px))`;
+
+          clearTimeout(wheelEndTimer);
+          wheelEndTimer = setTimeout(() => {
+            isWheeling = false;
+            wheelCooldownUntil = Date.now() + 420;
+            finishHeroSwipe(wheelDeltaX, wheelBasePos);
+            wheelDeltaX = 0;
+          }, 120);
+        }, { passive: false });
       }
+
+      scheduleHeroSlide();
     }
 
     function goToHeroSlide(idx) {
@@ -1223,43 +1157,37 @@
       clearTimeout(heroAutoTimer);
       clearTimeout(heroSnapTimer);
       currentHeroIdx = (idx + n) % n;
-      heroActivePos = currentHeroIdx;
 
-      track.style.transition = "transform 450ms ease-out";
+      track.style.transition = "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)";
       track.style.transform = `translateX(-${currentHeroIdx * 100}%)`;
       updateHeroDots(currentHeroIdx);
       applyHeroMediaState(currentHeroIdx);
     }
 
-    function advanceHeroSlide() {
+    function advanceHeroSlide(forceManual = false) {
       const track = document.getElementById("hero-track");
       const n = HERO_SLIDES.length;
-      if (!track || n <= 1 || heroPaused) return;
+      if (!track || n <= 1 || (heroPaused && !forceManual)) return;
 
       clearTimeout(heroAutoTimer);
       clearTimeout(heroSnapTimer);
       const nextPos = currentHeroIdx + 1;
 
-      track.style.transition = "transform 450ms ease-out";
+      track.style.transition = "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)";
       track.style.transform = `translateX(-${nextPos * 100}%)`;
 
       if (nextPos === n) {
         updateHeroDots(0);
         currentHeroIdx = 0;
-        heroActivePos = n;
         applyHeroMediaState(n);
 
         heroSnapTimer = setTimeout(() => {
-          const cloneVid = track.children[n]?.querySelector("video");
-          const savedTime = cloneVid && isFinite(cloneVid.currentTime) ? cloneVid.currentTime : null;
           track.style.transition = "none";
           track.style.transform = "translateX(0%)";
-          heroActivePos = 0;
-          applyHeroMediaState(0, savedTime);
-        }, 460);
+          applyHeroMediaState(0);
+        }, 440);
       } else {
         currentHeroIdx = nextPos;
-        heroActivePos = nextPos;
         updateHeroDots(currentHeroIdx);
         applyHeroMediaState(currentHeroIdx);
       }
@@ -1273,77 +1201,33 @@
       }
     }
 
-    function applyHeroMediaState(trackPosition, preserveTime = null) {
+    function applyHeroMediaState(trackPosition) {
       const track = document.getElementById("hero-track");
       const n = HERO_SLIDES.length;
       if (!track) return;
 
       clearTimeout(heroAutoTimer);
-      heroSlideAdvanced = false;
       const realIdx = trackPosition % n;
       const slide = HERO_SLIDES[realIdx];
-
-      const advanceOnce = () => {
-        if (heroSlideAdvanced || heroPaused || heroActivePos !== trackPosition) return;
-        heroSlideAdvanced = true;
-        advanceHeroSlide();
-      };
 
       Array.from(track.children).forEach((child, i) => {
         const v = child.querySelector("video");
         if (!v) return;
         v.onended = null;
-        v.ontimeupdate = null;
-        v.oncanplay = null;
-        v.onerror = null;
-
         if (i === trackPosition) {
           v.muted = true;
-          v.defaultMuted = true;
-
-          if (v.readyState >= 1) {
-            try { v.currentTime = preserveTime !== null ? preserveTime : 0; } catch (_) {}
-          }
-
-          v.onended = advanceOnce;
-          v.ontimeupdate = () => {
-            if (v.duration && isFinite(v.duration) && v.duration > 0.5 && v.currentTime >= v.duration - 0.15) {
-              advanceOnce();
-            }
-          };
-          v.onerror = () => {
-            if (!heroPaused) heroAutoTimer = setTimeout(advanceOnce, 2000);
-          };
-
-          const tryPlay = () => {
-            if (heroActivePos !== trackPosition || heroSlideAdvanced) return;
-            v.muted = true;
-            const p = v.play();
-            if (p && typeof p.catch === "function") {
-              p.catch((err) => {
-                if (err && err.name === "NotAllowedError" && !heroPaused) {
-                  heroAutoTimer = setTimeout(advanceOnce, 3500);
-                }
-              });
-            }
-          };
-
-          if (v.readyState >= 2) {
-            tryPlay();
-          } else {
-            v.oncanplay = tryPlay;
-            tryPlay();
-          }
+          v.currentTime = 0;
+          v.onended = () => { if (!heroPaused) advanceHeroSlide(); };
+          const p = v.play();
+          if (p && p.catch) p.catch(() => { if (!heroPaused) heroAutoTimer = setTimeout(advanceHeroSlide, 2500); });
         } else {
           v.pause();
-          if (v.readyState >= 1) {
-            try { v.currentTime = 0; } catch (_) {}
-          }
+          v.currentTime = 0;
         }
       });
 
       if (slide && slide.type !== "video" && !heroPaused) {
-        heroAutoTimer = setTimeout(advanceOnce, 2000);
+        heroAutoTimer = setTimeout(advanceHeroSlide, 2000);
       }
     }
 
@@ -1353,24 +1237,14 @@
       if (!track || n <= 1) return;
       clearTimeout(heroAutoTimer);
 
-      const slide = HERO_SLIDES[currentHeroIdx];
-      const activeEl = track.children[heroActivePos];
+      const activeEl = track.children[currentHeroIdx];
       const v = activeEl ? activeEl.querySelector("video") : null;
 
       if (v) {
-        if (v.ended) {
-          advanceHeroSlide();
-        } else if (v.paused) {
-          v.muted = true;
-          v.defaultMuted = true;
-          v.play().catch((err) => {
-            if (err && err.name === "NotAllowedError" && !heroPaused) {
-              heroAutoTimer = setTimeout(() => { if (!heroPaused) advanceHeroSlide(); }, 3500);
-            }
-          });
-        }
-      } else if (slide && slide.type !== "video") {
-        heroAutoTimer = setTimeout(() => { if (!heroPaused) advanceHeroSlide(); }, 2000);
+        if (v.ended) advanceHeroSlide();
+        else if (v.paused) v.play().catch(() => { heroAutoTimer = setTimeout(advanceHeroSlide, 2500); });
+      } else {
+        heroAutoTimer = setTimeout(advanceHeroSlide, 2000);
       }
     }
 
@@ -1683,30 +1557,25 @@
     }
 
     function renderOpeningHours() {
+      const schedule = [
+        { day: "Monday", hours: "10:00 – 22:00 WIB" },
+        { day: "Tuesday", hours: "10:00 – 22:00 WIB" },
+        { day: "Wednesday", hours: "10:00 – 22:00 WIB" },
+        { day: "Thursday", hours: "10:00 – 22:00 WIB" },
+        { day: "Friday", hours: "10:00 – 22:00 WIB" },
+        { day: "Saturday", hours: "by request (please message via whatsapp first)" },
+        { day: "Sunday", hours: "by request (please message via whatsapp first)" }
+      ];
       const jsDays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-      const todayName = jsDays[getWibNow().getDay()];
-      const todayEntry = OPENING_SCHEDULE.find(s => s.day === todayName);
+      const todayName = jsDays[new Date().getDay()];
+      const todayEntry = schedule.find(s => s.day === todayName);
       document.getElementById("today-label").textContent = `Today · ${todayName}`;
       document.getElementById("today-hours").textContent = todayEntry.hours;
-
-      document.getElementById("hours-list").innerHTML = OPENING_SCHEDULE.map(entry => `
+      document.getElementById("hours-list").innerHTML = schedule.map(entry => `
         <div class="rounded-xl px-5 py-3 flex items-center justify-between text-sm md:text-base border ${entry.day === todayName ? "bg-[#FAFBF6] border-[#496F1A]/40 font-semibold text-[#1E201D]" : "bg-[#FAFBF6]/70 border-[#1E201D]/5 font-normal text-[#1E201D]/75"}">
           <span>${entry.day}</span>
           <span class="${entry.hours.includes('request') ? 'text-xs md:text-sm font-normal italic text-[#496F1A] text-right' : ''}">${entry.hours}</span>
         </div>`).join("");
-
-      const popList = document.getElementById("status-hours-list");
-      if (popList) {
-        popList.innerHTML = OPENING_SCHEDULE.map(entry => {
-          const isToday = entry.day === todayName;
-          const isReq = entry.hours.includes("request");
-          return `
-            <div class="rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 text-xs sm:text-sm border ${isToday ? "bg-[#E8F0DA] border-[#496F1A]/40 font-semibold text-[#1E201D]" : "bg-white border-[#1E201D]/5 font-normal text-[#1E201D]/75"}">
-              <span class="shrink-0">${entry.day}${isToday ? ' <span class="text-[10px] uppercase tracking-wider text-[#496F1A] font-semibold">• Today</span>' : ""}</span>
-              <span class="${isReq ? 'text-[11px] font-medium italic text-[#496F1A] text-right' : 'text-right'}">${isReq ? "by request" : entry.hours}</span>
-            </div>`;
-        }).join("");
-      }
     }
 
     function toggleHours() {
@@ -1737,7 +1606,8 @@
       if (MANUAL_STORE_STATUS === "closed") { renderMenu(); return setClosed(); }
       if (MANUAL_STORE_STATUS === "open") { renderMenu(); return setOpen(); }
 
-      const wibDate = getWibNow();
+      const now = new Date();
+      const wibDate = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (3600000 * 7));
       const day = wibDate.getDay(), hour = wibDate.getHours();
       const isWeekend = (day === 0 || day === 6);
 
@@ -1756,7 +1626,6 @@
         closeCartModal();
         closeMenuOverviewModal();
         closeWeekendModal();
-        closeStatusHours();
       }
     });
 
@@ -1789,6 +1658,7 @@
 
     window.addEventListener("load", () => {
       measureRePiuBounds();
+      initRePiuSlider();
     });
   </script>
 </body>
