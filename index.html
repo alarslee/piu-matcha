@@ -86,7 +86,7 @@
 
   <!-- TOP NAVBAR (#82B330): Logo Left | Menu Center | Status + Order Right -->
   <header class="sticky top-0 z-30 bg-[#82B330]/95 backdrop-blur border-b border-[#1E201D]/10">
-    <div class="relative max-w-6xl mx-auto px-4 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between sm:grid sm:grid-cols-[1fr_auto_1fr] gap-3 md:gap-4">
+    <div class="max-w-6xl mx-auto px-4 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between sm:grid sm:grid-cols-[1fr_auto_1fr] gap-3 md:gap-4">
       
       <!-- LEFT: Brand Logo (Desktop & Mobile) -->
       <div class="flex items-center justify-self-start">
@@ -345,7 +345,7 @@
       </div>
     </div>
 
-    <!-- GOOGLE REVIEWS CTA (Save your uploaded logo as images/google-reviews.png) -->
+    <!-- GOOGLE REVIEWS CTA -->
     <div class="max-w-4xl mx-auto px-5 mt-10 text-center">
       <p class="font-semibold text-base sm:text-lg text-[#1E201D] mb-4 sm:whitespace-nowrap">
         leave a google review so more matcha lovers in Bogor can find piu!
@@ -378,7 +378,7 @@
         <!-- RIGHT: Centered header/button, left-aligned details for easy reading -->
         <div class="p-7 sm:p-10 md:p-12 flex flex-col items-center justify-center text-center">
           <p class="text-xs tracking-widest uppercase text-[#496F1A] font-semibold mb-2">— FIND US —</p>
-          <h3 class="font-brand font-semibold text-3xl sm:text-4xl mb-2.5 lowercase text-[#1E201D] tracking-tight">Bogor home café</h3>
+          <h3 class="font-brand font-semibold text-3xl sm:text-4xl mb-2.5 lowercase text-[#1E201D] tracking-tight">bogor home café</h3>
           <span class="inline-block bg-[#EDA5BA]/55 text-[#1E201D] text-xs font-semibold px-3.5 py-1 rounded-full mb-5 uppercase tracking-wider">no dine-in</span>
           <div class="w-full max-w-sm text-left space-y-3 mb-6">
             <p class="text-sm sm:text-base font-medium text-[#1E201D] leading-relaxed">
@@ -1119,6 +1119,7 @@
               <span class="text-xs font-medium text-[#1E201D]/60">loading video...</span>
             </div>
             <video autoplay muted ${singleSlide ? "loop" : ""} playsinline webkit-playsinline preload="auto"
+              poster="images/hero-illustration.jpeg"
               onloadeddata="this.previousElementSibling && (this.previousElementSibling.style.display='none')"
               oncanplay="this.previousElementSibling && (this.previousElementSibling.style.display='none')"
               onplaying="this.previousElementSibling && (this.previousElementSibling.style.display='none')"
@@ -1135,7 +1136,6 @@
     }
 
     function primeHeroVideos(track) {
-      // Honor muted/playsinline as JS properties without calling v.load() (so buffering isn't restarted!)
       Array.from(track.querySelectorAll("video")).forEach((v) => {
         v.muted = true;
         v.defaultMuted = true;
