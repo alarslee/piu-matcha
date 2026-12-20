@@ -1091,14 +1091,14 @@
     let heroMouseHovering = false;
     let heroEventsBound = false;
 
-    function buildHeroSlideHTML(slide, singleSlide) {
+    function buildHeroSlideHTML(slide, singleSlide, isClone = false) {
       if (slide.type === "video") {
         const src = String(slide.src || "");
         const vSrc = src.includes("#") ? src : `${src}#t=0.001`;
         return `
           <div class="min-w-full w-full shrink-0 flex items-center justify-center p-2">
-            <video src="${escHtml(vSrc)}" autoplay muted ${singleSlide ? "loop" : ""} playsinline webkit-playsinline preload="auto"
-              class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md bg-[#FAFBF6]/50 pointer-events-none"></video>
+            <video src="${escHtml(vSrc)}" muted ${singleSlide ? "loop" : ""} playsinline webkit-playsinline preload="${isClone ? "metadata" : "auto"}"
+              class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain shadow-md bg-[#FAFBF6]/50 pointer-events-none"></video>
           </div>`;
       }
       return `
@@ -1136,12 +1136,13 @@
       const trackSlides = n > 1 ? [...slides, slides[0]] : slides;
       track.style.transition = "none";
       track.style.transform = "translateX(0%)";
-      track.innerHTML = trackSlides.map(s => buildHeroSlideHTML(s, n === 1)).join("");
+      track.innerHTML = trackSlides.map((s, idx) => buildHeroSlideHTML(s, n === 1, n > 1 && idx === n)).join("");
       primeHeroVideos(track);
       currentHeroIdx = 0;
 
       if (n <= 1) {
         dots.innerHTML = "";
+        applyHeroMediaState(0);
         return;
       }
 
@@ -1394,22 +1395,26 @@
           if (v.readyState >= 1) {
             try { v.currentTime = 0; } catch (_) {}
           }
-          v.onended = () => { if (!heroPaused) advanceHeroSlide(); };
+          v.onended = () => { if (n > 1 && !heroPaused) advanceHeroSlide(); };
           const tryPlay = () => {
+            v.muted = true;
+            v.defaultMuted = true;
             const p = v.play();
             if (p && p.catch) {
               p.catch(() => {
-                if (!heroPaused) heroAutoTimer = setTimeout(advanceHeroSlide, 4500);
+                if (n > 1 && !heroPaused) heroAutoTimer = setTimeout(advanceHeroSlide, 4500);
               });
             }
           };
-          if (v.readyState >= 2) {
-            tryPlay();
-          } else {
+          tryPlay();
+          if (v.readyState < 2) {
+            v.addEventListener("loadeddata", tryPlay, { once: true });
             v.addEventListener("canplay", tryPlay, { once: true });
-            heroAutoTimer = setTimeout(() => {
-              if (!heroPaused && v.paused && v.readyState < 2) advanceHeroSlide();
-            }, 6000);
+            if (n > 1) {
+              heroAutoTimer = setTimeout(() => {
+                if (!heroPaused && v.paused && v.readyState < 2) advanceHeroSlide();
+              }, 6000);
+            }
             v.addEventListener("playing", () => clearTimeout(heroAutoTimer), { once: true });
           }
         } else {
@@ -1420,7 +1425,7 @@
         }
       });
 
-      if (slide && slide.type !== "video" && !heroPaused) {
+      if (n > 1 && slide && slide.type !== "video" && !heroPaused) {
         heroAutoTimer = setTimeout(advanceHeroSlide, 2000);
       }
     }
