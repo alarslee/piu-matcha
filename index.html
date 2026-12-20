@@ -185,7 +185,7 @@
       <!-- TRUE SLIDING HERO (MOBILE-SAFE VIDEO FIX) -->
       <div class="flex flex-col items-center justify-center w-full">
         <div id="hero-slider" class="relative w-full max-w-lg lg:max-w-xl overflow-hidden py-3 select-none">
-          <div id="hero-track" class="flex will-change-transform">
+          <div id="hero-track" class="flex">
             <!-- Populated by JS -->
           </div>
         </div>
@@ -360,8 +360,6 @@
   <!-- FIND US (MAP + CARD) & OPENING HOURS (#E8F0DA) -->
   <section id="find-us" class="bg-[#E8F0DA] pt-14 pb-12 px-5 border-t border-[#1E201D]/10">
     <div class="max-w-5xl mx-auto space-y-10">
-
-      <!-- SIDE-BY-SIDE: GOOGLE MAPS (LEFT) + FIND US (RIGHT) -->
       <div class="bg-[#FAFBF6] rounded-3xl overflow-hidden shadow-sm border border-[#1E201D]/10 grid md:grid-cols-2">
         <div class="relative w-full min-h-[300px] sm:min-h-[360px] md:min-h-[420px] bg-[#E8F0DA]">
           <iframe
@@ -1090,41 +1088,62 @@
     }
 
     // =======================================================================
-    // TRUE SLIDING HERO (FIXED FOR iOS SAFARI / ANDROID MOBILE BLANK VIDEO)
+    // TRUE SLIDING HERO (DOM-BUILT <video> FOR iOS SAFARI & MOBILE CHROME)
     // =======================================================================
     let currentHeroIdx = 0, heroAutoTimer = null, heroPaused = false, heroEventsBound = false;
 
-    function buildHeroSlideHTML(slide, singleSlide) {
-      if (slide.type === "video") {
-        // Wrapper holds rounded-[32px] + shadow-md so NO CSS filter sits on <video>
-        // (drop-shadow filter on <video> inside transform makes iOS Safari render it blank!)
-        const vidSrc = String(slide.src || "").includes("#") ? slide.src : `${slide.src}#t=0.001`;
-        return `
-          <div class="min-w-full w-full shrink-0 flex items-center justify-center p-2">
-            <div class="rounded-[32px] overflow-hidden shadow-md max-w-full inline-flex items-center justify-center">
-              <video src="${escHtml(vidSrc)}" autoplay muted ${singleSlide ? "loop" : ""} playsinline webkit-playsinline preload="auto"
-                class="block w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] min-h-[260px] object-contain"
-                style="transform: translateZ(0);"></video>
-            </div>
-          </div>`;
-      }
-      return `
-        <div class="min-w-full w-full shrink-0 flex items-center justify-center p-2">
-          <img src="${escHtml(slide.src)}" alt="${escHtml(slide.alt || 'piu matcha')}" draggable="false"
-            class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md pointer-events-none" />
-        </div>`;
-    }
+    function buildHeroSlideEl(slide, singleSlide) {
+      const outer = document.createElement("div");
+      outer.className = "min-w-full w-full shrink-0 flex items-center justify-center p-2";
 
-    function primeAllHeroVideos(track) {
-      Array.from(track.querySelectorAll("video")).forEach((v) => {
+      if (slide.type === "video") {
+        const frame = document.createElement("div");
+        frame.className = "relative rounded-[32px] overflow-hidden shadow-md bg-[#FAFBF6]/60 max-w-full flex items-center justify-center";
+
+        const v = document.createElement("video");
+        v.src = slide.src;
         v.defaultMuted = true;
         v.muted = true;
+        v.autoplay = true;
         v.playsInline = true;
+        v.preload = "auto";
+        if (singleSlide) v.loop = true;
         v.setAttribute("muted", "");
+        v.setAttribute("autoplay", "");
         v.setAttribute("playsinline", "");
         v.setAttribute("webkit-playsinline", "");
-        try { if (v.readyState === 0) v.load(); } catch (_) {}
-      });
+        v.className = "block w-full max-w-[320px] sm:max-w-none sm:w-auto h-auto max-h-[55vh] md:max-h-[68vh] min-h-[260px] object-contain";
+
+        // Tap-to-play pill (ONLY shown if mobile OS blocks autoplay, e.g. Low Power Mode)
+        const playBtn = document.createElement("button");
+        playBtn.type = "button";
+        playBtn.textContent = "▶ Tap to play";
+        playBtn.className = "hero-tap-play hidden absolute inset-0 m-auto h-fit w-fit bg-[#1E201D]/75 text-[#FAFBF6] text-xs font-semibold px-4 py-2 rounded-full backdrop-blur-xs";
+        playBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          v.muted = true;
+          v.play().then(() => playBtn.classList.add("hidden")).catch(() => {});
+        });
+
+        v.addEventListener("playing", () => playBtn.classList.add("hidden"));
+        v.addEventListener("error", () => {
+          playBtn.textContent = "Video unavailable";
+          playBtn.classList.remove("hidden");
+        });
+
+        frame.appendChild(v);
+        frame.appendChild(playBtn);
+        outer.appendChild(frame);
+      } else {
+        const img = document.createElement("img");
+        img.src = slide.src;
+        img.alt = slide.alt || "piu matcha";
+        img.draggable = false;
+        img.className = "w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md pointer-events-none";
+        outer.appendChild(img);
+      }
+
+      return outer;
     }
 
     function renderHeroSlider() {
@@ -1140,8 +1159,9 @@
       const trackSlides = n > 1 ? [...slides, slides[0]] : slides;
       track.style.transition = "none";
       track.style.transform = "translateX(0%)";
-      track.innerHTML = trackSlides.map(s => buildHeroSlideHTML(s, n === 1)).join("");
-      primeAllHeroVideos(track);
+      track.innerHTML = "";
+      trackSlides.forEach(s => track.appendChild(buildHeroSlideEl(s, n === 1)));
+      track.querySelectorAll("video").forEach(v => { try { v.load(); } catch (_) {} });
       currentHeroIdx = 0;
 
       if (n <= 1) {
@@ -1224,6 +1244,25 @@
       }
     }
 
+    function tryPlayHeroVideo(child) {
+      const v = child.querySelector("video");
+      const playBtn = child.querySelector(".hero-tap-play");
+      if (!v) return;
+      v.defaultMuted = true;
+      v.muted = true;
+      v.playsInline = true;
+      try { if (v.readyState >= 1) v.currentTime = 0; } catch (_) {}
+      v.onended = () => { if (!heroPaused) advanceHeroSlide(); };
+      const p = v.play();
+      if (p && p.then) {
+        p.then(() => { if (playBtn) playBtn.classList.add("hidden"); })
+         .catch(() => {
+           if (playBtn) playBtn.classList.remove("hidden");
+           if (!heroPaused) heroAutoTimer = setTimeout(advanceHeroSlide, 3500);
+         });
+      }
+    }
+
     function applyHeroMediaState(trackPosition) {
       const track = document.getElementById("hero-track");
       const n = HERO_SLIDES.length;
@@ -1238,15 +1277,7 @@
         if (!v) return;
         v.onended = null;
         if (i === trackPosition) {
-          v.defaultMuted = true;
-          v.muted = true;
-          v.playsInline = true;
-          try { if (v.readyState >= 1) v.currentTime = 0; } catch (_) {}
-          v.onended = () => { if (!heroPaused) advanceHeroSlide(); };
-          const p = v.play();
-          if (p && p.catch) p.catch(() => {
-            if (!heroPaused) heroAutoTimer = setTimeout(advanceHeroSlide, 2500);
-          });
+          tryPlayHeroVideo(child);
         } else {
           try { v.pause(); } catch (_) {}
         }
@@ -1268,11 +1299,7 @@
 
       if (v) {
         if (v.ended) advanceHeroSlide();
-        else if (v.paused) {
-          v.defaultMuted = true;
-          v.muted = true;
-          v.play().catch(() => { heroAutoTimer = setTimeout(advanceHeroSlide, 2500); });
-        }
+        else if (v.paused) tryPlayHeroVideo(activeEl);
       } else {
         heroAutoTimer = setTimeout(advanceHeroSlide, 2000);
       }
