@@ -346,7 +346,7 @@
     </div>
   </section>
 
-  <!-- FIND US (MAP + LEFT-ALIGNED CARD) & OPENING HOURS (#E8F0DA) -->
+  <!-- FIND US (MAP + CARD) & OPENING HOURS (#E8F0DA) -->
   <section id="find-us" class="bg-[#E8F0DA] pt-14 pb-12 px-5 border-t border-[#1E201D]/10">
     <div class="max-w-5xl mx-auto space-y-10">
 
@@ -365,18 +365,20 @@
           </iframe>
         </div>
 
-        <!-- RIGHT: Left-aligned Find Us Card + Full Address -->
-        <div class="p-7 sm:p-10 md:p-12 flex flex-col items-start justify-center text-left">
+        <!-- RIGHT: Centered header/button, left-aligned details for easy reading -->
+        <div class="p-7 sm:p-10 md:p-12 flex flex-col items-center justify-center text-center">
           <p class="text-xs tracking-widest uppercase text-[#496F1A] font-semibold mb-2">— FIND US —</p>
           <h3 class="font-brand font-semibold text-3xl sm:text-4xl mb-2.5 lowercase text-[#1E201D] tracking-tight">Bogor home café</h3>
           <span class="inline-block bg-[#EDA5BA]/55 text-[#1E201D] text-xs font-semibold px-3.5 py-1 rounded-full mb-5 uppercase tracking-wider">no dine-in</span>
-          <p class="text-sm sm:text-base font-medium text-[#1E201D] mb-4 leading-relaxed">
-            Komp. BPPB, Perum. Selakopi Hijau B1,<br>
-            Bogor Barat
-          </p>
-          <p class="text-sm sm:text-base font-normal text-[#1E201D]/75 mb-6 leading-relaxed max-w-sm">
-            got questions, bulk events, special hours, or feedback &amp; complaints? message piu directly!
-          </p>
+          <div class="w-full max-w-sm text-left space-y-3 mb-6">
+            <p class="text-sm sm:text-base font-medium text-[#1E201D] leading-relaxed">
+              Komp. BPPB, Perum. Selakopi Hijau B1,<br>
+              Bogor Barat
+            </p>
+            <p class="text-sm sm:text-base font-normal text-[#1E201D]/75 leading-relaxed">
+              got questions, bulk events, special hours, or feedback &amp; complaints? message piu directly!
+            </p>
+          </div>
           <button onclick="openDirectWhatsApp()" class="inline-flex items-center justify-center bg-[#496F1A] hover:bg-[#2B4712] text-[#FAFBF6] text-base font-semibold px-8 py-3.5 rounded-full shadow-sm transition">
             Chat via WhatsApp
           </button>
