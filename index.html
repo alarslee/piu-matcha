@@ -354,7 +354,6 @@
       <div class="bg-[#FAFBF6] rounded-3xl overflow-hidden shadow-sm border border-[#1E201D]/10 grid md:grid-cols-2">
         <!-- LEFT: Interactive Scrollable Google Map -->
         <div class="relative w-full min-h-[300px] sm:min-h-[360px] md:min-h-[420px] bg-[#E8F0DA]">
-          <!-- Replace src below with your exact Google Maps Share -> Embed a map URL if needed -->
           <iframe
             title="piu matcha Bogor location map"
             src="https://maps.google.com/maps?q=Komp.%20BPPB,%20Perum.%20Selakopi%20Hijau%20B1,%20Bogor%20Barat&t=&z=16&ie=UTF8&iwloc=&output=embed"
@@ -590,7 +589,6 @@
     const BRAND_NAME = "piu matcha";
     const WA_NUMBER = "6285121003320";
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby32HSmFAVGZjhE2qiplP-uiB8ZKvWSV7EGiIY-JYAQbO8EcML-9Hu34PXWLCe1mdga/exec";
-    // Paste your exact Google Review link below (e.g. "https://g.page/r/YOUR_ID/review")
     const GOOGLE_REVIEW_URL = "https://www.google.com/maps/search/?api=1&query=piu+matcha+Komp.+BPPB+Perum.+Selakopi+Hijau+B1+Bogor+Barat";
 
     let MANUAL_STORE_STATUS = "auto";
@@ -1098,7 +1096,7 @@
         return `
           <div class="min-w-full w-full shrink-0 flex items-center justify-center p-2">
             <video src="${escHtml(vSrc)}" muted ${singleSlide ? "loop" : ""} playsinline webkit-playsinline preload="${isClone ? "metadata" : "auto"}"
-              class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain shadow-md bg-[#FAFBF6]/50 pointer-events-none"></video>
+              class="w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md bg-[#FAFBF6]/50 pointer-events-none"></video>
           </div>`;
       }
       return `
@@ -1116,9 +1114,6 @@
         v.setAttribute("muted", "");
         v.setAttribute("playsinline", "");
         v.setAttribute("webkit-playsinline", "");
-        try {
-          if (v.readyState === 0) v.load();
-        } catch (_) {}
       });
     }
 
@@ -1392,40 +1387,44 @@
         if (i === trackPosition) {
           v.muted = true;
           v.defaultMuted = true;
-          if (v.readyState >= 1) {
+          v.playsInline = true;
+          if (v.readyState >= 1 && v.currentTime > 0.1) {
             try { v.currentTime = 0; } catch (_) {}
           }
-          v.onended = () => { if (n > 1 && !heroPaused) advanceHeroSlide(); };
-          const tryPlay = () => {
-            v.muted = true;
-            v.defaultMuted = true;
-            const p = v.play();
-            if (p && p.catch) {
-              p.catch(() => {
-                if (n > 1 && !heroPaused) heroAutoTimer = setTimeout(advanceHeroSlide, 4500);
-              });
+          v.onended = () => { if (!heroPaused) advanceHeroSlide(); };
+
+          v.addEventListener("playing", () => clearTimeout(heroAutoTimer), { once: true });
+          v.addEventListener("error", () => {
+            if (!heroPaused) {
+              clearTimeout(heroAutoTimer);
+              heroAutoTimer = setTimeout(advanceHeroSlide, 2000);
             }
-          };
-          tryPlay();
-          if (v.readyState < 2) {
-            v.addEventListener("loadeddata", tryPlay, { once: true });
-            v.addEventListener("canplay", tryPlay, { once: true });
-            if (n > 1) {
-              heroAutoTimer = setTimeout(() => {
-                if (!heroPaused && v.paused && v.readyState < 2) advanceHeroSlide();
-              }, 6000);
-            }
-            v.addEventListener("playing", () => clearTimeout(heroAutoTimer), { once: true });
+          }, { once: true });
+
+          const p = v.play();
+          if (p && p.catch) {
+            p.catch(() => {
+              if (!heroPaused) {
+                clearTimeout(heroAutoTimer);
+                heroAutoTimer = setTimeout(advanceHeroSlide, 4500);
+              }
+            });
+          }
+
+          if (v.paused) {
+            heroAutoTimer = setTimeout(() => {
+              if (!heroPaused && v.paused && v.readyState < 2) advanceHeroSlide();
+            }, 6000);
           }
         } else {
           if (!v.paused) v.pause();
-          if (v.readyState >= 2) {
+          if (v.readyState >= 2 && v.currentTime > 0.1) {
             try { v.currentTime = 0; } catch (_) {}
           }
         }
       });
 
-      if (n > 1 && slide && slide.type !== "video" && !heroPaused) {
+      if (slide && slide.type !== "video" && !heroPaused) {
         heroAutoTimer = setTimeout(advanceHeroSlide, 2000);
       }
     }
@@ -1441,7 +1440,11 @@
 
       if (v) {
         if (v.ended) advanceHeroSlide();
-        else if (v.paused) v.play().catch(() => { heroAutoTimer = setTimeout(advanceHeroSlide, 4500); });
+        else if (v.paused) {
+          v.play().catch(() => {
+            if (!heroPaused) heroAutoTimer = setTimeout(advanceHeroSlide, 4500);
+          });
+        }
       } else {
         heroAutoTimer = setTimeout(advanceHeroSlide, 2000);
       }
