@@ -129,8 +129,8 @@
   </header>
 
   <!-- HERO SECTION (#FFF9E3) -->
-  <section class="bg-[#FFF9E3] px-5 py-10 md:py-0 md:min-h-[calc(100vh-73px-38px)] flex items-center justify-center">
-    <div class="max-w-6xl w-full mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center py-6 md:py-10">
+  <section class="bg-[#FFF9E3] px-5 py-8 md:py-0 md:min-h-[calc(100vh-73px-44px)] flex items-center justify-center">
+    <div class="max-w-6xl w-full mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center py-4 md:py-5">
       <div>
         <div class="inline-flex items-center bg-[#F1DA7C]/80 border border-[#3F2C25]/15 text-[#3F2C25] text-xs md:text-sm font-semibold px-4 py-1.5 rounded-full mb-4 sm:mb-6 shadow-sm">
           <span>100% Marukyu Koyamaen Ceremonial Matcha</span>
@@ -155,9 +155,9 @@
         </div>
       </div>
 
-      <!-- TRUE SLIDING HERO (ORIGINAL DIMENSIONS + MANUAL DRAG/SWIPE/TRACKPAD 1:1 + AUTO-SLIDE) -->
+      <!-- TRUE SLIDING HERO (FITS CLEANLY IN VIEWPORT + 1:1 DRAG/SWIPE/TRACKPAD + AUTO-SLIDE) -->
       <div class="flex flex-col items-center justify-center w-full">
-        <div id="hero-slider" class="relative w-full max-w-lg lg:max-w-xl overflow-hidden py-3 select-none cursor-grab active:cursor-grabbing" style="isolation: isolate; -webkit-transform: translateZ(0); transform: translateZ(0);">
+        <div id="hero-slider" class="relative w-full max-w-lg lg:max-w-xl overflow-hidden py-2 select-none cursor-grab active:cursor-grabbing" style="isolation: isolate; -webkit-transform: translateZ(0); transform: translateZ(0);">
           <div id="hero-track" class="flex will-change-transform"></div>
         </div>
         <div id="hero-dots" class="flex items-center gap-2 mt-2"></div>
@@ -242,13 +242,24 @@
         <img src="images/about-illustration.jpeg" alt="about piu matcha" class="w-full max-w-md rounded-3xl object-contain drop-shadow-sm" />
       </div>
 
-      <div class="p-2 sm:p-4">
-        <p class="inline-block bg-[#F6C7D1] text-[#3F2C25] text-xs tracking-widest uppercase font-semibold px-3.5 py-1 rounded-full mb-2.5">— ABOUT US —</p>
+      <div class="p-2 sm:p-2">
+        <p class="text-xs tracking-widest uppercase text-[#4C6337] font-semibold mb-2">— ABOUT US —</p>
         <h2 class="font-brand font-semibold text-3xl sm:text-4xl mb-5 lowercase text-[#3F2C25] tracking-tight">hi, i’m piu!</h2>
-        <div class="space-y-4 text-base sm:text-lg font-normal text-[#3F2C25]/90 leading-relaxed mb-7">
-          <p>to be honest, piu didn’t start with a big business plan—it started casually at home in Bogor, just me wanting to share one matcha recipe i really loved, with zero big expectations</p>
-          <p>after lots of nervous taste tests, messy pours, worrying about ice melting too fast, making silly stories for the cup sleeves, and unexpected love from piu-pel in Bogor who helped shape every detail, piu finally came to life</p>
-          <p class="font-medium text-[#3F2C25]">putting a lot of heart into tiny details for every piu-pel &lt;3</p>
+        <div class="space-y-4 text-sm sm:text-[15px] font-normal text-[#3F2C25]/90 leading-relaxed mb-7">
+          <p>
+            to be honest, piu didn’t start with a big business plan—<br class="hidden md:inline">
+            it started casually at home in Bogor, just me wanting to share<br class="hidden md:inline">
+            one matcha recipe i really loved, with zero big expectations
+          </p>
+          <p>
+            after lots of nervous taste tests, messy pours, worrying<br class="hidden md:inline">
+            about ice melting too fast, making silly stories for the<br class="hidden md:inline">
+            cup sleeves, and unexpected love from piu-pel in Bogor who<br class="hidden md:inline">
+            helped shape every detail, piu finally came to life
+          </p>
+          <p class="font-medium text-[#3F2C25] md:whitespace-nowrap">
+            putting a lot of heart into tiny details for every piu-pel &lt;3
+          </p>
         </div>
 
         <div class="pt-5 border-t border-[#3F2C25]/10 flex flex-wrap gap-2.5">
@@ -302,7 +313,7 @@
         </div>
 
         <div class="p-7 sm:p-10 md:p-12 flex flex-col items-center justify-center text-center">
-          <p class="inline-block bg-[#F6C7D1] text-[#3F2C25] text-xs tracking-widest uppercase font-semibold px-3.5 py-1 rounded-full mb-2.5">— FIND US —</p>
+          <p class="text-xs tracking-widest uppercase text-[#4C6337] font-semibold mb-2">— FIND US —</p>
           <h3 class="font-brand font-semibold text-3xl sm:text-4xl mb-2.5 lowercase text-[#3F2C25] tracking-tight">Bogor home café</h3>
           <span class="inline-block bg-[#F1DA7C]/85 text-[#3F2C25] text-xs font-semibold px-3.5 py-1 rounded-full mb-5 uppercase tracking-wider">no dine-in</span>
           <div class="w-full max-w-sm text-left space-y-3 mb-6">
@@ -316,7 +327,7 @@
       </div>
 
       <div class="max-w-2xl mx-auto">
-        <p class="inline-block bg-[#F6C7D1] text-[#3F2C25] text-xs tracking-widest uppercase font-semibold px-3.5 py-1 rounded-full mb-3">OPENING HOURS</p>
+        <p class="text-xs tracking-widest uppercase text-[#3F2C25]/75 font-semibold mb-3">OPENING HOURS</p>
         <button onclick="toggleHours()" class="w-full bg-white rounded-2xl px-5 py-4 shadow-sm border border-[#3F2C25]/10 flex items-center justify-between text-base font-semibold text-[#3F2C25] hover:bg-[#F1DA7C]/25 transition">
           <span id="today-label">Today</span>
           <div class="flex items-center gap-3 text-sm md:text-base text-right font-medium">
@@ -711,7 +722,7 @@
       window.addEventListener("resize", () => { const oldW = repiuSetWidth; measureRePiuBounds(); if (oldW > 0 && repiuSetWidth > 0) repiuOffset = (repiuOffset / oldW) * repiuSetWidth; applyRePiuTransform(); });
     }
 
-    // HYBRID HERO SLIDER (ORIGINAL SIZE + 1:1 SWIPE/TRACKPAD + MOBILE AUTOPLAY + BIGGER images/play.png)
+    // HYBRID HERO SLIDER (FITS VIEWPORT CLEANLY + 1:1 SWIPE/TRACKPAD + MOBILE AUTOPLAY + BIGGER images/play.png)
     let currentHeroIdx = 0, heroAutoTimer = null, heroSnapTimer = null, heroPaused = false, heroMouseHovering = false, heroEventsBound = false;
 
     function setHeroPlayBtnVisible(btn, visible) {
@@ -726,7 +737,7 @@
 
       if (slide.type === "video") {
         const mediaBox = document.createElement("div");
-        mediaBox.className = "relative inline-flex items-center justify-center max-w-full max-h-[55vh] md:max-h-[68vh]";
+        mediaBox.className = "relative inline-flex items-center justify-center max-w-full max-h-[52vh] md:max-h-[calc(100vh-220px)]";
 
         const v = document.createElement("video");
         v.muted = true;
@@ -744,7 +755,7 @@
         if (!isClone && idx === 0) v.setAttribute("autoplay", "");
         if (slide.poster) v.poster = String(slide.poster);
         v.dataset.isPlaying = "false";
-        v.className = "w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain shadow-md pointer-events-none";
+        v.className = "w-auto h-auto max-w-full max-h-[52vh] md:max-h-[calc(100vh-220px)] rounded-[32px] object-contain shadow-md pointer-events-none";
         v.style.transform = "translateZ(0)";
         v.style.webkitTransform = "translateZ(0)";
         v.src = String(slide.src || "");
@@ -775,7 +786,7 @@
       img.src = String(slide.src || "");
       img.alt = String(slide.alt || "piu matcha");
       img.draggable = false;
-      img.className = "w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md pointer-events-none";
+      img.className = "w-auto h-auto max-w-full max-h-[52vh] md:max-h-[calc(100vh-220px)] rounded-[32px] object-contain drop-shadow-md pointer-events-none";
       wrap.appendChild(img);
       return wrap;
     }
