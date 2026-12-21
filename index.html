@@ -124,7 +124,7 @@
       <a href="#about" onclick="toggleMobileNav()" class="hover:text-[#F6C7D1]">About Us</a>
       <a href="#re-piu" onclick="toggleMobileNav()" class="hover:text-[#F6C7D1]">Re-piu</a>
       <a href="#find-us" onclick="toggleMobileNav()" class="hover:text-[#F6C7D1]">Find Us</a>
-      <button onclick="toggleMobileNav(); isWeekendByRequest() ? openWeekendModal('') : openCartModal();" class="text-[#F6C7D1] font-semibold">My Order</button>
+      <button onclick="toggleMobileNav(); isForceClosed() ? openClosedModal() : (isWeekendByRequest() ? openWeekendModal('') : openCartModal());" class="text-[#F6C7D1] font-semibold">My Order</button>
     </div>
   </header>
 
@@ -367,7 +367,27 @@
     </div>
   </footer>
 
-  <!-- MODALS -->
+  <!-- FORCE CLOSED MODAL -->
+  <div id="closed-modal" onclick="if(event.target===this) closeClosedModal()" class="fixed inset-0 z-50 bg-[#3F2C25]/55 hidden items-center justify-center p-4 backdrop-blur-xs">
+    <div class="relative bg-[#FFF9E3] w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden text-center p-7">
+      <button onclick="closeClosedModal()" aria-label="Close" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-[#3F2C25]/10 hover:bg-[#3F2C25]/20 text-[#3F2C25] font-semibold flex items-center justify-center text-xl leading-none transition">&times;</button>
+      <div class="inline-flex items-center gap-1.5 bg-[#3F2C25] text-[#FFF9E3] text-xs font-semibold uppercase tracking-wider px-3.5 py-1 rounded-full mb-3">
+        <span>Currently Closed</span>
+      </div>
+      <h3 class="font-brand font-semibold text-2xl sm:text-3xl text-[#3F2C25] mb-2 lowercase">piu is resting right now!</h3>
+      <p class="text-base font-normal text-[#3F2C25]/85 leading-relaxed mb-6">
+        sorry piu-pel, we’re not taking orders at the moment. feel free to browse the menu and come back when we're whisking again!
+      </p>
+      <button type="button" onclick="closeClosedModal()" class="w-full bg-[#F6C7D1] hover:bg-[#3F2C25] text-[#3F2C25] hover:text-[#FFF9E3] border border-[#3F2C25]/15 text-base font-semibold py-3.5 rounded-full shadow-sm transition">
+        Okay, got it
+      </button>
+      <p class="text-xs font-normal text-[#3F2C25]/70 mt-4">
+        need bulk / special request? <button type="button" onclick="closeClosedModal(); openDirectWhatsApp();" class="underline font-semibold text-[#4C6337] hover:text-[#3F2C25]">chat via whatsapp</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- WEEKEND BY REQUEST MODAL -->
   <div id="weekend-modal" onclick="if(event.target===this) closeWeekendModal()" class="fixed inset-0 z-50 bg-[#3F2C25]/55 hidden items-center justify-center p-4 backdrop-blur-xs">
     <div class="relative bg-[#FFF9E3] w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden text-center p-7">
       <button onclick="closeWeekendModal()" aria-label="Close" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-[#3F2C25]/10 hover:bg-[#3F2C25]/20 text-[#3F2C25] font-semibold flex items-center justify-center text-xl leading-none transition">&times;</button>
@@ -620,6 +640,21 @@
       } catch (_) {}
       updateCartUI();
     }
+
+    function isForceClosed() {
+      return statusLoaded && MANUAL_STORE_STATUS === "closed";
+    }
+    function openClosedModal() {
+      const m = document.getElementById("closed-modal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+    function closeClosedModal() {
+      const m = document.getElementById("closed-modal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
     function isWeekendByRequest() {
       if (!statusLoaded || MANUAL_STORE_STATUS !== "auto") return false;
       const day = getWibNow().getDay(); return day === 0 || day === 6;
@@ -1048,7 +1083,16 @@
         grid.innerHTML = `<div class="col-span-full bg-[#FFF9E3]/60 rounded-3xl p-12 text-center border border-[#3F2C25]/10"><p class="font-brand font-semibold text-2xl text-[#3F2C25] mb-1">No menu items found</p><p class="text-sm font-normal text-[#3F2C25]/70">Try searching for "matcha", "coffee", or "chocolate"</p></div>`;
         return;
       }
-      const byRequestMode = isWeekendByRequest(), btnText = byRequestMode ? "By Request" : "+ Order";
+      const closedMode = isForceClosed();
+      const byRequestMode = !closedMode && isWeekendByRequest();
+      const btnText = closedMode ? "Closed" : (byRequestMode ? "By Request" : "+ Order");
+      const btnMobileCls = closedMode
+        ? "sm:hidden -mt-3.5 relative z-10 bg-[#3F2C25]/85 hover:bg-[#3F2C25] text-[#FFF9E3] text-xs font-semibold px-4 py-1.5 rounded-full shadow-sm transition"
+        : "sm:hidden -mt-3.5 relative z-10 bg-[#F6C7D1] hover:bg-[#3F2C25] text-[#3F2C25] hover:text-[#FFF9E3] border border-[#3F2C25]/15 text-xs font-semibold px-4 py-1.5 rounded-full shadow-sm transition";
+      const btnDesktopCls = closedMode
+        ? "hidden sm:inline-block bg-[#3F2C25]/85 hover:bg-[#3F2C25] text-[#FFF9E3] text-sm font-semibold px-4 py-2 rounded-full transition"
+        : "hidden sm:inline-block bg-[#F6C7D1] hover:bg-[#3F2C25] text-[#3F2C25] hover:text-[#FFF9E3] border border-[#3F2C25]/15 text-sm font-semibold px-4 py-2 rounded-full transition";
+
       grid.innerHTML = filtered.map(item => {
         const isSoldOut = item.soldOut;
         const badgeHTML = isSoldOut ? { text: "SOLD OUT", cls: "bg-[#3F2C25]/90 text-[#FFF9E3]" } : (item.badge ? { text: item.badge, cls: normalizeBadgeColor(item.badgeColor) } : null);
@@ -1061,7 +1105,7 @@
                 ${item.image ? `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover ${isSoldOut ? "grayscale opacity-60" : ""}" />` : `<span class="text-4xl sm:text-5xl">🍵</span>`}
                 ${badgeHTML ? `<span class="hidden sm:inline-block absolute top-3 right-3 ${badgeHTML.cls} text-xs font-semibold px-3 py-1 rounded-full tracking-wide shadow-sm">${badgeHTML.text}</span>` : ""}
               </div>
-              ${isSoldOut ? `<span class="sm:hidden -mt-3.5 relative z-10 bg-[#3F2C25]/15 text-[#3F2C25]/70 text-xs font-semibold px-4 py-1.5 rounded-full select-none">Sold Out</span>` : `<button type="button" onclick="event.stopPropagation(); openItemModal(${item.id})" class="sm:hidden -mt-3.5 relative z-10 bg-[#F6C7D1] hover:bg-[#3F2C25] text-[#3F2C25] hover:text-[#FFF9E3] border border-[#3F2C25]/15 text-xs font-semibold px-4 py-1.5 rounded-full shadow-sm transition">${btnText}</button>`}
+              ${isSoldOut ? `<span class="sm:hidden -mt-3.5 relative z-10 bg-[#3F2C25]/15 text-[#3F2C25]/70 text-xs font-semibold px-4 py-1.5 rounded-full select-none">Sold Out</span>` : `<button type="button" onclick="event.stopPropagation(); openItemModal(${item.id})" class="${btnMobileCls}">${btnText}</button>`}
             </div>
             <div class="flex-1 min-w-0 sm:p-5 flex flex-col justify-between">
               <div>
@@ -1071,7 +1115,7 @@
               </div>
               <div class="flex items-center justify-between">
                 <span class="bg-[#F6C7D1]/80 text-[#3F2C25] px-3 py-0.5 rounded-full font-bold text-sm sm:text-base">${formatRp(item.basePrice)}</span>
-                ${isSoldOut ? `<span class="hidden sm:inline-block bg-[#3F2C25]/15 text-[#3F2C25]/55 text-sm font-semibold px-4 py-2 rounded-full cursor-not-allowed select-none">Sold Out</span>` : `<button type="button" onclick="event.stopPropagation(); openItemModal(${item.id})" class="hidden sm:inline-block bg-[#F6C7D1] hover:bg-[#3F2C25] text-[#3F2C25] hover:text-[#FFF9E3] border border-[#3F2C25]/15 text-sm font-semibold px-4 py-2 rounded-full transition">${btnText}</button>`}
+                ${isSoldOut ? `<span class="hidden sm:inline-block bg-[#3F2C25]/15 text-[#3F2C25]/55 text-sm font-semibold px-4 py-2 rounded-full cursor-not-allowed select-none">Sold Out</span>` : `<button type="button" onclick="event.stopPropagation(); openItemModal(${item.id})" class="${btnDesktopCls}">${btnText}</button>`}
               </div>
             </div>
           </div>`;
@@ -1084,6 +1128,7 @@
     }
     function openItemModal(id) {
       currentItem = MENU_ITEMS.find(i => i.id === id); if (!currentItem || currentItem.soldOut) return;
+      if (isForceClosed()) { openClosedModal(); return; }
       trackEvent("item_click", currentItem.name);
       if (isWeekendByRequest()) { openWeekendModal(currentItem.name); return; }
       editingCartIndex = null;
@@ -1095,6 +1140,7 @@
       const modal = document.getElementById("item-modal"); modal.classList.remove("hidden"); modal.classList.add("flex");
     }
     function editCartItem(idx) {
+      if (isForceClosed()) { closeCartModal(); openClosedModal(); return; }
       const cartEntry = cart[idx]; if (!cartEntry) return;
       currentItem = MENU_ITEMS.find(i => i.id === cartEntry.itemId || i.name === cartEntry.name); if (!currentItem) return;
       editingCartIndex = idx;
@@ -1135,6 +1181,7 @@
     }
     function calculateCurrentPrice() { return currentItem.basePrice * itemQty; }
     function addToCart() {
+      if (isForceClosed()) { closeItemModal(); openClosedModal(); return; }
       if (currentItem.hasMilk && MILKS[selectedMilk]?.soldOut) return;
       const noteVal = document.getElementById("item-note").value.trim(), wasEditing = editingCartIndex !== null;
       const entry = { itemId: currentItem.id, name: currentItem.name, qty: itemQty, milk: currentItem.hasMilk ? MILKS[selectedMilk].name : null, sugar: currentItem.sugarType !== "none" ? selectedSugar : null, isSnack: Boolean(currentItem.isSnack), note: noteVal, price: calculateCurrentPrice() };
@@ -1147,7 +1194,12 @@
       document.getElementById("bar-count").textContent = count; document.getElementById("bar-total").textContent = formatRp(total);
       document.getElementById("floating-bar").classList.toggle("hidden", count === 0);
     }
-    function openCartModal() { if (cart.length > 0) trackEvent("view_cart"); renderCartModal(); const m = document.getElementById("cart-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
+    function openCartModal() {
+      if (isForceClosed()) { openClosedModal(); return; }
+      if (cart.length > 0) trackEvent("view_cart");
+      renderCartModal();
+      const m = document.getElementById("cart-modal"); m.classList.remove("hidden"); m.classList.add("flex");
+    }
     function closeCartModal() { const m = document.getElementById("cart-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
     function renderCartModal() {
       const list = document.getElementById("cart-items-list"), total = cart.reduce((sum, i) => sum + i.price, 0);
@@ -1179,6 +1231,7 @@
       if (!skipSave) saveCartState();
     }
     function sendWhatsApp() {
+      if (isForceClosed()) { closeCartModal(); openClosedModal(); return; }
       if (cart.length === 0) return;
       if (!selectedDelivery) { document.getElementById("delivery-error").classList.remove("hidden"); return; }
       const total = cart.reduce((sum, i) => sum + i.price, 0), note = document.getElementById("customer-note").value.trim(), orderCode = "PIU-" + Math.floor(1000 + Math.random() * 9000);
@@ -1235,7 +1288,7 @@
     }
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { closeItemModal(); closeCartModal(); closeMenuOverviewModal(); closeWeekendModal(); closeStatusHours(); }
+      if (e.key === "Escape") { closeItemModal(); closeCartModal(); closeMenuOverviewModal(); closeWeekendModal(); closeClosedModal(); closeStatusHours(); }
     });
     setInterval(() => { if (!document.hidden) loadLiveBackend(); }, 15000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) loadLiveBackend(); });
