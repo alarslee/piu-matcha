@@ -13,7 +13,7 @@
     :root {
       --green-deep: #2B4712;
       --green-olive: #496F1A;
-      --green-matcha: #82B330;
+      --green-matcha: #709F4C;
       --green-sage: #E8F0DA;
       --cream: #FAFBF6;
       --peach: #F6DFC9;
@@ -68,8 +68,8 @@
 </head>
 <body class="m-0 p-0">
 
-  <!-- TOP NAVBAR (#82B330) -->
-  <header class="sticky top-0 z-30 bg-[#82B330]/95 backdrop-blur border-b border-[#1E201D]/10">
+  <!-- TOP NAVBAR (#709F4C) -->
+  <header class="sticky top-0 z-30 bg-[#709F4C]/95 backdrop-blur border-b border-[#1E201D]/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between sm:grid sm:grid-cols-[1fr_auto_1fr] gap-3 md:gap-4">
       <div class="flex items-center justify-self-start">
         <a href="#" class="flex items-center">
@@ -122,7 +122,7 @@
       </div>
     </div>
 
-    <div id="mobile-nav" class="hidden sm:hidden bg-[#82B330] border-t border-[#1E201D]/10 px-5 py-3 flex justify-around text-sm font-semibold text-[#1E201D]">
+    <div id="mobile-nav" class="hidden sm:hidden bg-[#709F4C] border-t border-[#1E201D]/10 px-5 py-3 flex justify-around text-sm font-semibold text-[#1E201D]">
       <a href="#menu" onclick="toggleMobileNav()" class="hover:text-[#2B4712]">Menu</a>
       <a href="#about" onclick="toggleMobileNav()" class="hover:text-[#2B4712]">About Us</a>
       <a href="#re-piu" onclick="toggleMobileNav()" class="hover:text-[#2B4712]">Re-piu</a>
@@ -226,14 +226,14 @@
         <div class="relative">
           <input type="text" id="search-input" oninput="handleSearch(this.value)"
             placeholder="Search menu (e.g. matcha, chocolate, coffee)..."
-            class="w-full bg-white border border-[#1E201D]/15 rounded-full pl-11 pr-4 py-2.5 text-sm font-normal text-[#1E201D] placeholder-[#1E201D]/50 focus:outline-none focus:border-[#82B330] focus:ring-1 focus:ring-[#82B330] shadow-xs transition" />
+            class="w-full bg-white border border-[#1E201D]/15 rounded-full pl-11 pr-4 py-2.5 text-sm font-normal text-[#1E201D] placeholder-[#1E201D]/50 focus:outline-none focus:border-[#709F4C] focus:ring-1 focus:ring-[#709F4C] shadow-xs transition" />
           <svg class="w-4 h-4 text-[#1E201D]/50 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
         </div>
       </div>
 
-      <div id="category-tabs" class="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-6 sm:mb-10 bg-[#E8F0DA] p-1.5 sm:p-2 rounded-full w-fit mx-auto border border-[#82B330]/35"></div>
+      <div id="category-tabs" class="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-6 sm:mb-10 bg-[#E8F0DA] p-1.5 sm:p-2 rounded-full w-fit mx-auto border border-[#709F4C]/35"></div>
       <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
     </div>
   </section>
@@ -337,8 +337,8 @@
     </div>
   </section>
 
-  <!-- FOOTER (#82B330) -->
-  <footer class="bg-[#82B330] px-5 py-6 border-t border-[#1E201D]/10">
+  <!-- FOOTER (#709F4C) -->
+  <footer class="bg-[#709F4C] px-5 py-6 border-t border-[#1E201D]/10">
     <div class="max-w-5xl mx-auto flex items-center justify-between relative">
       <div class="w-20 hidden md:block"></div>
       <div class="text-center md:absolute md:left-1/2 md:-translate-x-1/2">
@@ -404,12 +404,12 @@
           <div id="coffee-note" class="hidden bg-[#F6DFC9]/80 border border-[#F6DFC9] rounded-2xl px-4 py-3 text-sm font-normal text-[#1E201D] leading-relaxed">
             no sweetness option—we crafted the default recipe for people who usually can’t drink coffee but still want to enjoy it, that’s why it’s super creamy with zero bitterness
           </div>
-          <div id="ice-info-box" class="bg-[#E8F0DA] border border-[#82B330]/45 rounded-2xl px-4 py-3 text-sm font-normal text-[#1E201D]">
+          <div id="ice-info-box" class="bg-[#E8F0DA] border border-[#709F4C]/45 rounded-2xl px-4 py-3 text-sm font-normal text-[#1E201D]">
             🧊 <strong class="font-semibold">ice:</strong> comes with 2 large square ice cubes, packed separately
           </div>
           <div>
             <p class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#1E201D]/60 mb-2">Item Note (Optional)</p>
-            <input id="item-note" type="text" placeholder="e.g. extra ice, write 'Happy Bday' on sleeve" class="w-full text-sm sm:text-base font-normal bg-white border border-[#1E201D]/15 rounded-xl px-4 py-2.5 focus:outline-none focus:border-[#82B330]" />
+            <input id="item-note" type="text" placeholder="e.g. extra ice, write 'Happy Bday' on sleeve" class="w-full text-sm sm:text-base font-normal bg-white border border-[#1E201D]/15 rounded-xl px-4 py-2.5 focus:outline-none focus:border-[#709F4C]" />
           </div>
           <div class="flex items-center justify-between pt-1">
             <span class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#1E201D]/60">Quantity</span>
@@ -436,15 +436,15 @@
       </div>
       <div id="cart-items-list" class="p-5 overflow-y-auto space-y-3 text-sm flex-1"></div>
       <div class="p-5 border-t border-[#1E201D]/10 bg-[#FAFBF6] space-y-3">
-        <input id="customer-note" type="text" oninput="saveCartState()" placeholder="Overall note (your name, preferred time, etc.)" class="w-full text-sm font-normal bg-white border border-[#1E201D]/15 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#82B330]" />
+        <input id="customer-note" type="text" oninput="saveCartState()" placeholder="Overall note (your name, preferred time, etc.)" class="w-full text-sm font-normal bg-white border border-[#1E201D]/15 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#709F4C]" />
         <div>
           <p class="text-[11px] font-semibold tracking-wider uppercase text-[#1E201D]/60 mb-1.5">Delivery Option</p>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="delivery-pickup" onclick="selectDelivery('Self Pick-up')" class="text-left px-3 py-2 rounded-xl border border-[#1E201D]/15 bg-white hover:border-[#82B330] font-semibold transition">
+            <button type="button" id="delivery-pickup" onclick="selectDelivery('Self Pick-up')" class="text-left px-3 py-2 rounded-xl border border-[#1E201D]/15 bg-white hover:border-[#709F4C] font-semibold transition">
               <div class="text-xs font-semibold text-[#1E201D]">Self Pick-up</div>
               <div class="text-[11px] font-normal text-[#1E201D]/65 leading-tight">pick up by yourself</div>
             </button>
-            <button type="button" id="delivery-courier" onclick="selectDelivery('GoSend / GrabExpress (Self-order)')" class="text-left px-3 py-2 rounded-xl border border-[#1E201D]/15 bg-white hover:border-[#82B330] font-semibold transition">
+            <button type="button" id="delivery-courier" onclick="selectDelivery('GoSend / GrabExpress (Self-order)')" class="text-left px-3 py-2 rounded-xl border border-[#1E201D]/15 bg-white hover:border-[#709F4C] font-semibold transition">
               <div class="text-xs font-semibold text-[#1E201D]">GoSend / GrabExpress</div>
               <div class="text-[11px] font-normal text-[#1E201D]/65 leading-tight">you order the courier</div>
             </button>
@@ -466,7 +466,7 @@
         <span id="bar-count" class="bg-[#EDA5BA] text-[#1E201D] text-xs font-semibold w-6 h-6 rounded-full flex items-center justify-center shrink-0">0</span>
         <div><p class="text-xs font-semibold">My Order</p><p id="bar-total" class="text-xs font-bold text-[#FAFBF6]/90">Rp 0</p></div>
       </div>
-      <button type="button" class="bg-[#82B330] hover:bg-[#496F1A] text-[#1E201D] hover:text-[#FAFBF6] text-xs font-semibold px-4 py-2.5 rounded-full whitespace-nowrap transition">View My Order &uarr;</button>
+      <button type="button" class="bg-[#709F4C] hover:bg-[#496F1A] text-[#1E201D] hover:text-[#FAFBF6] text-xs font-semibold px-4 py-2.5 rounded-full whitespace-nowrap transition">View My Order &uarr;</button>
     </div>
   </div>
 
@@ -1044,7 +1044,7 @@
       grid.innerHTML = filtered.map(item => {
         const isSoldOut = item.soldOut;
         const badgeHTML = isSoldOut ? { text: "SOLD OUT", cls: "bg-[#1E201D]/85 text-[#FAFBF6]" } : (item.badge ? { text: item.badge, cls: normalizeBadgeColor(item.badgeColor) } : null);
-        const cardInteractive = isSoldOut ? "opacity-80 cursor-not-allowed" : "cursor-pointer hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-xl hover:border-[#82B330] transition-all duration-200";
+        const cardInteractive = isSoldOut ? "opacity-80 cursor-not-allowed" : "cursor-pointer hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-xl hover:border-[#709F4C] transition-all duration-200";
         const cardClick = isSoldOut ? "" : `onclick="openItemModal(${item.id})"`;
         return `
           <div ${cardClick} class="bg-white rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm border border-[#1E201D]/10 flex flex-row-reverse sm:flex-col items-center sm:items-stretch justify-between sm:justify-start p-3.5 sm:p-0 gap-3.5 sm:gap-0 ${cardInteractive}">
@@ -1157,7 +1157,7 @@
               <p class="text-sm font-bold text-[#496F1A] mt-1.5">${formatRp(item.price)}</p>
             </div>
             <div class="flex flex-col items-end gap-1.5 shrink-0">
-              <button onclick="editCartItem(${idx})" class="text-xs font-semibold text-[#1E201D] bg-[#E8F0DA] hover:bg-[#82B330]/35 px-2.5 py-1 rounded-full transition">Edit</button>
+              <button onclick="editCartItem(${idx})" class="text-xs font-semibold text-[#1E201D] bg-[#E8F0DA] hover:bg-[#709F4C]/35 px-2.5 py-1 rounded-full transition">Edit</button>
               <button onclick="removeFromCart(${idx})" class="text-xs font-semibold text-red-700 hover:underline px-1">Remove</button>
             </div>
           </div>`;
@@ -1165,7 +1165,7 @@
     }
     function selectDelivery(option, skipSave = false) {
       selectedDelivery = option; document.getElementById("delivery-error").classList.add("hidden");
-      const activeCls = "text-left px-3 py-2 rounded-xl border border-[#496F1A] bg-[#E8F0DA] ring-1 ring-[#496F1A] font-semibold transition", normalCls = "text-left px-3 py-2 rounded-xl border border-[#1E201D]/15 bg-white hover:border-[#82B330] font-semibold transition";
+      const activeCls = "text-left px-3 py-2 rounded-xl border border-[#496F1A] bg-[#E8F0DA] ring-1 ring-[#496F1A] font-semibold transition", normalCls = "text-left px-3 py-2 rounded-xl border border-[#1E201D]/15 bg-white hover:border-[#709F4C] font-semibold transition";
       document.getElementById("delivery-pickup").className = option === "Self Pick-up" ? activeCls : normalCls;
       document.getElementById("delivery-courier").className = option.includes("GoSend") ? activeCls : normalCls;
       if (!skipSave) saveCartState();
