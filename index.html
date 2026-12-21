@@ -106,7 +106,7 @@
           </button>
         </div>
 
-        <a href="#menu" class="hidden sm:flex bg-[#F6C7D1] hover:bg-[#FFF9E3] text-[#3F2C25] text-sm md:text-base font-semibold px-4 md:px-5 py-2 rounded-full items-center shadow-sm transition shrink-0 whitespace-nowrap">
+        <a href="#menu" class="hidden sm:flex bg-[#F6C7D1] hover:bg-[#3F2C25] text-[#3F2C25] hover:text-[#FFF9E3] border border-[#3F2C25]/15 text-sm md:text-base font-semibold px-4 md:px-5 py-2 rounded-full items-center shadow-sm transition shrink-0 whitespace-nowrap">
           Order Now
         </a>
 
@@ -137,17 +137,17 @@
       <a href="#about" onclick="toggleMobileNav()" class="hover:text-[#F6C7D1]">About Us</a>
       <a href="#re-piu" onclick="toggleMobileNav()" class="hover:text-[#F6C7D1]">Re-piu</a>
       <a href="#find-us" onclick="toggleMobileNav()" class="hover:text-[#F6C7D1]">Find Us</a>
-      <button onclick="toggleMobileNav(); isForceClosed() ? openClosedModal() : (isWeekendByRequest() ? openWeekendModal('') : openCartModal());" class="text-[#F6C7D1] font-semibold">My Order</button>
+      <button onclick="toggleMobileNav(); isStoreClosed() ? openClosedModal() : (isWeekendByRequest() ? openWeekendModal('') : openCartModal());" class="text-[#F6C7D1] font-semibold">My Order</button>
     </div>
   </header>
 
-  <!-- FLOATING VOUCHER TICKET (Side Edge) -->
-  <aside class="fixed left-0 top-1/2 -translate-y-1/2 z-40">
+  <!-- FLOATING VOUCHER TICKET (Vertical Ribbon on Left Edge) -->
+  <aside class="fixed left-0 top-1/2 -translate-y-1/2 z-40 select-none">
     <button type="button" onclick="openVouchersModal()" aria-label="View vouchers and promos"
-      class="group flex items-center gap-1.5 bg-[#4C6337] hover:bg-[#3F2C25] text-[#FFF9E3] pl-2.5 pr-3.5 py-2.5 rounded-r-2xl shadow-xl border-y border-r border-[#FFF9E3]/25 transition-all duration-300 hover:translate-x-1 cursor-pointer select-none">
+      class="group flex flex-col items-center justify-center gap-2 bg-[#4C6337] hover:bg-[#3F2C25] text-[#FFF9E3] pl-2 pr-2.5 py-3 rounded-r-2xl sm:rounded-r-3xl shadow-xl border-y border-r border-[#FFF9E3]/25 transition-all duration-300 hover:translate-x-1 cursor-pointer">
       <span class="text-base group-hover:scale-110 transition-transform">🎟️</span>
-      <span class="text-xs sm:text-sm font-semibold tracking-wide">Vouchers</span>
-      <span class="relative flex h-2 w-2 ml-0.5">
+      <span class="font-brand font-semibold text-xs sm:text-sm tracking-wider text-[#FFF9E3]" style="writing-mode: vertical-rl; text-orientation: mixed;">Vouchers</span>
+      <span class="relative flex h-2 w-2 mt-0.5">
         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F6C7D1] opacity-75"></span>
         <span class="relative inline-flex rounded-full h-2 w-2 bg-[#F1DA7C]"></span>
       </span>
@@ -715,6 +715,23 @@
       updateCartUI();
     }
 
+    // STORE STATUS CHECKS (ACCOUNTS FOR AUTO OPERATING HOURS: MON-FRI 10:00-22:00 WIB)
+    function isStoreClosed() {
+      if (!statusLoaded) return false;
+      if (MANUAL_STORE_STATUS === "closed") return true;
+      if (MANUAL_STORE_STATUS === "open") return false;
+      const wibDate = getWibNow(), day = wibDate.getDay(), hour = wibDate.getHours();
+      const isWeekend = (day === 0 || day === 6);
+      return !isWeekend && (hour < 10 || hour >= 22);
+    }
+    const isForceClosed = isStoreClosed; // backwards compatibility alias
+
+    function isWeekendByRequest() {
+      if (!statusLoaded || MANUAL_STORE_STATUS !== "auto") return false;
+      const day = getWibNow().getDay();
+      return day === 0 || day === 6;
+    }
+
     // VOUCHER LOGIC (NO REMAINING COUNT EXPOSED TO CUSTOMERS, MAX 1 PER ORDER)
     function checkVoucherEligibility(v) {
       if (!v || !v.enabled || !v.available) return { ok: false, claimed: true, reason: "Fully Claimed" };
@@ -776,7 +793,7 @@
     }
 
     function toggleApplyVoucher(id, fromModal = false) {
-      if (isForceClosed()) { closeVouchersModal(); openClosedModal(); return; }
+      if (isStoreClosed()) { closeVouchersModal(); openClosedModal(); return; }
       if (isWeekendByRequest()) { closeVouchersModal(); openWeekendModal(""); return; }
       if (appliedVoucherId === id) {
         appliedVoucherId = "";
@@ -870,10 +887,8 @@
       }).join("");
     }
 
-    function isForceClosed() { return statusLoaded && MANUAL_STORE_STATUS === "closed"; }
     function openClosedModal() { const m = document.getElementById("closed-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
     function closeClosedModal() { const m = document.getElementById("closed-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
-    function isWeekendByRequest() { if (!statusLoaded || MANUAL_STORE_STATUS !== "auto") return false; const day = getWibNow().getDay(); return day === 0 || day === 6; }
     function openWeekendModal(itemName = "") {
       const msg = document.getElementById("weekend-item-msg"), btn = document.getElementById("weekend-wa-btn");
       msg.innerHTML = itemName
@@ -1236,7 +1251,7 @@
         grid.innerHTML = `<div class="col-span-full bg-[#FFF9E3]/60 rounded-3xl p-12 text-center border border-[#3F2C25]/10"><p class="font-brand font-semibold text-2xl text-[#3F2C25] mb-1">No menu items found</p><p class="text-sm font-normal text-[#3F2C25]/70">Try searching for "matcha", "coffee", or "chocolate"</p></div>`;
         return;
       }
-      const closedMode = isForceClosed();
+      const closedMode = isStoreClosed();
       const byRequestMode = !closedMode && isWeekendByRequest();
       const btnText = closedMode ? "Closed" : (byRequestMode ? "By Request" : "+ Order");
       const btnMobileCls = closedMode
@@ -1281,7 +1296,7 @@
     }
     function openItemModal(id) {
       currentItem = MENU_ITEMS.find(i => i.id === id); if (!currentItem || currentItem.soldOut) return;
-      if (isForceClosed()) { openClosedModal(); return; }
+      if (isStoreClosed()) { openClosedModal(); return; }
       trackEvent("item_click", currentItem.name);
       if (isWeekendByRequest()) { openWeekendModal(currentItem.name); return; }
       editingCartIndex = null;
@@ -1293,7 +1308,7 @@
       const modal = document.getElementById("item-modal"); modal.classList.remove("hidden"); modal.classList.add("flex");
     }
     function editCartItem(idx) {
-      if (isForceClosed()) { closeCartModal(); openClosedModal(); return; }
+      if (isStoreClosed()) { closeCartModal(); openClosedModal(); return; }
       const cartEntry = cart[idx]; if (!cartEntry) return;
       currentItem = MENU_ITEMS.find(i => i.id === cartEntry.itemId || i.name === cartEntry.name); if (!currentItem) return;
       editingCartIndex = idx;
@@ -1334,7 +1349,7 @@
     }
     function calculateCurrentPrice() { return currentItem.basePrice * itemQty; }
     function addToCart() {
-      if (isForceClosed()) { closeItemModal(); openClosedModal(); return; }
+      if (isStoreClosed()) { closeItemModal(); openClosedModal(); return; }
       if (currentItem.hasMilk && MILKS[selectedMilk]?.soldOut) return;
       const noteVal = document.getElementById("item-note").value.trim(), wasEditing = editingCartIndex !== null;
       const entry = { itemId: currentItem.id, name: currentItem.name, qty: itemQty, milk: currentItem.hasMilk ? MILKS[selectedMilk].name : null, sugar: currentItem.sugarType !== "none" ? selectedSugar : null, isSnack: Boolean(currentItem.isSnack), note: noteVal, price: calculateCurrentPrice() };
@@ -1354,7 +1369,7 @@
       document.getElementById("floating-bar").classList.toggle("hidden", cart.length === 0);
     }
     function openCartModal() {
-      if (isForceClosed()) { openClosedModal(); return; }
+      if (isStoreClosed()) { openClosedModal(); return; }
       if (cart.length > 0) trackEvent("view_cart");
       validateAppliedVoucher();
       renderCartModal();
@@ -1460,7 +1475,7 @@
     }
 
     function sendWhatsApp() {
-      if (isForceClosed()) { closeCartModal(); openClosedModal(); return; }
+      if (isStoreClosed()) { closeCartModal(); openClosedModal(); return; }
       if (cart.length === 0) return;
       if (!selectedDelivery) { document.getElementById("delivery-error").classList.remove("hidden"); return; }
 
@@ -1563,4 +1578,3 @@
   </script>
 </body>
 </html>
-Response ready.
