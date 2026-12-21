@@ -28,6 +28,12 @@
       color: var(--ink);
       font-size: 17px;
     }
+    @media (pointer: coarse) {
+      body {
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+    }
     section[id] {
       scroll-margin-top: 68px;
     }
@@ -79,6 +85,135 @@
     .no-scrollbar {
       -ms-overflow-style: none;
       scrollbar-width: none;
+    }
+
+    /* Hero Media Slider */
+    .slider-wrapper,
+    .slider-wrapper * {
+      box-sizing: border-box;
+    }
+    .slider-wrapper {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .slider-viewport {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 9 / 15;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(34, 48, 22, 0.14);
+      background-color: #dce4cd;
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+      isolation: isolate;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .slider-viewport.is-dragging {
+      cursor: grabbing;
+    }
+    .slider-track {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+      will-change: transform;
+    }
+    .slider-viewport.is-dragging .slider-track {
+      transition: none;
+    }
+    .slide {
+      flex: 0 0 100%;
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    .slide img,
+    .slide video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+    }
+    .video-play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: rgba(29, 31, 26, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #ffffff;
+      font-size: 24px;
+      padding-left: 4px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .video-play-btn.visible {
+      display: flex;
+    }
+    .video-play-btn:active {
+      transform: translate(-50%, -50%) scale(0.92);
+    }
+    .video-error-msg {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: rgba(29, 31, 26, 0.82);
+      color: #ffffff;
+      font-size: 13px;
+      line-height: 1.5;
+      z-index: 6;
+    }
+    .video-error-msg.visible {
+      display: flex;
+    }
+    .slider-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .slider-dots .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      background-color: #b8c0aa;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+    .slider-dots .dot.active {
+      background-color: var(--green-deep);
+      transform: scale(1.15);
     }
   </style>
 </head>
@@ -180,17 +315,50 @@
         </div>
       </div>
 
-      <!-- TRUE SLIDING HERO (MANUAL DRAG/SWIPE/TRACKPAD 1:1 + AUTO-SLIDE) -->
-      <div class="flex flex-col items-center justify-center w-full">
-        <div id="hero-slider" class="relative w-full max-w-lg lg:max-w-xl overflow-hidden py-3 select-none cursor-grab active:cursor-grabbing">
-          <div id="hero-track" class="flex will-change-transform">
-            <!-- Populated by JS -->
+      <!-- VIDEO / MEDIA SLIDER -->
+      <div class="slider-wrapper" aria-label="Featured drinks slider">
+        <div class="slider-viewport" id="sliderViewport">
+          <div class="slider-track" id="sliderTrack">
+
+            <!-- SLIDE 1: Video with thumbnail -->
+            <div class="slide" data-type="video">
+              <video
+                autoplay
+                muted
+                playsinline
+                webkit-playsinline
+                x5-playsinline
+                x5-video-player-type="h5"
+                preload="auto"
+                poster="images/tobeli-thumb.jpg"
+                src="images/tobeli-new.mp4"
+              ></video>
+              <button class="video-play-btn" type="button" aria-label="Play video">▶</button>
+              <div class="video-error-msg"></div>
+            </div>
+
+            <!-- SLIDE 2: Image (2.5s) -->
+            <div class="slide" data-type="image">
+              <img
+                src="images/hero-illustration.jpeg"
+                alt="Hero Illustration"
+                draggable="false"
+              />
+            </div>
+
+            <!-- SLIDE 3: Image (2.5s) -->
+            <div class="slide" data-type="image">
+              <img
+                src="images/mk.jpeg"
+                alt="Marukyu Koyamaen Matcha"
+                draggable="false"
+              />
+            </div>
+
           </div>
         </div>
 
-        <div id="hero-dots" class="flex items-center gap-2 mt-2">
-          <!-- Populated by JS -->
-        </div>
+        <div class="slider-dots" id="sliderDots"></div>
       </div>
     </div>
   </section>
@@ -334,7 +502,7 @@
       </div>
     </div>
 
-    <!-- GOOGLE REVIEWS CTA (Save your uploaded logo as images/google-reviews.png) -->
+    <!-- GOOGLE REVIEWS CTA -->
     <div class="max-w-4xl mx-auto px-5 mt-10 text-center">
       <p class="font-semibold text-base sm:text-lg text-[#1E201D] mb-4 sm:whitespace-nowrap">
         leave a google review so more matcha lovers in Bogor can find piu!
@@ -593,13 +761,7 @@
 
     let MANUAL_STORE_STATUS = "auto";
     let statusLoaded = false;
-    let heroLoaded = false;
     let CATEGORIES = ["All", "Matcha", "Non-Matcha", "Snacks"];
-
-    let HERO_SLIDES = [
-      { type: "image", src: "images/hero-illustration.jpeg", alt: "piu matcha illustration" },
-      { type: "video", src: "images/hero-video.mp4", alt: "piu matcha video" }
-    ];
 
     let MENU_ITEMS = [
       {
@@ -667,7 +829,6 @@
       const now = new Date();
       return new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (3600000 * 7));
     };
-    const heroKey = (arr) => JSON.stringify((arr || []).map(s => [s.type || "image", s.src || ""]));
 
     const grEl = document.getElementById("google-review-link");
     if (grEl && GOOGLE_REVIEW_URL) grEl.href = GOOGLE_REVIEW_URL;
@@ -718,7 +879,7 @@
         if (!data.ok) return;
 
         const snap = JSON.stringify({
-          s: data.status, c: data.categories, h: data.hero_slides, m: data.menu, mk: data.milks, r: data.re_piu
+          s: data.status, c: data.categories, m: data.menu, mk: data.milks, r: data.re_piu
         });
         if (snap === lastBackendSnap) return;
         lastBackendSnap = snap;
@@ -733,15 +894,6 @@
           CATEGORIES = ["All", ...data.categories];
           localStorage.setItem("piu_cats_cache", JSON.stringify(CATEGORIES));
           renderCategories();
-        }
-        if (Array.isArray(data.hero_slides) && data.hero_slides.length) {
-          const changed = heroKey(data.hero_slides) !== heroKey(HERO_SLIDES);
-          HERO_SLIDES = data.hero_slides;
-          localStorage.setItem("piu_hero_cache", JSON.stringify(HERO_SLIDES));
-          if (!heroLoaded || changed) {
-            heroLoaded = true;
-            renderHeroSlider();
-          }
         }
         if (Array.isArray(data.menu) && data.menu.length) {
           MENU_ITEMS = data.menu;
@@ -763,7 +915,6 @@
         renderMenu();
       } catch (_) {
         if (!statusLoaded) { statusLoaded = true; updateStoreStatus(); }
-        if (!heroLoaded) { heroLoaded = true; renderHeroSlider(); }
       }
     }
 
@@ -774,8 +925,6 @@
       if (cachedMenu) MENU_ITEMS = JSON.parse(cachedMenu);
       const cachedCats = localStorage.getItem("piu_cats_cache");
       if (cachedCats) CATEGORIES = JSON.parse(cachedCats);
-      const cachedHero = localStorage.getItem("piu_hero_cache");
-      if (cachedHero) { HERO_SLIDES = JSON.parse(cachedHero); heroLoaded = true; }
       const cachedRePiu = localStorage.getItem("piu_repiu_cache");
       if (cachedRePiu) RE_PIU_ITEMS = JSON.parse(cachedRePiu);
     } catch (_) {}
@@ -1081,449 +1230,237 @@
       });
     }
 
-    // HYBRID HERO SLIDER (DOM VIDEO AUTOPLAY + AUTOMATIC .WEBP FALLBACK + 1:1 SWIPE)
-    let currentHeroIdx = 0;
-    let heroAutoTimer = null;
-    let heroSnapTimer = null;
-    let heroPaused = false;
-    let heroMouseHovering = false;
-    let heroEventsBound = false;
+    // HERO MEDIA SLIDER
+    (function () {
+      const IMAGE_DURATION = 2500; // 2.5 seconds for images
+      const SWIPE_THRESHOLD = 50;  // Minimum px drag to trigger slide change
 
-    function buildHeroSlideNode(slide, singleSlide, isClone = false) {
-      const wrap = document.createElement("div");
-      wrap.className = "min-w-full w-full shrink-0 flex items-center justify-center p-2";
+      const viewport = document.getElementById('sliderViewport');
+      const track = document.getElementById('sliderTrack');
+      const dotsContainer = document.getElementById('sliderDots');
+      if (!viewport || !track || !dotsContainer) return;
 
-      if (slide.type === "video") {
-        const v = document.createElement("video");
-        // Set muted & inline BEFORE src so mobile WebKit recognizes autoplay immediately
-        v.muted = true;
-        v.defaultMuted = true;
-        v.playsInline = true;
-        v.autoplay = !isClone;
-        v.loop = Boolean(singleSlide);
-        v.preload = isClone ? "metadata" : "auto";
-        v.setAttribute("muted", "");
-        v.setAttribute("playsinline", "");
-        v.setAttribute("webkit-playsinline", "");
-        if (!isClone) v.setAttribute("autoplay", "");
-        v.className = "w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain shadow-md pointer-events-none";
-        v.src = String(slide.src || "");
-        wrap.appendChild(v);
-        return wrap;
-      }
+      const slides = Array.from(track.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
 
-      const img = document.createElement("img");
-      img.src = String(slide.src || "");
-      img.alt = String(slide.alt || "piu matcha");
-      img.draggable = false;
-      img.className = "w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md pointer-events-none";
-      wrap.appendChild(img);
-      return wrap;
-    }
+      let currentIndex = 0;
+      let imageTimer = null;
+      let isDragging = false;
+      let startX = 0;
+      let currentDeltaX = 0;
 
-    function tryWebpFallback(v, src) {
-      if (!v || v._webpTried) return;
-      v._webpTried = true;
-      const rawSrc = String(src || v.getAttribute("src") || "");
-      if (!/\.(mp4|mov|webm)(\?.*)?$/i.test(rawSrc)) return;
-      const webpSrc = rawSrc.replace(/\.(mp4|mov|webm)(\?.*)?$/i, ".webp$2");
-
-      const probe = new Image();
-      probe.onload = () => {
-        if (!v.parentNode || (!v.paused && !v.error)) return;
-        const img = document.createElement("img");
-        img.src = webpSrc;
-        img.alt = "piu matcha";
-        img.draggable = false;
-        img.className = "w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md pointer-events-none";
-        v.replaceWith(img);
-        if (v._isActiveHero && !heroPaused) {
-          clearTimeout(heroAutoTimer);
-          heroAutoTimer = setTimeout(advanceHeroSlide, 4500);
-        }
-      };
-      probe.src = webpSrc;
-    }
-
-    function renderHeroSlider() {
-      const slider = document.getElementById("hero-slider");
-      const track = document.getElementById("hero-track");
-      const dots = document.getElementById("hero-dots");
-      if (!slider || !track) return;
-
-      clearTimeout(heroAutoTimer);
-      clearTimeout(heroSnapTimer);
-      const slides = HERO_SLIDES.length ? HERO_SLIDES : [{ type: "image", src: "images/hero-illustration.jpeg", alt: "piu matcha" }];
-      const n = slides.length;
-
-      const trackSlides = n > 1 ? [...slides, slides[0]] : slides;
-      track.style.transition = "none";
-      track.style.transform = "translateX(0%)";
-      track.innerHTML = "";
-      trackSlides.forEach((s, idx) => {
-        track.appendChild(buildHeroSlideNode(s, n === 1, n > 1 && idx === n));
+      // 1. Create Pagination Dots
+      const dots = slides.map((_, idx) => {
+        const dot = document.createElement('button');
+        dot.className = 'dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          goToSlide(idx);
+        });
+        dotsContainer.appendChild(dot);
+        return dot;
       });
-      currentHeroIdx = 0;
 
-      if (n <= 1) {
-        dots.innerHTML = "";
-        applyHeroMediaState(0);
-        return;
-      }
+      // 2. Setup video listeners
+      slides.forEach((slide, idx) => {
+        const video = slide.querySelector('video');
+        const playBtn = slide.querySelector('.video-play-btn');
+        const errorMsg = slide.querySelector('.video-error-msg');
+        if (!video) return;
 
-      dots.innerHTML = slides.map((_, i) => `
-        <button onclick="goToHeroSlide(${i})" id="hero-dot-${i}" aria-label="Slide ${i + 1}"
-          class="w-2.5 h-2.5 rounded-full ${i === 0 ? "bg-[#2B4712]" : "bg-[#1E201D]/20 hover:bg-[#1E201D]/40"} transition"></button>
-      `).join("");
+        video.dataset.isPlaying = 'false';
 
-      applyHeroMediaState(0);
-
-      if (!heroEventsBound) {
-        heroEventsBound = true;
-        let isDragging = false;
-        let dragStartX = 0;
-        let dragStartY = 0;
-        let dragDeltaX = 0;
-        let dragLockedAxis = null;
-        let baseTrackPos = 0;
-
-        let isWheeling = false;
-        let wheelDeltaX = 0;
-        let wheelBasePos = 0;
-        let wheelEndTimer = null;
-        let wheelCooldownUntil = 0;
-
-        const finishHeroSwipe = (deltaX, activeBase) => {
-          const nSlides = HERO_SLIDES.length;
-          const threshold = Math.max(28, Math.min(50, (slider.clientWidth || 320) * 0.1));
-
-          if (deltaX < -threshold) {
-            if (currentHeroIdx === nSlides - 1) {
-              track.style.transition = "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)";
-              track.style.transform = `translateX(-${nSlides * 100}%)`;
-              updateHeroDots(0);
-              currentHeroIdx = 0;
-              applyHeroMediaState(nSlides);
-              heroSnapTimer = setTimeout(() => {
-                track.style.transition = "none";
-                track.style.transform = "translateX(0%)";
-                applyHeroMediaState(0);
-              }, 400);
-            } else {
-              goToHeroSlide(currentHeroIdx + 1);
-            }
-          } else if (deltaX > threshold) {
-            if (currentHeroIdx === 0) {
-              track.style.transition = "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)";
-              track.style.transform = `translateX(-${(nSlides - 1) * 100}%)`;
-              currentHeroIdx = nSlides - 1;
-              updateHeroDots(currentHeroIdx);
-              applyHeroMediaState(currentHeroIdx);
-            } else {
-              goToHeroSlide(currentHeroIdx - 1);
-            }
-          } else {
-            track.style.transition = "transform 280ms ease-out";
-            track.style.transform = `translateX(-${activeBase * 100}%)`;
-            if (activeBase === nSlides) {
-              heroSnapTimer = setTimeout(() => {
-                track.style.transition = "none";
-                track.style.transform = "translateX(0%)";
-              }, 290);
-            }
-          }
-
-          heroPaused = heroMouseHovering;
-          if (!heroPaused) scheduleHeroSlide();
-        };
-
-        const beginDrag = (x, y) => {
-          const nSlides = HERO_SLIDES.length;
-          if (nSlides <= 1) return;
-          clearTimeout(heroAutoTimer);
-          clearTimeout(heroSnapTimer);
-          clearTimeout(wheelEndTimer);
-          isWheeling = false;
-          heroPaused = true;
-          isDragging = true;
-          dragStartX = x;
-          dragStartY = y;
-          dragDeltaX = 0;
-          dragLockedAxis = null;
-          baseTrackPos = currentHeroIdx;
-          track.style.transition = "none";
-          track.style.transform = `translateX(-${baseTrackPos * 100}%)`;
-        };
-
-        const moveDrag = (x, y, evt) => {
-          if (!isDragging) return;
-          const nSlides = HERO_SLIDES.length;
-          const dx = x - dragStartX;
-          const dy = y - dragStartY;
-
-          if (!dragLockedAxis && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) {
-            dragLockedAxis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
-          }
-          if (dragLockedAxis === "y") return;
-          if (dragLockedAxis === "x" && evt && evt.cancelable) evt.preventDefault();
-
-          dragDeltaX = dx;
-          const activeBase = (currentHeroIdx === 0 && dragDeltaX > 0) ? nSlides : currentHeroIdx;
-          baseTrackPos = activeBase;
-          track.style.transform = `translateX(calc(-${activeBase * 100}% + ${dragDeltaX}px))`;
-        };
-
-        const endDrag = () => {
-          if (!isDragging) return;
-          isDragging = false;
-          finishHeroSwipe(dragDeltaX, baseTrackPos);
-        };
-
-        slider.addEventListener("pointerenter", (e) => {
-          if (e.pointerType !== "mouse") return;
-          heroMouseHovering = true;
-          heroPaused = true;
-          clearTimeout(heroAutoTimer);
+        video.addEventListener('playing', () => {
+          video.dataset.isPlaying = 'true';
+          if (playBtn) playBtn.classList.remove('visible');
+          if (errorMsg) errorMsg.classList.remove('visible');
         });
-        slider.addEventListener("pointerleave", (e) => {
-          if (e.pointerType !== "mouse") return;
-          heroMouseHovering = false;
-          if (!isDragging && !isWheeling) {
-            heroPaused = false;
-            scheduleHeroSlide();
+
+        video.addEventListener('pause', () => {
+          video.dataset.isPlaying = 'false';
+        });
+
+        video.addEventListener('ended', () => {
+          video.dataset.isPlaying = 'false';
+          if (currentIndex === idx) {
+            nextSlide();
           }
         });
-        slider.addEventListener("mousedown", (e) => {
-          if (e.button !== 0) return;
-          beginDrag(e.clientX, e.clientY);
+
+        video.addEventListener('error', () => {
+          video.dataset.isPlaying = 'false';
+          if (playBtn) playBtn.classList.remove('visible');
+          if (errorMsg) {
+            errorMsg.innerHTML = 'Cannot play video.<br>Check file path or convert <b>tobeli-new.mp4</b> to H.264 MP4.';
+            errorMsg.classList.add('visible');
+          }
+          if (currentIndex === idx) {
+            imageTimer = setTimeout(nextSlide, IMAGE_DURATION);
+          }
         });
-        window.addEventListener("mousemove", (e) => moveDrag(e.clientX, e.clientY, e));
-        window.addEventListener("mouseup", endDrag);
+      });
 
-        slider.addEventListener("touchstart", (e) => {
-          const t = e.touches[0];
-          heroMouseHovering = false;
-          beginDrag(t.clientX, t.clientY);
-        }, { passive: true });
-        slider.addEventListener("touchmove", (e) => {
-          const t = e.touches[0];
-          moveDrag(t.clientX, t.clientY, e);
-        }, { passive: false });
-        slider.addEventListener("touchend", endDrag, { passive: true });
-        slider.addEventListener("touchcancel", endDrag, { passive: true });
-
-        slider.addEventListener("wheel", (e) => {
-          const nSlides = HERO_SLIDES.length;
-          if (nSlides <= 1) return;
-          if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || e.deltaX === 0) return;
-
-          e.preventDefault();
-          if (Date.now() < wheelCooldownUntil) return;
-
-          if (!isWheeling) {
-            clearTimeout(heroAutoTimer);
-            clearTimeout(heroSnapTimer);
-            isWheeling = true;
-            heroPaused = true;
-            wheelDeltaX = 0;
-            wheelBasePos = currentHeroIdx;
-            track.style.transition = "none";
-            track.style.transform = `translateX(-${wheelBasePos * 100}%)`;
+      // 3. Pause/reset inactive videos and clear timer
+      function stopOtherMedia(activeIdx) {
+        if (imageTimer) {
+          clearTimeout(imageTimer);
+          imageTimer = null;
+        }
+        slides.forEach((slide, idx) => {
+          if (idx === activeIdx) return;
+          const video = slide.querySelector('video');
+          const playBtn = slide.querySelector('.video-play-btn');
+          if (playBtn) playBtn.classList.remove('visible');
+          if (video) {
+            video.dataset.isPlaying = 'false';
+            video.pause();
+            if (video.currentTime > 0) {
+              video.currentTime = 0;
+            }
           }
-
-          const maxPull = (slider.clientWidth || 400) * 0.95;
-          wheelDeltaX = Math.max(-maxPull, Math.min(maxPull, wheelDeltaX - e.deltaX));
-          wheelBasePos = (currentHeroIdx === 0 && wheelDeltaX > 0) ? nSlides : currentHeroIdx;
-          track.style.transform = `translateX(calc(-${wheelBasePos * 100}% + ${wheelDeltaX}px))`;
-
-          clearTimeout(wheelEndTimer);
-          wheelEndTimer = setTimeout(() => {
-            isWheeling = false;
-            wheelCooldownUntil = Date.now() + 420;
-            finishHeroSwipe(wheelDeltaX, wheelBasePos);
-            wheelDeltaX = 0;
-          }, 120);
-        }, { passive: false });
+        });
       }
 
-      scheduleHeroSlide();
-    }
+      // 4. Play active slide media
+      function attemptPlayVideo(video, playBtn, errorMsg, fromUserGesture) {
+        video.muted = true;
+        video.playsInline = true;
 
-    function goToHeroSlide(idx) {
-      const track = document.getElementById("hero-track");
-      const n = HERO_SLIDES.length;
-      if (!track || n <= 1) return;
-
-      clearTimeout(heroAutoTimer);
-      clearTimeout(heroSnapTimer);
-      currentHeroIdx = (idx + n) % n;
-
-      track.style.transition = "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)";
-      track.style.transform = `translateX(-${currentHeroIdx * 100}%)`;
-      updateHeroDots(currentHeroIdx);
-      applyHeroMediaState(currentHeroIdx);
-    }
-
-    function advanceHeroSlide(forceManual = false) {
-      const track = document.getElementById("hero-track");
-      const n = HERO_SLIDES.length;
-      if (!track || n <= 1 || (heroPaused && !forceManual)) return;
-
-      clearTimeout(heroAutoTimer);
-      clearTimeout(heroSnapTimer);
-      const nextPos = currentHeroIdx + 1;
-
-      track.style.transition = "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)";
-      track.style.transform = `translateX(-${nextPos * 100}%)`;
-
-      if (nextPos === n) {
-        updateHeroDots(0);
-        currentHeroIdx = 0;
-        applyHeroMediaState(n);
-
-        heroSnapTimer = setTimeout(() => {
-          track.style.transition = "none";
-          track.style.transform = "translateX(0%)";
-          applyHeroMediaState(0);
-        }, 440);
-      } else {
-        currentHeroIdx = nextPos;
-        updateHeroDots(currentHeroIdx);
-        applyHeroMediaState(currentHeroIdx);
-      }
-    }
-
-    function updateHeroDots(activeIdx) {
-      const n = HERO_SLIDES.length;
-      for (let i = 0; i < n; i++) {
-        const d = document.getElementById("hero-dot-" + i);
-        if (d) d.className = i === activeIdx ? "w-2.5 h-2.5 rounded-full bg-[#2B4712] transition" : "w-2.5 h-2.5 rounded-full bg-[#1E201D]/20 hover:bg-[#1E201D]/40 transition";
-      }
-    }
-
-    function applyHeroMediaState(trackPosition) {
-      const track = document.getElementById("hero-track");
-      const n = HERO_SLIDES.length;
-      if (!track) return;
-
-      clearTimeout(heroAutoTimer);
-      const realIdx = trackPosition % n;
-      const slide = HERO_SLIDES[realIdx];
-      let activeHasVideo = false;
-
-      Array.from(track.children).forEach((child, i) => {
-        const v = child.querySelector("video");
-        if (!v) return;
-        v.onended = null;
-        if (i === trackPosition) {
-          activeHasVideo = true;
-          v._isActiveHero = true;
-          v.muted = true;
-          v.defaultMuted = true;
-          v.playsInline = true;
-          if (v.readyState >= 1 && v.currentTime > 0.1) {
-            try { v.currentTime = 0; } catch (_) {}
-          }
-          v.onended = () => { if (!heroPaused) advanceHeroSlide(); };
-
-          let probeTimer = null;
-          const tryPlay = () => {
-            if (!v._isActiveHero || heroPaused) return;
-            v.muted = true;
-            v.defaultMuted = true;
-            const p = v.play();
-            if (p && p.catch) {
-              p.catch(() => {
-                clearTimeout(probeTimer);
-                tryWebpFallback(v, slide && slide.src);
-                if (!heroPaused && v._isActiveHero) {
-                  clearTimeout(heroAutoTimer);
-                  heroAutoTimer = setTimeout(advanceHeroSlide, 4500);
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              video.dataset.isPlaying = 'true';
+              if (playBtn) playBtn.classList.remove('visible');
+            })
+            .catch((err) => {
+              video.dataset.isPlaying = 'false';
+              if (fromUserGesture && err && err.name === 'NotSupportedError') {
+                if (playBtn) playBtn.classList.remove('visible');
+                if (errorMsg) {
+                  errorMsg.innerHTML = 'Video codec not supported on this phone.<br>Convert <b>tobeli-new.mp4</b> to H.264 MP4.';
+                  errorMsg.classList.add('visible');
                 }
-              });
-            }
-          };
+              } else if (playBtn) {
+                playBtn.classList.add('visible');
+              }
+            });
+        }
+      }
 
-          v.addEventListener("playing", () => {
-            clearTimeout(probeTimer);
-            clearTimeout(heroAutoTimer);
-          }, { once: true });
-          v.addEventListener("loadedmetadata", tryPlay, { once: true });
-          v.addEventListener("canplay", tryPlay, { once: true });
-          v.addEventListener("error", () => {
-            clearTimeout(probeTimer);
-            tryWebpFallback(v, slide && slide.src);
-            if (!heroPaused && v._isActiveHero) {
-              clearTimeout(heroAutoTimer);
-              heroAutoTimer = setTimeout(advanceHeroSlide, 2000);
-            }
-          }, { once: true });
+      function activateCurrentSlideMedia() {
+        stopOtherMedia(currentIndex);
 
-          tryPlay();
+        const activeSlide = slides[currentIndex];
+        const video = activeSlide.querySelector('video');
+        const playBtn = activeSlide.querySelector('.video-play-btn');
+        const errorMsg = activeSlide.querySelector('.video-error-msg');
 
-          // If mobile WebView silently stalls paused without rejecting, check .webp fallback
-          probeTimer = setTimeout(() => {
-            if (v._isActiveHero && v.paused) {
-              tryWebpFallback(v, slide && slide.src);
-            }
-          }, 1500);
-
-          heroAutoTimer = setTimeout(() => {
-            if (!heroPaused && v._isActiveHero && v.paused) advanceHeroSlide();
-          }, 6000);
-        } else {
-          v._isActiveHero = false;
-          if (!v.paused) v.pause();
-          if (v.readyState >= 2 && v.currentTime > 0.1) {
-            try { v.currentTime = 0; } catch (_) {}
+        if (video) {
+          if (video.currentTime > 0 && video.ended) {
+            video.currentTime = 0;
           }
+          attemptPlayVideo(video, playBtn, errorMsg, false);
+        } else {
+          imageTimer = setTimeout(nextSlide, IMAGE_DURATION);
+        }
+      }
+
+      // 5. Navigate to slide (looping)
+      function goToSlide(index) {
+        currentIndex = ((index % totalSlides) + totalSlides) % totalSlides;
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === currentIndex);
+        });
+
+        activateCurrentSlideMedia();
+      }
+
+      function nextSlide() {
+        goToSlide(currentIndex + 1);
+      }
+
+      function prevSlide() {
+        goToSlide(currentIndex - 1);
+      }
+
+      // 6. Manual Drag / Touch Swipe
+      viewport.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+        isDragging = true;
+        startX = e.clientX;
+        currentDeltaX = 0;
+        viewport.classList.add('is-dragging');
+
+        if (imageTimer) {
+          clearTimeout(imageTimer);
+          imageTimer = null;
         }
       });
 
-      if (!activeHasVideo && !heroPaused) {
-        const delay = slide && slide.type === "video" ? 4500 : 2000;
-        heroAutoTimer = setTimeout(advanceHeroSlide, delay);
-      }
-    }
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        currentDeltaX = e.clientX - startX;
 
-    function scheduleHeroSlide() {
-      const track = document.getElementById("hero-track");
-      const n = HERO_SLIDES.length;
-      if (!track || n <= 1) return;
-      clearTimeout(heroAutoTimer);
+        const viewportWidth = viewport.offsetWidth;
+        const basePercent = -currentIndex * 100;
+        const dragPercent = (currentDeltaX / viewportWidth) * 100;
+        track.style.transform = `translateX(${basePercent + dragPercent}%)`;
+      });
 
-      const activeEl = track.children[currentHeroIdx];
-      const v = activeEl ? activeEl.querySelector("video") : null;
+      function endDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        viewport.classList.remove('is-dragging');
 
-      if (v) {
-        if (v.ended) advanceHeroSlide();
-        else if (v.paused) {
-          v.muted = true;
-          v.defaultMuted = true;
-          v.play().catch(() => {
-            tryWebpFallback(v, HERO_SLIDES[currentHeroIdx] && HERO_SLIDES[currentHeroIdx].src);
-            if (!heroPaused) heroAutoTimer = setTimeout(advanceHeroSlide, 4500);
-          });
+        const delta = currentDeltaX;
+        currentDeltaX = 0;
+
+        if (delta <= -SWIPE_THRESHOLD) {
+          nextSlide();
+        } else if (delta >= SWIPE_THRESHOLD) {
+          prevSlide();
+        } else {
+          track.style.transform = `translateX(-${currentIndex * 100}%)`;
+          const activeSlide = slides[currentIndex];
+          const activeVideo = activeSlide.querySelector('video');
+          if (!activeVideo) {
+            imageTimer = setTimeout(nextSlide, IMAGE_DURATION);
+          }
         }
-      } else {
-        const slide = HERO_SLIDES[currentHeroIdx];
-        const delay = slide && slide.type === "video" ? 4500 : 2000;
-        heroAutoTimer = setTimeout(advanceHeroSlide, delay);
       }
-    }
 
-    // Safety net for strict mobile WebViews if .webp wasn't uploaded yet
-    document.addEventListener("touchstart", () => {
-      const track = document.getElementById("hero-track");
-      if (!track) return;
-      const activeEl = track.children[currentHeroIdx];
-      const v = activeEl ? activeEl.querySelector("video") : null;
-      if (v && v.paused && !heroPaused) {
-        v.muted = true;
-        v.defaultMuted = true;
-        v.play().catch(() => {});
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+
+      // 7. Tap, click, or slide anywhere to play the video if paused
+      function playActiveVideoOnGesture() {
+        const activeSlide = slides[currentIndex];
+        const activeVideo = activeSlide.querySelector('video');
+        const playBtn = activeSlide.querySelector('.video-play-btn');
+        const errorMsg = activeSlide.querySelector('.video-error-msg');
+
+        if (activeVideo && (activeVideo.paused || activeVideo.dataset.isPlaying !== 'true')) {
+          attemptPlayVideo(activeVideo, playBtn, errorMsg, true);
+        }
       }
-    }, { passive: true, once: true });
+
+      document.addEventListener('touchend', playActiveVideoOnGesture, { passive: true });
+      document.addEventListener('click', playActiveVideoOnGesture);
+
+      // Keyboard arrow support
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+      });
+
+      // Start on Slide 1
+      goToSlide(0);
+    })();
 
     function openMenuOverviewModal() { const m = document.getElementById("menu-overview-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
     function closeMenuOverviewModal() { const m = document.getElementById("menu-overview-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
@@ -1926,11 +1863,9 @@
     renderOpeningHours();
     updateStoreStatus();
     loadCartState();
-    if (heroLoaded) renderHeroSlider();
     loadLiveBackend();
     setTimeout(() => {
       if (!statusLoaded) { statusLoaded = true; updateStoreStatus(); }
-      if (!heroLoaded) { heroLoaded = true; renderHeroSlider(); }
     }, 2000);
 
     if (!sessionStorage.getItem("piu_visited")) {
