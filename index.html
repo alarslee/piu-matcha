@@ -141,10 +141,10 @@
     </div>
   </header>
 
-  <!-- FLOATING VOUCHER TICKET (Vertical Side Ribbon on Left Edge) -->
-  <aside class="fixed left-0 top-1/2 -translate-y-1/2 z-40 select-none">
+  <!-- FLOATING VOUCHER TICKET (Vertical Side Ribbon on Right Edge for Easy Thumb Reach) -->
+  <aside class="fixed right-0 top-1/2 -translate-y-1/2 z-40 select-none">
     <button type="button" onclick="openVouchersModal()" aria-label="View vouchers and promos"
-      class="group flex flex-col items-center justify-center gap-2 bg-[#4C6337] hover:bg-[#3F2C25] text-[#FFF9E3] pl-2 pr-2.5 py-3 rounded-r-2xl sm:rounded-r-3xl shadow-xl border-y border-r border-[#FFF9E3]/25 transition-all duration-300 hover:translate-x-1 cursor-pointer">
+      class="group flex flex-col items-center justify-center gap-2 bg-[#4C6337] hover:bg-[#3F2C25] text-[#FFF9E3] pr-2 pl-2.5 py-3 rounded-l-2xl sm:rounded-l-3xl shadow-xl border-y border-l border-[#FFF9E3]/25 transition-all duration-300 hover:-translate-x-1 cursor-pointer">
       <span class="text-base group-hover:scale-110 transition-transform">🎟️</span>
       <span class="font-brand font-semibold text-xs sm:text-sm tracking-wider text-[#FFF9E3]" style="writing-mode: vertical-rl; text-orientation: mixed;">Vouchers</span>
       <span class="relative flex h-2 w-2 mt-0.5">
@@ -248,7 +248,7 @@
       <div class="max-w-md mx-auto mb-6">
         <div class="relative">
           <input type="text" id="search-input" oninput="handleSearch(this.value)"
-            placeholder="Search menu (e.g. matcha, chocolate, coffee)..."
+            placeholder="Search menu (e.g. matcha, chocolate, coffee)"
             class="w-full bg-[#FFF9E3]/70 border border-[#3F2C25]/15 rounded-full pl-11 pr-4 py-2.5 text-sm font-normal text-[#3F2C25] placeholder-[#3F2C25]/50 focus:outline-none focus:border-[#4C6337] focus:ring-1 focus:ring-[#4C6337] shadow-xs transition" />
           <svg class="w-4 h-4 text-[#3F2C25]/55 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -1586,3 +1586,4 @@
   </script>
 </body>
 </html>
+Whener you are ready, reply with **"next"** or **"ready for admin.html"** and I will provide the complete, updated **`admin.html`**!
