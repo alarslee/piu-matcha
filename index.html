@@ -714,7 +714,7 @@
       window.addEventListener("resize", () => { const oldW = repiuSetWidth; measureRePiuBounds(); if (oldW > 0 && repiuSetWidth > 0) repiuOffset = (repiuOffset / oldW) * repiuSetWidth; applyRePiuTransform(); });
     }
 
-    // HYBRID HERO SLIDER (ORIGINAL SIZE + 1:1 SWIPE/TRACKPAD + MOBILE AUTOPLAY + images/play.png)
+    // HYBRID HERO SLIDER (ORIGINAL SIZE + 1:1 SWIPE/TRACKPAD + MOBILE AUTOPLAY + BIGGER images/play.png)
     let currentHeroIdx = 0, heroAutoTimer = null, heroSnapTimer = null, heroPaused = false, heroMouseHovering = false, heroEventsBound = false;
 
     function setHeroPlayBtnVisible(btn, visible) {
@@ -755,7 +755,7 @@
         const playBtn = document.createElement("button");
         playBtn.type = "button";
         playBtn.setAttribute("aria-label", "Play video");
-        playBtn.className = "hero-play-btn hidden absolute inset-0 m-auto w-16 h-16 items-center justify-center cursor-pointer z-10 transition-transform active:scale-90";
+        playBtn.className = "hero-play-btn hidden absolute inset-0 m-auto w-24 h-24 sm:w-28 sm:h-28 items-center justify-center cursor-pointer z-10 transition-transform active:scale-90";
 
         const playImg = document.createElement("img");
         playImg.src = "images/play.png";
@@ -764,7 +764,7 @@
         playImg.className = "w-full h-full object-contain drop-shadow-lg pointer-events-none";
         playImg.onerror = () => {
           playBtn.textContent = "▶";
-          playBtn.classList.add("rounded-full", "bg-[#1E201D]/60", "border-2", "border-white/85", "text-white", "text-2xl", "pl-1", "shadow-xl");
+          playBtn.classList.add("rounded-full", "bg-[#1E201D]/60", "border-2", "border-white/85", "text-white", "text-3xl", "pl-1.5", "shadow-xl");
         };
         playBtn.appendChild(playImg);
 
@@ -982,7 +982,7 @@
           v.onplaying = () => { v.dataset.isPlaying = "true"; setHeroPlayBtnVisible(playBtn, false); clearTimeout(heroAutoTimer); };
           v.onpause = () => { v.dataset.isPlaying = "false"; };
           v.onended = () => { v.dataset.isPlaying = "false"; if (!heroPaused) advanceHeroSlide(); };
-          v.onerror = () => { v.dataset.isPlaying = "false"; setHeroPlayBtnVisible(playBtn, false); if (!heroPaused && v._isActiveHero && n > 1) { clearTimeout(heroAutoTimer); heroAutoTimer = setTimeout(advanceHeroSlide, 2500); } };
+          v.onerror = () => { v.dataset.isPlaying = "false"; setHeroPlayBtnVisible(playBtn, false); if (!heroPaused && v._isActiveHero && n > 1) { clearTimeout(heroAutoTimer); heroAutoTimer = setTimeout(advanceHeroSlide, 1500); } };
           playHeroVideoElement(v, playBtn);
         } else {
           v._isActiveHero = false;
@@ -993,7 +993,7 @@
         }
       });
 
-      if (!activeHasVideo && !heroPaused && n > 1) heroAutoTimer = setTimeout(advanceHeroSlide, 2500);
+      if (!activeHasVideo && !heroPaused && n > 1) heroAutoTimer = setTimeout(advanceHeroSlide, 1500);
     }
 
     function scheduleHeroSlide() {
@@ -1004,7 +1004,7 @@
       if (v) {
         if (v.ended) advanceHeroSlide();
         else if (v.paused || v.dataset.isPlaying !== "true") playHeroVideoElement(v, playBtn);
-      } else heroAutoTimer = setTimeout(advanceHeroSlide, 2500);
+      } else heroAutoTimer = setTimeout(advanceHeroSlide, 1500);
     }
 
     function playActiveHeroVideoOnGesture() {
