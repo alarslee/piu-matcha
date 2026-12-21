@@ -107,6 +107,7 @@
         <button onclick="switchTab('orders')" id="tab-orders" class="px-5 py-2 rounded-full text-base font-semibold bg-white text-[#3F2C25] border border-[#3F2C25]/10 transition">Orders</button>
         <button onclick="switchTab('menu')" id="tab-menu" class="px-5 py-2 rounded-full text-base font-semibold bg-white text-[#3F2C25] border border-[#3F2C25]/10 transition">Menu &amp; Store</button>
         <button onclick="switchTab('repiu')" id="tab-repiu" class="px-5 py-2 rounded-full text-base font-semibold bg-white text-[#3F2C25] border border-[#3F2C25]/10 transition">Re-piu</button>
+        <button onclick="switchTab('vouchers')" id="tab-vouchers" class="px-5 py-2 rounded-full text-base font-semibold bg-white text-[#3F2C25] border border-[#3F2C25]/10 transition">Vouchers</button>
       </div>
     </div>
 
@@ -208,13 +209,11 @@
 
       <!-- TAB 3: MENU & STORE -->
       <section id="panel-menu" class="hidden space-y-6">
-        <!-- MILK STOCK -->
         <div class="bg-white rounded-2xl p-5 border border-[#3F2C25]/10 shadow-xs">
           <h3 class="font-brand font-semibold text-xl mb-3 text-[#3F2C25]">Milk Stock</h3>
           <div id="admin-milk-list" class="grid sm:grid-cols-2 gap-3"></div>
         </div>
 
-        <!-- HERO SLIDES MANAGER -->
         <div class="bg-white rounded-2xl p-5 border border-[#3F2C25]/10 shadow-xs space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -229,7 +228,6 @@
           <div id="admin-hero-list" class="space-y-2.5"></div>
         </div>
 
-        <!-- UNIFIED MENU MANAGEMENT (SEARCH + SOLD OUT FILTER + QUICK STOCK MODE) -->
         <div class="space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div id="admin-menu-tabs" class="flex flex-wrap gap-2"></div>
@@ -246,7 +244,6 @@
             </div>
           </div>
 
-          <!-- SEARCH BAR -->
           <div class="relative max-w-md">
             <input type="text" id="admin-menu-search" oninput="adminMenuSearch=this.value.trim().toLowerCase(); renderMenuGridOnly();"
               placeholder="Search menu items..."
@@ -262,7 +259,7 @@
         </div>
       </section>
 
-      <!-- TAB 4: RE-PIU POSTS (COMPACT LIST) -->
+      <!-- TAB 4: RE-PIU POSTS -->
       <section id="panel-repiu" class="hidden space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -276,10 +273,19 @@
 
         <div id="admin-repiu-list"></div>
       </section>
+
+      <!-- TAB 5: VOUCHERS CONTROL PANEL -->
+      <section id="panel-vouchers" class="hidden space-y-5">
+        <div>
+          <h2 class="font-brand font-semibold text-3xl lowercase text-[#3F2C25]">launch vouchers</h2>
+          <p class="text-sm font-normal text-[#3F2C25]/70 mt-0.5">Tap <strong>-1 Used</strong> after a customer confirms payment on WhatsApp. Remaining counts are hidden from customers—they only see Active or Fully Claimed.</p>
+        </div>
+        <div id="admin-vouchers-list" class="grid md:grid-cols-2 gap-4"></div>
+      </section>
     </main>
   </div>
 
-  <!-- ADD/EDIT MENU ITEM MODAL (Click outside to close) -->
+  <!-- ADD/EDIT MENU ITEM MODAL -->
   <div id="menu-editor-modal" onclick="if(event.target===this) closeMenuEditor()" class="fixed inset-0 z-50 bg-[#3F2C25]/55 hidden items-center justify-center p-4">
     <div class="bg-[#FFF9E3] w-full max-w-md rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="p-5 bg-[#4C6337] border-b border-[#3F2C25]/10 flex justify-between items-center">
@@ -344,7 +350,7 @@
     </div>
   </div>
 
-  <!-- ADD / EDIT RE-PIU POST MODAL (Click outside to close) -->
+  <!-- ADD / EDIT RE-PIU POST MODAL -->
   <div id="repiu-modal" onclick="if(event.target===this) closeRePiuModal()" class="fixed inset-0 z-50 bg-[#3F2C25]/55 hidden items-center justify-center p-4">
     <div class="bg-[#FFF9E3] w-full max-w-md rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="p-5 bg-[#4C6337] border-b border-[#3F2C25]/10 flex justify-between items-center">
@@ -380,7 +386,7 @@
     </div>
   </div>
 
-  <!-- ADD / EDIT ORDER MODAL (Click outside to close) -->
+  <!-- ADD / EDIT ORDER MODAL -->
   <div id="order-modal" onclick="if(event.target===this) closeOrderModal()" class="fixed inset-0 z-50 bg-[#3F2C25]/55 hidden items-center justify-center p-4">
     <div class="bg-[#FFF9E3] w-full max-w-lg rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="p-5 bg-[#4C6337] border-b border-[#3F2C25]/10 flex justify-between items-center">
@@ -411,9 +417,24 @@
           <div id="order-builder-rows" class="space-y-2.5"></div>
         </div>
 
+        <!-- VOUCHER SELECT IN ORDER -->
+        <div class="space-y-2">
+          <label class="text-xs font-semibold uppercase text-[#3F2C25]/65">Voucher Used (Optional)</label>
+          <select id="ord-voucher" onchange="renderOrderTotals()" class="custom-select w-full bg-white border border-[#3F2C25]/15 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-[#4C6337]">
+            <option value="">None</option>
+            <option value="disc20k">PIULAUNCH20K — Rp 20.000 Off</option>
+            <option value="b1g1">PIUB1G1 — Free 1x Piu Signature Matcha Latte</option>
+          </select>
+          <label id="ord-deduct-wrap" class="hidden flex items-center gap-2 text-xs font-medium text-[#4C6337] bg-white px-3 py-2 rounded-xl border border-[#3F2C25]/10 cursor-pointer">
+            <input id="ord-deduct-voucher" type="checkbox" class="w-4 h-4 accent-[#4C6337]" />
+            <span>Also deduct <strong>-1</strong> from voucher remaining quota</span>
+          </label>
+        </div>
+
         <div>
-          <label class="text-xs font-semibold uppercase text-[#3F2C25]/65">Total (Auto)</label>
+          <label class="text-xs font-semibold uppercase text-[#3F2C25]/65">Total Paid (Auto)</label>
           <div id="ord-total-display" class="mt-1 bg-[#F6C7D1]/70 border border-[#3F2C25]/15 rounded-xl px-4 py-2.5 font-bold text-2xl text-[#3F2C25]">Rp 0</div>
+          <p id="ord-total-sub" class="text-xs font-normal text-[#4C6337] mt-1 hidden"></p>
         </div>
 
         <div>
@@ -436,10 +457,14 @@
       { type: "image", src: "images/hero-illustration.jpeg", alt: "piu matcha illustration" },
       { type: "image", src: "images/mk.jpeg", alt: "Marukyu Koyamaen Matcha" }
     ];
+    const DEFAULT_VOUCHERS = [
+      { id: "disc20k", code: "PIULAUNCH20K", title: "Rp 20.000 Off", desc: "min. order Rp 100.000 • web order only", type: "discount", min_order: 100000, discount_amount: 20000, total_quota: 10, remaining: 10, enabled: true },
+      { id: "b1g1", code: "PIUB1G1", title: "Buy 1 Get 1 Matcha", desc: "buy Strawberry Foam or Sea Salt Matcha Latte, get 1 free Piu Signature Matcha Latte • max 1 per order", type: "b1g1", min_order: 0, discount_amount: 0, total_quota: 5, remaining: 5, enabled: true }
+    ];
 
     sessionStorage.removeItem("piu_admin_pw");
     let adminPassword = "";
-    let dashData = { status: "auto", categories: FIXED_CATEGORIES, hero_slides: [...DEFAULT_HERO], menu: [], milks: [], re_piu: [], analytics: [], orders: [] };
+    let dashData = { status: "auto", categories: FIXED_CATEGORIES, hero_slides: [...DEFAULT_HERO], vouchers: [...DEFAULT_VOUCHERS], menu: [], milks: [], re_piu: [], analytics: [], orders: [] };
     let backendHasRePiu = false;
     let currentRange = "today";
     let adminMenuCategory = "All";
@@ -457,23 +482,17 @@
       if (!digits) return "";
       return Number(digits).toLocaleString("id-ID");
     }
-
     function parseRpDots(val) {
       const digits = String(val ?? "").replace(/\D/g, "");
       return digits ? Number(digits) : 0;
     }
-
     function formatPriceField(input) {
       const selStart = input.selectionStart || 0;
       const digitsBeforeCursor = input.value.slice(0, selStart).replace(/\D/g, "").length;
       const formatted = formatRpDots(input.value);
       input.value = formatted;
-
       let pos = 0, seen = 0;
-      while (pos < formatted.length && seen < digitsBeforeCursor) {
-        if (/\d/.test(formatted[pos])) seen++;
-        pos++;
-      }
+      while (pos < formatted.length && seen < digitsBeforeCursor) { if (/\d/.test(formatted[pos])) seen++; pos++; }
       if (input.setSelectionRange) input.setSelectionRange(pos, pos);
     }
 
@@ -493,27 +512,14 @@
       return res.json();
     }
 
-    // TOP STATUS SWITCHER
-    function toggleStatusMenu() {
-      document.getElementById("top-status-menu").classList.toggle("hidden");
-    }
-    function closeStatusMenu() {
-      document.getElementById("top-status-menu").classList.add("hidden");
-    }
-    function selectTopStatus(status) {
-      closeStatusMenu();
-      updateStoreStatus(status);
-    }
+    function toggleStatusMenu() { document.getElementById("top-status-menu").classList.toggle("hidden"); }
+    function closeStatusMenu() { document.getElementById("top-status-menu").classList.add("hidden"); }
+    function selectTopStatus(status) { closeStatusMenu(); updateStoreStatus(status); }
     function renderTopStatusBadge() {
       const st = dashData.status || "auto";
       document.getElementById("top-status-badge").textContent = "Store: " + st.toUpperCase();
       const dot = document.getElementById("top-status-dot");
-      dot.className = st === "open"
-        ? "w-2 h-2 rounded-full bg-[#4C6337] animate-pulse"
-        : st === "closed"
-          ? "w-2 h-2 rounded-full bg-[#3F2C25]/65"
-          : "w-2 h-2 rounded-full bg-[#F1DA7C] border border-[#3F2C25]/25";
-
+      dot.className = st === "open" ? "w-2 h-2 rounded-full bg-[#4C6337] animate-pulse" : st === "closed" ? "w-2 h-2 rounded-full bg-[#3F2C25]/65" : "w-2 h-2 rounded-full bg-[#F1DA7C] border border-[#3F2C25]/25";
       ["auto", "open", "closed"].forEach(s => {
         document.getElementById("st-" + s).className = st === s
           ? "w-full text-left px-3 py-2 rounded-xl text-sm font-semibold flex items-center justify-between bg-[#F6C7D1]/70 text-[#3F2C25] transition"
@@ -525,14 +531,8 @@
       const wrap = document.getElementById("status-switcher-wrap");
       if (wrap && !wrap.contains(e.target)) closeStatusMenu();
     });
-
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeMenuEditor();
-        closeOrderModal();
-        closeRePiuModal();
-        closeStatusMenu();
-      }
+      if (e.key === "Escape") { closeMenuEditor(); closeOrderModal(); closeRePiuModal(); closeStatusMenu(); }
     });
 
     async function handleLogin(e) {
@@ -541,27 +541,17 @@
       const err = document.getElementById("login-error"), btn = document.getElementById("login-btn");
       if (!pw) return;
       err.classList.add("hidden"); btn.disabled = true; btn.textContent = "Checking...";
-
       let res;
-      try {
-        res = await apiPost({ action: "admin_dashboard" }, pw);
-      } catch (ex) {
-        adminPassword = "";
-        err.textContent = "Connection failed. Check APPS_SCRIPT_URL.";
-        err.classList.remove("hidden");
-        btn.disabled = false; btn.textContent = "Sign In";
-        return;
-      }
+      try { res = await apiPost({ action: "admin_dashboard" }, pw); }
+      catch (ex) { adminPassword = ""; err.textContent = "Connection failed. Check APPS_SCRIPT_URL."; err.classList.remove("hidden"); btn.disabled = false; btn.textContent = "Sign In"; return; }
 
-      if (!res || !res.ok) {
-        adminPassword = "";
-        err.textContent = (res && res.error) || "Invalid password";
-        err.classList.remove("hidden");
-      } else {
+      if (!res || !res.ok) { adminPassword = ""; err.textContent = (res && res.error) || "Invalid password"; err.classList.remove("hidden"); }
+      else {
         adminPassword = pw;
         dashData = res;
         backendHasRePiu = Array.isArray(res.re_piu);
         if (!Array.isArray(dashData.hero_slides) || !dashData.hero_slides.length) dashData.hero_slides = [...DEFAULT_HERO];
+        if (!Array.isArray(dashData.vouchers) || !dashData.vouchers.length) dashData.vouchers = [...DEFAULT_VOUCHERS];
         if (!Array.isArray(dashData.re_piu)) dashData.re_piu = [];
         document.getElementById("login-screen").classList.add("hidden");
         document.getElementById("dashboard-screen").classList.remove("hidden");
@@ -570,11 +560,7 @@
       btn.disabled = false; btn.textContent = "Sign In";
     }
 
-    function logout() {
-      adminPassword = "";
-      sessionStorage.removeItem("piu_admin_pw");
-      location.reload();
-    }
+    function logout() { adminPassword = ""; sessionStorage.removeItem("piu_admin_pw"); location.reload(); }
 
     async function refreshDashboard() {
       const btn = document.getElementById("refresh-btn");
@@ -585,6 +571,7 @@
           dashData = res;
           backendHasRePiu = Array.isArray(res.re_piu);
           if (!Array.isArray(dashData.hero_slides) || !dashData.hero_slides.length) dashData.hero_slides = [...DEFAULT_HERO];
+          if (!Array.isArray(dashData.vouchers) || !dashData.vouchers.length) dashData.vouchers = [...DEFAULT_VOUCHERS];
           if (!Array.isArray(dashData.re_piu)) dashData.re_piu = [];
           renderAll(); showToast("Dashboard updated");
         }
@@ -592,7 +579,7 @@
     }
 
     function switchTab(tab) {
-      ["overview", "orders", "menu", "repiu"].forEach(t => {
+      ["overview", "orders", "menu", "repiu", "vouchers"].forEach(t => {
         document.getElementById("panel-" + t).classList.toggle("hidden", t !== tab);
         document.getElementById("tab-" + t).className = t === tab
           ? "px-5 py-2 rounded-full text-base font-semibold bg-[#F6C7D1] text-[#3F2C25] border border-[#3F2C25]/15 transition"
@@ -602,19 +589,14 @@
       if (tab === "orders") renderOrders();
       if (tab === "menu") renderMenuTab();
       if (tab === "overview") renderOverview();
+      if (tab === "vouchers") renderVouchersTab();
     }
 
-    function toWibDateStr(iso) {
-      if (!iso) return "";
-      const t = new Date(iso).getTime();
-      if (isNaN(t)) return "";
-      return new Date(t + 7 * 3600000).toISOString().slice(0, 10);
-    }
+    function toWibDateStr(iso) { if (!iso) return ""; const t = new Date(iso).getTime(); if (isNaN(t)) return ""; return new Date(t + 7 * 3600000).toISOString().slice(0, 10); }
     function getWibTodayStr() { return new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10); }
     function inSelectedRange(iso, range = currentRange) {
       if (range === "all") return true;
-      const dStr = toWibDateStr(iso);
-      if (!dStr) return false;
+      const dStr = toWibDateStr(iso); if (!dStr) return false;
       const todayStr = getWibTodayStr();
       if (range === "today") return dStr === todayStr;
       if (range === "month") return dStr.slice(0, 7) === todayStr.slice(0, 7);
@@ -625,9 +607,7 @@
     function setRange(r) {
       currentRange = r;
       ["today", "7d", "month", "all"].forEach(x => {
-        document.getElementById("rng-" + x).className = x === r
-          ? "px-3.5 py-1.5 rounded-full text-sm font-semibold bg-[#F6C7D1] text-[#3F2C25]"
-          : "px-3.5 py-1.5 rounded-full text-sm font-semibold text-[#3F2C25]";
+        document.getElementById("rng-" + x).className = x === r ? "px-3.5 py-1.5 rounded-full text-sm font-semibold bg-[#F6C7D1] text-[#3F2C25]" : "px-3.5 py-1.5 rounded-full text-sm font-semibold text-[#3F2C25]";
       });
       renderOverview();
     }
@@ -638,6 +618,7 @@
       try { renderOrders(); } catch (e) { console.error(e); }
       try { renderMenuTab(); } catch (e) { console.error(e); }
       try { renderRePiuTab(); } catch (e) { console.error(e); }
+      try { renderVouchersTab(); } catch (e) { console.error(e); }
     }
 
     function renderOverview() {
@@ -656,6 +637,7 @@
         const del = normDelivery(o.delivery_method);
         deliveryStats[del] = (deliveryStats[del] || 0) + 1;
         (Array.isArray(o.items) ? o.items : []).forEach(it => {
+          if (it.isVoucher || Number(it.price || 0) < 0) return; // Skip voucher discount rows from cup stats
           const qty = Number(it.qty || 1);
           cupsSold += qty;
           if (!itemStats[it.name]) itemStats[it.name] = { qty: 0, rev: 0 };
@@ -714,6 +696,93 @@
         : `<p class="text-[#3F2C25]/55">No data yet.</p>`;
     }
 
+    // VOUCHERS TAB
+    function renderVouchersTab() {
+      const container = document.getElementById("admin-vouchers-list");
+      if (!container) return;
+      const list = dashData.vouchers || DEFAULT_VOUCHERS;
+
+      container.innerHTML = list.map(v => {
+        const totalQ = Math.max(1, Number(v.total_quota || 1));
+        const rem = Math.max(0, Number(v.remaining || 0));
+        const pct = Math.min(100, Math.round((rem / totalQ) * 100));
+        const isSoldOut = rem <= 0;
+
+        return `
+          <div class="bg-white rounded-3xl p-6 border border-[#3F2C25]/10 shadow-xs space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block bg-[#F1DA7C] text-[#3F2C25] text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1.5">${esc(v.code)}</span>
+                <h3 class="font-brand font-semibold text-2xl text-[#3F2C25] leading-tight">${esc(v.title)}</h3>
+                <p class="text-sm font-normal text-[#3F2C25]/75 mt-1">${esc(v.desc)}</p>
+              </div>
+              <button type="button" onclick="toggleVoucherEnabled('${esc(v.id)}', ${!v.enabled})"
+                class="shrink-0 text-xs font-semibold px-3.5 py-1.5 rounded-full transition ${v.enabled ? "bg-[#4C6337] text-[#FFF9E3]" : "bg-[#3F2C25] text-[#FFF9E3] opacity-75"}">
+                ${v.enabled ? "Active (ON)" : "Hidden (OFF)"}
+              </button>
+            </div>
+
+            <div class="bg-[#FFF9E3] p-4 rounded-2xl border border-[#3F2C25]/10 space-y-2.5">
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#3F2C25]/65">Remaining Quota</span>
+                <span class="font-bold text-2xl ${isSoldOut ? "text-[#3F2C25]/55" : "text-[#4C6337]"}">${rem} <span class="text-sm font-normal text-[#3F2C25]/60">/ ${v.total_quota} left</span></span>
+              </div>
+              <div class="w-full h-2.5 bg-[#3F2C25]/10 rounded-full overflow-hidden">
+                <div class="h-full ${isSoldOut ? "bg-[#3F2C25]/30" : "bg-[#4C6337]"} rounded-full transition-all" style="width:${pct}%"></div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div class="flex gap-2">
+                  <button type="button" onclick="adjustVoucher('${esc(v.id)}', -1)" ${isSoldOut ? "disabled" : ""}
+                    class="bg-[#F6C7D1] hover:bg-[#3F2C25] text-[#3F2C25] hover:text-[#FFF9E3] disabled:opacity-40 text-sm font-semibold px-4 py-1.5 rounded-full border border-[#3F2C25]/15 transition">
+                    -1 Used
+                  </button>
+                  <button type="button" onclick="adjustVoucher('${esc(v.id)}', 1)"
+                    class="bg-white hover:bg-[#F1DA7C]/60 text-[#3F2C25] text-sm font-semibold px-3.5 py-1.5 rounded-full border border-[#3F2C25]/15 transition">
+                    +1 Restore
+                  </button>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <input type="number" min="0" id="vq-${esc(v.id)}" value="${v.total_quota}" class="w-16 text-xs font-semibold text-center bg-white border border-[#3F2C25]/15 rounded-xl px-2 py-1.5" title="Total Quota" />
+                  <button type="button" onclick="setVoucherQuota('${esc(v.id)}')" class="text-xs font-semibold bg-[#3F2C25] text-[#FFF9E3] px-3 py-1.5 rounded-xl hover:bg-[#4C6337] transition">Set Max</button>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    async function toggleVoucherEnabled(id, enabled) {
+      const v = (dashData.vouchers || []).find(x => x.id === id);
+      if (v) v.enabled = enabled;
+      renderVouchersTab();
+      const res = await apiPost({ action: "adjust_voucher", id, enabled });
+      if (res.ok && Array.isArray(res.vouchers)) { dashData.vouchers = res.vouchers; renderVouchersTab(); }
+      showToast(enabled ? "Voucher turned ON" : "Voucher hidden (OFF)");
+    }
+
+    async function adjustVoucher(id, delta) {
+      const v = (dashData.vouchers || []).find(x => x.id === id);
+      if (v) {
+        v.remaining = Math.max(0, Number(v.remaining || 0) + delta);
+        if (v.remaining > v.total_quota) v.total_quota = v.remaining;
+      }
+      renderVouchersTab();
+      const res = await apiPost({ action: "adjust_voucher", id, delta });
+      if (res.ok && Array.isArray(res.vouchers)) { dashData.vouchers = res.vouchers; renderVouchersTab(); }
+      showToast(delta < 0 ? "Voucher marked -1 used" : "Voucher restored +1");
+    }
+
+    async function setVoucherQuota(id) {
+      const inp = document.getElementById("vq-" + id);
+      const val = Math.max(0, Number(inp ? inp.value : 0));
+      const v = (dashData.vouchers || []).find(x => x.id === id);
+      if (v) { v.total_quota = val; if (v.remaining > val) v.remaining = val; }
+      renderVouchersTab();
+      const res = await apiPost({ action: "adjust_voucher", id, total_quota: val, remaining: Math.min(val, v ? v.remaining : val) });
+      if (res.ok && Array.isArray(res.vouchers)) { dashData.vouchers = res.vouchers; renderVouchersTab(); }
+      showToast("Voucher max quota updated");
+    }
+
     // ORDERS TAB
     function renderOrders() {
       const list = [...(dashData.orders || [])].filter(o => o.status === "paid").reverse();
@@ -723,7 +792,15 @@
       container.innerHTML = list.map(o => {
         const dt = new Date(o.created_at);
         const dateStr = isNaN(dt.getTime()) ? "-" : dt.toLocaleString("en-GB", { timeZone: "Asia/Jakarta", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
-        const itemsHtml = (Array.isArray(o.items) ? o.items : []).map(it => `<div class="text-sm font-normal">• <strong class="font-medium">${it.qty}x ${esc(it.name)}</strong> — <span class="font-bold text-[#4C6337]">${formatRp(it.price)}</span></div>`).join("");
+        const itemsHtml = (Array.isArray(o.items) ? o.items : []).map(it => {
+          if (it.isVoucher || Number(it.price || 0) < 0) {
+            return `<div class="text-xs font-semibold text-[#4C6337]">🎟️ ${esc(it.name)} — ${formatRp(it.price)}</div>`;
+          }
+          if (it.isFree) {
+            return `<div class="text-sm font-normal text-[#4C6337]">🎁 <strong class="font-medium">${it.qty}x ${esc(it.name)}</strong> — Rp 0</div>`;
+          }
+          return `<div class="text-sm font-normal">• <strong class="font-medium">${it.qty}x ${esc(it.name)}</strong> — <span class="font-bold text-[#4C6337]">${formatRp(it.price)}</span></div>`;
+        }).join("");
 
         return `
           <div class="bg-white rounded-2xl p-5 border border-[#3F2C25]/10 shadow-xs flex flex-col sm:flex-row justify-between gap-4">
@@ -756,13 +833,26 @@
       document.getElementById("ord-cust-name").value = ord ? (ord.customer_name || "") : "";
       document.getElementById("ord-delivery").value = ord ? normDelivery(ord.delivery_method) : "Self Pick-up";
       document.getElementById("ord-note").value = ord ? (ord.customer_note || "") : "";
+      document.getElementById("ord-deduct-voucher").checked = false;
 
+      let detectedVoucher = "";
       if (ord && Array.isArray(ord.items) && ord.items.length) {
-        builderRows = ord.items.map(it => ({ name: it.name, qty: Number(it.qty || 1), price: Number(it.price || 0) }));
+        const cleanRows = [];
+        ord.items.forEach(it => {
+          if (it.isVoucher || Number(it.price || 0) < 0) {
+            detectedVoucher = "disc20k";
+          } else if (it.isFree) {
+            detectedVoucher = "b1g1";
+          } else {
+            cleanRows.push({ name: it.name, qty: Number(it.qty || 1), price: Number(it.price || 0) });
+          }
+        });
+        builderRows = cleanRows.length ? cleanRows : [];
       } else {
         const first = getSortedMenu()[0];
         builderRows = first ? [{ name: first.name, qty: 1, price: first.basePrice }] : [];
       }
+      document.getElementById("ord-voucher").value = detectedVoucher;
       renderOrderBuilderRows();
       document.getElementById("order-modal").classList.replace("hidden", "flex");
     }
@@ -770,30 +860,42 @@
     function closeOrderModal() { document.getElementById("order-modal").classList.replace("flex", "hidden"); }
 
     function addBuilderRow() {
-      const first = getSortedMenu()[0];
-      if (!first) return;
+      const first = getSortedMenu()[0]; if (!first) return;
       builderRows.push({ name: first.name, qty: 1, price: first.basePrice });
       renderOrderBuilderRows();
     }
-
     function removeBuilderRow(idx) {
       if (builderRows.length <= 1) return;
       builderRows.splice(idx, 1);
       renderOrderBuilderRows();
     }
-
     function updateBuilderRow(idx, field, val) {
       const row = builderRows[idx];
-      if (field === "name") {
-        row.name = val;
-        const m = dashData.menu.find(x => x.name === val);
-        if (m) row.price = m.basePrice * row.qty;
-      } else if (field === "qty") {
-        row.qty = Math.max(1, Number(val || 1));
-        const m = dashData.menu.find(x => x.name === row.name);
-        if (m) row.price = m.basePrice * row.qty;
-      }
+      if (field === "name") { row.name = val; const m = dashData.menu.find(x => x.name === val); if (m) row.price = m.basePrice * row.qty; }
+      else if (field === "qty") { row.qty = Math.max(1, Number(val || 1)); const m = dashData.menu.find(x => x.name === row.name); if (m) row.price = m.basePrice * row.qty; }
       renderOrderBuilderRows();
+    }
+
+    function renderOrderTotals() {
+      const subtotal = builderRows.reduce((s, r) => s + Number(r.price || 0), 0);
+      const vId = document.getElementById("ord-voucher").value;
+      const isNew = !document.getElementById("ord-code").value;
+      document.getElementById("ord-deduct-wrap").classList.toggle("hidden", !(isNew && vId));
+
+      const subEl = document.getElementById("ord-total-sub");
+      if (vId === "disc20k") {
+        const finalTot = Math.max(0, subtotal - 20000);
+        document.getElementById("ord-total-display").textContent = formatRp(finalTot);
+        subEl.textContent = `Subtotal ${formatRp(subtotal)} − Rp 20.000 (PIULAUNCH20K)`;
+        subEl.classList.remove("hidden");
+      } else if (vId === "b1g1") {
+        document.getElementById("ord-total-display").textContent = formatRp(subtotal);
+        subEl.textContent = "+ FREE 1x Piu Signature Matcha Latte (Rp 0 — PIUB1G1)";
+        subEl.classList.remove("hidden");
+      } else {
+        document.getElementById("ord-total-display").textContent = formatRp(subtotal);
+        subEl.classList.add("hidden");
+      }
     }
 
     function renderOrderBuilderRows() {
@@ -813,8 +915,7 @@
             ${builderRows.length > 1 ? `<button type="button" onclick="removeBuilderRow(${idx})" class="text-[#3F2C25]/70 hover:text-[#3F2C25] font-semibold text-lg px-1 shrink-0">&times;</button>` : ""}
           </div>`;
       }).join("");
-      const total = builderRows.reduce((s, r) => s + Number(r.price || 0), 0);
-      document.getElementById("ord-total-display").textContent = formatRp(total);
+      renderOrderTotals();
     }
 
     async function saveOrderForm(e) {
@@ -822,8 +923,20 @@
       const btn = document.getElementById("ord-save-btn");
       btn.disabled = true; btn.textContent = "Saving...";
       try {
-        const total = builderRows.reduce((s, r) => s + Number(r.price || 0), 0);
+        const subtotal = builderRows.reduce((s, r) => s + Number(r.price || 0), 0);
         const code = document.getElementById("ord-code").value || null;
+        const vId = document.getElementById("ord-voucher").value;
+        const deduct = !code && vId && document.getElementById("ord-deduct-voucher").checked;
+
+        const itemsToSave = builderRows.map(r => ({ ...r }));
+        let finalTotal = subtotal;
+        if (vId === "disc20k") {
+          itemsToSave.push({ name: "Voucher: PIULAUNCH20K", qty: 1, price: -20000, isVoucher: true });
+          finalTotal = Math.max(0, subtotal - 20000);
+        } else if (vId === "b1g1") {
+          itemsToSave.push({ name: "Piu Signature Matcha Latte (FREE B1G1)", qty: 1, price: 0, isFree: true });
+        }
+
         const res = await apiPost({
           action: "save_order",
           order: {
@@ -831,8 +944,9 @@
             customer_name: document.getElementById("ord-cust-name").value.trim(),
             delivery_method: document.getElementById("ord-delivery").value,
             customer_note: document.getElementById("ord-note").value.trim(),
-            items: builderRows,
-            total_amount: total
+            items: itemsToSave,
+            total_amount: finalTotal,
+            deduct_voucher_id: deduct ? vId : null
           }
         });
         if (res.ok) { closeOrderModal(); await refreshDashboard(); }
@@ -847,11 +961,8 @@
     async function deleteOrder(code) {
       if (!confirm("Delete order #" + code + "?")) return;
       const res = await apiPost({ action: "delete_order", order_code: code });
-      if (res.ok) {
-        dashData.orders = dashData.orders.filter(o => o.order_code !== code);
-        renderAll();
-        showToast("Order deleted");
-      } else alert("Could not delete: " + (res.error || "Redeploy Code.gs New Version."));
+      if (res.ok) { dashData.orders = dashData.orders.filter(o => o.order_code !== code); renderAll(); showToast("Order deleted"); }
+      else alert("Could not delete: " + (res.error || "Redeploy Code.gs New Version."));
     }
 
     // HERO SLIDES MANAGER
@@ -877,72 +988,34 @@
           </div>
         </div>`).join("");
     }
-
-    function addHeroSlide() {
-      dashData.hero_slides.push({ type: "image", src: "images/", poster: "", alt: "piu matcha promo" });
-      renderHeroSlidesAdmin();
-    }
-
-    function removeHeroSlide(idx) {
-      if (dashData.hero_slides.length <= 1) return;
-      dashData.hero_slides.splice(idx, 1);
-      renderHeroSlidesAdmin();
-    }
-
-    function moveHeroSlide(idx, dir) {
-      const target = idx + dir;
-      if (target < 0 || target >= dashData.hero_slides.length) return;
-      const arr = dashData.hero_slides;
-      [arr[idx], arr[target]] = [arr[target], arr[idx]];
-      renderHeroSlidesAdmin();
-    }
-
-    function updateHeroSlide(idx, field, val) {
-      dashData.hero_slides[idx][field] = val;
-      if (field === "type") renderHeroSlidesAdmin();
-    }
+    function addHeroSlide() { dashData.hero_slides.push({ type: "image", src: "images/", poster: "", alt: "piu matcha promo" }); renderHeroSlidesAdmin(); }
+    function removeHeroSlide(idx) { if (dashData.hero_slides.length <= 1) return; dashData.hero_slides.splice(idx, 1); renderHeroSlidesAdmin(); }
+    function moveHeroSlide(idx, dir) { const target = idx + dir; if (target < 0 || target >= dashData.hero_slides.length) return; const arr = dashData.hero_slides; [arr[idx], arr[target]] = [arr[target], arr[idx]]; renderHeroSlidesAdmin(); }
+    function updateHeroSlide(idx, field, val) { dashData.hero_slides[idx][field] = val; if (field === "type") renderHeroSlidesAdmin(); }
 
     async function saveHeroSlides() {
       const btn = document.getElementById("save-hero-btn");
       btn.disabled = true; btn.textContent = "Saving...";
       try {
-        const clean = dashData.hero_slides
-          .filter(s => s.src && s.src.trim() && s.src.trim() !== "images/")
-          .map(s => ({
-            type: s.type === "video" ? "video" : "image",
-            src: String(s.src || "").trim(),
-            poster: s.type === "video" ? String(s.poster || "").trim() : "",
-            alt: String(s.alt || "piu matcha").trim()
-          }));
+        const clean = dashData.hero_slides.filter(s => s.src && s.src.trim() && s.src.trim() !== "images/").map(s => ({
+          type: s.type === "video" ? "video" : "image", src: String(s.src || "").trim(), poster: s.type === "video" ? String(s.poster || "").trim() : "", alt: String(s.alt || "piu matcha").trim()
+        }));
         if (!clean.length) return alert("Keep at least 1 valid slide.");
         const res = await apiPost({ action: "save_hero_slides", hero_slides: clean });
         if (res.ok) { dashData.hero_slides = clean; renderHeroSlidesAdmin(); showToast("Hero slides saved!"); }
         else alert("Could not save slides: " + (res.error || "Redeploy Code.gs New Version."));
-      } finally {
-        btn.disabled = false; btn.textContent = "Save Slides";
-      }
+      } finally { btn.disabled = false; btn.textContent = "Save Slides"; }
     }
 
     // MENU & STORE TAB
-    function toggleQuickStockMode() {
-      quickStockMode = !quickStockMode;
-      renderMenuGridOnly();
-    }
-
-    function clearAdminSearch() {
-      adminMenuSearch = "";
-      document.getElementById("admin-menu-search").value = "";
-      renderMenuGridOnly();
-    }
-
+    function toggleQuickStockMode() { quickStockMode = !quickStockMode; renderMenuGridOnly(); }
+    function clearAdminSearch() { adminMenuSearch = ""; document.getElementById("admin-menu-search").value = ""; renderMenuGridOnly(); }
     async function restockAllMenu() {
       const soldOutItems = (dashData.menu || []).filter(i => i.soldOut);
       if (!soldOutItems.length) return;
       if (!confirm(`Mark all ${soldOutItems.length} sold-out item(s) as Available?`)) return;
-
       soldOutItems.forEach(it => { it.soldOut = false; });
-      renderMenuGridOnly();
-      showToast("Restocking all items...");
+      renderMenuGridOnly(); showToast("Restocking all items...");
       await Promise.all(soldOutItems.map(it => apiPost({ action: "save_menu_item", item: it })));
       showToast("All menu items available!");
     }
@@ -955,24 +1028,17 @@
             ${m.soldOut ? "Sold Out" : "Available"}
           </button>
         </div>`).join("");
-
       renderHeroSlidesAdmin();
       renderMenuGridOnly();
     }
 
     function renderMenuGridOnly() {
-      const menu = dashData.menu || [];
-      const soldOutCount = menu.filter(i => i.soldOut).length;
-
+      const menu = dashData.menu || [], soldOutCount = menu.filter(i => i.soldOut).length;
       const allTabs = ["All", ...FIXED_CATEGORIES, "Sold Out"];
       document.getElementById("admin-menu-tabs").innerHTML = allTabs.map(c => {
-        const isActive = adminMenuCategory === c;
-        const label = c === "Sold Out" ? `Sold Out (${soldOutCount})` : c;
+        const isActive = adminMenuCategory === c, label = c === "Sold Out" ? `Sold Out (${soldOutCount})` : c;
         const activeCls = c === "Sold Out" ? "bg-[#3F2C25] text-[#FFF9E3]" : "bg-[#F6C7D1] text-[#3F2C25] border border-[#3F2C25]/15";
-        return `
-          <button onclick="adminMenuCategory='${esc(c)}'; renderMenuGridOnly()" class="px-4 py-1.5 rounded-full text-sm font-semibold transition ${
-            isActive ? activeCls : "bg-white text-[#3F2C25] border border-[#3F2C25]/10 hover:bg-[#F1DA7C]/40"
-          }">${esc(label)}</button>`;
+        return `<button onclick="adminMenuCategory='${esc(c)}'; renderMenuGridOnly()" class="px-4 py-1.5 rounded-full text-sm font-semibold transition ${isActive ? activeCls : "bg-white text-[#3F2C25] border border-[#3F2C25]/10 hover:bg-[#F1DA7C]/40"}">${esc(label)}</button>`;
       }).join("");
 
       const qsBtn = document.getElementById("quick-stock-btn");
@@ -987,33 +1053,25 @@
       let filtered = [...menu];
       if (adminMenuCategory === "Sold Out") filtered = filtered.filter(i => i.soldOut);
       else if (adminMenuCategory !== "All") filtered = filtered.filter(i => i.category === adminMenuCategory);
-
       if (adminMenuSearch) filtered = filtered.filter(i => String(i.name || "").toLowerCase().includes(adminMenuSearch));
       filtered.sort((a, b) => String(a.category || "").localeCompare(String(b.category || "")) || String(a.name || "").localeCompare(String(b.name || "")));
 
       const listEl = document.getElementById("admin-menu-list");
       if (!filtered.length) {
         listEl.className = "grid grid-cols-1";
-        listEl.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-base font-normal text-[#3F2C25]/60 border border-[#3F2C25]/10">${
-          adminMenuCategory === "Sold Out" && !adminMenuSearch
-            ? "All items are currently available!"
-            : "No matching menu items found."
-        }</div>`;
+        listEl.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-base font-normal text-[#3F2C25]/60 border border-[#3F2C25]/10">${adminMenuCategory === "Sold Out" && !adminMenuSearch ? "All items are currently available!" : "No matching menu items found."}</div>`;
         return;
       }
 
       if (quickStockMode) {
         listEl.className = "grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5";
         listEl.innerHTML = filtered.map(it => `
-          <button type="button" onclick="quickToggleSoldOut(${it.id})"
-            class="w-full text-left bg-white hover:border-[#4C6337] rounded-xl px-4 py-3 border ${it.soldOut ? "border-[#3F2C25]/25 bg-[#FFF9E3]/60" : "border-[#3F2C25]/10"} shadow-xs flex items-center justify-between gap-2.5 transition cursor-pointer">
+          <button type="button" onclick="quickToggleSoldOut(${it.id})" class="w-full text-left bg-white hover:border-[#4C6337] rounded-xl px-4 py-3 border ${it.soldOut ? "border-[#3F2C25]/25 bg-[#FFF9E3]/60" : "border-[#3F2C25]/10"} shadow-xs flex items-center justify-between gap-2.5 transition cursor-pointer">
             <div class="min-w-0">
               <span class="block text-[10px] font-semibold uppercase tracking-wider text-[#3F2C25]/55">${esc(it.category)}</span>
               <span class="block font-medium text-sm sm:text-base truncate ${it.soldOut ? "line-through text-[#3F2C25]/50" : "text-[#3F2C25]"}">${esc(it.name)}</span>
             </div>
-            <span class="shrink-0 text-xs font-semibold px-3 py-1 rounded-full ${it.soldOut ? "bg-[#3F2C25] text-[#FFF9E3]" : "bg-[#4C6337] text-[#FFF9E3]"}">
-              ${it.soldOut ? "Sold Out" : "Available"}
-            </span>
+            <span class="shrink-0 text-xs font-semibold px-3 py-1 rounded-full ${it.soldOut ? "bg-[#3F2C25] text-[#FFF9E3]" : "bg-[#4C6337] text-[#FFF9E3]"}">${it.soldOut ? "Sold Out" : "Available"}</span>
           </button>`).join("");
         return;
       }
@@ -1029,9 +1087,7 @@
             <p class="text-sm font-normal text-[#3F2C25]/70 mt-1.5 line-clamp-2">${esc(it.desc)}</p>
           </div>
           <div class="flex items-center justify-between pt-3 border-t border-[#3F2C25]/5">
-            <button onclick="quickToggleSoldOut(${it.id})" class="text-sm font-semibold px-3.5 py-1 rounded-full ${it.soldOut ? "bg-[#3F2C25] text-[#FFF9E3]" : "bg-[#4C6337] text-[#FFF9E3]"}">
-              ${it.soldOut ? "Sold Out" : "Available"}
-            </button>
+            <button onclick="quickToggleSoldOut(${it.id})" class="text-sm font-semibold px-3.5 py-1 rounded-full ${it.soldOut ? "bg-[#3F2C25] text-[#FFF9E3]" : "bg-[#4C6337] text-[#FFF9E3]"}">${it.soldOut ? "Sold Out" : "Available"}</button>
             <div class="flex gap-2">
               <button onclick="openMenuEditor(${it.id})" class="text-sm font-semibold bg-[#F1DA7C]/75 hover:bg-[#F1DA7C] text-[#3F2C25] px-3.5 py-1 rounded-full transition">Edit</button>
               <button onclick="deleteMenuItem(${it.id})" class="text-sm font-semibold text-[#3F2C25]/75 hover:text-[#4C6337] hover:underline px-2 py-1">Delete</button>
@@ -1040,27 +1096,9 @@
         </div>`).join("");
     }
 
-    async function updateStoreStatus(status) {
-      dashData.status = status;
-      renderTopStatusBadge();
-      await apiPost({ action: "update_status", status });
-      showToast("Store status: " + status);
-    }
-
-    async function toggleMilk(name, soldOut) {
-      const m = dashData.milks.find(x => x.name === name);
-      if (m) m.soldOut = soldOut; renderMenuTab();
-      await apiPost({ action: "toggle_milk", name, sold_out: soldOut });
-      showToast(name + (soldOut ? " Sold Out" : " available"));
-    }
-
-    async function quickToggleSoldOut(id) {
-      const it = dashData.menu.find(x => x.id === id);
-      if (!it) return;
-      it.soldOut = !it.soldOut; renderMenuGridOnly();
-      await apiPost({ action: "save_menu_item", item: it });
-      showToast(it.name + (it.soldOut ? " Sold Out" : " available"));
-    }
+    async function updateStoreStatus(status) { dashData.status = status; renderTopStatusBadge(); await apiPost({ action: "update_status", status }); showToast("Store status: " + status); }
+    async function toggleMilk(name, soldOut) { const m = dashData.milks.find(x => x.name === name); if (m) m.soldOut = soldOut; renderMenuTab(); await apiPost({ action: "toggle_milk", name, sold_out: soldOut }); showToast(name + (soldOut ? " Sold Out" : " available")); }
+    async function quickToggleSoldOut(id) { const it = dashData.menu.find(x => x.id === id); if (!it) return; it.soldOut = !it.soldOut; renderMenuGridOnly(); await apiPost({ action: "save_menu_item", item: it }); showToast(it.name + (it.soldOut ? " Sold Out" : " available")); }
 
     function openMenuEditor(id) {
       const it = id ? dashData.menu.find(x => x.id === id) : null;
@@ -1078,7 +1116,6 @@
       document.getElementById("ed-milk").checked = it ? Boolean(it.hasMilk) : false;
       document.getElementById("menu-editor-modal").classList.replace("hidden", "flex");
     }
-
     function closeMenuEditor() { document.getElementById("menu-editor-modal").classList.replace("flex", "hidden"); }
 
     async function saveMenuItem(e) {
@@ -1086,83 +1123,46 @@
       const btn = document.getElementById("ed-save-btn");
       btn.disabled = true; btn.textContent = "Saving...";
       try {
-        const idVal = document.getElementById("ed-id").value;
-        const cat = document.getElementById("ed-category").value;
-        const badgeText = document.getElementById("ed-badge").value;
-        const badgeColor = badgeText === "NEW"
-          ? "bg-[#4C6337] text-[#FFF9E3]"
-          : badgeText === "MOST LIKED"
-            ? "bg-[#F1DA7C] text-[#3F2C25]"
-            : "";
-
+        const idVal = document.getElementById("ed-id").value, cat = document.getElementById("ed-category").value, badgeText = document.getElementById("ed-badge").value;
+        const badgeColor = badgeText === "NEW" ? "bg-[#4C6337] text-[#FFF9E3]" : badgeText === "MOST LIKED" ? "bg-[#F1DA7C] text-[#3F2C25]" : "";
         const res = await apiPost({
           action: "save_menu_item",
           item: {
-            id: idVal ? Number(idVal) : null,
-            name: document.getElementById("ed-name").value.trim(),
-            category: cat,
-            basePrice: parseRpDots(document.getElementById("ed-price").value),
-            desc: document.getElementById("ed-desc").value.trim(),
-            badge: badgeText,
-            badgeColor: badgeColor,
-            sugarType: document.getElementById("ed-sugar").value,
-            image: document.getElementById("ed-image").value.trim(),
-            hasMilk: document.getElementById("ed-milk").checked,
-            isCoffee: document.getElementById("ed-coffee").value === "1",
-            isSnack: cat === "Snacks",
-            soldOut: document.getElementById("ed-soldout").value === "1"
+            id: idVal ? Number(idVal) : null, name: document.getElementById("ed-name").value.trim(), category: cat,
+            basePrice: parseRpDots(document.getElementById("ed-price").value), desc: document.getElementById("ed-desc").value.trim(),
+            badge: badgeText, badgeColor: badgeColor, sugarType: document.getElementById("ed-sugar").value, image: document.getElementById("ed-image").value.trim(),
+            hasMilk: document.getElementById("ed-milk").checked, isCoffee: document.getElementById("ed-coffee").value === "1", isSnack: cat === "Snacks", soldOut: document.getElementById("ed-soldout").value === "1"
           }
         });
         if (res.ok) { closeMenuEditor(); await refreshDashboard(); }
         else alert("Could not save item: " + (res.error || "Unknown error"));
-      } finally {
-        btn.disabled = false; btn.textContent = "Save Menu Item";
-      }
+      } finally { btn.disabled = false; btn.textContent = "Save Menu Item"; }
     }
-
     async function deleteMenuItem(id) {
       if (!confirm("Delete this menu item?")) return;
       const res = await apiPost({ action: "delete_menu_item", id });
       if (res.ok) { dashData.menu = dashData.menu.filter(x => x.id !== id); renderMenuGridOnly(); showToast("Item deleted"); }
     }
 
-    // RE-PIU TAB (COMPACT LIST)
+    // RE-PIU TAB
     function renderRePiuTab() {
       const container = document.getElementById("admin-repiu-list");
       if (!container) return;
       try {
         const list = dashData.re_piu || [];
-        if (!backendHasRePiu) {
-          container.className = "";
-          container.innerHTML = `<div class="bg-[#F1DA7C]/60 rounded-2xl p-6 text-center text-base font-medium text-[#3F2C25] border border-[#3F2C25]/15">Re-piu data was not returned by Google Apps Script yet. Please double-check that <code>Code.gs</code> was saved &amp; deployed as a <strong>New version</strong>, then click Refresh.</div>`;
-          return;
-        }
-        if (!list.length) {
-          container.className = "";
-          container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-base font-normal text-[#3F2C25]/60 border border-[#3F2C25]/10">No Re-piu posts yet. Click "+ Add Re-piu Post" to add one!</div>`;
-          return;
-        }
-
+        if (!backendHasRePiu) { container.className = ""; container.innerHTML = `<div class="bg-[#F1DA7C]/60 rounded-2xl p-6 text-center text-base font-medium text-[#3F2C25] border border-[#3F2C25]/15">Re-piu data was not returned by Google Apps Script yet. Please double-check that <code>Code.gs</code> was saved &amp; deployed as a <strong>New version</strong>, then click Refresh.</div>`; return; }
+        if (!list.length) { container.className = ""; container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-base font-normal text-[#3F2C25]/60 border border-[#3F2C25]/10">No Re-piu posts yet. Click "+ Add Re-piu Post" to add one!</div>`; return; }
         container.className = "bg-white rounded-2xl border border-[#3F2C25]/10 shadow-xs divide-y divide-[#3F2C25]/10 overflow-hidden";
         container.innerHTML = list.map((it, idx) => {
-          const unameStr = String(it.username || "P");
-          const initial = esc(unameStr.replace(/^@/, "").charAt(0).toUpperCase() || "P");
-          const hasAvatar = Boolean(it.avatar && String(it.avatar).trim());
-          const hasPhoto = Boolean(it.photo && String(it.photo).trim());
-
+          const unameStr = String(it.username || "P"), initial = esc(unameStr.replace(/^@/, "").charAt(0).toUpperCase() || "P");
+          const hasAvatar = Boolean(it.avatar && String(it.avatar).trim()), hasPhoto = Boolean(it.photo && String(it.photo).trim());
           return `
             <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-3 hover:bg-[#FFF9E3]/60 transition">
-              <!-- Left: Avatar + Username -->
               <div class="flex items-center gap-2.5 sm:w-48 shrink-0 min-w-0">
                 ${hasAvatar ? `<img src="${esc(it.avatar)}" alt="${esc(unameStr)}" class="w-8 h-8 rounded-full object-cover bg-[#FFF9E3] border border-[#3F2C25]/15 shrink-0" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />` : ""}
                 <span class="${hasAvatar ? "hidden" : ""} w-8 h-8 rounded-full bg-[#F1DA7C]/70 border border-[#3F2C25]/15 shrink-0 flex items-center justify-center text-xs font-semibold text-[#3F2C25]">${initial}</span>
-                <div class="min-w-0">
-                  <p class="font-medium text-sm text-[#3F2C25] truncate">${esc(it.username || "piu-pel")}</p>
-                  <p class="text-[11px] font-normal text-[#3F2C25]/50">#${idx + 1}</p>
-                </div>
+                <div class="min-w-0"><p class="font-medium text-sm text-[#3F2C25] truncate">${esc(it.username || "piu-pel")}</p><p class="text-[11px] font-normal text-[#3F2C25]/50">#${idx + 1}</p></div>
               </div>
-
-              <!-- Middle: Thumbnail + Review -->
               <div class="flex items-center gap-3 flex-1 min-w-0">
                 <div class="w-14 h-14 rounded-xl bg-[#FFF9E3] flex items-center justify-center overflow-hidden shrink-0 border border-[#3F2C25]/10">
                   ${hasPhoto ? `<img src="${esc(it.photo)}" alt="${esc(unameStr)}" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />` : ""}
@@ -1170,22 +1170,15 @@
                 </div>
                 <p class="text-sm font-normal text-[#3F2C25]/85 line-clamp-2 leading-snug min-w-0">"${esc(it.review)}"</p>
               </div>
-
-              <!-- Right: Reorder + Edit + Delete -->
               <div class="flex items-center justify-end gap-1.5 shrink-0 sm:pl-2">
-                <button type="button" onclick="moveRePiuPost(${idx}, -1)" ${idx === 0 ? "disabled" : ""}
-                  class="px-2 py-1 text-xs font-semibold bg-[#FFF9E3] hover:bg-[#F1DA7C]/60 border border-[#3F2C25]/10 rounded-lg disabled:opacity-35 transition">&uarr;</button>
-                <button type="button" onclick="moveRePiuPost(${idx}, 1)" ${idx === list.length - 1 ? "disabled" : ""}
-                  class="px-2 py-1 text-xs font-semibold bg-[#FFF9E3] hover:bg-[#F1DA7C]/60 border border-[#3F2C25]/10 rounded-lg disabled:opacity-35 transition">&darr;</button>
+                <button type="button" onclick="moveRePiuPost(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="px-2 py-1 text-xs font-semibold bg-[#FFF9E3] hover:bg-[#F1DA7C]/60 border border-[#3F2C25]/10 rounded-lg disabled:opacity-35 transition">&uarr;</button>
+                <button type="button" onclick="moveRePiuPost(${idx}, 1)" ${idx === list.length - 1 ? "disabled" : ""} class="px-2 py-1 text-xs font-semibold bg-[#FFF9E3] hover:bg-[#F1DA7C]/60 border border-[#3F2C25]/10 rounded-lg disabled:opacity-35 transition">&darr;</button>
                 <button onclick="openRePiuModal(${it.id})" class="text-xs sm:text-sm font-semibold bg-[#F1DA7C]/75 hover:bg-[#F1DA7C] text-[#3F2C25] px-3.5 py-1.5 rounded-full transition">Edit</button>
                 <button onclick="deleteRePiuPost(${it.id})" class="text-xs sm:text-sm font-semibold text-[#3F2C25]/75 hover:text-[#4C6337] hover:underline px-2 py-1.5">Delete</button>
               </div>
             </div>`;
         }).join("");
-      } catch (err) {
-        container.className = "";
-        container.innerHTML = `<div class="bg-[#F1DA7C]/60 rounded-2xl p-6 text-sm font-medium text-[#3F2C25]">Error rendering Re-piu list: ${esc(err.message)}</div>`;
-      }
+      } catch (err) { container.className = ""; container.innerHTML = `<div class="bg-[#F1DA7C]/60 rounded-2xl p-6 text-sm font-medium text-[#3F2C25]">Error rendering Re-piu list: ${esc(err.message)}</div>`; }
     }
 
     function openRePiuModal(id) {
@@ -1198,54 +1191,26 @@
       document.getElementById("rp-review").value = it ? it.review : "";
       document.getElementById("repiu-modal").classList.replace("hidden", "flex");
     }
-
-    function closeRePiuModal() {
-      document.getElementById("repiu-modal").classList.replace("flex", "hidden");
-    }
-
+    function closeRePiuModal() { document.getElementById("repiu-modal").classList.replace("flex", "hidden"); }
     async function saveRePiuForm(e) {
       e.preventDefault();
       const btn = document.getElementById("rp-save-btn");
       btn.disabled = true; btn.textContent = "Saving...";
       try {
         const idVal = document.getElementById("rp-id").value;
-        const res = await apiPost({
-          action: "save_repiu_item",
-          item: {
-            id: idVal ? Number(idVal) : null,
-            username: document.getElementById("rp-username").value.trim(),
-            photo: document.getElementById("rp-photo").value.trim(),
-            avatar: document.getElementById("rp-avatar").value.trim(),
-            review: document.getElementById("rp-review").value.trim()
-          }
-        });
-        if (res.ok) {
-          closeRePiuModal();
-          await refreshDashboard();
-          showToast("Re-piu post saved!");
-        } else {
-          alert("Could not save Re-piu post: " + (res.error || "Unknown error"));
-        }
-      } finally {
-        btn.disabled = false; btn.textContent = "Save Re-piu Post";
-      }
+        const res = await apiPost({ action: "save_repiu_item", item: { id: idVal ? Number(idVal) : null, username: document.getElementById("rp-username").value.trim(), photo: document.getElementById("rp-photo").value.trim(), avatar: document.getElementById("rp-avatar").value.trim(), review: document.getElementById("rp-review").value.trim() } });
+        if (res.ok) { closeRePiuModal(); await refreshDashboard(); showToast("Re-piu post saved!"); }
+        else alert("Could not save Re-piu post: " + (res.error || "Unknown error"));
+      } finally { btn.disabled = false; btn.textContent = "Save Re-piu Post"; }
     }
-
     async function deleteRePiuPost(id) {
       if (!confirm("Delete this Re-piu post?")) return;
       const res = await apiPost({ action: "delete_repiu_item", id });
-      if (res.ok) {
-        dashData.re_piu = (dashData.re_piu || []).filter(x => Number(x.id) !== Number(id));
-        renderRePiuTab();
-        showToast("Re-piu post deleted");
-      } else {
-        alert("Could not delete: " + (res.error || "Unknown error"));
-      }
+      if (res.ok) { dashData.re_piu = (dashData.re_piu || []).filter(x => Number(x.id) !== Number(id)); renderRePiuTab(); showToast("Re-piu post deleted"); }
+      else alert("Could not delete: " + (res.error || "Unknown error"));
     }
-
     async function moveRePiuPost(idx, dir) {
-      const arr = dashData.re_piu || [];
-      const target = idx + dir;
+      const arr = dashData.re_piu || [], target = idx + dir;
       if (target < 0 || target >= arr.length) return;
       [arr[idx], arr[target]] = [arr[target], arr[idx]];
       renderRePiuTab();
