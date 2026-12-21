@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>piu matcha — home café Bogor</title>
   <link rel="icon" type="image/png" href="images/logo.png" />
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    try {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    } catch (_) {
+      window.scrollTo(0, 0);
+    }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -132,7 +145,7 @@
   <section class="bg-[#FFF9E3] px-5 py-8 md:py-0 md:min-h-[calc(100vh-73px-44px)] flex items-center justify-center">
     <div class="max-w-6xl w-full mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center py-4 md:py-5">
       <div>
-        <div class="inline-flex items-center bg-[#4C6337]/80 border border-[#3F2C25]/15 text-[#FFF9E3] text-xs md:text-sm font-semibold px-4 py-1.5 rounded-full mb-4 sm:mb-6 shadow-sm">
+        <div class="inline-flex items-center bg-[#F1DA7C]/80 border border-[#3F2C25]/15 text-[#3F2C25] text-xs md:text-sm font-semibold px-4 py-1.5 rounded-full mb-4 sm:mb-6 shadow-sm">
           <span>100% Marukyu Koyamaen Ceremonial Matcha</span>
         </div>
 
@@ -376,7 +389,7 @@
       </div>
       <h3 class="font-brand font-semibold text-2xl sm:text-3xl text-[#3F2C25] mb-2 lowercase">piu is resting right now!</h3>
       <p class="text-base font-normal text-[#3F2C25]/85 leading-relaxed mb-6">
-        sorry piu-pel, we’re not taking orders at the moment. feel free to browse the menu and come back when we're whisking again!
+        sorry piu-pel, we’re temporarily closed and not taking orders at the moment. feel free to browse the menu and come back when we're whisking again!
       </p>
       <button type="button" onclick="closeClosedModal()" class="w-full bg-[#F6C7D1] hover:bg-[#3F2C25] text-[#3F2C25] hover:text-[#FFF9E3] border border-[#3F2C25]/15 text-base font-semibold py-3.5 rounded-full shadow-sm transition">
         Okay, got it
@@ -437,7 +450,7 @@
           </div>
           <div>
             <p class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#3F2C25]/65 mb-2">Item Note (Optional)</p>
-            <input id="item-note" type="text" placeholder="e.g. extra ice, write 'Happy Bday' on sleeve" class="w-full text-sm sm:text-base font-normal bg-white border border-[#3F2C25]/15 rounded-xl px-4 py-2.5 text-[#3F2C25] placeholder-[#3F2C25]/45 focus:outline-none focus:border-[#4C6337]" />
+            <input id="item-note" type="text" placeholder="e.g. write 'Happy Birthday' on sleeve" class="w-full text-sm sm:text-base font-normal bg-white border border-[#3F2C25]/15 rounded-xl px-4 py-2.5 text-[#3F2C25] placeholder-[#3F2C25]/45 focus:outline-none focus:border-[#4C6337]" />
           </div>
           <div class="flex items-center justify-between pt-1">
             <span class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#3F2C25]/65">Quantity</span>
@@ -559,6 +572,14 @@
     const escHtml = (s) => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     const getWibNow = () => { const now = new Date(); return new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (3600000 * 7)); };
     const heroKey = (arr) => JSON.stringify((arr || []).map(s => [s.type || "image", s.src || "", s.poster || ""]));
+
+    function forceScrollTop() {
+      try {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      } catch (_) {
+        window.scrollTo(0, 0);
+      }
+    }
 
     const grEl = document.getElementById("google-review-link");
     if (grEl && GOOGLE_REVIEW_URL) grEl.href = GOOGLE_REVIEW_URL;
@@ -1308,7 +1329,13 @@
     }, 2000);
 
     if (!sessionStorage.getItem("piu_visited")) { sessionStorage.setItem("piu_visited", "1"); trackEvent("visit"); }
-    window.addEventListener("load", () => { measureRePiuBounds(); });
+    window.addEventListener("load", () => {
+      measureRePiuBounds();
+      forceScrollTop();
+    });
+    window.addEventListener("pageshow", () => {
+      forceScrollTop();
+    });
   </script>
 </body>
 </html>
