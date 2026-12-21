@@ -28,6 +28,7 @@
       color: var(--ink);
       font-size: 17px;
     }
+    /* Ensures iOS Safari bubbles tap/click events from anywhere on the page */
     @media (pointer: coarse) {
       body {
         cursor: pointer;
@@ -85,135 +86,6 @@
     .no-scrollbar {
       -ms-overflow-style: none;
       scrollbar-width: none;
-    }
-
-    /* Hero Media Slider */
-    .slider-wrapper,
-    .slider-wrapper * {
-      box-sizing: border-box;
-    }
-    .slider-wrapper {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-    .slider-viewport {
-      position: relative;
-      width: 100%;
-      max-width: 360px;
-      aspect-ratio: 9 / 15;
-      border-radius: 28px;
-      overflow: hidden;
-      box-shadow: 0 20px 45px rgba(34, 48, 22, 0.14);
-      background-color: #dce4cd;
-      cursor: grab;
-      user-select: none;
-      touch-action: pan-y;
-      isolation: isolate;
-      -webkit-transform: translateZ(0);
-      transform: translateZ(0);
-      -webkit-tap-highlight-color: transparent;
-    }
-    .slider-viewport.is-dragging {
-      cursor: grabbing;
-    }
-    .slider-track {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
-      will-change: transform;
-    }
-    .slider-viewport.is-dragging .slider-track {
-      transition: none;
-    }
-    .slide {
-      flex: 0 0 100%;
-      min-width: 100%;
-      height: 100%;
-      position: relative;
-      overflow: hidden;
-    }
-    .slide img,
-    .slide video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      pointer-events: none;
-      -webkit-transform: translateZ(0);
-      transform: translateZ(0);
-    }
-    .video-play-btn {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.85);
-      background: rgba(29, 31, 26, 0.55);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      color: #ffffff;
-      font-size: 24px;
-      padding-left: 4px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 5;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-    .video-play-btn.visible {
-      display: flex;
-    }
-    .video-play-btn:active {
-      transform: translate(-50%, -50%) scale(0.92);
-    }
-    .video-error-msg {
-      position: absolute;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-      background: rgba(29, 31, 26, 0.82);
-      color: #ffffff;
-      font-size: 13px;
-      line-height: 1.5;
-      z-index: 6;
-    }
-    .video-error-msg.visible {
-      display: flex;
-    }
-    .slider-dots {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 20px;
-    }
-    .slider-dots .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      border: none;
-      background-color: #b8c0aa;
-      cursor: pointer;
-      padding: 0;
-      transition: background-color 0.25s ease, transform 0.25s ease;
-    }
-    .slider-dots .dot.active {
-      background-color: var(--green-deep);
-      transform: scale(1.15);
     }
   </style>
 </head>
@@ -315,15 +187,15 @@
         </div>
       </div>
 
-      <!-- VIDEO / MEDIA SLIDER (DYNAMICALLY POPULATED FROM ADMIN.HTML) -->
-      <div class="slider-wrapper" aria-label="Featured drinks slider">
-        <div class="slider-viewport" id="sliderViewport">
-          <div class="slider-track" id="sliderTrack">
+      <!-- TRUE SLIDING HERO (MANUAL DRAG/SWIPE/TRACKPAD 1:1 + AUTO-SLIDE) -->
+      <div class="flex flex-col items-center justify-center w-full">
+        <div id="hero-slider" class="relative w-full max-w-lg lg:max-w-xl overflow-hidden py-3 select-none cursor-grab active:cursor-grabbing" style="isolation: isolate; -webkit-transform: translateZ(0); transform: translateZ(0);">
+          <div id="hero-track" class="flex will-change-transform">
             <!-- Populated by JS -->
           </div>
         </div>
 
-        <div class="slider-dots" id="sliderDots">
+        <div id="hero-dots" class="flex items-center gap-2 mt-2">
           <!-- Populated by JS -->
         </div>
       </div>
@@ -469,7 +341,7 @@
       </div>
     </div>
 
-    <!-- GOOGLE REVIEWS CTA -->
+    <!-- GOOGLE REVIEWS CTA (Save your uploaded logo as images/google-reviews.png) -->
     <div class="max-w-4xl mx-auto px-5 mt-10 text-center">
       <p class="font-semibold text-base sm:text-lg text-[#1E201D] mb-4 sm:whitespace-nowrap">
         leave a google review so more matcha lovers in Bogor can find piu!
@@ -728,11 +600,12 @@
 
     let MANUAL_STORE_STATUS = "auto";
     let statusLoaded = false;
+    let heroLoaded = false;
     let CATEGORIES = ["All", "Matcha", "Non-Matcha", "Snacks"];
 
     let HERO_SLIDES = [
       { type: "video", src: "images/tobeli-new.mp4", poster: "images/tobeli-thumb.jpg", alt: "piu matcha video" },
-      { type: "image", src: "images/hero-illustration.jpeg", alt: "Hero Illustration" },
+      { type: "image", src: "images/hero-illustration.jpeg", alt: "piu matcha illustration" },
       { type: "image", src: "images/mk.jpeg", alt: "Marukyu Koyamaen Matcha" }
     ];
 
@@ -802,7 +675,7 @@
       const now = new Date();
       return new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (3600000 * 7));
     };
-    const heroKey = (arr) => JSON.stringify((arr || []).map(s => [s.type || "image", s.src || "", s.poster || "", s.alt || ""]));
+    const heroKey = (arr) => JSON.stringify((arr || []).map(s => [s.type || "image", s.src || "", s.poster || ""]));
 
     const grEl = document.getElementById("google-review-link");
     if (grEl && GOOGLE_REVIEW_URL) grEl.href = GOOGLE_REVIEW_URL;
@@ -873,7 +746,8 @@
           const changed = heroKey(data.hero_slides) !== heroKey(HERO_SLIDES);
           HERO_SLIDES = data.hero_slides;
           localStorage.setItem("piu_hero_cache", JSON.stringify(HERO_SLIDES));
-          if (changed) {
+          if (!heroLoaded || changed) {
+            heroLoaded = true;
             renderHeroSlider();
           }
         }
@@ -897,6 +771,7 @@
         renderMenu();
       } catch (_) {
         if (!statusLoaded) { statusLoaded = true; updateStoreStatus(); }
+        if (!heroLoaded) { heroLoaded = true; renderHeroSlider(); }
       }
     }
 
@@ -908,10 +783,7 @@
       const cachedCats = localStorage.getItem("piu_cats_cache");
       if (cachedCats) CATEGORIES = JSON.parse(cachedCats);
       const cachedHero = localStorage.getItem("piu_hero_cache");
-      if (cachedHero) {
-        const parsedHero = JSON.parse(cachedHero);
-        if (Array.isArray(parsedHero) && parsedHero.length) HERO_SLIDES = parsedHero;
-      }
+      if (cachedHero) { HERO_SLIDES = JSON.parse(cachedHero); heroLoaded = true; }
       const cachedRePiu = localStorage.getItem("piu_repiu_cache");
       if (cachedRePiu) RE_PIU_ITEMS = JSON.parse(cachedRePiu);
     } catch (_) {}
@@ -1217,260 +1089,440 @@
       });
     }
 
-    // HERO MEDIA SLIDER (DYNAMICALLY SYNCED WITH ADMIN.HTML)
-    let heroSlidesEls = [];
-    let heroDotsEls = [];
-    let heroCurrentIndex = 0;
-    let heroImageTimer = null;
-    let heroIsDragging = false;
-    let heroStartX = 0;
-    let heroCurrentDeltaX = 0;
-    let heroSliderBound = false;
+    // HYBRID HERO SLIDER (ORIGINAL DIMENSIONS + 1:1 DRAG/SWIPE/TRACKPAD + MOBILE VIDEO THUMBNAIL & TAP/SLIDE-TO-PLAY)
+    let currentHeroIdx = 0;
+    let heroAutoTimer = null;
+    let heroSnapTimer = null;
+    let heroPaused = false;
+    let heroMouseHovering = false;
+    let heroEventsBound = false;
 
-    function stopOtherHeroMedia(activeIdx) {
-      if (heroImageTimer) {
-        clearTimeout(heroImageTimer);
-        heroImageTimer = null;
-      }
-      heroSlidesEls.forEach((slide, idx) => {
-        if (idx === activeIdx) return;
-        const video = slide.querySelector('video');
-        const playBtn = slide.querySelector('.video-play-btn');
-        if (playBtn) playBtn.classList.remove('visible');
-        if (video) {
-          video.dataset.isPlaying = 'false';
-          video.pause();
-          if (video.currentTime > 0) {
-            video.currentTime = 0;
-          }
-        }
-      });
-    }
-
-    function attemptPlayHeroVideo(video, playBtn, errorMsg, fromUserGesture) {
-      video.muted = true;
-      video.playsInline = true;
-
-      const playPromise = video.play();
-      if (playPromise !== undefined) {
-        playPromise
-          .then(() => {
-            video.dataset.isPlaying = 'true';
-            if (playBtn) playBtn.classList.remove('visible');
-          })
-          .catch((err) => {
-            video.dataset.isPlaying = 'false';
-            if (fromUserGesture && err && err.name === 'NotSupportedError') {
-              if (playBtn) playBtn.classList.remove('visible');
-              if (errorMsg) {
-                errorMsg.innerHTML = 'Video codec not supported on this phone.<br>Convert video to H.264 MP4.';
-                errorMsg.classList.add('visible');
-              }
-            } else if (playBtn) {
-              playBtn.classList.add('visible');
-            }
-          });
+    function setHeroPlayBtnVisible(btn, visible) {
+      if (!btn) return;
+      if (visible) {
+        btn.classList.remove("hidden");
+        btn.classList.add("flex");
+      } else {
+        btn.classList.add("hidden");
+        btn.classList.remove("flex");
       }
     }
 
-    function activateCurrentHeroMedia() {
-      stopOtherHeroMedia(heroCurrentIndex);
-      const activeSlide = heroSlidesEls[heroCurrentIndex];
-      if (!activeSlide) return;
+    function buildHeroSlideNode(slide, singleSlide, isClone = false) {
+      const wrap = document.createElement("div");
+      wrap.className = "min-w-full w-full shrink-0 flex items-center justify-center p-2";
 
-      const video = activeSlide.querySelector('video');
-      const playBtn = activeSlide.querySelector('.video-play-btn');
-      const errorMsg = activeSlide.querySelector('.video-error-msg');
+      if (slide.type === "video") {
+        const mediaBox = document.createElement("div");
+        mediaBox.className = "relative inline-flex items-center justify-center max-w-full max-h-[55vh] md:max-h-[68vh]";
 
-      if (video) {
-        if (video.currentTime > 0 && video.ended) {
-          video.currentTime = 0;
-        }
-        attemptPlayHeroVideo(video, playBtn, errorMsg, false);
-      } else if (heroSlidesEls.length > 1) {
-        heroImageTimer = setTimeout(nextHeroSlide, 2500);
+        const v = document.createElement("video");
+        // Set muted & inline BEFORE src so mobile WebKit recognizes autoplay immediately
+        v.muted = true;
+        v.defaultMuted = true;
+        v.playsInline = true;
+        v.autoplay = !isClone;
+        v.loop = Boolean(singleSlide);
+        v.preload = isClone ? "metadata" : "auto";
+        v.setAttribute("muted", "");
+        v.setAttribute("playsinline", "");
+        v.setAttribute("webkit-playsinline", "");
+        v.setAttribute("x5-playsinline", "");
+        v.setAttribute("x5-video-player-type", "h5");
+        if (!isClone) v.setAttribute("autoplay", "");
+        if (slide.poster) v.poster = String(slide.poster);
+        v.dataset.isPlaying = "false";
+        v.className = "w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain shadow-md pointer-events-none";
+        v.style.transform = "translateZ(0)";
+        v.style.webkitTransform = "translateZ(0)";
+        v.src = String(slide.src || "");
+
+        const playBtn = document.createElement("button");
+        playBtn.type = "button";
+        playBtn.setAttribute("aria-label", "Play video");
+        playBtn.className = "hero-play-btn hidden absolute inset-0 m-auto w-16 h-16 rounded-full bg-[#1E201D]/60 border-2 border-white/85 text-white text-2xl pl-1 items-center justify-center shadow-xl backdrop-blur-xs cursor-pointer z-10";
+        playBtn.textContent = "▶";
+
+        mediaBox.appendChild(v);
+        mediaBox.appendChild(playBtn);
+        wrap.appendChild(mediaBox);
+        return wrap;
+      }
+
+      const img = document.createElement("img");
+      img.src = String(slide.src || "");
+      img.alt = String(slide.alt || "piu matcha");
+      img.draggable = false;
+      img.className = "w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md pointer-events-none";
+      wrap.appendChild(img);
+      return wrap;
+    }
+
+    function playHeroVideoElement(v, playBtn, slide) {
+      if (!v) return;
+      v.muted = true;
+      v.defaultMuted = true;
+      v.playsInline = true;
+      const p = v.play();
+      if (p && p.then) {
+        p.then(() => {
+          v.dataset.isPlaying = "true";
+          setHeroPlayBtnVisible(playBtn, false);
+        }).catch(() => {
+          v.dataset.isPlaying = "false";
+          // Autoplay blocked by phone (e.g. Low Power Mode): keep thumbnail + play button visible until tap/slide
+          setHeroPlayBtnVisible(playBtn, true);
+        });
       }
     }
-
-    function goToHeroSlide(index) {
-      const total = heroSlidesEls.length;
-      const track = document.getElementById('sliderTrack');
-      if (!track || !total) return;
-
-      heroCurrentIndex = ((index % total) + total) % total;
-      track.style.transform = `translateX(-${heroCurrentIndex * 100}%)`;
-      heroDotsEls.forEach((dot, idx) => dot.classList.toggle('active', idx === heroCurrentIndex));
-      activateCurrentHeroMedia();
-    }
-
-    function nextHeroSlide() { goToHeroSlide(heroCurrentIndex + 1); }
-    function prevHeroSlide() { goToHeroSlide(heroCurrentIndex - 1); }
 
     function renderHeroSlider() {
-      const viewport = document.getElementById('sliderViewport');
-      const track = document.getElementById('sliderTrack');
-      const dotsContainer = document.getElementById('sliderDots');
-      if (!viewport || !track || !dotsContainer) return;
+      const slider = document.getElementById("hero-slider");
+      const track = document.getElementById("hero-track");
+      const dots = document.getElementById("hero-dots");
+      if (!slider || !track) return;
 
-      stopOtherHeroMedia(-1);
-      const list = HERO_SLIDES.length ? HERO_SLIDES : [{ type: 'image', src: 'images/hero-illustration.jpeg', alt: 'piu matcha' }];
+      clearTimeout(heroAutoTimer);
+      clearTimeout(heroSnapTimer);
+      const slides = HERO_SLIDES.length ? HERO_SLIDES : [{ type: "image", src: "images/hero-illustration.jpeg", alt: "piu matcha" }];
+      const n = slides.length;
 
-      track.style.transform = 'translateX(0%)';
-      track.innerHTML = '';
-      dotsContainer.innerHTML = '';
+      const trackSlides = n > 1 ? [...slides, slides[0]] : slides;
+      track.style.transition = "none";
+      track.style.transform = "translateX(0%)";
+      track.innerHTML = "";
+      trackSlides.forEach((s, idx) => {
+        track.appendChild(buildHeroSlideNode(s, n === 1, n > 1 && idx === n));
+      });
+      currentHeroIdx = 0;
 
-      heroSlidesEls = list.map((sl, idx) => {
-        const slideDiv = document.createElement('div');
-        slideDiv.className = 'slide';
-        slideDiv.dataset.type = sl.type === 'video' ? 'video' : 'image';
+      if (n <= 1) {
+        dots.innerHTML = "";
+        applyHeroMediaState(0);
+        return;
+      }
 
-        if (sl.type === 'video') {
-          const v = document.createElement('video');
-          v.autoplay = true;
+      dots.innerHTML = slides.map((_, i) => `
+        <button onclick="event.stopPropagation(); goToHeroSlide(${i})" id="hero-dot-${i}" aria-label="Slide ${i + 1}"
+          class="w-2.5 h-2.5 rounded-full ${i === 0 ? "bg-[#2B4712]" : "bg-[#1E201D]/20 hover:bg-[#1E201D]/40"} transition"></button>
+      `).join("");
+
+      applyHeroMediaState(0);
+
+      if (!heroEventsBound) {
+        heroEventsBound = true;
+        let isDragging = false;
+        let dragStartX = 0;
+        let dragStartY = 0;
+        let dragDeltaX = 0;
+        let dragLockedAxis = null;
+        let baseTrackPos = 0;
+
+        let isWheeling = false;
+        let wheelDeltaX = 0;
+        let wheelBasePos = 0;
+        let wheelEndTimer = null;
+        let wheelCooldownUntil = 0;
+
+        const finishHeroSwipe = (deltaX, activeBase) => {
+          const nSlides = HERO_SLIDES.length;
+          const threshold = Math.max(28, Math.min(50, (slider.clientWidth || 320) * 0.1));
+
+          if (deltaX < -threshold) {
+            if (currentHeroIdx === nSlides - 1) {
+              track.style.transition = "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)";
+              track.style.transform = `translateX(-${nSlides * 100}%)`;
+              updateHeroDots(0);
+              currentHeroIdx = 0;
+              heroSnapTimer = setTimeout(() => {
+                track.style.transition = "none";
+                track.style.transform = "translateX(0%)";
+                applyHeroMediaState(0);
+              }, 400);
+            } else {
+              goToHeroSlide(currentHeroIdx + 1);
+            }
+          } else if (deltaX > threshold) {
+            if (currentHeroIdx === 0) {
+              track.style.transition = "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)";
+              track.style.transform = `translateX(-${(nSlides - 1) * 100}%)`;
+              currentHeroIdx = nSlides - 1;
+              updateHeroDots(currentHeroIdx);
+              applyHeroMediaState(currentHeroIdx);
+            } else {
+              goToHeroSlide(currentHeroIdx - 1);
+            }
+          } else {
+            track.style.transition = "transform 280ms ease-out";
+            track.style.transform = `translateX(-${activeBase * 100}%)`;
+            if (activeBase === nSlides) {
+              heroSnapTimer = setTimeout(() => {
+                track.style.transition = "none";
+                track.style.transform = "translateX(0%)";
+              }, 290);
+            }
+          }
+
+          heroPaused = heroMouseHovering;
+          if (!heroPaused) scheduleHeroSlide();
+        };
+
+        const beginDrag = (x, y) => {
+          const nSlides = HERO_SLIDES.length;
+          if (nSlides <= 1) return;
+          clearTimeout(heroAutoTimer);
+          clearTimeout(heroSnapTimer);
+          clearTimeout(wheelEndTimer);
+          isWheeling = false;
+          heroPaused = true;
+          isDragging = true;
+          dragStartX = x;
+          dragStartY = y;
+          dragDeltaX = 0;
+          dragLockedAxis = null;
+          baseTrackPos = currentHeroIdx;
+          track.style.transition = "none";
+          track.style.transform = `translateX(-${baseTrackPos * 100}%)`;
+        };
+
+        const moveDrag = (x, y, evt) => {
+          if (!isDragging) return;
+          const nSlides = HERO_SLIDES.length;
+          const dx = x - dragStartX;
+          const dy = y - dragStartY;
+
+          if (!dragLockedAxis && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) {
+            dragLockedAxis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+          }
+          if (dragLockedAxis === "y") return;
+          if (dragLockedAxis === "x" && evt && evt.cancelable) evt.preventDefault();
+
+          dragDeltaX = dx;
+          const activeBase = (currentHeroIdx === 0 && dragDeltaX > 0) ? nSlides : currentHeroIdx;
+          baseTrackPos = activeBase;
+          track.style.transform = `translateX(calc(-${activeBase * 100}% + ${dragDeltaX}px))`;
+        };
+
+        const endDrag = () => {
+          if (!isDragging) return;
+          isDragging = false;
+          finishHeroSwipe(dragDeltaX, baseTrackPos);
+        };
+
+        slider.addEventListener("pointerenter", (e) => {
+          if (e.pointerType !== "mouse") return;
+          heroMouseHovering = true;
+          heroPaused = true;
+          clearTimeout(heroAutoTimer);
+        });
+        slider.addEventListener("pointerleave", (e) => {
+          if (e.pointerType !== "mouse") return;
+          heroMouseHovering = false;
+          if (!isDragging && !isWheeling) {
+            heroPaused = false;
+            scheduleHeroSlide();
+          }
+        });
+        slider.addEventListener("mousedown", (e) => {
+          if (e.button !== 0) return;
+          beginDrag(e.clientX, e.clientY);
+        });
+        window.addEventListener("mousemove", (e) => moveDrag(e.clientX, e.clientY, e));
+        window.addEventListener("mouseup", endDrag);
+
+        slider.addEventListener("touchstart", (e) => {
+          const t = e.touches[0];
+          heroMouseHovering = false;
+          beginDrag(t.clientX, t.clientY);
+        }, { passive: true });
+        slider.addEventListener("touchmove", (e) => {
+          const t = e.touches[0];
+          moveDrag(t.clientX, t.clientY, e);
+        }, { passive: false });
+        slider.addEventListener("touchend", endDrag, { passive: true });
+        slider.addEventListener("touchcancel", endDrag, { passive: true });
+
+        slider.addEventListener("wheel", (e) => {
+          const nSlides = HERO_SLIDES.length;
+          if (nSlides <= 1) return;
+          if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || e.deltaX === 0) return;
+
+          e.preventDefault();
+          if (Date.now() < wheelCooldownUntil) return;
+
+          if (!isWheeling) {
+            clearTimeout(heroAutoTimer);
+            clearTimeout(heroSnapTimer);
+            isWheeling = true;
+            heroPaused = true;
+            wheelDeltaX = 0;
+            wheelBasePos = currentHeroIdx;
+            track.style.transition = "none";
+            track.style.transform = `translateX(-${wheelBasePos * 100}%)`;
+          }
+
+          const maxPull = (slider.clientWidth || 400) * 0.95;
+          wheelDeltaX = Math.max(-maxPull, Math.min(maxPull, wheelDeltaX - e.deltaX));
+          wheelBasePos = (currentHeroIdx === 0 && wheelDeltaX > 0) ? nSlides : currentHeroIdx;
+          track.style.transform = `translateX(calc(-${wheelBasePos * 100}% + ${wheelDeltaX}px))`;
+
+          clearTimeout(wheelEndTimer);
+          wheelEndTimer = setTimeout(() => {
+            isWheeling = false;
+            wheelCooldownUntil = Date.now() + 420;
+            finishHeroSwipe(wheelDeltaX, wheelBasePos);
+            wheelDeltaX = 0;
+          }, 120);
+        }, { passive: false });
+      }
+    }
+
+    function goToHeroSlide(idx) {
+      const track = document.getElementById("hero-track");
+      const n = HERO_SLIDES.length;
+      if (!track || n <= 1) return;
+
+      clearTimeout(heroAutoTimer);
+      clearTimeout(heroSnapTimer);
+      currentHeroIdx = (idx + n) % n;
+
+      track.style.transition = "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)";
+      track.style.transform = `translateX(-${currentHeroIdx * 100}%)`;
+      updateHeroDots(currentHeroIdx);
+      applyHeroMediaState(currentHeroIdx);
+    }
+
+    function advanceHeroSlide(forceManual = false) {
+      const track = document.getElementById("hero-track");
+      const n = HERO_SLIDES.length;
+      if (!track || n <= 1 || (heroPaused && !forceManual)) return;
+
+      clearTimeout(heroAutoTimer);
+      clearTimeout(heroSnapTimer);
+      const nextPos = currentHeroIdx + 1;
+
+      track.style.transition = "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)";
+      track.style.transform = `translateX(-${nextPos * 100}%)`;
+
+      if (nextPos === n) {
+        updateHeroDots(0);
+        currentHeroIdx = 0;
+
+        heroSnapTimer = setTimeout(() => {
+          track.style.transition = "none";
+          track.style.transform = "translateX(0%)";
+          applyHeroMediaState(0);
+        }, 440);
+      } else {
+        currentHeroIdx = nextPos;
+        updateHeroDots(currentHeroIdx);
+        applyHeroMediaState(currentHeroIdx);
+      }
+    }
+
+    function updateHeroDots(activeIdx) {
+      const n = HERO_SLIDES.length;
+      for (let i = 0; i < n; i++) {
+        const d = document.getElementById("hero-dot-" + i);
+        if (d) d.className = i === activeIdx ? "w-2.5 h-2.5 rounded-full bg-[#2B4712] transition" : "w-2.5 h-2.5 rounded-full bg-[#1E201D]/20 hover:bg-[#1E201D]/40 transition";
+      }
+    }
+
+    function applyHeroMediaState(trackPosition) {
+      const track = document.getElementById("hero-track");
+      const n = HERO_SLIDES.length;
+      if (!track) return;
+
+      clearTimeout(heroAutoTimer);
+      const realIdx = trackPosition % n;
+      const slide = HERO_SLIDES[realIdx];
+      let activeHasVideo = false;
+
+      Array.from(track.children).forEach((child, i) => {
+        const v = child.querySelector("video");
+        const playBtn = child.querySelector(".hero-play-btn");
+        if (!v) return;
+        v.onended = null;
+        if (i === trackPosition) {
+          activeHasVideo = true;
+          v._isActiveHero = true;
           v.muted = true;
           v.defaultMuted = true;
           v.playsInline = true;
-          v.preload = 'auto';
-          v.setAttribute('autoplay', '');
-          v.setAttribute('muted', '');
-          v.setAttribute('playsinline', '');
-          v.setAttribute('webkit-playsinline', '');
-          v.setAttribute('x5-playsinline', '');
-          v.setAttribute('x5-video-player-type', 'h5');
-          if (sl.poster) v.poster = String(sl.poster);
-          v.src = String(sl.src || '');
-          v.dataset.isPlaying = 'false';
-
-          const playBtn = document.createElement('button');
-          playBtn.className = 'video-play-btn';
-          playBtn.type = 'button';
-          playBtn.setAttribute('aria-label', 'Play video');
-          playBtn.textContent = '▶';
-
-          const errDiv = document.createElement('div');
-          errDiv.className = 'video-error-msg';
-
-          v.addEventListener('playing', () => {
-            v.dataset.isPlaying = 'true';
-            playBtn.classList.remove('visible');
-            errDiv.classList.remove('visible');
-          });
-          v.addEventListener('pause', () => {
-            v.dataset.isPlaying = 'false';
-          });
-          v.addEventListener('ended', () => {
-            v.dataset.isPlaying = 'false';
-            if (heroCurrentIndex === idx) nextHeroSlide();
-          });
-          v.addEventListener('error', () => {
-            v.dataset.isPlaying = 'false';
-            playBtn.classList.remove('visible');
-            errDiv.innerHTML = 'Cannot play video.<br>Check file path or convert video to H.264 MP4.';
-            errDiv.classList.add('visible');
-            if (heroCurrentIndex === idx && list.length > 1) {
-              heroImageTimer = setTimeout(nextHeroSlide, 2500);
+          if (v.readyState >= 1 && v.currentTime > 0.1 && v.ended) {
+            try { v.currentTime = 0; } catch (_) {}
+          }
+          v.onplaying = () => {
+            v.dataset.isPlaying = "true";
+            setHeroPlayBtnVisible(playBtn, false);
+            clearTimeout(heroAutoTimer);
+          };
+          v.onpause = () => {
+            v.dataset.isPlaying = "false";
+          };
+          v.onended = () => {
+            v.dataset.isPlaying = "false";
+            if (!heroPaused) advanceHeroSlide();
+          };
+          v.onerror = () => {
+            v.dataset.isPlaying = "false";
+            setHeroPlayBtnVisible(playBtn, false);
+            if (!heroPaused && v._isActiveHero && n > 1) {
+              clearTimeout(heroAutoTimer);
+              heroAutoTimer = setTimeout(advanceHeroSlide, 2500);
             }
-          });
+          };
 
-          slideDiv.appendChild(v);
-          slideDiv.appendChild(playBtn);
-          slideDiv.appendChild(errDiv);
+          playHeroVideoElement(v, playBtn, slide);
         } else {
-          const img = document.createElement('img');
-          img.src = String(sl.src || '');
-          img.alt = String(sl.alt || 'piu matcha');
-          img.draggable = false;
-          slideDiv.appendChild(img);
+          v._isActiveHero = false;
+          v.dataset.isPlaying = "false";
+          setHeroPlayBtnVisible(playBtn, false);
+          if (!v.paused) v.pause();
+          if (v.readyState >= 2 && v.currentTime > 0.1) {
+            try { v.currentTime = 0; } catch (_) {}
+          }
         }
-
-        track.appendChild(slideDiv);
-        return slideDiv;
       });
 
-      heroDotsEls = list.length > 1 ? list.map((_, idx) => {
-        const dot = document.createElement('button');
-        dot.className = 'dot' + (idx === 0 ? ' active' : '');
-        dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
-        dot.addEventListener('click', (e) => {
-          e.stopPropagation();
-          goToHeroSlide(idx);
-        });
-        dotsContainer.appendChild(dot);
-        return dot;
-      }) : [];
-
-      if (!heroSliderBound) {
-        heroSliderBound = true;
-
-        viewport.addEventListener('pointerdown', (e) => {
-          if (heroSlidesEls.length <= 1) return;
-          if (e.pointerType === 'mouse' && e.button !== 0) return;
-
-          heroIsDragging = true;
-          heroStartX = e.clientX;
-          heroCurrentDeltaX = 0;
-          viewport.classList.add('is-dragging');
-
-          if (heroImageTimer) {
-            clearTimeout(heroImageTimer);
-            heroImageTimer = null;
-          }
-        });
-
-        window.addEventListener('pointermove', (e) => {
-          if (!heroIsDragging) return;
-          heroCurrentDeltaX = e.clientX - heroStartX;
-          const basePercent = -heroCurrentIndex * 100;
-          const dragPercent = (heroCurrentDeltaX / (viewport.offsetWidth || 360)) * 100;
-          document.getElementById('sliderTrack').style.transform = `translateX(${basePercent + dragPercent}%)`;
-        });
-
-        function endHeroDrag() {
-          if (!heroIsDragging) return;
-          heroIsDragging = false;
-          viewport.classList.remove('is-dragging');
-
-          const delta = heroCurrentDeltaX;
-          heroCurrentDeltaX = 0;
-
-          if (delta <= -50) {
-            nextHeroSlide();
-          } else if (delta >= 50) {
-            prevHeroSlide();
-          } else {
-            document.getElementById('sliderTrack').style.transform = `translateX(-${heroCurrentIndex * 100}%)`;
-            const activeSlide = heroSlidesEls[heroCurrentIndex];
-            if (activeSlide && !activeSlide.querySelector('video') && heroSlidesEls.length > 1) {
-              heroImageTimer = setTimeout(nextHeroSlide, 2500);
-            }
-          }
-        }
-
-        window.addEventListener('pointerup', endHeroDrag);
-        window.addEventListener('pointercancel', endHeroDrag);
-
-        function playActiveHeroVideoOnGesture() {
-          const activeSlide = heroSlidesEls[heroCurrentIndex];
-          if (!activeSlide) return;
-          const activeVideo = activeSlide.querySelector('video');
-          const playBtn = activeSlide.querySelector('.video-play-btn');
-          const errorMsg = activeSlide.querySelector('.video-error-msg');
-          if (activeVideo && (activeVideo.paused || activeVideo.dataset.isPlaying !== 'true')) {
-            attemptPlayHeroVideo(activeVideo, playBtn, errorMsg, true);
-          }
-        }
-
-        document.addEventListener('touchend', playActiveHeroVideoOnGesture, { passive: true });
-        document.addEventListener('click', playActiveHeroVideoOnGesture);
-
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'ArrowRight') nextHeroSlide();
-          if (e.key === 'ArrowLeft') prevHeroSlide();
-        });
+      if (!activeHasVideo && !heroPaused && n > 1) {
+        heroAutoTimer = setTimeout(advanceHeroSlide, 2500);
       }
-
-      goToHeroSlide(0);
     }
+
+    function scheduleHeroSlide() {
+      const track = document.getElementById("hero-track");
+      const n = HERO_SLIDES.length;
+      if (!track || n <= 1) return;
+      clearTimeout(heroAutoTimer);
+
+      const activeEl = track.children[currentHeroIdx];
+      const v = activeEl ? activeEl.querySelector("video") : null;
+      const playBtn = activeEl ? activeEl.querySelector(".hero-play-btn") : null;
+
+      if (v) {
+        if (v.ended) advanceHeroSlide();
+        else if (v.paused || v.dataset.isPlaying !== "true") {
+          playHeroVideoElement(v, playBtn, HERO_SLIDES[currentHeroIdx]);
+        }
+      } else {
+        heroAutoTimer = setTimeout(advanceHeroSlide, 2500);
+      }
+    }
+
+    // Tap, click, OR slide anywhere on mobile/desktop to trigger paused video playback
+    function playActiveHeroVideoOnGesture() {
+      const track = document.getElementById("hero-track");
+      if (!track || heroPaused) return;
+      const activeEl = track.children[currentHeroIdx];
+      const v = activeEl ? activeEl.querySelector("video") : null;
+      const playBtn = activeEl ? activeEl.querySelector(".hero-play-btn") : null;
+      if (v && (v.paused || v.dataset.isPlaying !== "true")) {
+        playHeroVideoElement(v, playBtn, HERO_SLIDES[currentHeroIdx]);
+      }
+    }
+    document.addEventListener("touchend", playActiveHeroVideoOnGesture, { passive: true });
+    document.addEventListener("click", playActiveHeroVideoOnGesture);
 
     function openMenuOverviewModal() { const m = document.getElementById("menu-overview-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
     function closeMenuOverviewModal() { const m = document.getElementById("menu-overview-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
@@ -1873,10 +1925,11 @@
     renderOpeningHours();
     updateStoreStatus();
     loadCartState();
-    renderHeroSlider();
+    if (heroLoaded) renderHeroSlider();
     loadLiveBackend();
     setTimeout(() => {
       if (!statusLoaded) { statusLoaded = true; updateStoreStatus(); }
+      if (!heroLoaded) { heroLoaded = true; renderHeroSlider(); }
     }, 2000);
 
     if (!sessionStorage.getItem("piu_visited")) {
