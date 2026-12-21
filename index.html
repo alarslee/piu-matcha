@@ -714,7 +714,7 @@
       window.addEventListener("resize", () => { const oldW = repiuSetWidth; measureRePiuBounds(); if (oldW > 0 && repiuSetWidth > 0) repiuOffset = (repiuOffset / oldW) * repiuSetWidth; applyRePiuTransform(); });
     }
 
-    // HYBRID HERO SLIDER (ORIGINAL SIZE + 1:1 SWIPE/TRACKPAD + MOBILE AUTOPLAY RETRIES)
+    // HYBRID HERO SLIDER (ORIGINAL SIZE + 1:1 SWIPE/TRACKPAD + MOBILE AUTOPLAY + images/play.png)
     let currentHeroIdx = 0, heroAutoTimer = null, heroSnapTimer = null, heroPaused = false, heroMouseHovering = false, heroEventsBound = false;
 
     function setHeroPlayBtnVisible(btn, visible) {
@@ -755,8 +755,18 @@
         const playBtn = document.createElement("button");
         playBtn.type = "button";
         playBtn.setAttribute("aria-label", "Play video");
-        playBtn.className = "hero-play-btn hidden absolute inset-0 m-auto w-16 h-16 rounded-full bg-[#1E201D]/60 border-2 border-white/85 text-white text-2xl pl-1 items-center justify-center shadow-xl backdrop-blur-xs cursor-pointer z-10";
-        playBtn.textContent = "▶";
+        playBtn.className = "hero-play-btn hidden absolute inset-0 m-auto w-16 h-16 items-center justify-center cursor-pointer z-10 transition-transform active:scale-90";
+
+        const playImg = document.createElement("img");
+        playImg.src = "images/play.png";
+        playImg.alt = "Play";
+        playImg.draggable = false;
+        playImg.className = "w-full h-full object-contain drop-shadow-lg pointer-events-none";
+        playImg.onerror = () => {
+          playBtn.textContent = "▶";
+          playBtn.classList.add("rounded-full", "bg-[#1E201D]/60", "border-2", "border-white/85", "text-white", "text-2xl", "pl-1", "shadow-xl");
+        };
+        playBtn.appendChild(playImg);
 
         mediaBox.appendChild(v);
         mediaBox.appendChild(playBtn);
@@ -789,7 +799,7 @@
             setHeroPlayBtnVisible(playBtn, false);
           }).catch((err) => {
             v.dataset.isPlaying = "false";
-            if (err && err.name === "AbortError") return; // Ignore transient abort while buffering/autoplay starting
+            if (err && err.name === "AbortError") return;
             setHeroPlayBtnVisible(playBtn, true);
           });
         }
