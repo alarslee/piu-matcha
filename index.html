@@ -89,7 +89,6 @@
 
       <nav class="hidden sm:flex items-center justify-center gap-4 md:gap-6 text-sm md:text-base font-semibold text-[#FFF9E3] whitespace-nowrap">
         <a href="#menu" class="nav-link hover:text-[#F6C7D1] transition-colors">Menu</a>
-        <button type="button" onclick="openVouchersModal()" class="nav-link hover:text-[#F6C7D1] transition-colors cursor-pointer">Vouchers</button>
         <a href="#about" class="nav-link hover:text-[#F6C7D1] transition-colors">About Us</a>
         <a href="#re-piu" class="nav-link hover:text-[#F6C7D1] transition-colors">Re-piu</a>
         <a href="#find-us" class="nav-link hover:text-[#F6C7D1] transition-colors">Find Us</a>
@@ -135,13 +134,25 @@
 
     <div id="mobile-nav" class="hidden sm:hidden bg-[#4C6337] border-t border-[#FFF9E3]/15 px-4 py-3 flex flex-wrap justify-around gap-x-3 gap-y-1.5 text-sm font-semibold text-[#FFF9E3]">
       <a href="#menu" onclick="toggleMobileNav()" class="hover:text-[#F6C7D1]">Menu</a>
-      <button type="button" onclick="toggleMobileNav(); openVouchersModal();" class="hover:text-[#F6C7D1]">Vouchers</button>
       <a href="#about" onclick="toggleMobileNav()" class="hover:text-[#F6C7D1]">About Us</a>
       <a href="#re-piu" onclick="toggleMobileNav()" class="hover:text-[#F6C7D1]">Re-piu</a>
       <a href="#find-us" onclick="toggleMobileNav()" class="hover:text-[#F6C7D1]">Find Us</a>
       <button onclick="toggleMobileNav(); isForceClosed() ? openClosedModal() : (isWeekendByRequest() ? openWeekendModal('') : openCartModal());" class="text-[#F6C7D1] font-semibold">My Order</button>
     </div>
   </header>
+
+  <!-- FLOATING VOUCHER TICKET (Side Edge) -->
+  <aside class="fixed left-0 top-1/2 -translate-y-1/2 z-40">
+    <button type="button" onclick="openVouchersModal()" aria-label="View vouchers and promos"
+      class="group flex items-center gap-1.5 bg-[#4C6337] hover:bg-[#3F2C25] text-[#FFF9E3] pl-2.5 pr-3.5 py-2.5 rounded-r-2xl shadow-xl border-y border-r border-[#FFF9E3]/25 transition-all duration-300 hover:translate-x-1 cursor-pointer select-none">
+      <span class="text-base group-hover:scale-110 transition-transform">🎟️</span>
+      <span class="text-xs sm:text-sm font-semibold tracking-wide">Vouchers</span>
+      <span class="relative flex h-2 w-2 ml-0.5">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F6C7D1] opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-[#F1DA7C]"></span>
+      </span>
+    </button>
+  </aside>
 
   <!-- HERO SECTION (#FFF9E3) -->
   <section class="bg-[#FFF9E3] px-5 py-8 md:py-0 md:min-h-[calc(100vh-73px-44px)] flex items-center justify-center">
@@ -382,7 +393,7 @@
     </div>
   </footer>
 
-  <!-- VOUCHERS MODAL (Navbar Vouchers Tab) -->
+  <!-- VOUCHERS MODAL -->
   <div id="vouchers-modal" onclick="if(event.target===this) closeVouchersModal()" class="fixed inset-0 z-50 bg-[#3F2C25]/55 hidden items-center justify-center p-4 backdrop-blur-xs">
     <div class="bg-[#FFF9E3] w-full max-w-md rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="p-5 border-b border-[#3F2C25]/10 flex justify-between items-center bg-[#4C6337]">
@@ -1552,3 +1563,4 @@
   </script>
 </body>
 </html>
+Response ready.
