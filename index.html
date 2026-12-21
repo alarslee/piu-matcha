@@ -141,13 +141,13 @@
     </div>
   </header>
 
-  <!-- FLOATING VOUCHER TICKET (Vertical Side Ribbon on Right Edge for Easy Thumb Reach) -->
+  <!-- FLOATING VOUCHER TICKET (Vertical Side Ribbon on Right Edge) -->
   <aside class="fixed right-0 top-1/2 -translate-y-1/2 z-40 select-none">
     <button type="button" onclick="openVouchersModal()" aria-label="View vouchers and promos"
-      class="group flex flex-col items-center justify-center gap-2 bg-[#4C6337] hover:bg-[#3F2C25] text-[#FFF9E3] pr-2 pl-2.5 py-3 rounded-l-2xl sm:rounded-l-3xl shadow-xl border-y border-l border-[#FFF9E3]/25 transition-all duration-300 hover:-translate-x-1 cursor-pointer">
-      <span class="text-base inline-block rotate-90 group-hover:scale-110 transition-transform">🎟️</span>
-      <span class="font-brand font-semibold text-xs sm:text-sm tracking-wider text-[#FFF9E3]" style="writing-mode: vertical-rl; text-orientation: mixed;">Vouchers</span>
-      <span class="relative flex h-2 w-2 mt-0.5">
+      class="group flex flex-col-reverse items-center justify-center gap-2 bg-[#4C6337] hover:bg-[#3F2C25] text-[#FFF9E3] pr-2 pl-2.5 py-3 rounded-l-2xl sm:rounded-l-3xl shadow-xl border-y border-l border-[#FFF9E3]/25 transition-all duration-300 hover:-translate-x-1 cursor-pointer">
+      <span class="text-base inline-block -rotate-90 group-hover:scale-110 transition-transform">🎟️</span>
+      <span class="font-brand font-semibold text-xs sm:text-sm tracking-wider text-[#FFF9E3] rotate-180" style="writing-mode: vertical-rl; text-orientation: mixed;">Vouchers</span>
+      <span class="relative flex h-2 w-2 mb-0.5">
         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F6C7D1] opacity-75"></span>
         <span class="relative inline-flex rounded-full h-2 w-2 bg-[#F1DA7C]"></span>
       </span>
