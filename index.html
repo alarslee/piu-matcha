@@ -141,7 +141,7 @@
     </div>
   </header>
 
-  <!-- FLOATING VOUCHER TICKET (Vertical Side Ribbon on Left Edge) -->
+  <!-- FLOATING VOUCHER TICKET (Vertical Ribbon on Left Edge) -->
   <aside class="fixed left-0 top-1/2 -translate-y-1/2 z-40 select-none">
     <button type="button" onclick="openVouchersModal()" aria-label="View vouchers and promos"
       class="group flex flex-col items-center justify-center gap-2 bg-[#4C6337] hover:bg-[#3F2C25] text-[#FFF9E3] pl-2 pr-2.5 py-3 rounded-r-2xl sm:rounded-r-3xl shadow-xl border-y border-r border-[#FFF9E3]/25 transition-all duration-300 hover:translate-x-1 cursor-pointer">
@@ -263,7 +263,7 @@
 
   <!-- ABOUT US SECTION (#FFF9E3) -->
   <section id="about" class="bg-[#FFF9E3] py-14 sm:py-16 px-5 border-t border-[#3F2C25]/10">
-    <div class="max-w-5xl mx-auto grid md:grid-center gap-8 md:gap-12 items-center">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center">
       <div class="flex justify-center">
         <img src="images/about-illustration.jpeg" alt="about piu matcha" class="w-full max-w-md rounded-3xl object-contain drop-shadow-sm" />
       </div>
@@ -398,14 +398,14 @@
     <div class="bg-[#FFF9E3] w-full max-w-md rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="p-5 border-b border-[#3F2C25]/10 flex justify-between items-center bg-[#4C6337]">
         <div>
-          <p class="text-[11px] font-semibold tracking-widest uppercase text-[#F6C7D1]">LAUNCH SPECIAL</p>
+          <p class="text-[11px] font-semibold tracking-widest uppercase text-[#F6C7D1]">WEB LAUNCH SPECIAL</p>
           <h3 class="font-brand font-semibold text-2xl text-[#FFF9E3]">Vouchers</h3>
         </div>
         <button onclick="closeVouchersModal()" class="text-2xl font-semibold leading-none px-2 text-[#FFF9E3]">&times;</button>
       </div>
       <div id="vouchers-modal-body" class="p-5 overflow-y-auto space-y-3.5 text-sm flex-1 bg-white"></div>
       <div class="p-4 border-t border-[#3F2C25]/10 bg-[#FFF9E3] text-center">
-        <p class="text-xs font-normal text-[#3F2C25]/75">max 1 voucher per order • applied to your WhatsApp order</p>
+        <p class="text-xs font-normal text-[#3F2C25]/75">max 1 voucher per order • valid for web orders only</p>
       </div>
     </div>
   </div>
@@ -560,8 +560,8 @@
     ];
 
     let VOUCHERS = [
-      { id: "disc20k", code: "PIU20K", title: "Rp 20.000 Off", desc: "min. order Rp 100.000", type: "discount", min_order: 100000, discount_amount: 20000, enabled: true, available: true },
-      { id: "b1g1", code: "PIUB1G1", title: "Buy 1 Get 1 Matcha", desc: "buy Strawberry Foam or Sea Salt Matcha Latte, get 1 free Piu Signature Matcha Latte", type: "b1g1", min_order: 0, discount_amount: 0, enabled: true, available: true }
+      { id: "disc20k", code: "PIULAUNCH20K", title: "Rp 20.000 Off", desc: "min. order Rp 100.000 • web order only", type: "discount", min_order: 100000, discount_amount: 20000, enabled: true, available: true },
+      { id: "b1g1", code: "PIUB1G1", title: "Buy 1 Get 1 Matcha", desc: "buy Strawberry Foam or Sea Salt Matcha Latte, get 1 free Piu Signature Matcha Latte • max 1 per order", type: "b1g1", min_order: 0, discount_amount: 0, enabled: true, available: true }
     ];
 
     let MENU_ITEMS = [
@@ -724,7 +724,7 @@
       const isWeekend = (day === 0 || day === 6);
       return !isWeekend && (hour < 10 || hour >= 22);
     }
-    const isForceClosed = isStoreClosed;
+    const isForceClosed = isStoreClosed; // backwards compatibility alias
 
     function isWeekendByRequest() {
       if (!statusLoaded || MANUAL_STORE_STATUS !== "auto") return false;
@@ -732,17 +732,17 @@
       return day === 0 || day === 6;
     }
 
-    // VOUCHER ELIGIBILITY & ACTIVATION LOGIC
+    // VOUCHER LOGIC (NO REMAINING COUNT EXPOSED TO CUSTOMERS, MAX 1 PER ORDER)
     function checkVoucherEligibility(v) {
       if (!v || !v.enabled || !v.available) return { ok: false, claimed: true, reason: "Fully Claimed" };
       const subtotal = cart.reduce((s, i) => s + Number(i.price || 0), 0);
       if (v.type === "discount") {
         const minAmt = Number(v.min_order || 100000);
-        if (subtotal >= minAmt) return { ok: true, claimed: false, reason: "Eligible" };
+        if (subtotal >= minAmt) return { ok: true, claimed: false, reason: "Eligible! Ready to apply" };
         const need = minAmt - subtotal;
         return {
           ok: false, claimed: false,
-          reason: cart.length ? `Add ${formatRp(need)} more to activate` : `Min. order ${formatRp(minAmt)}`
+          reason: cart.length ? `Add ${formatRp(need)} more to unlock` : `Min. order ${formatRp(minAmt)}`
         };
       }
       if (v.type === "b1g1") {
@@ -751,11 +751,11 @@
           return n.includes("strawberry foam") || n.includes("sea salt matcha");
         });
         const anyMilkAvail = MILKS.some(m => !m.soldOut);
-        if (!anyMilkAvail) return { ok: false, claimed: false, reason: "Milk sold out" };
-        if (hasQualifying) return { ok: true, claimed: false, reason: "Eligible" };
-        return { ok: false, claimed: false, reason: "Add Strawberry Foam or Sea Salt Matcha to activate" };
+        if (!anyMilkAvail) return { ok: false, claimed: false, reason: "Milk currently sold out" };
+        if (hasQualifying) return { ok: true, claimed: false, reason: "Eligible! 1 free Piu Signature Matcha Latte" };
+        return { ok: false, claimed: false, reason: "Add Strawberry Foam or Sea Salt Matcha Latte to unlock" };
       }
-      return { ok: false, claimed: false, reason: "" };
+      return { ok: false, claimed: false, reason: "Not eligible" };
     }
 
     function getValidFreeMilk() {
@@ -768,7 +768,7 @@
     function validateAppliedVoucher() {
       if (!appliedVoucherId) return;
       const v = VOUCHERS.find(x => x.id === appliedVoucherId);
-      if (!v || !v.enabled || !v.available) {
+      if (!v || !checkVoucherEligibility(v).ok) {
         appliedVoucherId = "";
         saveCartState();
       } else if (v.type === "b1g1") {
@@ -792,7 +792,6 @@
       return { subtotal, discount, finalTotal: Math.max(0, subtotal - discount), count: paidCups + freeCup, activeV };
     }
 
-    // CLAIM / UNCLAIM VOUCHER TOGGLE
     function toggleApplyVoucher(id, fromModal = false) {
       if (isStoreClosed()) { closeVouchersModal(); openClosedModal(); return; }
       if (isWeekendByRequest()) { closeVouchersModal(); openWeekendModal(""); return; }
@@ -800,7 +799,7 @@
         appliedVoucherId = "";
       } else {
         const v = VOUCHERS.find(x => x.id === id);
-        if (!v || !v.enabled || !v.available) return;
+        if (!v || !checkVoucherEligibility(v).ok) return;
         appliedVoucherId = id;
         if (v.type === "b1g1") freeDrinkMilk = getValidFreeMilk();
       }
@@ -856,29 +855,34 @@
       }
 
       body.innerHTML = activeList.map(v => {
-        const isClaimed = appliedVoucherId === v.id;
-        const isSoldOut = !v.available;
-
+        const elig = checkVoucherEligibility(v);
+        const isApplied = appliedVoucherId === v.id;
         let btnHtml = "";
-        if (isSoldOut) {
-          btnHtml = `<button disabled class="px-5 py-2 rounded-full text-xs font-semibold bg-[#3F2C25]/15 text-[#3F2C25]/50 cursor-not-allowed">Fully Claimed</button>`;
-        } else if (isClaimed) {
-          btnHtml = `<button type="button" onclick="toggleApplyVoucher('${v.id}', true)" class="px-5 py-2 rounded-full text-xs font-semibold bg-[#4C6337] hover:bg-[#3F2C25] text-[#FFF9E3] border border-[#4C6337] shadow-xs transition cursor-pointer">Claimed ✓</button>`;
+        if (elig.claimed) {
+          btnHtml = `<button disabled class="px-4 py-2 rounded-full text-xs font-semibold bg-[#3F2C25]/15 text-[#3F2C25]/55 cursor-not-allowed">Fully Claimed</button>`;
+        } else if (isApplied) {
+          btnHtml = `<button type="button" onclick="toggleApplyVoucher('${v.id}', true)" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#4C6337] text-[#FFF9E3] transition">✓ Applied (Remove)</button>`;
+        } else if (elig.ok) {
+          btnHtml = `<button type="button" onclick="toggleApplyVoucher('${v.id}', true)" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#F6C7D1] hover:bg-[#3F2C25] text-[#3F2C25] hover:text-[#FFF9E3] border border-[#3F2C25]/15 transition">Apply Voucher</button>`;
         } else {
-          btnHtml = `<button type="button" onclick="toggleApplyVoucher('${v.id}', true)" class="px-5 py-2 rounded-full text-xs font-semibold bg-[#F1DA7C]/85 hover:bg-[#F1DA7C] text-[#3F2C25] border border-[#3F2C25]/15 shadow-xs transition cursor-pointer">Claim</button>`;
+          btnHtml = `<a href="#menu" onclick="closeVouchersModal()" class="inline-block px-4 py-2 rounded-full text-xs font-semibold bg-[#F1DA7C]/80 hover:bg-[#F1DA7C] text-[#3F2C25] border border-[#3F2C25]/15 transition">Order to Unlock</a>`;
         }
 
         return `
-          <div class="p-4 rounded-2xl border ${isClaimed ? "border-[#4C6337] bg-[#FFF9E3]" : "border-[#3F2C25]/15 bg-[#FFF9E3]/45"} ${isSoldOut ? "opacity-60" : ""} space-y-2.5">
+          <div class="p-4 rounded-2xl border ${isApplied ? "border-[#4C6337] bg-[#FFF9E3]" : "border-[#3F2C25]/15 bg-[#FFF9E3]/45"} ${elig.claimed ? "opacity-65" : ""} space-y-2">
             <div class="flex items-start justify-between gap-2">
-              <h4 class="font-brand font-semibold text-xl text-[#3F2C25] leading-snug">${escHtml(v.title)}</h4>
-              <span class="text-xs font-semibold bg-white border border-[#3F2C25]/15 px-3 py-1 rounded-full text-[#3F2C25] shrink-0 tracking-wide">${escHtml(v.code)}</span>
+              <div>
+                <span class="inline-block bg-[#F1DA7C] text-[#3F2C25] text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1">WEB LAUNCH</span>
+                <h4 class="font-brand font-semibold text-lg text-[#3F2C25] leading-snug">${escHtml(v.title)}</h4>
+              </div>
+              <span class="text-[11px] font-semibold bg-white border border-[#3F2C25]/15 px-2.5 py-0.5 rounded-full text-[#3F2C25]/80">${escHtml(v.code)}</span>
             </div>
-            <p class="text-sm font-normal text-[#3F2C25]/80 leading-relaxed">${escHtml(v.desc)}</p>
-            <div class="flex justify-end pt-1">
+            <p class="text-xs font-normal text-[#3F2C25]/80 leading-relaxed">${escHtml(v.desc)}</p>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span class="text-xs font-semibold ${elig.ok ? "text-[#4C6337]" : "text-[#3F2C25]/70"}">${escHtml(elig.reason)}</span>
               ${btnHtml}
             </div>
-            ${isClaimed && v.type === "b1g1" ? renderFreeDrinkCustomizerHTML() : ""}
+            ${isApplied && v.type === "b1g1" ? renderFreeDrinkCustomizerHTML() : ""}
           </div>`;
       }).join("");
     }
@@ -1377,34 +1381,34 @@
       const enabled = (VOUCHERS || []).filter(v => v.enabled);
       if (!enabled.length || cart.length === 0) return "";
       const cards = enabled.map(v => {
-        const isClaimed = appliedVoucherId === v.id;
         const elig = checkVoucherEligibility(v);
-        const isSoldOut = !v.available;
-
+        const isApplied = appliedVoucherId === v.id;
         let btnHtml = "";
-        if (isSoldOut) {
-          btnHtml = `<span class="text-[11px] font-semibold bg-[#3F2C25]/10 text-[#3F2C25]/50 px-2.5 py-1 rounded-full">Fully Claimed</span>`;
-        } else if (isClaimed) {
-          btnHtml = `<button type="button" onclick="toggleApplyVoucher('${v.id}')" class="text-xs font-semibold bg-[#4C6337] text-[#FFF9E3] px-3 py-1 rounded-full transition cursor-pointer">Claimed ✓</button>`;
+        if (elig.claimed) {
+          btnHtml = `<span class="text-[11px] font-semibold bg-[#3F2C25]/10 text-[#3F2C25]/55 px-2.5 py-1 rounded-full">Fully Claimed</span>`;
+        } else if (isApplied) {
+          btnHtml = `<button type="button" onclick="toggleApplyVoucher('${v.id}')" class="text-xs font-semibold bg-[#4C6337] text-[#FFF9E3] px-3 py-1 rounded-full transition">✓ Applied</button>`;
+        } else if (elig.ok) {
+          btnHtml = `<button type="button" onclick="toggleApplyVoucher('${v.id}')" class="text-xs font-semibold bg-[#F6C7D1] hover:bg-[#3F2C25] text-[#3F2C25] hover:text-[#FFF9E3] border border-[#3F2C25]/15 px-3 py-1 rounded-full transition">Apply</button>`;
         } else {
-          btnHtml = `<button type="button" onclick="toggleApplyVoucher('${v.id}')" class="text-xs font-semibold bg-[#F1DA7C]/85 hover:bg-[#F1DA7C] text-[#3F2C25] border border-[#3F2C25]/15 px-3 py-1 rounded-full transition cursor-pointer">Claim</button>`;
+          btnHtml = `<span class="text-[11px] font-normal text-[#3F2C25]/60">Locked</span>`;
         }
         return `
-          <div class="p-3 rounded-2xl border ${isClaimed ? "border-[#4C6337] bg-[#FFF9E3]" : "border-[#3F2C25]/15 bg-[#FFF9E3]/40"} ${isSoldOut ? "opacity-60" : ""} space-y-1.5">
+          <div class="p-3 rounded-2xl border ${isApplied ? "border-[#4C6337] bg-[#FFF9E3]" : "border-[#3F2C25]/15 bg-[#FFF9E3]/40"} ${elig.claimed ? "opacity-60" : ""} space-y-1.5">
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <p class="font-semibold text-xs sm:text-sm text-[#3F2C25]">${escHtml(v.title)}</p>
-                <p class="text-[11px] font-normal ${elig.ok ? "text-[#4C6337] font-medium" : "text-[#3F2C25]/65"}">${escHtml(v.desc)}</p>
+                <p class="text-[11px] font-normal ${elig.ok ? "text-[#4C6337] font-medium" : "text-[#3F2C25]/65"}">${escHtml(elig.reason)}</p>
               </div>
               <div class="shrink-0">${btnHtml}</div>
             </div>
-            ${isClaimed && v.type === "b1g1" ? renderFreeDrinkCustomizerHTML() : ""}
+            ${isApplied && v.type === "b1g1" ? renderFreeDrinkCustomizerHTML() : ""}
           </div>`;
       }).join("");
 
       return `
         <div class="pt-2 border-t border-[#3F2C25]/10 space-y-2">
-          <p class="text-[11px] font-semibold tracking-wider uppercase text-[#4C6337]">Launch Vouchers (Max 1)</p>
+          <p class="text-[11px] font-semibold tracking-wider uppercase text-[#4C6337]">Web Launch Vouchers (Max 1)</p>
           ${cards}
         </div>`;
     }
@@ -1574,4 +1578,3 @@
   </script>
 </body>
 </html>
-Response ready.
