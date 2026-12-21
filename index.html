@@ -28,7 +28,6 @@
       color: var(--ink);
       font-size: 17px;
     }
-    /* Ensures iOS Safari bubbles tap/click events if Low Power Mode blocks autoplay */
     @media (pointer: coarse) {
       body {
         cursor: pointer;
@@ -187,7 +186,7 @@
         </div>
       </div>
 
-      <!-- TRUE SLIDING HERO (ORIGINAL DIMENSIONS + MANUAL DRAG/SWIPE/TRACKPAD 1:1 + AUTO-SLIDE) -->
+      <!-- TRUE SLIDING HERO (MANUAL DRAG/SWIPE/TRACKPAD 1:1 + AUTO-SLIDE) -->
       <div class="flex flex-col items-center justify-center w-full">
         <div id="hero-slider" class="relative w-full max-w-lg lg:max-w-xl overflow-hidden py-3 select-none cursor-grab active:cursor-grabbing" style="isolation: isolate; -webkit-transform: translateZ(0); transform: translateZ(0);">
           <div id="hero-track" class="flex will-change-transform">
@@ -745,7 +744,9 @@
           const changed = heroKey(data.hero_slides) !== heroKey(HERO_SLIDES);
           HERO_SLIDES = data.hero_slides;
           localStorage.setItem("piu_hero_cache", JSON.stringify(HERO_SLIDES));
-          if (changed) renderHeroSlider();
+          if (changed) {
+            renderHeroSlider();
+          }
         }
         if (Array.isArray(data.menu) && data.menu.length) {
           MENU_ITEMS = data.menu;
@@ -1087,7 +1088,7 @@
       });
     }
 
-    // HYBRID HERO SLIDER (ORIGINAL DIMENSIONS + 1:1 DRAG/SWIPE/TRACKPAD + AUTO-PLAY VIDEO EVERY TIME)
+    // HYBRID HERO SLIDER (ORIGINAL DIMENSIONS + 1:1 DRAG/SWIPE/TRACKPAD + AUTOMATIC MOBILE VIDEO PLAY)
     let currentHeroIdx = 0;
     let heroAutoTimer = null;
     let heroSnapTimer = null;
@@ -1106,7 +1107,7 @@
       }
     }
 
-    function buildHeroSlideNode(slide, singleSlide, isFirstSlide = false, isClone = false) {
+    function buildHeroSlideNode(slide, singleSlide, idx, isClone = false) {
       const wrap = document.createElement("div");
       wrap.className = "min-w-full w-full shrink-0 flex items-center justify-center p-2";
 
@@ -1115,11 +1116,12 @@
         mediaBox.className = "relative inline-flex items-center justify-center max-w-full max-h-[55vh] md:max-h-[68vh]";
 
         const v = document.createElement("video");
-        // Strictly mute & inline BEFORE assigning src for maximum mobile autoplay success
+        // Set muted & inline BEFORE src so mobile browsers allow autoplay immediately
         v.muted = true;
         v.defaultMuted = true;
         v.volume = 0;
         v.playsInline = true;
+        v.autoplay = !isClone && idx === 0;
         v.loop = Boolean(singleSlide);
         v.preload = "auto";
         v.setAttribute("muted", "");
@@ -1127,13 +1129,7 @@
         v.setAttribute("webkit-playsinline", "");
         v.setAttribute("x5-playsinline", "");
         v.setAttribute("x5-video-player-type", "h5");
-        // Only give HTML autoplay attribute to the FIRST real slide so hidden slides don't start prematurely
-        if (isFirstSlide && !isClone) {
-          v.autoplay = true;
-          v.setAttribute("autoplay", "");
-        } else {
-          v.autoplay = false;
-        }
+        if (!isClone && idx === 0) v.setAttribute("autoplay", "");
         if (slide.poster) v.poster = String(slide.poster);
         v.dataset.isPlaying = "false";
         v.className = "w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain shadow-md pointer-events-none";
@@ -1162,24 +1158,30 @@
       return wrap;
     }
 
-    function playHeroVideoElement(v, playBtn) {
-      if (!v) return;
-      v.muted = true;
-      v.defaultMuted = true;
-      v.volume = 0;
-      v.playsInline = true;
+    function tryWebpFallback(v, src) {
+      if (!v || v._webpTried) return;
+      v._webpTried = true;
+      const rawSrc = String(src || v.getAttribute("src") || "");
+      if (!/\.(mp4|mov|webm)(\?.*)?$/i.test(rawSrc)) return;
+      const webpSrc = rawSrc.replace(/\.(mp4|mov|webm)(\?.*)?$/i, ".webp$2");
 
-      const p = v.play();
-      if (p && p.then) {
-        p.then(() => {
-          v.dataset.isPlaying = "true";
-          setHeroPlayBtnVisible(playBtn, false);
-        }).catch(() => {
-          v.dataset.isPlaying = "false";
-          // Only show Play button if the phone's OS strictly blocked autoplay (e.g. Low Power Mode)
-          setHeroPlayBtnVisible(playBtn, true);
-        });
-      }
+      const probe = new Image();
+      probe.onload = () => {
+        if (!v.parentNode || v.dataset.isPlaying === "true") return;
+        const img = document.createElement("img");
+        img.src = webpSrc;
+        img.alt = "piu matcha";
+        img.draggable = false;
+        img.className = "w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md pointer-events-none";
+        const box = v.closest("div.relative");
+        if (box) box.replaceWith(img);
+        else v.replaceWith(img);
+        if (v._isActiveHero && !heroPaused) {
+          clearTimeout(heroAutoTimer);
+          heroAutoTimer = setTimeout(advanceHeroSlide, 4500);
+        }
+      };
+      probe.src = webpSrc;
     }
 
     function renderHeroSlider() {
@@ -1198,7 +1200,7 @@
       track.style.transform = "translateX(0%)";
       track.innerHTML = "";
       trackSlides.forEach((s, idx) => {
-        track.appendChild(buildHeroSlideNode(s, n === 1, idx === 0, n > 1 && idx === n));
+        track.appendChild(buildHeroSlideNode(s, n === 1, idx, n > 1 && idx === n));
       });
       currentHeroIdx = 0;
 
@@ -1440,13 +1442,22 @@
       if (!track) return;
 
       clearTimeout(heroAutoTimer);
+      const realIdx = trackPosition % n;
+      const slide = HERO_SLIDES[realIdx];
       let activeHasVideo = false;
 
       Array.from(track.children).forEach((child, i) => {
         const v = child.querySelector("video");
         const playBtn = child.querySelector(".hero-play-btn");
         if (!v) return;
+
+        clearTimeout(v._postSlideTimer);
+        clearTimeout(v._probeTimer);
         v.onended = null;
+        v.onplaying = null;
+        v.onpause = null;
+        v.onerror = null;
+
         if (i === trackPosition) {
           activeHasVideo = true;
           v._isActiveHero = true;
@@ -1455,14 +1466,36 @@
           v.volume = 0;
           v.playsInline = true;
 
-          // Always start from beginning every time the slide switches to this video
-          if (v.readyState >= 1 && v.currentTime > 0) {
+          if (v.readyState >= 1 && v.currentTime > 0.1) {
             try { v.currentTime = 0; } catch (_) {}
           }
+
+          const tryPlay = () => {
+            if (!v._isActiveHero || heroPaused) return;
+            v.muted = true;
+            v.defaultMuted = true;
+            v.volume = 0;
+            v.playsInline = true;
+            const p = v.play();
+            if (p && p.then) {
+              p.then(() => {
+                v.dataset.isPlaying = "true";
+                setHeroPlayBtnVisible(playBtn, false);
+                clearTimeout(v._probeTimer);
+                clearTimeout(heroAutoTimer);
+              }).catch(() => {
+                v.dataset.isPlaying = "false";
+                if (v.readyState >= 2) {
+                  setHeroPlayBtnVisible(playBtn, true);
+                }
+              });
+            }
+          };
 
           v.onplaying = () => {
             v.dataset.isPlaying = "true";
             setHeroPlayBtnVisible(playBtn, false);
+            clearTimeout(v._probeTimer);
             clearTimeout(heroAutoTimer);
           };
           v.onpause = () => {
@@ -1474,29 +1507,36 @@
           };
           v.onerror = () => {
             v.dataset.isPlaying = "false";
+            clearTimeout(v._probeTimer);
             setHeroPlayBtnVisible(playBtn, false);
+            tryWebpFallback(v, slide && slide.src);
             if (!heroPaused && v._isActiveHero && n > 1) {
               clearTimeout(heroAutoTimer);
               heroAutoTimer = setTimeout(advanceHeroSlide, 2500);
             }
           };
 
-          // Retry autoplay automatically once buffered enough (critical on slow mobile networks & refresh)
-          const retryAutoplay = () => {
-            if (v._isActiveHero && !heroPaused && (v.paused || v.dataset.isPlaying !== "true")) {
-              playHeroVideoElement(v, playBtn);
-            }
-          };
-          v.addEventListener("loadedmetadata", retryAutoplay, { once: true });
-          v.addEventListener("canplay", retryAutoplay, { once: true });
+          v.addEventListener("loadedmetadata", tryPlay, { once: true });
+          v.addEventListener("loadeddata", tryPlay, { once: true });
+          v.addEventListener("canplay", tryPlay, { once: true });
 
-          playHeroVideoElement(v, playBtn);
+          // Attempt immediately + right after the 420ms slide transition finishes entering the screen
+          tryPlay();
+          v._postSlideTimer = setTimeout(tryPlay, 450);
+
+          // If OS (e.g. Low Power Mode) still blocks autoplay after buffering, check .webp fallback and show play button
+          v._probeTimer = setTimeout(() => {
+            if (v._isActiveHero && (v.paused || v.dataset.isPlaying !== "true")) {
+              setHeroPlayBtnVisible(playBtn, true);
+              tryWebpFallback(v, slide && slide.src);
+            }
+          }, 1200);
         } else {
           v._isActiveHero = false;
           v.dataset.isPlaying = "false";
           setHeroPlayBtnVisible(playBtn, false);
           if (!v.paused) v.pause();
-          if (v.readyState >= 1 && v.currentTime > 0) {
+          if (v.readyState >= 2 && v.currentTime > 0.1) {
             try { v.currentTime = 0; } catch (_) {}
           }
         }
@@ -1520,34 +1560,45 @@
       if (v) {
         if (v.ended) advanceHeroSlide();
         else if (v.paused || v.dataset.isPlaying !== "true") {
-          playHeroVideoElement(v, playBtn);
+          v.muted = true;
+          v.defaultMuted = true;
+          v.volume = 0;
+          v.playsInline = true;
+          v.play().then(() => {
+            v.dataset.isPlaying = "true";
+            setHeroPlayBtnVisible(playBtn, false);
+          }).catch(() => {
+            setHeroPlayBtnVisible(playBtn, true);
+          });
         }
       } else {
         heroAutoTimer = setTimeout(advanceHeroSlide, 2500);
       }
     }
 
-    // Re-attempt autoplay automatically on refresh / back-forward cache / returning to tab
-    function resumeActiveHeroVideo() {
-      if (document.hidden || heroPaused) return;
+    // Fallback unlock if the phone's OS (e.g. Low Power Mode) blocked initial autoplay
+    function playActiveHeroVideoOnGesture() {
       const track = document.getElementById("hero-track");
-      if (!track) return;
+      if (!track || heroPaused) return;
       const activeEl = track.children[currentHeroIdx];
       const v = activeEl ? activeEl.querySelector("video") : null;
       const playBtn = activeEl ? activeEl.querySelector(".hero-play-btn") : null;
       if (v && (v.paused || v.dataset.isPlaying !== "true")) {
-        playHeroVideoElement(v, playBtn);
+        v.muted = true;
+        v.defaultMuted = true;
+        v.volume = 0;
+        v.playsInline = true;
+        v.play().then(() => {
+          v.dataset.isPlaying = "true";
+          setHeroPlayBtnVisible(playBtn, false);
+        }).catch(() => {});
       }
     }
-    window.addEventListener("pageshow", resumeActiveHeroVideo);
-    window.addEventListener("load", resumeActiveHeroVideo);
+    document.addEventListener("touchend", playActiveHeroVideoOnGesture, { passive: true });
+    document.addEventListener("click", playActiveHeroVideoOnGesture);
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) resumeActiveHeroVideo();
+      if (!document.hidden) scheduleHeroSlide();
     });
-
-    // Fallback unlock only if the phone's OS strictly blocked autoplay (e.g. Low Power Mode)
-    document.addEventListener("touchend", resumeActiveHeroVideo, { passive: true });
-    document.addEventListener("click", resumeActiveHeroVideo);
 
     function openMenuOverviewModal() { const m = document.getElementById("menu-overview-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
     function closeMenuOverviewModal() { const m = document.getElementById("menu-overview-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
@@ -1942,7 +1993,7 @@
       if (!document.hidden) loadLiveBackend();
     });
 
-    // INITIALIZE ALL
+    // INITIALIZE ALL (render hero immediately so mobile autoplay runs on first load)
     renderCategories();
     renderMenu();
     renderRePiu();
@@ -1950,6 +2001,7 @@
     renderOpeningHours();
     updateStoreStatus();
     loadCartState();
+    heroLoaded = true;
     renderHeroSlider();
     loadLiveBackend();
     setTimeout(() => {
