@@ -559,6 +559,19 @@
       { type: "image", src: "images/mk.jpeg", alt: "Marukyu Koyamaen Matcha" }
     ];
 
+    function sanitizeVoucher(v) {
+      if (!v) return v;
+      const item = { ...v };
+      if (item.code === "PIULAUNCH20K") item.code = "PIU20K";
+      if (item.desc) {
+        item.desc = item.desc
+          .replace(/\s*•\s*web order only/gi, "")
+          .replace(/\s*•\s*max 1 per order/gi, "")
+          .trim();
+      }
+      return item;
+    }
+
     let VOUCHERS = [
       { id: "disc20k", code: "PIU20K", title: "Rp 20.000 Off", desc: "min. order Rp 100.000", type: "discount", min_order: 100000, discount_amount: 20000, enabled: true, available: true },
       { id: "b1g1", code: "PIUB1G1", title: "Buy 1 Get 1 Matcha", desc: "buy Strawberry Foam or Sea Salt Matcha Latte, get 1 free Piu Signature Matcha Latte", type: "b1g1", min_order: 0, discount_amount: 0, enabled: true, available: true }
@@ -659,7 +672,7 @@
         if (Array.isArray(data.menu) && data.menu.length) { MENU_ITEMS = data.menu; localStorage.setItem("piu_menu_cache", JSON.stringify(data.menu)); }
         if (Array.isArray(data.milks) && data.milks.length) { MILKS = data.milks; }
         if (Array.isArray(data.vouchers) && data.vouchers.length) {
-          VOUCHERS = data.vouchers;
+          VOUCHERS = data.vouchers.map(sanitizeVoucher);
           localStorage.setItem("piu_vouchers_cache", JSON.stringify(VOUCHERS));
         }
         if (Array.isArray(data.re_piu) && data.re_piu.length) {
@@ -685,7 +698,11 @@
       const cachedCats = localStorage.getItem("piu_cats_cache"); if (cachedCats) CATEGORIES = JSON.parse(cachedCats);
       const cachedHero = localStorage.getItem("piu_hero_cache"); if (cachedHero) { HERO_SLIDES = JSON.parse(cachedHero); heroLoaded = true; }
       const cachedRePiu = localStorage.getItem("piu_repiu_cache"); if (cachedRePiu) RE_PIU_ITEMS = JSON.parse(cachedRePiu);
-      const cachedVouchers = localStorage.getItem("piu_vouchers_cache"); if (cachedVouchers) VOUCHERS = JSON.parse(cachedVouchers);
+      const cachedVouchers = localStorage.getItem("piu_vouchers_cache");
+      if (cachedVouchers) {
+        const parsedV = JSON.parse(cachedVouchers);
+        if (Array.isArray(parsedV)) VOUCHERS = parsedV.map(sanitizeVoucher);
+      }
     } catch (_) {}
 
     let activeCategory = "All", searchQuery = "", cart = [], currentItem = null, selectedMilk = 0, selectedSugar = "Normal", itemQty = 1, editingCartIndex = null, selectedDelivery = "";
@@ -715,7 +732,6 @@
       updateCartUI();
     }
 
-    // STORE STATUS CHECKS (ACCOUNTS FOR AUTO OPERATING HOURS: MON-FRI 10:00-22:00 WIB)
     function isStoreClosed() {
       if (!statusLoaded) return false;
       if (MANUAL_STORE_STATUS === "closed") return true;
@@ -732,7 +748,6 @@
       return day === 0 || day === 6;
     }
 
-    // VOUCHER ELIGIBILITY & ACTIVATION LOGIC
     function checkVoucherEligibility(v) {
       if (!v || !v.enabled || !v.available) return { ok: false, claimed: true, reason: "Fully Claimed" };
       const subtotal = cart.reduce((s, i) => s + Number(i.price || 0), 0);
@@ -792,7 +807,6 @@
       return { subtotal, discount, finalTotal: Math.max(0, subtotal - discount), count: paidCups + freeCup, activeV };
     }
 
-    // CLAIM / UNCLAIM VOUCHER TOGGLE
     function toggleApplyVoucher(id, fromModal = false) {
       if (isStoreClosed()) { closeVouchersModal(); openClosedModal(); return; }
       if (isWeekendByRequest()) { closeVouchersModal(); openWeekendModal(""); return; }
@@ -912,7 +926,6 @@
       if (pop && !pop.classList.contains("hidden") && !pop.contains(e.target) && (!wrap || !wrap.contains(e.target))) closeStatusHours();
     });
 
-    // RE-PIU SLIDER
     let repiuSetWidth = 0, repiuOffset = 0, repiuVelocity = 0, repiuHovering = false, repiuDragging = false, repiuTouching = false, repiuLastFrame = 0, repiuInited = false;
     function createRePiuCardHTML(item) {
       const uname = escHtml(item.username || "piu-pel"), initial = escHtml((item.username || "P").replace(/^@/, "").charAt(0).toUpperCase() || "P");
@@ -983,7 +996,6 @@
       window.addEventListener("resize", () => { const oldW = repiuSetWidth; measureRePiuBounds(); if (oldW > 0 && repiuSetWidth > 0) repiuOffset = (repiuOffset / oldW) * repiuSetWidth; applyRePiuTransform(); });
     }
 
-    // HYBRID HERO SLIDER
     let currentHeroIdx = 0, heroAutoTimer = null, heroSnapTimer = null, heroPaused = false, heroMouseHovering = false, heroEventsBound = false;
 
     function setHeroPlayBtnVisible(btn, visible) {
@@ -1574,4 +1586,3 @@
   </script>
 </body>
 </html>
-Ready for file 3 (**`admin.html`**)? Reply and I'll send it next!
