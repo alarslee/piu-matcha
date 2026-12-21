@@ -13,7 +13,7 @@
     :root {
       --green-deep: #2B4712;
       --green-olive: #496F1A;
-      --green-matcha: #709F4C;
+      --green-matcha: #496F1A;
       --green-sage: #E8F0DA;
       --cream: #FAFBF6;
       --peach: #F6DFC9;
@@ -44,7 +44,7 @@
       bottom: 0;
       width: 100%;
       height: 4px;
-      background-color: var(--green-deep);
+      background-color: #E8F0DA;
       transform: scaleX(0);
       transform-origin: right;
       transition: transform 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -78,10 +78,10 @@
       </div>
 
       <nav class="hidden sm:flex items-center justify-center gap-4 md:gap-7 text-sm md:text-base font-semibold text-[#1E201D] whitespace-nowrap">
-        <a href="#menu" class="nav-link hover:text-[#2B4712] transition-colors">Menu</a>
-        <a href="#about" class="nav-link hover:text-[#2B4712] transition-colors">About Us</a>
-        <a href="#re-piu" class="nav-link hover:text-[#2B4712] transition-colors">Re-piu</a>
-        <a href="#find-us" class="nav-link hover:text-[#2B4712] transition-colors">Find Us</a>
+        <a href="#menu" class="nav-link hover:text-[#E8F0DA] transition-colors">Menu</a>
+        <a href="#about" class="nav-link hover:text-[#E8F0DA] transition-colors">About Us</a>
+        <a href="#re-piu" class="nav-link hover:text-[#E8F0DA] transition-colors">Re-piu</a>
+        <a href="#find-us" class="nav-link hover:text-[#E8F0DA] transition-colors">Find Us</a>
       </nav>
 
       <div class="flex items-center justify-end justify-self-end gap-2 sm:gap-2.5 md:gap-3">
@@ -96,11 +96,11 @@
           </button>
         </div>
 
-        <a href="#menu" class="hidden sm:flex bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] text-sm md:text-base font-semibold px-4 md:px-5 py-2 rounded-full items-center shadow-sm transition shrink-0 whitespace-nowrap">
+        <a href="#menu" class="hidden sm:flex bg-[#2B4712] hover:bg-[#1E201D] text-[#FAFBF6] text-sm md:text-base font-semibold px-4 md:px-5 py-2 rounded-full items-center shadow-sm transition shrink-0 whitespace-nowrap">
           Order Now
         </a>
 
-        <button onclick="toggleMobileNav()" aria-label="Open menu" class="sm:hidden p-1.5 text-[#1E201D] hover:text-[#2B4712] font-semibold">
+        <button onclick="toggleMobileNav()" aria-label="Open menu" class="sm:hidden p-1.5 text-[#1E201D] hover:text-[#E8F0DA] font-semibold">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -123,11 +123,11 @@
     </div>
 
     <div id="mobile-nav" class="hidden sm:hidden bg-[#496F1A] border-t border-[#1E201D]/10 px-5 py-3 flex justify-around text-sm font-semibold text-[#1E201D]">
-      <a href="#menu" onclick="toggleMobileNav()" class="hover:text-[#2B4712]">Menu</a>
-      <a href="#about" onclick="toggleMobileNav()" class="hover:text-[#2B4712]">About Us</a>
-      <a href="#re-piu" onclick="toggleMobileNav()" class="hover:text-[#2B4712]">Re-piu</a>
-      <a href="#find-us" onclick="toggleMobileNav()" class="hover:text-[#2B4712]">Find Us</a>
-      <button onclick="toggleMobileNav(); isWeekendByRequest() ? openWeekendModal('') : openCartModal();" class="text-[#2B4712] font-semibold">My Order</button>
+      <a href="#menu" onclick="toggleMobileNav()" class="hover:text-[#E8F0DA]">Menu</a>
+      <a href="#about" onclick="toggleMobileNav()" class="hover:text-[#E8F0DA]">About Us</a>
+      <a href="#re-piu" onclick="toggleMobileNav()" class="hover:text-[#E8F0DA]">Re-piu</a>
+      <a href="#find-us" onclick="toggleMobileNav()" class="hover:text-[#E8F0DA]">Find Us</a>
+      <button onclick="toggleMobileNav(); isWeekendByRequest() ? openWeekendModal('') : openCartModal();" class="text-[#E8F0DA] font-semibold">My Order</button>
     </div>
   </header>
 
@@ -346,13 +346,13 @@
         <p class="text-xs font-normal text-[#1E201D]/80 leading-none">home café • Bogor</p>
       </div>
       <div class="flex items-center gap-4">
-        <a href="https://threads.net/@piu.matcha" target="_blank" rel="noopener noreferrer" aria-label="Threads" class="text-[#1E201D] hover:text-[#2B4712] transition flex items-center">
+        <a href="https://threads.net/@piu.matcha" target="_blank" rel="noopener noreferrer" aria-label="Threads" class="text-[#1E201D] hover:text-[#E8F0DA] transition flex items-center">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"></path></svg>
         </a>
-        <a href="https://instagram.com/piu.matcha" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-[#1E201D] hover:text-[#2B4712] transition">
+        <a href="https://instagram.com/piu.matcha" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-[#1E201D] hover:text-[#E8F0DA] transition">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" /></svg>
         </a>
-        <a href="https://tiktok.com/@piu.matcha" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="text-[#1E201D] hover:text-[#2B4712] transition">
+        <a href="https://tiktok.com/@piu.matcha" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="text-[#1E201D] hover:text-[#E8F0DA] transition">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" /></svg>
         </a>
       </div>
@@ -466,7 +466,7 @@
         <span id="bar-count" class="bg-[#EDA5BA] text-[#1E201D] text-xs font-semibold w-6 h-6 rounded-full flex items-center justify-center shrink-0">0</span>
         <div><p class="text-xs font-semibold">My Order</p><p id="bar-total" class="text-xs font-bold text-[#FAFBF6]/90">Rp 0</p></div>
       </div>
-      <button type="button" class="bg-[#496F1A] hover:bg-[#496F1A] text-[#1E201D] hover:text-[#FAFBF6] text-xs font-semibold px-4 py-2.5 rounded-full whitespace-nowrap transition">View My Order &uarr;</button>
+      <button type="button" class="bg-[#496F1A] hover:bg-[#2B4712] text-[#FAFBF6] text-xs font-semibold px-4 py-2.5 rounded-full whitespace-nowrap transition">View My Order &uarr;</button>
     </div>
   </div>
 
@@ -982,7 +982,7 @@
           v.onplaying = () => { v.dataset.isPlaying = "true"; setHeroPlayBtnVisible(playBtn, false); clearTimeout(heroAutoTimer); };
           v.onpause = () => { v.dataset.isPlaying = "false"; };
           v.onended = () => { v.dataset.isPlaying = "false"; if (!heroPaused) advanceHeroSlide(); };
-          v.onerror = () => { v.dataset.isPlaying = "false"; setHeroPlayBtnVisible(playBtn, false); if (!heroPaused && v._isActiveHero && n > 1) { clearTimeout(heroAutoTimer); heroAutoTimer = setTimeout(advanceHeroSlide, 1500); } };
+          v.onerror = () => { v.dataset.isPlaying = "false"; setHeroPlayBtnVisible(playBtn, false); if (!heroPaused && v._isActiveHero && n > 1) { clearTimeout(heroAutoTimer); heroAutoTimer = setTimeout(advanceHeroSlide, 2500); } };
           playHeroVideoElement(v, playBtn);
         } else {
           v._isActiveHero = false;
@@ -993,7 +993,7 @@
         }
       });
 
-      if (!activeHasVideo && !heroPaused && n > 1) heroAutoTimer = setTimeout(advanceHeroSlide, 1500);
+      if (!activeHasVideo && !heroPaused && n > 1) heroAutoTimer = setTimeout(advanceHeroSlide, 2500);
     }
 
     function scheduleHeroSlide() {
@@ -1004,7 +1004,7 @@
       if (v) {
         if (v.ended) advanceHeroSlide();
         else if (v.paused || v.dataset.isPlaying !== "true") playHeroVideoElement(v, playBtn);
-      } else heroAutoTimer = setTimeout(advanceHeroSlide, 1500);
+      } else heroAutoTimer = setTimeout(advanceHeroSlide, 2500);
     }
 
     function playActiveHeroVideoOnGesture() {
@@ -1157,7 +1157,7 @@
               <p class="text-sm font-bold text-[#496F1A] mt-1.5">${formatRp(item.price)}</p>
             </div>
             <div class="flex flex-col items-end gap-1.5 shrink-0">
-              <button onclick="editCartItem(${idx})" class="text-xs font-semibold text-[#1E201D] bg-[#E8F0DA] hover:bg-[#496F1A]/35 px-2.5 py-1 rounded-full transition">Edit</button>
+              <button onclick="editCartItem(${idx})" class="text-xs font-semibold text-[#1E201D] bg-[#E8F0DA] hover:bg-[#496F1A]/20 px-2.5 py-1 rounded-full transition">Edit</button>
               <button onclick="removeFromCart(${idx})" class="text-xs font-semibold text-red-700 hover:underline px-1">Remove</button>
             </div>
           </div>`;
