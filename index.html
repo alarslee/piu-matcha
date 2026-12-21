@@ -747,7 +747,6 @@
       const day = getWibNow().getDay();
       return day === 0 || day === 6;
     }
-
     function checkVoucherEligibility(v) {
       if (!v || !v.enabled || !v.available) return { ok: false, claimed: true, reason: "Fully Claimed" };
       const subtotal = cart.reduce((s, i) => s + Number(i.price || 0), 0);
@@ -756,8 +755,8 @@
         if (subtotal >= minAmt) return { ok: true, claimed: false, reason: "Eligible" };
         const need = minAmt - subtotal;
         return {
-          ok: false, claimed: false,
-          reason: cart.length ? `Add ${formatRp(need)} more to activate` : `Min. order ${formatRp(minAmt)}`
+          ok: false, claimed: false, need: need,
+          reason: cart.length ? `Add ${formatRp(need)} more to use this voucher` : `Min. order ${formatRp(minAmt)}`
         };
       }
       if (v.type === "b1g1") {
@@ -1397,16 +1396,25 @@
         if (isSoldOut) {
           btnHtml = `<span class="text-[11px] font-semibold bg-[#3F2C25]/10 text-[#3F2C25]/50 px-2.5 py-1 rounded-full">Fully Claimed</span>`;
         } else if (isClaimed) {
-          btnHtml = `<button type="button" onclick="toggleApplyVoucher('${v.id}')" class="text-xs font-semibold bg-[#4C6337] text-[#FFF9E3] px-3 py-1 rounded-full transition cursor-pointer">Claimed ✓</button>`;
+          btnHtml = `<button type="button" onclick="toggleApplyVoucher('${v.id}')" class="text-xs font-semibold ${elig.ok ? "bg-[#4C6337]" : "bg-[#3F2C25]/85"} text-[#FFF9E3] px-3 py-1 rounded-full transition cursor-pointer">Claimed ✓</button>`;
         } else {
           btnHtml = `<button type="button" onclick="toggleApplyVoucher('${v.id}')" class="text-xs font-semibold bg-[#F1DA7C]/85 hover:bg-[#F1DA7C] text-[#3F2C25] border border-[#3F2C25]/15 px-3 py-1 rounded-full transition cursor-pointer">Claim</button>`;
         }
+
+        // Show "Add Rp xxx more" warning if claimed but under Rp 100.000
+        let descHtml = `<p class="text-[11px] font-normal text-[#3F2C25]/65">${escHtml(v.desc)}</p>`;
+        if (isClaimed && !elig.ok && cart.length > 0) {
+          descHtml = `<p class="text-[11px] font-semibold text-[#3F2C25] bg-[#F1DA7C]/80 px-2 py-0.5 rounded-md inline-block mt-0.5">⚠️ ${escHtml(elig.reason)}</p>`;
+        } else if (isClaimed && elig.ok) {
+          descHtml = `<p class="text-[11px] font-semibold text-[#4C6337]">✓ Voucher applied (-${formatRp(v.discount_amount || 20000)})</p>`;
+        }
+
         return `
-          <div class="p-3 rounded-2xl border ${isClaimed ? "border-[#4C6337] bg-[#FFF9E3]" : "border-[#3F2C25]/15 bg-[#FFF9E3]/40"} ${isSoldOut ? "opacity-60" : ""} space-y-1.5">
+          <div class="p-3 rounded-2xl border ${isClaimed ? (elig.ok ? "border-[#4C6337] bg-[#FFF9E3]" : "border-[#F1DA7C] bg-[#FFF9E3]") : "border-[#3F2C25]/15 bg-[#FFF9E3]/40"} ${isSoldOut ? "opacity-60" : ""} space-y-1.5">
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <p class="font-semibold text-xs sm:text-sm text-[#3F2C25]">${escHtml(v.title)}</p>
-                <p class="text-[11px] font-normal ${elig.ok ? "text-[#4C6337] font-medium" : "text-[#3F2C25]/65"}">${escHtml(v.desc)}</p>
+                ${descHtml}
               </div>
               <div class="shrink-0">${btnHtml}</div>
             </div>
@@ -1420,17 +1428,26 @@
           ${cards}
         </div>`;
     }
-
     function renderCartModal() {
       const list = document.getElementById("cart-items-list");
       const summaryBox = document.getElementById("cart-discount-summary");
       const { subtotal, discount, finalTotal, activeV } = getCartTotals();
+      const claimedV = appliedVoucherId ? VOUCHERS.find(x => x.id === appliedVoucherId) : null;
+      const claimedElig = claimedV ? checkVoucherEligibility(claimedV) : null;
 
       document.getElementById("cart-modal-total").textContent = formatRp(finalTotal);
+
       if (discount > 0 && activeV) {
         summaryBox.innerHTML = `
           <div class="flex justify-between"><span>Subtotal</span><span>${formatRp(subtotal)}</span></div>
           <div class="flex justify-between text-[#4C6337] font-semibold"><span>Voucher (${escHtml(activeV.code)})</span><span>-${formatRp(discount)}</span></div>`;
+        summaryBox.classList.remove("hidden");
+      } else if (claimedV && claimedElig && !claimedElig.ok && cart.length > 0) {
+        // Warning banner when claimed but cart hasn't reached Rp 100.000
+        summaryBox.innerHTML = `
+          <div class="p-2.5 rounded-xl bg-[#F1DA7C]/60 border border-[#3F2C25]/15 text-xs text-[#3F2C25] leading-snug">
+            ⚠️ <strong>Voucher not active:</strong> ${escHtml(claimedElig.reason)}
+          </div>`;
         summaryBox.classList.remove("hidden");
       } else {
         summaryBox.classList.add("hidden");
