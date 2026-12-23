@@ -1203,7 +1203,7 @@
           v.onplaying = () => { v.dataset.isPlaying = "true"; setHeroPlayBtnVisible(playBtn, false); clearTimeout(heroAutoTimer); };
           v.onpause = () => { v.dataset.isPlaying = "false"; };
           v.onended = () => { v.dataset.isPlaying = "false"; if (!heroPaused) advanceHeroSlide(); };
-          v.onerror = () => { v.dataset.isPlaying = "false"; setHeroPlayBtnVisible(playBtn, false); if (!heroPaused && v._isActiveHero && n > 1) { clearTimeout(heroAutoTimer); heroAutoTimer = setTimeout(advanceHeroSlide, 2500); } };
+          v.onerror = () => { v.dataset.isPlaying = "false"; setHeroPlayBtnVisible(playBtn, false); if (!heroPaused && v._isActiveHero && n > 1) { clearTimeout(heroAutoTimer); heroAutoTimer = setTimeout(advanceHeroSlide, 1500); } };
           playHeroVideoElement(v, playBtn);
         } else {
           v._isActiveHero = false; v.dataset.isPlaying = "false"; setHeroPlayBtnVisible(playBtn, false);
@@ -1211,7 +1211,7 @@
           if (v.readyState >= 2 && v.currentTime > 0.1) { try { v.currentTime = 0; } catch (_) {} }
         }
       });
-      if (!activeHasVideo && !heroPaused && n > 1) heroAutoTimer = setTimeout(advanceHeroSlide, 2500);
+      if (!activeHasVideo && !heroPaused && n > 1) heroAutoTimer = setTimeout(advanceHeroSlide, 1500);
     }
 
     function scheduleHeroSlide() {
@@ -1220,7 +1220,7 @@
       clearTimeout(heroAutoTimer);
       const activeEl = track.children[currentHeroIdx], v = activeEl ? activeEl.querySelector("video") : null, playBtn = activeEl ? activeEl.querySelector(".hero-play-btn") : null;
       if (v) { if (v.ended) advanceHeroSlide(); else if (v.paused || v.dataset.isPlaying !== "true") playHeroVideoElement(v, playBtn); }
-      else heroAutoTimer = setTimeout(advanceHeroSlide, 2500);
+      else heroAutoTimer = setTimeout(advanceHeroSlide, 1500);
     }
 
     function playActiveHeroVideoOnGesture() {
