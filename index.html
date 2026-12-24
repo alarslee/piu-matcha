@@ -403,7 +403,7 @@
       </div>
       <div id="vouchers-modal-body" class="p-5 overflow-y-auto space-y-3.5 text-sm flex-1 bg-white"></div>
       <div class="p-4 border-t border-[#3F2C25]/10 bg-[#FFF9E3] text-center">
-        <p class="text-xs font-normal text-[#3F2C25]/75">max 1 voucher per order • applied to your WhatsApp order</p>
+        <p class="text-xs font-normal text-[#3F2C25]/75">max 1 voucher per order • not valid with other promos</p>
       </div>
     </div>
   </div>
@@ -571,8 +571,8 @@
     }
 
     let VOUCHERS = [
-      { id: "disc20k", code: "PIU20K", title: "Rp 20.000 Off", desc: "min. order Rp 100.000", type: "discount", min_order: 100000, discount_amount: 20000, enabled: true, available: true },
-      { id: "b1g1", code: "PIUB1G1", title: "Buy 1 Get 1 Matcha", desc: "buy Strawberry Foam or Sea Salt Matcha Latte, get 1 free Piu Signature Matcha Latte", type: "b1g1", min_order: 0, discount_amount: 0, enabled: true, available: true }
+      { id: "disc20k", code: "PIU20K", title: "Rp 20.000 Off", desc: "min. order Rp 100.000", type: "discount", min_order: 100000, discount_amount: 20000, total_quota: 10, enabled: true, available: true },
+      { id: "b1g1", code: "PIUB1G1", title: "Buy 1 Get 1 Matcha", desc: "buy Strawberry Foam or Sea Salt Matcha Latte, get 1 free Piu Signature Matcha Latte", type: "b1g1", min_order: 0, discount_amount: 0, total_quota: 5, enabled: true, available: true }
     ];
 
     let MENU_ITEMS = [
@@ -645,7 +645,6 @@
       fetch(APPS_SCRIPT_URL, { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).catch(() => {});
     }
 
-    // Fetch visitor IP once per session (with 1.5s fallback if blocked by ad-blocker)
     let visitorIpPromise = null;
     function getVisitorIp() {
       if (visitorIpPromise) return visitorIpPromise;
@@ -906,6 +905,7 @@
       body.innerHTML = activeList.map(v => {
         const isClaimed = appliedVoucherId === v.id;
         const isSoldOut = !v.available;
+        const maxSlots = Number(v.total_quota || (v.id === "b1g1" ? 5 : 10));
 
         let btnHtml = "";
         if (isSoldOut) {
@@ -923,8 +923,12 @@
               <span class="text-xs font-semibold bg-white border border-[#3F2C25]/15 px-3 py-1 rounded-full text-[#3F2C25] shrink-0 tracking-wide">${escHtml(v.code)}</span>
             </div>
             <p class="text-sm font-normal text-[#3F2C25]/80 leading-relaxed">${escHtml(v.desc)}</p>
-            <div class="flex justify-end pt-1">
-              ${btnHtml}
+            <div class="flex items-end justify-between gap-2 pt-1">
+              <p class="text-xs font-normal text-[#3F2C25]/65 leading-relaxed">
+                only ${maxSlots} slots • while slots last<br />
+                excl. delivery fee
+              </p>
+              <div class="shrink-0">${btnHtml}</div>
             </div>
             ${isClaimed && v.type === "b1g1" ? renderFreeDrinkCustomizerHTML() : ""}
           </div>`;
