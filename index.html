@@ -782,7 +782,10 @@
       return day === 0 || day === 6;
     }
     function checkVoucherEligibility(v) {
-      if (!v || !v.enabled || !v.available) return { ok: false, claimed: true, reason: "Fully Claimed" };
+      const isClaimedByMe = v && appliedVoucherId === v.id;
+      if (!v || !v.enabled || (!v.available && !isClaimedByMe)) {
+        return { ok: false, claimed: true, reason: "Fully Claimed" };
+      }
       const subtotal = cart.reduce((s, i) => s + Number(i.price || 0), 0);
       if (v.type === "discount") {
         const minAmt = Number(v.min_order || 100000);
@@ -816,12 +819,38 @@
     function validateAppliedVoucher() {
       if (!appliedVoucherId) return;
       const v = VOUCHERS.find(x => x.id === appliedVoucherId);
-      if (!v || !v.enabled || !v.available) {
+      if (!v || !v.enabled) {
         appliedVoucherId = "";
         saveCartState();
       } else if (v.type === "b1g1") {
         freeDrinkMilk = getValidFreeMilk();
         saveCartState();
+      }
+    }
+
+    let voucherBusy = false;
+
+    function optimisticAdjustVoucher(id, delta) {
+      const v = VOUCHERS.find(x => x.id === id);
+      if (!v) return;
+      const totalQ = Math.max(1, Number(v.total_quota || 1));
+      const curRem = Number(v.remaining !== undefined ? v.remaining : totalQ);
+      const nextRem = Math.max(0, Math.min(totalQ, curRem + delta));
+      v.remaining = nextRem;
+      v.available = nextRem > 0;
+      v.remaining_pct = nextRem > 0 ? Math.max(4, Math.min(100, Math.round((nextRem / totalQ) * 100))) : 0;
+    }
+
+    async function syncVoucherClaim(id, delta) {
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "claim_voucher", id, delta })
+        });
+        return await res.json();
+      } catch (_) {
+        return { ok: true };
       }
     }
 
@@ -840,21 +869,65 @@
       return { subtotal, discount, finalTotal: Math.max(0, subtotal - discount), count: paidCups + freeCup, activeV };
     }
 
-    function toggleApplyVoucher(id, fromModal = false) {
+    async function toggleApplyVoucher(id, fromModal = false) {
       if (isStoreClosed()) { closeVouchersModal(); openClosedModal(); return; }
       if (isWeekendByRequest()) { closeVouchersModal(); openWeekendModal(""); return; }
-      if (appliedVoucherId === id) {
-        appliedVoucherId = "";
-      } else {
-        const v = VOUCHERS.find(x => x.id === id);
-        if (!v || !v.enabled || !v.available) return;
-        appliedVoucherId = id;
-        if (v.type === "b1g1") freeDrinkMilk = getValidFreeMilk();
+      if (voucherBusy) return;
+
+      const prevId = appliedVoucherId;
+      voucherBusy = true;
+
+      try {
+        if (prevId === id) {
+          appliedVoucherId = "";
+          optimisticAdjustVoucher(id, 1);
+          saveCartState();
+          updateCartUI();
+          if (fromModal) renderVouchersModal();
+          if (!document.getElementById("cart-modal").classList.contains("hidden")) renderCartModal();
+
+          const res = await syncVoucherClaim(id, 1);
+          if (res && Array.isArray(res.vouchers)) {
+            VOUCHERS = res.vouchers.map(sanitizeVoucher);
+            localStorage.setItem("piu_vouchers_cache", JSON.stringify(VOUCHERS));
+          }
+        } else {
+          const v = VOUCHERS.find(x => x.id === id);
+          if (!v || !v.enabled || !v.available) return;
+
+          if (prevId) optimisticAdjustVoucher(prevId, 1);
+          appliedVoucherId = id;
+          if (v.type === "b1g1") freeDrinkMilk = getValidFreeMilk();
+          optimisticAdjustVoucher(id, -1);
+
+          saveCartState();
+          updateCartUI();
+          if (fromModal) renderVouchersModal();
+          if (!document.getElementById("cart-modal").classList.contains("hidden")) renderCartModal();
+
+          if (prevId) await syncVoucherClaim(prevId, 1);
+          const res = await syncVoucherClaim(id, -1);
+
+          if (res && res.ok === false) {
+            appliedVoucherId = "";
+            if (Array.isArray(res.vouchers)) {
+              VOUCHERS = res.vouchers.map(sanitizeVoucher);
+              localStorage.setItem("piu_vouchers_cache", JSON.stringify(VOUCHERS));
+            }
+            saveCartState();
+            updateCartUI();
+            alert("Sorry, this voucher was just fully claimed!");
+          } else if (res && Array.isArray(res.vouchers)) {
+            VOUCHERS = res.vouchers.map(sanitizeVoucher);
+            localStorage.setItem("piu_vouchers_cache", JSON.stringify(VOUCHERS));
+          }
+        }
+      } finally {
+        voucherBusy = false;
+        if (fromModal) renderVouchersModal();
+        if (!document.getElementById("cart-modal").classList.contains("hidden")) renderCartModal();
+        updateCartUI();
       }
-      saveCartState();
-      updateCartUI();
-      if (fromModal) renderVouchersModal();
-      if (!document.getElementById("cart-modal").classList.contains("hidden")) renderCartModal();
     }
 
     function setFreeDrinkOpt(field, val) {
@@ -896,6 +969,7 @@
 
     function renderVouchersModal() {
       const body = document.getElementById("vouchers-modal-body");
+      
       const activeList = (VOUCHERS || []).filter(v => v.enabled);
       if (!activeList.length) {
         body.innerHTML = `<p class="text-center font-normal text-[#3F2C25]/65 py-8">no active launch vouchers right now—stay tuned!</p>`;
@@ -904,7 +978,7 @@
 
       body.innerHTML = activeList.map(v => {
         const isClaimed = appliedVoucherId === v.id;
-        const isSoldOut = !v.available;
+        const isSoldOut = !v.available && !isClaimed;
         const totalQ = Math.max(1, Number(v.total_quota || (v.id === "b1g1" ? 5 : 10)));
         const rem = isSoldOut ? 0 : Number(v.remaining !== undefined ? v.remaining : totalQ);
         const pct = isSoldOut ? 0 : Math.max(4, Math.min(100, Number(v.remaining_pct !== undefined ? v.remaining_pct : Math.round((rem / totalQ) * 100))));
@@ -1432,7 +1506,7 @@
       const cards = enabled.map(v => {
         const isClaimed = appliedVoucherId === v.id;
         const elig = checkVoucherEligibility(v);
-        const isSoldOut = !v.available;
+        const isSoldOut = !v.available && !isClaimed;
 
         let btnHtml = "";
         if (isSoldOut) {
