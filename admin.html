@@ -152,12 +152,12 @@
         </div>
 
         <div>
-          <p class="text-xs font-semibold uppercase tracking-widest text-[#4C6337] mb-3">VISITOR FUNNEL &amp; CTR (UNIQUE SESSIONS)</p>
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#4C6337] mb-3">VISITOR FUNNEL &amp; CTR (UNIQUE IPs)</p>
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="bg-[#F1DA7C]/30 rounded-2xl p-5 border border-[#3F2C25]/10">
               <p class="text-sm font-normal text-[#3F2C25]/75">1. Visitors</p>
               <p id="fun-visitors" class="font-brand font-semibold text-3xl sm:text-4xl mt-1 text-[#3F2C25]">0</p>
-              <p class="text-xs font-normal text-[#3F2C25]/60 mt-1.5">total site visits</p>
+              <p class="text-xs font-normal text-[#3F2C25]/60 mt-1.5">unique IPs</p>
             </div>
             <div class="bg-[#F1DA7C]/30 rounded-2xl p-5 border border-[#3F2C25]/10">
               <p class="text-sm font-normal text-[#3F2C25]/75">2. Menu Clicks</p>
@@ -648,15 +648,19 @@
 
       const visitors = new Set(), clickedMenu = new Set(), enteredCart = new Set(), clickedWa = new Set(), itemClickCounts = {};
       analytics.forEach(ev => {
-        if (!ev.session_id) return;
-        visitors.add(ev.session_id);
-        if (ev.event_type === "item_click") { clickedMenu.add(ev.session_id); if (ev.item_name) itemClickCounts[ev.item_name] = (itemClickCounts[ev.item_name] || 0) + 1; }
-        if (ev.event_type === "add_to_cart" || ev.event_type === "view_cart") enteredCart.add(ev.session_id);
-        if (ev.event_type === "wa_click") clickedWa.add(ev.session_id);
+        const uid = (ev.ip_address && String(ev.ip_address).trim()) || ev.session_id;
+        if (!uid) return;
+        visitors.add(uid);
+        if (ev.event_type === "item_click") {
+          clickedMenu.add(uid);
+          if (ev.item_name) itemClickCounts[ev.item_name] = (itemClickCounts[ev.item_name] || 0) + 1;
+        }
+        if (ev.event_type === "add_to_cart" || ev.event_type === "view_cart") enteredCart.add(uid);
+        if (ev.event_type === "wa_click") clickedWa.add(uid);
       });
 
       let cartDrop = 0;
-      enteredCart.forEach(sid => { if (!clickedWa.has(sid)) cartDrop++; });
+      enteredCart.forEach(uid => { if (!clickedWa.has(uid)) cartDrop++; });
       const vCount = visitors.size;
       const ctr = vCount ? ((clickedMenu.size / vCount) * 100).toFixed(1) : "0.0";
       const cartPct = vCount ? ((enteredCart.size / vCount) * 100).toFixed(1) : "0.0";
