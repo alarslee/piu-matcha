@@ -87,7 +87,7 @@
         </a>
       </div>
 
-      <nav class="hidden sm:flex items-center justify-center gap-4 md:gap-6 text-sm md:text-base font-semibold text-[#FFF9E3] whitespace-nowrap">
+      <nav class="hidden sm:flex items-center justify-center gap-4 md:gap-7 text-sm md:text-base font-semibold text-[#FFF9E3] whitespace-nowrap">
         <a href="#menu" class="nav-link hover:text-[#F6C7D1] transition-colors">Menu</a>
         <a href="#about" class="nav-link hover:text-[#F6C7D1] transition-colors">About Us</a>
         <a href="#re-piu" class="nav-link hover:text-[#F6C7D1] transition-colors">Re-piu</a>
@@ -106,7 +106,7 @@
           </button>
         </div>
 
-        <a href="#menu" class="hidden sm:flex bg-[#F6C7D1] hover:bg-[#3F2C25] text-[#3F2C25] hover:text-[#FFF9E3] border border-[#3F2C25]/15 text-sm md:text-base font-semibold px-4 md:px-5 py-2 rounded-full items-center shadow-sm transition shrink-0 whitespace-nowrap">
+        <a href="#menu" class="hidden sm:flex bg-[#F6C7D1] hover:bg-[#FFF9E3] text-[#3F2C25] text-sm md:text-base font-semibold px-4 md:px-5 py-2 rounded-full items-center shadow-sm transition shrink-0 whitespace-nowrap">
           Order Now
         </a>
 
@@ -132,27 +132,14 @@
       </div>
     </div>
 
-    <div id="mobile-nav" class="hidden sm:hidden bg-[#4C6337] border-t border-[#FFF9E3]/15 px-4 py-3 flex flex-wrap justify-around gap-x-3 gap-y-1.5 text-sm font-semibold text-[#FFF9E3]">
+    <div id="mobile-nav" class="hidden sm:hidden bg-[#4C6337] border-t border-[#FFF9E3]/15 px-5 py-3 flex justify-around text-sm font-semibold text-[#FFF9E3]">
       <a href="#menu" onclick="toggleMobileNav()" class="hover:text-[#F6C7D1]">Menu</a>
       <a href="#about" onclick="toggleMobileNav()" class="hover:text-[#F6C7D1]">About Us</a>
       <a href="#re-piu" onclick="toggleMobileNav()" class="hover:text-[#F6C7D1]">Re-piu</a>
       <a href="#find-us" onclick="toggleMobileNav()" class="hover:text-[#F6C7D1]">Find Us</a>
-      <button onclick="toggleMobileNav(); isStoreClosed() ? openClosedModal() : (isWeekendByRequest() ? openWeekendModal('') : openCartModal());" class="text-[#F6C7D1] font-semibold">My Order</button>
+      <button onclick="toggleMobileNav(); isForceClosed() ? openClosedModal() : (isWeekendByRequest() ? openWeekendModal('') : openCartModal());" class="text-[#F6C7D1] font-semibold">My Order</button>
     </div>
   </header>
-
-  <!-- FLOATING VOUCHER TICKET (Vertical Side Ribbon on Right Edge) -->
-  <aside class="fixed right-0 top-1/2 -translate-y-1/2 z-40 select-none">
-    <button type="button" onclick="openVouchersModal()" aria-label="View vouchers and promos"
-      class="group flex flex-col-reverse items-center justify-center gap-2 bg-[#4C6337] hover:bg-[#3F2C25] text-[#FFF9E3] pr-2 pl-2.5 py-3 rounded-l-2xl sm:rounded-l-3xl shadow-xl border-y border-l border-[#FFF9E3]/25 transition-all duration-300 hover:-translate-x-1 cursor-pointer">
-      <span class="text-base inline-block -rotate-90 group-hover:scale-110 transition-transform">🎟️</span>
-      <span class="font-brand font-semibold text-xs sm:text-sm tracking-wider text-[#FFF9E3] rotate-180" style="writing-mode: vertical-rl; text-orientation: mixed;">Vouchers</span>
-      <span class="relative flex h-2 w-2 mb-0.5">
-        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F6C7D1] opacity-75"></span>
-        <span class="relative inline-flex rounded-full h-2 w-2 bg-[#F1DA7C]"></span>
-      </span>
-    </button>
-  </aside>
 
   <!-- HERO SECTION (#FFF9E3) -->
   <section class="bg-[#FFF9E3] px-5 py-8 md:py-0 md:min-h-[calc(100vh-73px-44px)] flex items-center justify-center">
@@ -181,7 +168,7 @@
         </div>
       </div>
 
-      <!-- TRUE SLIDING HERO -->
+      <!-- TRUE SLIDING HERO (FITS CLEANLY IN VIEWPORT + 1:1 DRAG/SWIPE/TRACKPAD + AUTO-SLIDE) -->
       <div class="flex flex-col items-center justify-center w-full">
         <div id="hero-slider" class="relative w-full max-w-lg lg:max-w-xl overflow-hidden py-2 select-none cursor-grab active:cursor-grabbing" style="isolation: isolate; -webkit-transform: translateZ(0); transform: translateZ(0);">
           <div id="hero-track" class="flex will-change-transform"></div>
@@ -197,19 +184,19 @@
       <div class="flex items-center gap-6 shrink-0 pr-6">
         <span>HOME CAFE</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
-        <span>Bogor</span>
+        <span>BOGOR</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span class="italic bg-[#4C6337] text-[#FFF9E3] px-2.5 py-0.5 rounded-full">"PIU PIU PIU"</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span>HOME CAFE</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
-        <span>Bogor</span>
+        <span>BOGOR</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span class="italic bg-[#4C6337] text-[#FFF9E3] px-2.5 py-0.5 rounded-full">"PIU PIU PIU"</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span>HOME CAFE</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
-        <span>Bogor</span>
+        <span>BOGOR</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span class="italic bg-[#4C6337] text-[#FFF9E3] px-2.5 py-0.5 rounded-full">"PIU PIU PIU"</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
@@ -217,19 +204,19 @@
       <div class="flex items-center gap-6 shrink-0 pr-6" aria-hidden="true">
         <span>HOME CAFE</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
-        <span>Bogor</span>
+        <span>BOGOR</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span class="italic bg-[#4C6337] text-[#FFF9E3] px-2.5 py-0.5 rounded-full">"PIU PIU PIU"</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span>HOME CAFE</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
-        <span>Bogor</span>
+        <span>BOGOR</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span class="italic bg-[#4C6337] text-[#FFF9E3] px-2.5 py-0.5 rounded-full">"PIU PIU PIU"</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span>HOME CAFE</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
-        <span>Bogor</span>
+        <span>BOGOR</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
         <span class="italic bg-[#4C6337] text-[#FFF9E3] px-2.5 py-0.5 rounded-full">"PIU PIU PIU"</span>
         <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
@@ -248,7 +235,7 @@
       <div class="max-w-md mx-auto mb-6">
         <div class="relative">
           <input type="text" id="search-input" oninput="handleSearch(this.value)"
-            placeholder="Search menu (e.g. matcha, chocolate, coffee)"
+            placeholder="Search menu (e.g. matcha, chocolate, coffee)..."
             class="w-full bg-[#FFF9E3]/70 border border-[#3F2C25]/15 rounded-full pl-11 pr-4 py-2.5 text-sm font-normal text-[#3F2C25] placeholder-[#3F2C25]/50 focus:outline-none focus:border-[#4C6337] focus:ring-1 focus:ring-[#4C6337] shadow-xs transition" />
           <svg class="w-4 h-4 text-[#3F2C25]/55 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -321,7 +308,7 @@
       <p class="font-semibold text-base sm:text-lg text-[#3F2C25] mb-4 sm:whitespace-nowrap">
         leave a google review so more matcha lovers in Bogor can find piu!
       </p>
-      <a id="google-review-link" href="https://maps.app.goo.gl/HwGpMjWaHZQWbjS16"
+      <a id="google-review-link" href="https://www.google.com/maps/search/?api=1&query=piu+matcha+Komp.+BPPB+Perum.+Selakopi+Hijau+B1+Bogor+Barat" target="_blank" rel="noopener noreferrer"
         class="inline-flex items-center justify-center bg-[#F1DA7C]/80 hover:bg-[#F1DA7C] border border-[#3F2C25]/15 px-7 py-4 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
         <img src="images/google-reviews.png" alt="Google Reviews 5 stars" class="h-14 sm:h-16 w-auto object-contain" />
       </a>
@@ -333,7 +320,9 @@
     <div class="max-w-5xl mx-auto space-y-10">
       <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-[#3F2C25]/10 grid md:grid-cols-2">
         <div class="relative w-full min-h-[300px] sm:min-h-[360px] md:min-h-[420px] bg-[#FFF9E3]">
-          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.392477132225!2d106.77006387538766!3d-6.598048364499557!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69c58a8ee506c5%3A0x53ce12dcb9de5ac7!2spiu%20matcha!5e0!3m2!1sen!2sid!4v1798011364771!5m2!1sen!2sid" width="510" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <iframe title="piu matcha Bogor location map"
+            src="https://maps.google.com/maps?q=Komp.%20BPPB,%20Perum.%20Selakopi%20Hijau%20B1,%20Bogor%20Barat&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full min-h-[300px] sm:min-h-[360px] md:min-h-[420px] border-0" loading="lazy" allowfullscreen="" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
 
         <div class="p-7 sm:p-10 md:p-12 flex flex-col items-center justify-center text-center">
@@ -391,23 +380,6 @@
     </div>
   </footer>
 
-  <!-- VOUCHERS MODAL -->
-  <div id="vouchers-modal" onclick="if(event.target===this) closeVouchersModal()" class="fixed inset-0 z-50 bg-[#3F2C25]/55 hidden items-center justify-center p-4 backdrop-blur-xs">
-    <div class="bg-[#FFF9E3] w-full max-w-md rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
-      <div class="p-5 border-b border-[#3F2C25]/10 flex justify-between items-center bg-[#4C6337]">
-        <div>
-          <p class="text-[11px] font-semibold tracking-widest uppercase text-[#F6C7D1]">WEB LAUNCH SPECIAL</p>
-          <h3 class="font-brand font-semibold text-2xl text-[#FFF9E3]">Vouchers</h3>
-        </div>
-        <button onclick="closeVouchersModal()" class="text-2xl font-semibold leading-none px-2 text-[#FFF9E3]">&times;</button>
-      </div>
-      <div id="vouchers-modal-body" class="p-5 overflow-y-auto space-y-3.5 text-sm flex-1 bg-white"></div>
-      <div class="p-4 border-t border-[#3F2C25]/10 bg-[#FFF9E3] text-center">
-        <p class="text-xs font-normal text-[#3F2C25]/75">max 1 voucher per order • applied to your WhatsApp order</p>
-      </div>
-    </div>
-  </div>
-
   <!-- FORCE CLOSED MODAL -->
   <div id="closed-modal" onclick="if(event.target===this) closeClosedModal()" class="fixed inset-0 z-50 bg-[#3F2C25]/55 hidden items-center justify-center p-4 backdrop-blur-xs">
     <div class="relative bg-[#FFF9E3] w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden text-center p-7">
@@ -417,7 +389,7 @@
       </div>
       <h3 class="font-brand font-semibold text-2xl sm:text-3xl text-[#3F2C25] mb-2 lowercase">piu is resting right now!</h3>
       <p class="text-base font-normal text-[#3F2C25]/85 leading-relaxed mb-6">
-        sorry piu-pel, we’re not taking orders at the moment. feel free to browse the menu and come back when we're whisking again!
+        sorry piu-pel, we’re temporarily closed and not taking orders at the moment. feel free to browse the menu and come back when we're whisking again!
       </p>
       <button type="button" onclick="closeClosedModal()" class="w-full bg-[#F6C7D1] hover:bg-[#3F2C25] text-[#3F2C25] hover:text-[#FFF9E3] border border-[#3F2C25]/15 text-base font-semibold py-3.5 rounded-full shadow-sm transition">
         Okay, got it
@@ -478,7 +450,7 @@
           </div>
           <div>
             <p class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#3F2C25]/65 mb-2">Item Note (Optional)</p>
-            <input id="item-note" type="text" placeholder="e.g. write 'Happy Birthday' on sleeve" class="w-full text-sm sm:text-base font-normal bg-white border border-[#3F2C25]/15 rounded-xl px-4 py-2.5 text-[#3F2C25] placeholder-[#3F2C25]/45 focus:outline-none focus:border-[#4C6337]" />
+            <input id="item-note" type="text" placeholder="e.g. extra ice, write 'Happy Bday' on sleeve" class="w-full text-sm sm:text-base font-normal bg-white border border-[#3F2C25]/15 rounded-xl px-4 py-2.5 text-[#3F2C25] placeholder-[#3F2C25]/45 focus:outline-none focus:border-[#4C6337]" />
           </div>
           <div class="flex items-center justify-between pt-1">
             <span class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#3F2C25]/65">Quantity</span>
@@ -520,7 +492,6 @@
           </div>
           <p id="delivery-error" class="text-[11px] text-[#3F2C25] bg-[#F1DA7C]/75 px-2.5 py-1 rounded-lg font-semibold mt-1.5 hidden">Please choose a delivery option first</p>
         </div>
-        <div id="cart-discount-summary" class="hidden space-y-1 text-xs font-normal text-[#3F2C25]/80"></div>
         <div class="flex justify-between items-center text-lg text-[#3F2C25]">
           <span class="font-semibold">Total</span>
           <span id="cart-modal-total" class="bg-[#F6C7D1]/85 text-[#3F2C25] px-3 py-0.5 rounded-full font-bold">Rp 0</span>
@@ -544,7 +515,7 @@
     const BRAND_NAME = "piu matcha";
     const WA_NUMBER = "6285121003320";
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby32HSmFAVGZjhE2qiplP-uiB8ZKvWSV7EGiIY-JYAQbO8EcML-9Hu34PXWLCe1mdga/exec";
-    const GOOGLE_REVIEW_URL = "https://maps.app.goo.gl/HwGpMjWaHZQWbjS16";
+    const GOOGLE_REVIEW_URL = "https://www.google.com/maps/search/?api=1&query=piu+matcha+Komp.+BPPB+Perum.+Selakopi+Hijau+B1+Bogor+Barat";
 
     let MANUAL_STORE_STATUS = "auto";
     let statusLoaded = false;
@@ -555,24 +526,6 @@
       { type: "video", src: "images/tobeli-new.mp4", poster: "images/tobeli-thumb.jpg", alt: "piu matcha video" },
       { type: "image", src: "images/hero-illustration.jpeg", alt: "piu matcha illustration" },
       { type: "image", src: "images/mk.jpeg", alt: "Marukyu Koyamaen Matcha" }
-    ];
-
-    function sanitizeVoucher(v) {
-      if (!v) return v;
-      const item = { ...v };
-      if (item.code === "PIULAUNCH20K") item.code = "PIU20K";
-      if (item.desc) {
-        item.desc = item.desc
-          .replace(/\s*•\s*web order only/gi, "")
-          .replace(/\s*•\s*max 1 per order/gi, "")
-          .trim();
-      }
-      return item;
-    }
-
-    let VOUCHERS = [
-      { id: "disc20k", code: "PIU20K", title: "Rp 20.000 Off", desc: "min. order Rp 100.000", type: "discount", min_order: 100000, discount_amount: 20000, enabled: true, available: true },
-      { id: "b1g1", code: "PIUB1G1", title: "Buy 1 Get 1 Matcha", desc: "buy Strawberry Foam or Sea Salt Matcha Latte, get 1 free Piu Signature Matcha Latte", type: "b1g1", min_order: 0, discount_amount: 0, enabled: true, available: true }
     ];
 
     let MENU_ITEMS = [
@@ -590,7 +543,7 @@
 
     const SUGARS = ["No Sugar", "Less Sugar", "Normal"];
     const NO_SUGAR_NOTES = {
-      matcha: "for true matcha purists who love pure, bold, unsweetened",
+      matcha: "for true matcha purists who love pure, bold, unsweetened umami",
       chocolate: "for dark chocolate lovers who enjoy a deep, bittersweet cocoa kick"
     };
 
@@ -612,7 +565,7 @@
       { id: 5, username: "Fauzan H.", avatar: "images/ava-5.jpeg", photo: "images/repiu-5.jpeg", review: "Creamynya 9/10 manisnya pas" },
       { id: 6, username: "@dolce_catto", avatar: "images/ava-6.jpeg", photo: "images/repiu-6.jpeg", review: "Matchanya super creamy (kentel konsistensinya) jd pas dicampur es rasanya gak langsung hilang. I'd like to try yang tidak pakai pemanis. ☺️" },
       { id: 7, username: "@muthiamuthia02", avatar: "images/ava-7.jpeg", photo: "images/repiu-7.jpeg", review: "setelah beberapa kali lewat timeline akhirnya baru kesempatan untuk beli @piu.matcha, creamy banget matchanya passsssss banget" },
-      { id: 8, username: "@ayukemalaptr", avatar: "images/ava-8.jpeg", photo: "images/repiu-8.jpeg", review: "jujur aku gaboong, ini matcha yg aku cari2 selama ini di Bogor🫶🏻🫶🏻 rasanya mirip2 matcha arabica di kyoto kak enak bangettt ini creamy parah HUHUU" },
+      { id: 8, username: "@ayukemalaptr", avatar: "images/ava-8.jpeg", photo: "images/repiu-8.jpeg", review: "jujur aku gaboong, ini matcha yg aku cari2 selama ini di bogor🫶🏻🫶🏻 rasanya mirip2 matcha arabica di kyoto kak enak bangettt ini creamy parah HUHUU" },
       { id: 9, username: "@_nadyaakiki_", avatar: "images/ava-9.jpeg", photo: "images/repiu-9.jpeg", review: "Overall aku suka bgttt" }
     ];
 
@@ -621,7 +574,11 @@
     const heroKey = (arr) => JSON.stringify((arr || []).map(s => [s.type || "image", s.src || "", s.poster || ""]));
 
     function forceScrollTop() {
-      try { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); } catch (_) { window.scrollTo(0, 0); }
+      try {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      } catch (_) {
+        window.scrollTo(0, 0);
+      }
     }
 
     const grEl = document.getElementById("google-review-link");
@@ -644,8 +601,45 @@
     function sendBackendPost(payload) {
       fetch(APPS_SCRIPT_URL, { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).catch(() => {});
     }
+
+    // Fetch visitor IP once per session (with 1.5s fallback if blocked by ad-blocker)
+    let visitorIpPromise = null;
+    function getVisitorIp() {
+      if (visitorIpPromise) return visitorIpPromise;
+      const cached = sessionStorage.getItem("piu_ip");
+      if (cached) {
+        visitorIpPromise = Promise.resolve(cached);
+        return visitorIpPromise;
+      }
+      visitorIpPromise = new Promise((resolve) => {
+        const timer = setTimeout(() => resolve(""), 1500);
+        fetch("https://api.ipify.org?format=json")
+          .then((r) => r.json())
+          .then((d) => {
+            clearTimeout(timer);
+            const ip = (d && d.ip) ? String(d.ip).trim() : "";
+            if (ip) sessionStorage.setItem("piu_ip", ip);
+            resolve(ip);
+          })
+          .catch(() => {
+            clearTimeout(timer);
+            resolve("");
+          });
+      });
+      return visitorIpPromise;
+    }
+
     function trackEvent(eventType, itemName = "") {
-      sendBackendPost({ action: "track", session_id: getSessionId(), event_type: eventType, item_name: itemName });
+      const sid = getSessionId();
+      getVisitorIp().then((ip) => {
+        sendBackendPost({
+          action: "track",
+          session_id: sid,
+          event_type: eventType,
+          item_name: itemName,
+          ip_address: ip
+        });
+      });
     }
 
     let lastBackendSnap = "";
@@ -655,7 +649,7 @@
         const data = await res.json();
         if (!data.ok) return;
 
-        const snap = JSON.stringify({ s: data.status, c: data.categories, h: data.hero_slides, m: data.menu, mk: data.milks, r: data.re_piu, v: data.vouchers });
+        const snap = JSON.stringify({ s: data.status, c: data.categories, h: data.hero_slides, m: data.menu, mk: data.milks, r: data.re_piu });
         if (snap === lastBackendSnap) return;
         lastBackendSnap = snap;
 
@@ -669,21 +663,13 @@
         }
         if (Array.isArray(data.menu) && data.menu.length) { MENU_ITEMS = data.menu; localStorage.setItem("piu_menu_cache", JSON.stringify(data.menu)); }
         if (Array.isArray(data.milks) && data.milks.length) { MILKS = data.milks; }
-        if (Array.isArray(data.vouchers) && data.vouchers.length) {
-          VOUCHERS = data.vouchers.map(sanitizeVoucher);
-          localStorage.setItem("piu_vouchers_cache", JSON.stringify(VOUCHERS));
-        }
         if (Array.isArray(data.re_piu) && data.re_piu.length) {
           const repiuChanged = JSON.stringify(data.re_piu) !== JSON.stringify(RE_PIU_ITEMS);
           RE_PIU_ITEMS = data.re_piu;
           localStorage.setItem("piu_repiu_cache", JSON.stringify(RE_PIU_ITEMS));
           if (repiuChanged) { renderRePiu(); repiuOffset = 0; requestAnimationFrame(() => measureRePiuBounds()); }
         }
-        validateAppliedVoucher();
         renderMenu();
-        updateCartUI();
-        if (!document.getElementById("cart-modal").classList.contains("hidden")) renderCartModal();
-        if (!document.getElementById("vouchers-modal").classList.contains("hidden")) renderVouchersModal();
       } catch (_) {
         if (!statusLoaded) { statusLoaded = true; updateStoreStatus(); }
         if (!heroLoaded) { heroLoaded = true; renderHeroSlider(); }
@@ -696,206 +682,31 @@
       const cachedCats = localStorage.getItem("piu_cats_cache"); if (cachedCats) CATEGORIES = JSON.parse(cachedCats);
       const cachedHero = localStorage.getItem("piu_hero_cache"); if (cachedHero) { HERO_SLIDES = JSON.parse(cachedHero); heroLoaded = true; }
       const cachedRePiu = localStorage.getItem("piu_repiu_cache"); if (cachedRePiu) RE_PIU_ITEMS = JSON.parse(cachedRePiu);
-      const cachedVouchers = localStorage.getItem("piu_vouchers_cache");
-      if (cachedVouchers) {
-        const parsedV = JSON.parse(cachedVouchers);
-        if (Array.isArray(parsedV)) VOUCHERS = parsedV.map(sanitizeVoucher);
-      }
     } catch (_) {}
 
     let activeCategory = "All", searchQuery = "", cart = [], currentItem = null, selectedMilk = 0, selectedSugar = "Normal", itemQty = 1, editingCartIndex = null, selectedDelivery = "";
-    let appliedVoucherId = "", freeDrinkMilk = "Fresh Milk", freeDrinkSugar = "Normal";
     const formatRp = (num) => "Rp " + num.toLocaleString("id-ID");
 
     function saveCartState() {
-      try {
-        localStorage.setItem("piu_cart", JSON.stringify(cart));
-        localStorage.setItem("piu_delivery", selectedDelivery);
-        localStorage.setItem("piu_cust_note", document.getElementById("customer-note").value || "");
-        localStorage.setItem("piu_voucher_id", appliedVoucherId);
-        localStorage.setItem("piu_free_milk", freeDrinkMilk);
-        localStorage.setItem("piu_free_sugar", freeDrinkSugar);
-      } catch (_) {}
+      try { localStorage.setItem("piu_cart", JSON.stringify(cart)); localStorage.setItem("piu_delivery", selectedDelivery); localStorage.setItem("piu_cust_note", document.getElementById("customer-note").value || ""); } catch (_) {}
     }
     function loadCartState() {
       try {
         const savedCart = localStorage.getItem("piu_cart"); if (savedCart) { const parsed = JSON.parse(savedCart); if (Array.isArray(parsed)) cart = parsed; }
         const savedDel = localStorage.getItem("piu_delivery"); if (savedDel) selectDelivery(savedDel, true);
         const savedNote = localStorage.getItem("piu_cust_note"); if (savedNote) document.getElementById("customer-note").value = savedNote;
-        const savedV = localStorage.getItem("piu_voucher_id"); if (savedV) appliedVoucherId = savedV;
-        const savedFM = localStorage.getItem("piu_free_milk"); if (savedFM) freeDrinkMilk = savedFM;
-        const savedFS = localStorage.getItem("piu_free_sugar"); if (savedFS) freeDrinkSugar = savedFS;
       } catch (_) {}
-      validateAppliedVoucher();
       updateCartUI();
     }
 
-    function isStoreClosed() {
-      if (!statusLoaded) return false;
-      if (MANUAL_STORE_STATUS === "closed") return true;
-      if (MANUAL_STORE_STATUS === "open") return false;
-      const wibDate = getWibNow(), day = wibDate.getDay(), hour = wibDate.getHours();
-      const isWeekend = (day === 0 || day === 6);
-      return !isWeekend && (hour < 10 || hour >= 22);
-    }
-    const isForceClosed = isStoreClosed;
+    function isForceClosed() { return statusLoaded && MANUAL_STORE_STATUS === "closed"; }
+    function openClosedModal() { const m = document.getElementById("closed-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
+    function closeClosedModal() { const m = document.getElementById("closed-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
 
     function isWeekendByRequest() {
       if (!statusLoaded || MANUAL_STORE_STATUS !== "auto") return false;
-      const day = getWibNow().getDay();
-      return day === 0 || day === 6;
+      const day = getWibNow().getDay(); return day === 0 || day === 6;
     }
-    function checkVoucherEligibility(v) {
-      if (!v || !v.enabled || !v.available) return { ok: false, claimed: true, reason: "Fully Claimed" };
-      const subtotal = cart.reduce((s, i) => s + Number(i.price || 0), 0);
-      if (v.type === "discount") {
-        const minAmt = Number(v.min_order || 100000);
-        if (subtotal >= minAmt) return { ok: true, claimed: false, reason: "Eligible" };
-        const need = minAmt - subtotal;
-        return {
-          ok: false, claimed: false, need: need,
-          reason: cart.length ? `Add ${formatRp(need)} more to use this voucher` : `Min. order ${formatRp(minAmt)}`
-        };
-      }
-      if (v.type === "b1g1") {
-        const hasQualifying = cart.some(i => {
-          const n = String(i.name || "").toLowerCase();
-          return n.includes("strawberry foam") || n.includes("sea salt matcha");
-        });
-        const anyMilkAvail = MILKS.some(m => !m.soldOut);
-        if (!anyMilkAvail) return { ok: false, claimed: false, reason: "Milk sold out" };
-        if (hasQualifying) return { ok: true, claimed: false, reason: "Eligible" };
-        return { ok: false, claimed: false, reason: "Add Strawberry Foam or Sea Salt Matcha to activate" };
-      }
-      return { ok: false, claimed: false, reason: "" };
-    }
-
-    function getValidFreeMilk() {
-      const match = MILKS.find(m => m.name === freeDrinkMilk && !m.soldOut);
-      if (match) return match.name;
-      const firstAvail = MILKS.find(m => !m.soldOut);
-      return firstAvail ? firstAvail.name : "Fresh Milk";
-    }
-
-    function validateAppliedVoucher() {
-      if (!appliedVoucherId) return;
-      const v = VOUCHERS.find(x => x.id === appliedVoucherId);
-      if (!v || !v.enabled || !v.available) {
-        appliedVoucherId = "";
-        saveCartState();
-      } else if (v.type === "b1g1") {
-        freeDrinkMilk = getValidFreeMilk();
-        saveCartState();
-      }
-    }
-
-    function getActiveVoucher() {
-      if (!appliedVoucherId) return null;
-      const v = VOUCHERS.find(x => x.id === appliedVoucherId);
-      return (v && checkVoucherEligibility(v).ok) ? v : null;
-    }
-
-    function getCartTotals() {
-      const subtotal = cart.reduce((sum, i) => sum + Number(i.price || 0), 0);
-      const paidCups = cart.reduce((sum, i) => sum + Number(i.qty || 0), 0);
-      const activeV = getActiveVoucher();
-      const discount = (activeV && activeV.type === "discount") ? Math.min(subtotal, Number(activeV.discount_amount || 20000)) : 0;
-      const freeCup = (activeV && activeV.type === "b1g1") ? 1 : 0;
-      return { subtotal, discount, finalTotal: Math.max(0, subtotal - discount), count: paidCups + freeCup, activeV };
-    }
-
-    function toggleApplyVoucher(id, fromModal = false) {
-      if (isStoreClosed()) { closeVouchersModal(); openClosedModal(); return; }
-      if (isWeekendByRequest()) { closeVouchersModal(); openWeekendModal(""); return; }
-      if (appliedVoucherId === id) {
-        appliedVoucherId = "";
-      } else {
-        const v = VOUCHERS.find(x => x.id === id);
-        if (!v || !v.enabled || !v.available) return;
-        appliedVoucherId = id;
-        if (v.type === "b1g1") freeDrinkMilk = getValidFreeMilk();
-      }
-      saveCartState();
-      updateCartUI();
-      if (fromModal) renderVouchersModal();
-      if (!document.getElementById("cart-modal").classList.contains("hidden")) renderCartModal();
-    }
-
-    function setFreeDrinkOpt(field, val) {
-      if (field === "milk") freeDrinkMilk = val;
-      if (field === "sugar") freeDrinkSugar = val;
-      saveCartState();
-      if (!document.getElementById("cart-modal").classList.contains("hidden")) renderCartModal();
-      if (!document.getElementById("vouchers-modal").classList.contains("hidden")) renderVouchersModal();
-    }
-
-    function openVouchersModal() {
-      renderVouchersModal();
-      const m = document.getElementById("vouchers-modal");
-      m.classList.remove("hidden"); m.classList.add("flex");
-    }
-    function closeVouchersModal() {
-      const m = document.getElementById("vouchers-modal");
-      m.classList.add("hidden"); m.classList.remove("flex");
-    }
-
-    function renderFreeDrinkCustomizerHTML() {
-      const curMilk = getValidFreeMilk();
-      return `
-        <div class="mt-2.5 p-3 rounded-2xl bg-[#FFF9E3] border border-[#3F2C25]/15 space-y-2 text-left">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#4C6337]">Customize Free Signature Matcha:</p>
-          <div class="flex flex-wrap gap-1.5">
-            ${MILKS.map(m => m.soldOut
-              ? `<span class="text-[11px] px-2.5 py-1 rounded-full bg-[#3F2C25]/10 text-[#3F2C25]/45 line-through">${escHtml(m.name)} (Out)</span>`
-              : `<button type="button" onclick="setFreeDrinkOpt('milk','${escHtml(m.name)}')" class="text-xs font-semibold px-3 py-1 rounded-full border transition ${curMilk === m.name ? "bg-[#4C6337] text-[#FFF9E3] border-[#4C6337]" : "bg-white text-[#3F2C25] border-[#3F2C25]/15"}">${escHtml(m.name)}</button>`
-            ).join("")}
-          </div>
-          <div class="flex flex-wrap gap-1.5">
-            ${SUGARS.map(s => `
-              <button type="button" onclick="setFreeDrinkOpt('sugar','${s}')" class="text-xs font-semibold px-3 py-1 rounded-full border transition ${freeDrinkSugar === s ? "bg-[#F6C7D1] text-[#3F2C25] border-[#3F2C25]" : "bg-white text-[#3F2C25] border-[#3F2C25]/15"}">${s}</button>
-            `).join("")}
-          </div>
-        </div>`;
-    }
-
-    function renderVouchersModal() {
-      const body = document.getElementById("vouchers-modal-body");
-      const activeList = (VOUCHERS || []).filter(v => v.enabled);
-      if (!activeList.length) {
-        body.innerHTML = `<p class="text-center font-normal text-[#3F2C25]/65 py-8">no active launch vouchers right now—stay tuned!</p>`;
-        return;
-      }
-
-      body.innerHTML = activeList.map(v => {
-        const isClaimed = appliedVoucherId === v.id;
-        const isSoldOut = !v.available;
-
-        let btnHtml = "";
-        if (isSoldOut) {
-          btnHtml = `<button disabled class="px-5 py-2 rounded-full text-xs font-semibold bg-[#3F2C25]/15 text-[#3F2C25]/50 cursor-not-allowed">Fully Claimed</button>`;
-        } else if (isClaimed) {
-          btnHtml = `<button type="button" onclick="toggleApplyVoucher('${v.id}', true)" class="px-5 py-2 rounded-full text-xs font-semibold bg-[#4C6337] hover:bg-[#3F2C25] text-[#FFF9E3] border border-[#4C6337] shadow-xs transition cursor-pointer">Claimed ✓</button>`;
-        } else {
-          btnHtml = `<button type="button" onclick="toggleApplyVoucher('${v.id}', true)" class="px-5 py-2 rounded-full text-xs font-semibold bg-[#F1DA7C]/85 hover:bg-[#F1DA7C] text-[#3F2C25] border border-[#3F2C25]/15 shadow-xs transition cursor-pointer">Claim</button>`;
-        }
-
-        return `
-          <div class="p-4 rounded-2xl border ${isClaimed ? "border-[#4C6337] bg-[#FFF9E3]" : "border-[#3F2C25]/15 bg-[#FFF9E3]/45"} ${isSoldOut ? "opacity-60" : ""} space-y-2.5">
-            <div class="flex items-start justify-between gap-2">
-              <h4 class="font-brand font-semibold text-xl text-[#3F2C25] leading-snug">${escHtml(v.title)}</h4>
-              <span class="text-xs font-semibold bg-white border border-[#3F2C25]/15 px-3 py-1 rounded-full text-[#3F2C25] shrink-0 tracking-wide">${escHtml(v.code)}</span>
-            </div>
-            <p class="text-sm font-normal text-[#3F2C25]/80 leading-relaxed">${escHtml(v.desc)}</p>
-            <div class="flex justify-end pt-1">
-              ${btnHtml}
-            </div>
-            ${isClaimed && v.type === "b1g1" ? renderFreeDrinkCustomizerHTML() : ""}
-          </div>`;
-      }).join("");
-    }
-
-    function openClosedModal() { const m = document.getElementById("closed-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
-    function closeClosedModal() { const m = document.getElementById("closed-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
     function openWeekendModal(itemName = "") {
       const msg = document.getElementById("weekend-item-msg"), btn = document.getElementById("weekend-wa-btn");
       msg.innerHTML = itemName
@@ -923,6 +734,7 @@
       if (pop && !pop.classList.contains("hidden") && !pop.contains(e.target) && (!wrap || !wrap.contains(e.target))) closeStatusHours();
     });
 
+    // RE-PIU SLIDER
     let repiuSetWidth = 0, repiuOffset = 0, repiuVelocity = 0, repiuHovering = false, repiuDragging = false, repiuTouching = false, repiuLastFrame = 0, repiuInited = false;
     function createRePiuCardHTML(item) {
       const uname = escHtml(item.username || "piu-pel"), initial = escHtml((item.username || "P").replace(/^@/, "").charAt(0).toUpperCase() || "P");
@@ -993,6 +805,7 @@
       window.addEventListener("resize", () => { const oldW = repiuSetWidth; measureRePiuBounds(); if (oldW > 0 && repiuSetWidth > 0) repiuOffset = (repiuOffset / oldW) * repiuSetWidth; applyRePiuTransform(); });
     }
 
+    // HYBRID HERO SLIDER
     let currentHeroIdx = 0, heroAutoTimer = null, heroSnapTimer = null, heroPaused = false, heroMouseHovering = false, heroEventsBound = false;
 
     function setHeroPlayBtnVisible(btn, visible) {
@@ -1063,31 +876,57 @@
 
     function playHeroVideoElement(v, playBtn) {
       if (!v) return;
-      v.muted = true; v.defaultMuted = true; v.volume = 0; v.playsInline = true;
+      v.muted = true;
+      v.defaultMuted = true;
+      v.volume = 0;
+      v.playsInline = true;
+
       const attempt = () => {
         if (!v._isActiveHero || heroPaused) return;
         const p = v.play();
         if (p && p.then) {
-          p.then(() => { v.dataset.isPlaying = "true"; setHeroPlayBtnVisible(playBtn, false); })
-           .catch((err) => { v.dataset.isPlaying = "false"; if (err && err.name === "AbortError") return; setHeroPlayBtnVisible(playBtn, true); });
+          p.then(() => {
+            v.dataset.isPlaying = "true";
+            setHeroPlayBtnVisible(playBtn, false);
+          }).catch((err) => {
+            v.dataset.isPlaying = "false";
+            if (err && err.name === "AbortError") return;
+            setHeroPlayBtnVisible(playBtn, true);
+          });
         }
       };
-      if (v.readyState < 2) v.addEventListener("canplay", attempt, { once: true });
+
+      if (v.readyState < 2) {
+        v.addEventListener("canplay", attempt, { once: true });
+      }
       attempt();
     }
 
     function renderHeroSlider() {
       const slider = document.getElementById("hero-slider"), track = document.getElementById("hero-track"), dots = document.getElementById("hero-dots");
       if (!slider || !track) return;
-      clearTimeout(heroAutoTimer); clearTimeout(heroSnapTimer);
+
+      clearTimeout(heroAutoTimer);
+      clearTimeout(heroSnapTimer);
       const slides = HERO_SLIDES.length ? HERO_SLIDES : [{ type: "image", src: "images/hero-illustration.jpeg", alt: "piu matcha" }];
       const n = slides.length;
+
       const trackSlides = n > 1 ? [...slides, slides[0]] : slides;
-      track.style.transition = "none"; track.style.transform = "translateX(0%)"; track.innerHTML = "";
-      trackSlides.forEach((s, idx) => track.appendChild(buildHeroSlideNode(s, n === 1, n > 1 && idx === n, idx)));
+      track.style.transition = "none";
+      track.style.transform = "translateX(0%)";
+      track.innerHTML = "";
+      trackSlides.forEach((s, idx) => {
+        track.appendChild(buildHeroSlideNode(s, n === 1, n > 1 && idx === n, idx));
+      });
       currentHeroIdx = 0;
+
       if (n <= 1) { dots.innerHTML = ""; applyHeroMediaState(0); return; }
-      dots.innerHTML = slides.map((_, i) => `<button onclick="event.stopPropagation(); goToHeroSlide(${i})" id="hero-dot-${i}" aria-label="Slide ${i + 1}" class="w-2.5 h-2.5 rounded-full ${i === 0 ? "bg-[#F6C7D1] ring-1 ring-[#3F2C25]/25" : "bg-[#3F2C25]/20 hover:bg-[#3F2C25]/45"} transition"></button>`).join("");
+
+      dots.innerHTML = slides.map((_, i) => `
+        <button onclick="event.stopPropagation(); goToHeroSlide(${i})" id="hero-dot-${i}" aria-label="Slide ${i + 1}"
+          class="w-2.5 h-2.5 rounded-full ${i === 0 ? "bg-[#F6C7D1] ring-1 ring-[#3F2C25]/25" : "bg-[#3F2C25]/20 hover:bg-[#3F2C25]/45"} transition"></button>
+      `).join("");
+
       applyHeroMediaState(0);
 
       if (!heroEventsBound) {
@@ -1096,22 +935,37 @@
         let isWheeling = false, wheelDeltaX = 0, wheelBasePos = 0, wheelEndTimer = null, wheelCooldownUntil = 0;
 
         const finishHeroSwipe = (deltaX, activeBase) => {
-          const nSlides = HERO_SLIDES.length, threshold = Math.max(28, Math.min(50, (slider.clientWidth || 320) * 0.1));
+          const nSlides = HERO_SLIDES.length;
+          const threshold = Math.max(28, Math.min(50, (slider.clientWidth || 320) * 0.1));
+
           if (deltaX < -threshold) {
             if (currentHeroIdx === nSlides - 1) {
-              track.style.transition = "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)"; track.style.transform = `translateX(-${nSlides * 100}%)`;
-              updateHeroDots(0); currentHeroIdx = 0;
-              heroSnapTimer = setTimeout(() => { track.style.transition = "none"; track.style.transform = "translateX(0%)"; applyHeroMediaState(0); }, 400);
+              track.style.transition = "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)";
+              track.style.transform = `translateX(-${nSlides * 100}%)`;
+              updateHeroDots(0);
+              currentHeroIdx = 0;
+              heroSnapTimer = setTimeout(() => {
+                track.style.transition = "none";
+                track.style.transform = "translateX(0%)";
+                applyHeroMediaState(0);
+              }, 400);
             } else goToHeroSlide(currentHeroIdx + 1);
           } else if (deltaX > threshold) {
             if (currentHeroIdx === 0) {
-              track.style.transition = "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)"; track.style.transform = `translateX(-${(nSlides - 1) * 100}%)`;
-              currentHeroIdx = nSlides - 1; updateHeroDots(currentHeroIdx); applyHeroMediaState(currentHeroIdx);
+              track.style.transition = "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)";
+              track.style.transform = `translateX(-${(nSlides - 1) * 100}%)`;
+              currentHeroIdx = nSlides - 1;
+              updateHeroDots(currentHeroIdx);
+              applyHeroMediaState(currentHeroIdx);
             } else goToHeroSlide(currentHeroIdx - 1);
           } else {
-            track.style.transition = "transform 280ms ease-out"; track.style.transform = `translateX(-${activeBase * 100}%)`;
-            if (activeBase === nSlides) heroSnapTimer = setTimeout(() => { track.style.transition = "none"; track.style.transform = "translateX(0%)"; }, 290);
+            track.style.transition = "transform 280ms ease-out";
+            track.style.transform = `translateX(-${activeBase * 100}%)`;
+            if (activeBase === nSlides) {
+              heroSnapTimer = setTimeout(() => { track.style.transition = "none"; track.style.transform = "translateX(0%)"; }, 290);
+            }
           }
+
           heroPaused = heroMouseHovering;
           if (!heroPaused) scheduleHeroSlide();
         };
@@ -1119,18 +973,22 @@
         const beginDrag = (x, y) => {
           if (HERO_SLIDES.length <= 1) return;
           clearTimeout(heroAutoTimer); clearTimeout(heroSnapTimer); clearTimeout(wheelEndTimer);
-          isWheeling = false; heroPaused = true; isDragging = true; dragStartX = x; dragStartY = y; dragDeltaX = 0; dragLockedAxis = null; baseTrackPos = currentHeroIdx;
+          isWheeling = false; heroPaused = true; isDragging = true;
+          dragStartX = x; dragStartY = y; dragDeltaX = 0; dragLockedAxis = null; baseTrackPos = currentHeroIdx;
           track.style.transition = "none"; track.style.transform = `translateX(-${baseTrackPos * 100}%)`;
         };
+
         const moveDrag = (x, y, evt) => {
           if (!isDragging) return;
           const nSlides = HERO_SLIDES.length, dx = x - dragStartX, dy = y - dragStartY;
           if (!dragLockedAxis && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) dragLockedAxis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
           if (dragLockedAxis === "y") return;
           if (dragLockedAxis === "x" && evt && evt.cancelable) evt.preventDefault();
-          dragDeltaX = dx; baseTrackPos = (currentHeroIdx === 0 && dragDeltaX > 0) ? nSlides : currentHeroIdx;
+          dragDeltaX = dx;
+          baseTrackPos = (currentHeroIdx === 0 && dragDeltaX > 0) ? nSlides : currentHeroIdx;
           track.style.transform = `translateX(calc(-${baseTrackPos * 100}% + ${dragDeltaX}px))`;
         };
+
         const endDrag = () => { if (!isDragging) return; isDragging = false; finishHeroSwipe(dragDeltaX, baseTrackPos); };
 
         slider.addEventListener("pointerenter", (e) => { if (e.pointerType !== "mouse") return; heroMouseHovering = true; heroPaused = true; clearTimeout(heroAutoTimer); });
@@ -1138,16 +996,22 @@
         slider.addEventListener("mousedown", (e) => { if (e.button === 0) beginDrag(e.clientX, e.clientY); });
         window.addEventListener("mousemove", (e) => moveDrag(e.clientX, e.clientY, e));
         window.addEventListener("mouseup", endDrag);
+
         slider.addEventListener("touchstart", (e) => { const t = e.touches[0]; heroMouseHovering = false; beginDrag(t.clientX, t.clientY); }, { passive: true });
         slider.addEventListener("touchmove", (e) => { const t = e.touches[0]; moveDrag(t.clientX, t.clientY, e); }, { passive: false });
         slider.addEventListener("touchend", endDrag, { passive: true });
         slider.addEventListener("touchcancel", endDrag, { passive: true });
+
         slider.addEventListener("wheel", (e) => {
           const nSlides = HERO_SLIDES.length;
           if (nSlides <= 1 || Math.abs(e.deltaX) <= Math.abs(e.deltaY) || e.deltaX === 0) return;
           e.preventDefault();
           if (Date.now() < wheelCooldownUntil) return;
-          if (!isWheeling) { clearTimeout(heroAutoTimer); clearTimeout(heroSnapTimer); isWheeling = true; heroPaused = true; wheelDeltaX = 0; wheelBasePos = currentHeroIdx; track.style.transition = "none"; track.style.transform = `translateX(-${wheelBasePos * 100}%)`; }
+          if (!isWheeling) {
+            clearTimeout(heroAutoTimer); clearTimeout(heroSnapTimer);
+            isWheeling = true; heroPaused = true; wheelDeltaX = 0; wheelBasePos = currentHeroIdx;
+            track.style.transition = "none"; track.style.transform = `translateX(-${wheelBasePos * 100}%)`;
+          }
           const maxPull = (slider.clientWidth || 400) * 0.95;
           wheelDeltaX = Math.max(-maxPull, Math.min(maxPull, wheelDeltaX - e.deltaX));
           wheelBasePos = (currentHeroIdx === 0 && wheelDeltaX > 0) ? nSlides : currentHeroIdx;
@@ -1165,7 +1029,8 @@
       currentHeroIdx = (idx + n) % n;
       track.style.transition = "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)";
       track.style.transform = `translateX(-${currentHeroIdx * 100}%)`;
-      updateHeroDots(currentHeroIdx); applyHeroMediaState(currentHeroIdx);
+      updateHeroDots(currentHeroIdx);
+      applyHeroMediaState(currentHeroIdx);
     }
 
     function advanceHeroSlide(forceManual = false) {
@@ -1175,10 +1040,13 @@
       const nextPos = currentHeroIdx + 1;
       track.style.transition = "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)";
       track.style.transform = `translateX(-${nextPos * 100}%)`;
+
       if (nextPos === n) {
         updateHeroDots(0); currentHeroIdx = 0;
         heroSnapTimer = setTimeout(() => { track.style.transition = "none"; track.style.transform = "translateX(0%)"; applyHeroMediaState(0); }, 440);
-      } else { currentHeroIdx = nextPos; updateHeroDots(currentHeroIdx); applyHeroMediaState(currentHeroIdx); }
+      } else {
+        currentHeroIdx = nextPos; updateHeroDots(currentHeroIdx); applyHeroMediaState(currentHeroIdx);
+      }
     }
 
     function updateHeroDots(activeIdx) {
@@ -1193,25 +1061,30 @@
       if (!track) return;
       clearTimeout(heroAutoTimer);
       let activeHasVideo = false;
+
       Array.from(track.children).forEach((child, i) => {
         const v = child.querySelector("video"), playBtn = child.querySelector(".hero-play-btn");
         if (!v) return;
         v.onended = null;
         if (i === trackPosition) {
-          activeHasVideo = true; v._isActiveHero = true;
+          activeHasVideo = true;
+          v._isActiveHero = true;
           if (v.readyState >= 1 && v.currentTime > 0.1 && v.ended) { try { v.currentTime = 0; } catch (_) {} }
           v.onplaying = () => { v.dataset.isPlaying = "true"; setHeroPlayBtnVisible(playBtn, false); clearTimeout(heroAutoTimer); };
           v.onpause = () => { v.dataset.isPlaying = "false"; };
           v.onended = () => { v.dataset.isPlaying = "false"; if (!heroPaused) advanceHeroSlide(); };
-          v.onerror = () => { v.dataset.isPlaying = "false"; setHeroPlayBtnVisible(playBtn, false); if (!heroPaused && v._isActiveHero && n > 1) { clearTimeout(heroAutoTimer); heroAutoTimer = setTimeout(advanceHeroSlide, 1500); } };
+          v.onerror = () => { v.dataset.isPlaying = "false"; setHeroPlayBtnVisible(playBtn, false); if (!heroPaused && v._isActiveHero && n > 1) { clearTimeout(heroAutoTimer); heroAutoTimer = setTimeout(advanceHeroSlide, 2500); } };
           playHeroVideoElement(v, playBtn);
         } else {
-          v._isActiveHero = false; v.dataset.isPlaying = "false"; setHeroPlayBtnVisible(playBtn, false);
+          v._isActiveHero = false;
+          v.dataset.isPlaying = "false";
+          setHeroPlayBtnVisible(playBtn, false);
           if (!v.paused) v.pause();
           if (v.readyState >= 2 && v.currentTime > 0.1) { try { v.currentTime = 0; } catch (_) {} }
         }
       });
-      if (!activeHasVideo && !heroPaused && n > 1) heroAutoTimer = setTimeout(advanceHeroSlide, 1500);
+
+      if (!activeHasVideo && !heroPaused && n > 1) heroAutoTimer = setTimeout(advanceHeroSlide, 2500);
     }
 
     function scheduleHeroSlide() {
@@ -1219,8 +1092,10 @@
       if (!track || n <= 1) return;
       clearTimeout(heroAutoTimer);
       const activeEl = track.children[currentHeroIdx], v = activeEl ? activeEl.querySelector("video") : null, playBtn = activeEl ? activeEl.querySelector(".hero-play-btn") : null;
-      if (v) { if (v.ended) advanceHeroSlide(); else if (v.paused || v.dataset.isPlaying !== "true") playHeroVideoElement(v, playBtn); }
-      else heroAutoTimer = setTimeout(advanceHeroSlide, 1500);
+      if (v) {
+        if (v.ended) advanceHeroSlide();
+        else if (v.paused || v.dataset.isPlaying !== "true") playHeroVideoElement(v, playBtn);
+      } else heroAutoTimer = setTimeout(advanceHeroSlide, 2500);
     }
 
     function playActiveHeroVideoOnGesture() {
@@ -1256,7 +1131,7 @@
         grid.innerHTML = `<div class="col-span-full bg-[#FFF9E3]/60 rounded-3xl p-12 text-center border border-[#3F2C25]/10"><p class="font-brand font-semibold text-2xl text-[#3F2C25] mb-1">No menu items found</p><p class="text-sm font-normal text-[#3F2C25]/70">Try searching for "matcha", "coffee", or "chocolate"</p></div>`;
         return;
       }
-      const closedMode = isStoreClosed();
+      const closedMode = isForceClosed();
       const byRequestMode = !closedMode && isWeekendByRequest();
       const btnText = closedMode ? "Closed" : (byRequestMode ? "By Request" : "+ Order");
       const btnMobileCls = closedMode
@@ -1301,7 +1176,7 @@
     }
     function openItemModal(id) {
       currentItem = MENU_ITEMS.find(i => i.id === id); if (!currentItem || currentItem.soldOut) return;
-      if (isStoreClosed()) { openClosedModal(); return; }
+      if (isForceClosed()) { openClosedModal(); return; }
       trackEvent("item_click", currentItem.name);
       if (isWeekendByRequest()) { openWeekendModal(currentItem.name); return; }
       editingCartIndex = null;
@@ -1313,7 +1188,7 @@
       const modal = document.getElementById("item-modal"); modal.classList.remove("hidden"); modal.classList.add("flex");
     }
     function editCartItem(idx) {
-      if (isStoreClosed()) { closeCartModal(); openClosedModal(); return; }
+      if (isForceClosed()) { closeCartModal(); openClosedModal(); return; }
       const cartEntry = cart[idx]; if (!cartEntry) return;
       currentItem = MENU_ITEMS.find(i => i.id === cartEntry.itemId || i.name === cartEntry.name); if (!currentItem) return;
       editingCartIndex = idx;
@@ -1354,117 +1229,39 @@
     }
     function calculateCurrentPrice() { return currentItem.basePrice * itemQty; }
     function addToCart() {
-      if (isStoreClosed()) { closeItemModal(); openClosedModal(); return; }
+      if (isForceClosed()) { closeItemModal(); openClosedModal(); return; }
       if (currentItem.hasMilk && MILKS[selectedMilk]?.soldOut) return;
       const noteVal = document.getElementById("item-note").value.trim(), wasEditing = editingCartIndex !== null;
       const entry = { itemId: currentItem.id, name: currentItem.name, qty: itemQty, milk: currentItem.hasMilk ? MILKS[selectedMilk].name : null, sugar: currentItem.sugarType !== "none" ? selectedSugar : null, isSnack: Boolean(currentItem.isSnack), note: noteVal, price: calculateCurrentPrice() };
       if (wasEditing) cart[editingCartIndex] = entry; else { cart.push(entry); trackEvent("add_to_cart", currentItem.name); }
-      validateAppliedVoucher();
       saveCartState(); closeItemModal(); updateCartUI(); if (wasEditing) openCartModal();
     }
-    function removeFromCart(idx) {
-      cart.splice(idx, 1);
-      validateAppliedVoucher();
-      saveCartState(); updateCartUI(); renderCartModal();
-    }
+    function removeFromCart(idx) { cart.splice(idx, 1); saveCartState(); updateCartUI(); renderCartModal(); }
     function updateCartUI() {
-      const { finalTotal, count } = getCartTotals();
-      document.getElementById("bar-count").textContent = count;
-      document.getElementById("bar-total").textContent = formatRp(finalTotal);
-      document.getElementById("floating-bar").classList.toggle("hidden", cart.length === 0);
+      const total = cart.reduce((sum, i) => sum + i.price, 0), count = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById("bar-count").textContent = count; document.getElementById("bar-total").textContent = formatRp(total);
+      document.getElementById("floating-bar").classList.toggle("hidden", count === 0);
     }
     function openCartModal() {
-      if (isStoreClosed()) { openClosedModal(); return; }
+      if (isForceClosed()) { openClosedModal(); return; }
       if (cart.length > 0) trackEvent("view_cart");
-      validateAppliedVoucher();
       renderCartModal();
       const m = document.getElementById("cart-modal"); m.classList.remove("hidden"); m.classList.add("flex");
     }
     function closeCartModal() { const m = document.getElementById("cart-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
-
-    function renderCartVouchersSection() {
-      const enabled = (VOUCHERS || []).filter(v => v.enabled);
-      if (!enabled.length || cart.length === 0) return "";
-      const cards = enabled.map(v => {
-        const isClaimed = appliedVoucherId === v.id;
-        const elig = checkVoucherEligibility(v);
-        const isSoldOut = !v.available;
-
-        let btnHtml = "";
-        if (isSoldOut) {
-          btnHtml = `<span class="text-[11px] font-semibold bg-[#3F2C25]/10 text-[#3F2C25]/50 px-2.5 py-1 rounded-full">Fully Claimed</span>`;
-        } else if (isClaimed) {
-          btnHtml = `<button type="button" onclick="toggleApplyVoucher('${v.id}')" class="text-xs font-semibold ${elig.ok ? "bg-[#4C6337]" : "bg-[#3F2C25]/85"} text-[#FFF9E3] px-3 py-1 rounded-full transition cursor-pointer">Claimed ✓</button>`;
-        } else {
-          btnHtml = `<button type="button" onclick="toggleApplyVoucher('${v.id}')" class="text-xs font-semibold bg-[#F1DA7C]/85 hover:bg-[#F1DA7C] text-[#3F2C25] border border-[#3F2C25]/15 px-3 py-1 rounded-full transition cursor-pointer">Claim</button>`;
-        }
-
-        // Show "Add Rp xxx more" warning if claimed but under Rp 100.000
-        let descHtml = `<p class="text-[11px] font-normal text-[#3F2C25]/65">${escHtml(v.desc)}</p>`;
-        if (isClaimed && !elig.ok && cart.length > 0) {
-          descHtml = `<p class="text-[11px] font-semibold text-[#3F2C25] bg-[#F1DA7C]/80 px-2 py-0.5 rounded-md inline-block mt-0.5">⚠️ ${escHtml(elig.reason)}</p>`;
-        } else if (isClaimed && elig.ok) {
-          descHtml = `<p class="text-[11px] font-semibold text-[#4C6337]">✓ Voucher applied (-${formatRp(v.discount_amount || 20000)})</p>`;
-        }
-
-        return `
-          <div class="p-3 rounded-2xl border ${isClaimed ? (elig.ok ? "border-[#4C6337] bg-[#FFF9E3]" : "border-[#F1DA7C] bg-[#FFF9E3]") : "border-[#3F2C25]/15 bg-[#FFF9E3]/40"} ${isSoldOut ? "opacity-60" : ""} space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <p class="font-semibold text-xs sm:text-sm text-[#3F2C25]">${escHtml(v.title)}</p>
-                ${descHtml}
-              </div>
-              <div class="shrink-0">${btnHtml}</div>
-            </div>
-            ${isClaimed && v.type === "b1g1" ? renderFreeDrinkCustomizerHTML() : ""}
-          </div>`;
-      }).join("");
-
-      return `
-        <div class="pt-2 border-t border-[#3F2C25]/10 space-y-2">
-          <p class="text-[11px] font-semibold tracking-wider uppercase text-[#4C6337]">Launch Vouchers (Max 1)</p>
-          ${cards}
-        </div>`;
-    }
     function renderCartModal() {
-      const list = document.getElementById("cart-items-list");
-      const summaryBox = document.getElementById("cart-discount-summary");
-      const { subtotal, discount, finalTotal, activeV } = getCartTotals();
-      const claimedV = appliedVoucherId ? VOUCHERS.find(x => x.id === appliedVoucherId) : null;
-      const claimedElig = claimedV ? checkVoucherEligibility(claimedV) : null;
-
-      document.getElementById("cart-modal-total").textContent = formatRp(finalTotal);
-
-      if (discount > 0 && activeV) {
-        summaryBox.innerHTML = `
-          <div class="flex justify-between"><span>Subtotal</span><span>${formatRp(subtotal)}</span></div>
-          <div class="flex justify-between text-[#4C6337] font-semibold"><span>Voucher (${escHtml(activeV.code)})</span><span>-${formatRp(discount)}</span></div>`;
-        summaryBox.classList.remove("hidden");
-      } else if (claimedV && claimedElig && !claimedElig.ok && cart.length > 0) {
-        // Warning banner when claimed but cart hasn't reached Rp 100.000
-        summaryBox.innerHTML = `
-          <div class="p-2.5 rounded-xl bg-[#F1DA7C]/60 border border-[#3F2C25]/15 text-xs text-[#3F2C25] leading-snug">
-            ⚠️ <strong>Voucher not active:</strong> ${escHtml(claimedElig.reason)}
-          </div>`;
-        summaryBox.classList.remove("hidden");
-      } else {
-        summaryBox.classList.add("hidden");
-      }
-
-      if (cart.length === 0) {
-        list.innerHTML = `<p class="text-center font-normal text-[#3F2C25]/65 py-8">your order is empty—pick something from the menu</p>`;
-        return;
-      }
-
-      const itemsHTML = cart.map((item, idx) => {
+      const list = document.getElementById("cart-items-list"), total = cart.reduce((sum, i) => sum + i.price, 0);
+      document.getElementById("cart-modal-total").textContent = formatRp(total);
+      if (cart.length === 0) { list.innerHTML = `<p class="text-center font-normal text-[#3F2C25]/65 py-8">your order is empty—pick something from the menu</p>`; return; }
+      list.innerHTML = cart.map((item, idx) => {
         const details = [item.milk, item.sugar].filter(Boolean).join(" • ");
         return `
           <div class="p-3.5 rounded-2xl border border-[#3F2C25]/15 bg-[#FFF9E3]/45 flex justify-between items-start gap-3">
             <div class="min-w-0 flex-1">
-              <p class="font-medium text-base text-[#3F2C25]">${item.qty}x ${escHtml(item.name)}</p>
-              ${details ? `<p class="text-xs font-normal text-[#3F2C25]/75">${escHtml(details)}</p>` : ""}
+              <p class="font-medium text-base text-[#3F2C25]">${item.qty}x ${item.name}</p>
+              ${details ? `<p class="text-xs font-normal text-[#3F2C25]/75">${details}</p>` : ""}
               ${!item.isSnack ? `<p class="text-xs font-normal text-[#3F2C25]/65 mt-0.5">🧊 2 large square ice cubes (separate)</p>` : ""}
-              ${item.note ? `<p class="text-xs font-normal text-[#3F2C25] bg-[#F1DA7C]/55 px-2.5 py-1 rounded-lg mt-1.5 inline-block break-words">📝 Note: ${escHtml(item.note)}</p>` : ""}
+              ${item.note ? `<p class="text-xs font-normal text-[#3F2C25] bg-[#F1DA7C]/55 px-2.5 py-1 rounded-lg mt-1.5 inline-block break-words">📝 Note: ${item.note}</p>` : ""}
               <p class="inline-block bg-[#F6C7D1]/80 text-[#3F2C25] px-2.5 py-0.5 rounded-full text-xs font-bold mt-1.5">${formatRp(item.price)}</p>
             </div>
             <div class="flex flex-col items-end gap-1.5 shrink-0">
@@ -1473,22 +1270,7 @@
             </div>
           </div>`;
       }).join("");
-
-      const freeItemHTML = (activeV && activeV.type === "b1g1") ? `
-        <div class="p-3.5 rounded-2xl border border-[#4C6337] bg-[#FFF9E3] flex justify-between items-start gap-3">
-          <div class="min-w-0 flex-1">
-            <span class="inline-block bg-[#4C6337] text-[#FFF9E3] text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1">FREE • B1G1 VOUCHER</span>
-            <p class="font-medium text-base text-[#3F2C25]">1x Piu Signature Matcha Latte</p>
-            <p class="text-xs font-normal text-[#3F2C25]/75">${escHtml(getValidFreeMilk())} • ${escHtml(freeDrinkSugar)}</p>
-            <p class="text-xs font-normal text-[#3F2C25]/65 mt-0.5">🧊 2 large square ice cubes (separate)</p>
-            <p class="inline-block bg-[#F1DA7C] text-[#3F2C25] px-2.5 py-0.5 rounded-full text-xs font-bold mt-1.5">Rp 0</p>
-          </div>
-          <button type="button" onclick="toggleApplyVoucher('${activeV.id}')" class="text-xs font-semibold text-[#3F2C25] hover:text-[#4C6337] hover:underline px-1 shrink-0">Remove</button>
-        </div>` : "";
-
-      list.innerHTML = itemsHTML + freeItemHTML + renderCartVouchersSection();
     }
-
     function selectDelivery(option, skipSave = false) {
       selectedDelivery = option; document.getElementById("delivery-error").classList.add("hidden");
       const activeCls = "text-left px-3 py-2 rounded-xl border border-[#3F2C25] bg-[#F6C7D1]/60 ring-1 ring-[#3F2C25] font-semibold transition", normalCls = "text-left px-3 py-2 rounded-xl border border-[#3F2C25]/15 bg-white hover:border-[#F6C7D1] font-semibold transition";
@@ -1496,17 +1278,12 @@
       document.getElementById("delivery-courier").className = option.includes("GoSend") ? activeCls : normalCls;
       if (!skipSave) saveCartState();
     }
-
     function sendWhatsApp() {
-      if (isStoreClosed()) { closeCartModal(); openClosedModal(); return; }
+      if (isForceClosed()) { closeCartModal(); openClosedModal(); return; }
       if (cart.length === 0) return;
       if (!selectedDelivery) { document.getElementById("delivery-error").classList.remove("hidden"); return; }
-
-      validateAppliedVoucher();
-      const { subtotal, discount, finalTotal, activeV } = getCartTotals();
-      const note = document.getElementById("customer-note").value.trim(), orderCode = "PIU-" + Math.floor(1000 + Math.random() * 9000);
+      const total = cart.reduce((sum, i) => sum + i.price, 0), note = document.getElementById("customer-note").value.trim(), orderCode = "PIU-" + Math.floor(1000 + Math.random() * 9000);
       trackEvent("wa_click", orderCode);
-
       let lines = [`hi ${BRAND_NAME}! i'd like to order (Order #${orderCode}):\n`];
       cart.forEach((item, idx) => {
         lines.push(`${idx + 1}. *${item.qty}x ${item.name}* (${formatRp(item.price)})`);
@@ -1516,23 +1293,11 @@
         if (item.note) lines.push(`   - Note: ${item.note}`);
         lines.push("");
       });
-      if (activeV && activeV.type === "b1g1") {
-        lines.push(`🎁 *FREE 1x Piu Signature Matcha Latte* (Rp 0 — Voucher: ${activeV.code})`);
-        lines.push(`   - Milk: ${getValidFreeMilk()}`);
-        lines.push(`   - Sugar: ${freeDrinkSugar}`);
-        lines.push(`   - Ice: 2 large cubes (separate)`);
-        lines.push("");
-      }
       lines.push(`*Delivery:* ${selectedDelivery}`);
       if (note) lines.push(`*Note:* ${note}`);
-      if (discount > 0 && activeV) {
-        lines.push(`*Subtotal:* ${formatRp(subtotal)}`);
-        lines.push(`🎟️ *Voucher (${activeV.code}):* -${formatRp(discount)}`);
-      }
-      lines.push(`\n*Total: ${formatRp(finalTotal)}*`);
+      lines.push(`\n*Total: ${formatRp(total)}*`);
       window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
     }
-
     function openDirectWhatsApp() { window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`hi ${BRAND_NAME}! i have a question about an order`)}`, "_blank"); }
 
     function renderOpeningHours() {
@@ -1571,7 +1336,7 @@
     }
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { closeItemModal(); closeCartModal(); closeMenuOverviewModal(); closeWeekendModal(); closeClosedModal(); closeVouchersModal(); closeStatusHours(); }
+      if (e.key === "Escape") { closeItemModal(); closeCartModal(); closeMenuOverviewModal(); closeWeekendModal(); closeClosedModal(); closeStatusHours(); }
     });
     setInterval(() => { if (!document.hidden) loadLiveBackend(); }, 15000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) loadLiveBackend(); });
