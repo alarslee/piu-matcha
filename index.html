@@ -905,18 +905,7 @@
       body.innerHTML = activeList.map(v => {
         const isClaimed = appliedVoucherId === v.id;
         const isSoldOut = !v.available;
-        const maxSlots = Number(v.total_quota || (v.id === "b1g1" ? 5 : 10));
-
-        let pct = 0;
-        if (!isSoldOut) {
-          if (v.remaining_pct !== undefined && v.remaining_pct !== null) {
-            pct = Math.max(4, Math.min(100, Number(v.remaining_pct)));
-          } else if (v.remaining !== undefined && v.total_quota) {
-            pct = Math.max(4, Math.min(100, Math.round((Number(v.remaining) / Number(v.total_quota)) * 100)));
-          } else {
-            pct = 100;
-          }
-        }
+        const pct = isSoldOut ? 0 : Math.max(4, Math.min(100, Number(v.remaining_pct !== undefined ? v.remaining_pct : 100)));
 
         let btnHtml = "";
         if (isSoldOut) {
@@ -932,13 +921,13 @@
             <h4 class="font-brand font-semibold text-xl text-[#3F2C25] leading-snug">${escHtml(v.title)}</h4>
             <p class="text-sm font-normal text-[#3F2C25]/80 leading-relaxed">${escHtml(v.desc)}</p>
             <div class="flex items-center justify-between gap-3 pt-1">
-              <div class="flex-1 min-w-0 space-y-1.5">
-                <div class="w-full h-2 bg-[#3F2C25]/10 rounded-full overflow-hidden">
-                  <div class="h-full ${isSoldOut ? "bg-[#3F2C25]/25" : "bg-[#4C6337]"} rounded-full transition-all duration-300" style="width:${pct}%"></div>
+              <div class="flex-1 space-y-1.5">
+                <div class="w-full h-2.5 bg-[#3F2C25]/10 rounded-full overflow-hidden">
+                  <div class="h-full ${isSoldOut ? "bg-[#3F2C25]/30" : "bg-[#4C6337]"} rounded-full transition-all duration-300" style="width:${pct}%"></div>
                 </div>
-                <p class="text-xs font-normal text-[#3F2C25]/65 leading-relaxed">
-                only <b>${maxSlots}</b> slots <br />
-              </p>
+                <p class="text-[11px] font-normal text-[#3F2C25]/65">
+                  ${isSoldOut ? "fully claimed" : "while slots last • excl. delivery fee"}
+                </p>
               </div>
               <div class="shrink-0">${btnHtml}</div>
             </div>
@@ -946,7 +935,7 @@
           </div>`;
       }).join("");
     }
-    
+
     function openClosedModal() { const m = document.getElementById("closed-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
     function closeClosedModal() { const m = document.getElementById("closed-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
     function openWeekendModal(itemName = "") {
@@ -1490,7 +1479,7 @@
       if (discount > 0 && activeV) {
         summaryBox.innerHTML = `
           <div class="flex justify-between"><span>Subtotal</span><span>${formatRp(subtotal)}</span></div>
-          <div class="flex justify-between text-[#4C6337] font-semibold"><span>Voucher (${escHtml(activeV.title)})</span><span>-${formatRp(discount)}</span></div>`;
+          <div class="flex justify-between text-[#4C6337] font-semibold"><span>Voucher (${escHtml(activeV.code)})</span><span>-${formatRp(discount)}</span></div>`;
         summaryBox.classList.remove("hidden");
       } else if (claimedV && claimedElig && !claimedElig.ok && cart.length > 0) {
         summaryBox.innerHTML = `
@@ -1568,7 +1557,7 @@
         lines.push("");
       });
       if (activeV && activeV.type === "b1g1") {
-        lines.push(`🎁 *FREE 1x Piu Signature Matcha Latte* (Rp 0 — ${activeV.title})`);
+        lines.push(`🎁 *FREE 1x Piu Signature Matcha Latte* (Rp 0 — Voucher: ${activeV.code})`);
         lines.push(`   - Milk: ${getValidFreeMilk()}`);
         lines.push(`   - Sugar: ${freeDrinkSugar}`);
         lines.push(`   - Ice: 2 large cubes (separate)`);
@@ -1578,7 +1567,7 @@
       if (note) lines.push(`*Note:* ${note}`);
       if (discount > 0 && activeV) {
         lines.push(`*Subtotal:* ${formatRp(subtotal)}`);
-        lines.push(`🎟️ *Voucher (${activeV.title}):* -${formatRp(discount)}`);
+        lines.push(`🎟️ *Voucher (${activeV.code}):* -${formatRp(discount)}`);
       }
       lines.push(`\n*Total: ${formatRp(finalTotal)}*`);
       window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
