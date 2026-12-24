@@ -869,6 +869,7 @@
       renderVouchersModal();
       const m = document.getElementById("vouchers-modal");
       m.classList.remove("hidden"); m.classList.add("flex");
+      loadLiveBackend();
     }
     function closeVouchersModal() {
       const m = document.getElementById("vouchers-modal");
@@ -906,7 +907,7 @@
         const isClaimed = appliedVoucherId === v.id;
         const isSoldOut = !v.available;
         const totalQ = Math.max(1, Number(v.total_quota || (v.id === "b1g1" ? 5 : 10)));
-        const rem = isSoldOut ? 0 : Number(v.remaining !== undefined ? v.remaining : totalQ);
+        const rem = isSoldOut ? 0 : Math.max(0, Number(v.remaining !== undefined ? v.remaining : totalQ));
         const pct = isSoldOut ? 0 : Math.max(4, Math.min(100, Number(v.remaining_pct !== undefined ? v.remaining_pct : Math.round((rem / totalQ) * 100))));
 
         let btnHtml = "";
