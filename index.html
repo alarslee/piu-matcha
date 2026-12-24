@@ -934,7 +934,9 @@
                 <div class="w-full h-2 bg-[#3F2C25]/10 rounded-full overflow-hidden">
                   <div class="h-full ${isSoldOut ? "bg-[#3F2C25]/25" : "bg-[#4C6337]"} rounded-full transition-all duration-300" style="width:${pct}%"></div>
                 </div>
-                <p class="text-[11px] font-normal text-[#3F2C25]/65">while slots last • excl. delivery fee</p>
+                <p class="text-xs font-normal text-[#3F2C25]/65 leading-relaxed">
+                only ${maxSlots} slots • while slots last<br />
+              </p>
               </div>
               <div class="shrink-0">${btnHtml}</div>
             </div>
@@ -942,7 +944,7 @@
           </div>`;
       }).join("");
     }
-
+    
     function openClosedModal() { const m = document.getElementById("closed-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
     function closeClosedModal() { const m = document.getElementById("closed-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
     function openWeekendModal(itemName = "") {
