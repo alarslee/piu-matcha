@@ -905,6 +905,8 @@
       body.innerHTML = activeList.map(v => {
         const isClaimed = appliedVoucherId === v.id;
         const isSoldOut = !v.available;
+        const maxSlots = Number(v.total_quota || (v.id === "b1g1" ? 5 : 10));
+
         let pct = 0;
         if (!isSoldOut) {
           if (v.remaining_pct !== undefined && v.remaining_pct !== null) {
