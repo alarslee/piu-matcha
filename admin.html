@@ -278,7 +278,7 @@
       <section id="panel-vouchers" class="hidden space-y-5">
         <div>
           <h2 class="font-brand font-semibold text-3xl lowercase text-[#3F2C25]">launch vouchers</h2>
-          <p class="text-sm font-normal text-[#3F2C25]/70 mt-0.5">Tap <strong>-1 Used</strong> after a customer confirms payment on WhatsApp. Remaining slot counts sync live to the Vouchers modal on the homepage.</p>
+          <p class="text-sm font-normal text-[#3F2C25]/70 mt-0.5">Remaining slot counts sync automatically with the live website when customers order via WhatsApp. Use <strong>-1 Used</strong> or <strong>+1 Restore</strong> to adjust manually.</p>
         </div>
         <div id="admin-vouchers-list" class="grid md:grid-cols-2 gap-4"></div>
       </section>
@@ -471,11 +471,23 @@
     let adminMenuSearch = "";
     let quickStockMode = false;
     let builderRows = [];
+    let silentRefreshing = false;
 
     const formatRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
     const esc = (s) => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     const normDelivery = (d) => String(d || "").includes("GoSend") ? "GoSend / GrabExpress" : (d || "Self Pick-up");
     const getSortedMenu = () => [...(dashData.menu || [])].sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
+
+    function isAnyAdminModalOpen() {
+      return ["menu-editor-modal", "repiu-modal", "order-modal"].some(id => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains("hidden");
+      });
+    }
+    function isAdminTyping() {
+      const ae = document.activeElement;
+      return ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT");
+    }
 
     function formatRpDots(val) {
       const digits = String(val ?? "").replace(/\D/g, "");
@@ -578,6 +590,32 @@
       } finally { btn.textContent = "↻ Refresh"; }
     }
 
+    async function silentRefreshDashboard() {
+      if (!adminPassword || document.hidden || silentRefreshing || isAnyAdminModalOpen()) return;
+      silentRefreshing = true;
+      try {
+        const res = await apiPost({ action: "admin_dashboard" });
+        if (res && res.ok) {
+          dashData = res;
+          backendHasRePiu = Array.isArray(res.re_piu);
+          if (!Array.isArray(dashData.hero_slides) || !dashData.hero_slides.length) dashData.hero_slides = [...DEFAULT_HERO];
+          if (!Array.isArray(dashData.vouchers) || !dashData.vouchers.length) dashData.vouchers = [...DEFAULT_VOUCHERS];
+          if (!Array.isArray(dashData.re_piu)) dashData.re_piu = [];
+          renderAll();
+        }
+      } catch (_) {
+      } finally {
+        silentRefreshing = false;
+      }
+    }
+
+    setInterval(() => {
+      if (!isAdminTyping()) silentRefreshDashboard();
+    }, 15000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && !isAdminTyping()) silentRefreshDashboard();
+    });
+
     function switchTab(tab) {
       ["overview", "orders", "menu", "repiu", "vouchers"].forEach(t => {
         document.getElementById("panel-" + t).classList.toggle("hidden", t !== tab);
@@ -586,10 +624,10 @@
           : "px-5 py-2 rounded-full text-base font-semibold bg-white text-[#3F2C25] border border-[#3F2C25]/10 transition";
       });
       if (tab === "repiu") renderRePiuTab();
-      if (tab === "orders") renderOrders();
+      if (tab === "orders") { renderOrders(); silentRefreshDashboard(); }
       if (tab === "menu") renderMenuTab();
-      if (tab === "overview") renderOverview();
-      if (tab === "vouchers") renderVouchersTab();
+      if (tab === "overview") { renderOverview(); silentRefreshDashboard(); }
+      if (tab === "vouchers") { renderVouchersTab(); silentRefreshDashboard(); }
     }
 
     function toWibDateStr(iso) { if (!iso) return ""; const t = new Date(iso).getTime(); if (isNaN(t)) return ""; return new Date(t + 7 * 3600000).toISOString().slice(0, 10); }
