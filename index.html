@@ -525,7 +525,7 @@
           <span class="font-semibold">Total</span>
           <span id="cart-modal-total" class="bg-[#F6C7D1]/85 text-[#3F2C25] px-3 py-0.5 rounded-full font-bold">Rp 0</span>
         </div>
-        <button id="wa-order-btn" onclick="sendWhatsApp()" class="w-full bg-[#F6C7D1] hover:bg-[#3F2C25] text-[#3F2C25] hover:text-[#FFF9E3] border border-[#3F2C25]/15 font-semibold py-3.5 rounded-full transition text-base">Order via WhatsApp</button>
+        <button onclick="sendWhatsApp()" class="w-full bg-[#F6C7D1] hover:bg-[#3F2C25] text-[#3F2C25] hover:text-[#FFF9E3] border border-[#3F2C25]/15 font-semibold py-3.5 rounded-full transition text-base">Order via WhatsApp</button>
       </div>
     </div>
   </div>
@@ -685,13 +685,11 @@
     }
 
     let lastBackendSnap = "";
-    let skipSyncUntil = 0;
     async function loadLiveBackend() {
-      if (Date.now() < skipSyncUntil) return;
       try {
         const res = await fetch(APPS_SCRIPT_URL + "?t=" + Date.now(), { cache: "no-store" });
         const data = await res.json();
-        if (!data.ok || Date.now() < skipSyncUntil) return;
+        if (!data.ok) return;
 
         const snap = JSON.stringify({ s: data.status, c: data.categories, h: data.hero_slides, m: data.menu, mk: data.milks, r: data.re_piu, v: data.vouchers });
         if (snap === lastBackendSnap) return;
@@ -757,15 +755,14 @@
     }
     function loadCartState() {
       try {
+        localStorage.removeItem("piu_voucher_id");
         const savedCart = localStorage.getItem("piu_cart"); if (savedCart) { const parsed = JSON.parse(savedCart); if (Array.isArray(parsed)) cart = parsed; }
         const savedDel = localStorage.getItem("piu_delivery"); if (savedDel) selectDelivery(savedDel, true);
         const savedNote = localStorage.getItem("piu_cust_note"); if (savedNote) document.getElementById("customer-note").value = savedNote;
-        localStorage.removeItem("piu_voucher_id");
-        appliedVoucherId = "";
         const savedFM = localStorage.getItem("piu_free_milk"); if (savedFM) freeDrinkMilk = savedFM;
         const savedFS = localStorage.getItem("piu_free_sugar"); if (savedFS) freeDrinkSugar = savedFS;
       } catch (_) {}
-      validateAppliedVoucher();
+      appliedVoucherId = "";
       updateCartUI();
     }
 
@@ -915,10 +912,8 @@
             ? v.remaining
             : (v.remaining_pct !== undefined ? Math.round((Number(v.remaining_pct) / 100) * totalQ) : totalQ)
         ));
-        const rem = isSoldOut ? 0 : Math.max(0, serverRem - (isClaimed ? 1 : 0));
-        const pct = isSoldOut || rem === 0
-          ? 0
-          : Math.max(4, Math.min(100, Math.round((rem / totalQ) * 100)));
+        const rem = isSoldOut ? 0 : Math.max(0, isClaimed ? serverRem - 1 : serverRem);
+        const pct = isSoldOut ? 0 : (rem === 0 ? 0 : Math.max(4, Math.min(100, Math.round((rem / totalQ) * 100))));
 
         let btnHtml = "";
         if (isSoldOut) {
@@ -947,6 +942,48 @@
             ${isClaimed && v.type === "b1g1" ? renderFreeDrinkCustomizerHTML() : ""}
           </div>`;
       }).join("");
+    }
+
+    function commitVoucherUseOnServer(voucherId) {
+      if (!voucherId) return;
+      VOUCHERS = (VOUCHERS || []).map(v => {
+        if (v.id !== voucherId) return v;
+        const totalQ = Math.max(1, Number(v.total_quota || (v.id === "b1g1" ? 5 : 10)));
+        const curRem = v.remaining !== undefined
+          ? Number(v.remaining)
+          : (v.remaining_pct !== undefined ? Math.round((Number(v.remaining_pct) / 100) * totalQ) : totalQ);
+        const nextRem = Math.max(0, curRem - 1);
+        return {
+          ...v,
+          remaining: nextRem,
+          remaining_pct: totalQ > 0 ? Math.min(100, Math.round((nextRem / totalQ) * 100)) : 0,
+          available: nextRem > 0
+        };
+      });
+      try { localStorage.setItem("piu_vouchers_cache", JSON.stringify(VOUCHERS)); } catch (_) {}
+      appliedVoucherId = "";
+      saveCartState();
+      updateCartUI();
+      if (!document.getElementById("cart-modal").classList.contains("hidden")) renderCartModal();
+      if (!document.getElementById("vouchers-modal").classList.contains("hidden")) renderVouchersModal();
+
+      fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "use_voucher", id: voucherId })
+      })
+        .then(r => r.json())
+        .then(res => {
+          if (res && Array.isArray(res.vouchers) && res.vouchers.length) {
+            VOUCHERS = res.vouchers.map(sanitizeVoucher);
+            try { localStorage.setItem("piu_vouchers_cache", JSON.stringify(VOUCHERS)); } catch (_) {}
+            updateCartUI();
+            if (!document.getElementById("cart-modal").classList.contains("hidden")) renderCartModal();
+            if (!document.getElementById("vouchers-modal").classList.contains("hidden")) renderVouchersModal();
+          }
+        })
+        .catch(() => {});
     }
 
     function openClosedModal() { const m = document.getElementById("closed-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
@@ -1550,7 +1587,7 @@
       if (!skipSave) saveCartState();
     }
 
-    async function sendWhatsApp() {
+    function sendWhatsApp() {
       if (isStoreClosed()) { closeCartModal(); openClosedModal(); return; }
       if (cart.length === 0) return;
       if (!selectedDelivery) { document.getElementById("delivery-error").classList.remove("hidden"); return; }
@@ -1559,47 +1596,6 @@
       const { subtotal, discount, finalTotal, activeV } = getCartTotals();
       const note = document.getElementById("customer-note").value.trim(), orderCode = "PIU-" + Math.floor(1000 + Math.random() * 9000);
       trackEvent("wa_click", orderCode);
-
-      if (activeV) {
-        skipSyncUntil = Date.now() + 4000;
-        const waBtn = document.getElementById("wa-order-btn");
-        if (waBtn) { waBtn.disabled = true; waBtn.textContent = "Applying voucher..."; }
-        try {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 5000);
-          const res = await fetch(APPS_SCRIPT_URL, {
-            method: "POST",
-            signal: controller.signal,
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ action: "claim_voucher", id: activeV.id })
-          });
-          clearTimeout(timer);
-          const data = await res.json();
-          if (data && Array.isArray(data.vouchers)) {
-            VOUCHERS = data.vouchers.map(sanitizeVoucher);
-            try { localStorage.setItem("piu_vouchers_cache", JSON.stringify(VOUCHERS)); } catch (_) {}
-          }
-          if (!data || !data.ok) {
-            if (data && data.error === "Voucher unavailable") {
-              appliedVoucherId = "";
-              lastBackendSnap = "";
-              saveCartState();
-              updateCartUI();
-              renderCartModal();
-              if (!document.getElementById("vouchers-modal").classList.contains("hidden")) renderVouchersModal();
-              alert("Sorry, this voucher was just fully claimed!");
-              return;
-            }
-            if (data && data.error === "Unknown action") {
-              alert("Apps Script needs to be updated: Deploy > Manage deployments > Edit > New version > Deploy.");
-            }
-          }
-        } catch (_) {
-          // Network/timeout fallback: still allow WhatsApp order
-        } finally {
-          if (waBtn) { waBtn.disabled = false; waBtn.textContent = "Order via WhatsApp"; }
-        }
-      }
 
       let lines = [`hi ${BRAND_NAME}! i'd like to order (Order #${orderCode}):\n`];
       cart.forEach((item, idx) => {
@@ -1626,19 +1622,10 @@
       lines.push(`\n*Total: ${formatRp(finalTotal)}*`);
 
       if (activeV) {
-        appliedVoucherId = "";
-        lastBackendSnap = "";
-        saveCartState();
-        updateCartUI();
-        if (!document.getElementById("cart-modal").classList.contains("hidden")) renderCartModal();
-        if (!document.getElementById("vouchers-modal").classList.contains("hidden")) renderVouchersModal();
+        commitVoucherUseOnServer(activeV.id);
       }
 
-      const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
-      const win = window.open(waUrl, "_blank");
-      if (!win || win.closed || typeof win.closed === "undefined") {
-        window.location.href = waUrl;
-      }
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
     }
 
     function openDirectWhatsApp() { window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`hi ${BRAND_NAME}! i have a question about an order`)}`, "_blank"); }
