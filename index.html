@@ -685,11 +685,13 @@
     }
 
     let lastBackendSnap = "";
+    let skipSyncUntil = 0;
     async function loadLiveBackend() {
+      if (Date.now() < skipSyncUntil) return;
       try {
         const res = await fetch(APPS_SCRIPT_URL + "?t=" + Date.now(), { cache: "no-store" });
         const data = await res.json();
-        if (!data.ok) return;
+        if (!data.ok || Date.now() < skipSyncUntil) return;
 
         const snap = JSON.stringify({ s: data.status, c: data.categories, h: data.hero_slides, m: data.menu, mk: data.milks, r: data.re_piu, v: data.vouchers });
         if (snap === lastBackendSnap) return;
@@ -1583,6 +1585,7 @@
       lines.push(`\n*Total: ${formatRp(finalTotal)}*`);
 
       if (activeV) {
+        skipSyncUntil = Date.now() + 4000;
         const totalQ = Math.max(1, Number(activeV.total_quota || 1));
         const curRem = Math.max(0, Number(
           activeV.remaining !== undefined
@@ -1601,25 +1604,20 @@
         if (!document.getElementById("cart-modal").classList.contains("hidden")) renderCartModal();
         if (!document.getElementById("vouchers-modal").classList.contains("hidden")) renderVouchersModal();
 
-        fetch(APPS_SCRIPT_URL, {
-          method: "POST",
-          keepalive: true,
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "claim_voucher", id: activeV.id })
-        })
-          .then(r => r.json())
-          .then(res => {
-            if (res && Array.isArray(res.vouchers)) {
-              VOUCHERS = res.vouchers.map(sanitizeVoucher);
-              try { localStorage.setItem("piu_vouchers_cache", JSON.stringify(VOUCHERS)); } catch (_) {}
-              lastBackendSnap = "";
-              validateAppliedVoucher();
-              updateCartUI();
-              if (!document.getElementById("cart-modal").classList.contains("hidden")) renderCartModal();
-              if (!document.getElementById("vouchers-modal").classList.contains("hidden")) renderVouchersModal();
-            }
-          })
-          .catch(() => {});
+        const claimPayload = JSON.stringify({ action: "claim_voucher", id: activeV.id });
+        let queued = false;
+        try {
+          if (navigator.sendBeacon) {
+            queued = navigator.sendBeacon(APPS_SCRIPT_URL, claimPayload);
+          }
+        } catch (_) {}
+        if (!queued) {
+          fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: claimPayload
+          }).catch(() => {});
+        }
       }
 
       window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
