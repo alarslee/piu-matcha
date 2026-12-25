@@ -1560,6 +1560,47 @@
       const note = document.getElementById("customer-note").value.trim(), orderCode = "PIU-" + Math.floor(1000 + Math.random() * 9000);
       trackEvent("wa_click", orderCode);
 
+      if (activeV) {
+        skipSyncUntil = Date.now() + 4000;
+        const waBtn = document.getElementById("wa-order-btn");
+        if (waBtn) { waBtn.disabled = true; waBtn.textContent = "Applying voucher..."; }
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 5000);
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            signal: controller.signal,
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "claim_voucher", id: activeV.id })
+          });
+          clearTimeout(timer);
+          const data = await res.json();
+          if (data && Array.isArray(data.vouchers)) {
+            VOUCHERS = data.vouchers.map(sanitizeVoucher);
+            try { localStorage.setItem("piu_vouchers_cache", JSON.stringify(VOUCHERS)); } catch (_) {}
+          }
+          if (!data || !data.ok) {
+            if (data && data.error === "Voucher unavailable") {
+              appliedVoucherId = "";
+              lastBackendSnap = "";
+              saveCartState();
+              updateCartUI();
+              renderCartModal();
+              if (!document.getElementById("vouchers-modal").classList.contains("hidden")) renderVouchersModal();
+              alert("Sorry, this voucher was just fully claimed!");
+              return;
+            }
+            if (data && data.error === "Unknown action") {
+              alert("Apps Script needs to be updated: Deploy > Manage deployments > Edit > New version > Deploy.");
+            }
+          }
+        } catch (_) {
+          // Network/timeout fallback: still allow WhatsApp order
+        } finally {
+          if (waBtn) { waBtn.disabled = false; waBtn.textContent = "Order via WhatsApp"; }
+        }
+      }
+
       let lines = [`hi ${BRAND_NAME}! i'd like to order (Order #${orderCode}):\n`];
       cart.forEach((item, idx) => {
         lines.push(`${idx + 1}. *${item.qty}x ${item.name}* (${formatRp(item.price)})`);
@@ -1584,39 +1625,7 @@
       }
       lines.push(`\n*Total: ${formatRp(finalTotal)}*`);
 
-      const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
-
       if (activeV) {
-        const waBtn = document.getElementById("wa-order-btn");
-        if (waBtn) { waBtn.disabled = true; waBtn.textContent = "Confirming voucher..."; }
-        skipSyncUntil = Date.now() + 4000;
-        try {
-          const resp = await fetch(APPS_SCRIPT_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ action: "claim_voucher", id: activeV.id })
-          });
-          const res = await resp.json();
-          if (res && Array.isArray(res.vouchers)) {
-            VOUCHERS = res.vouchers.map(sanitizeVoucher);
-            try { localStorage.setItem("piu_vouchers_cache", JSON.stringify(VOUCHERS)); } catch (_) {}
-          }
-          if (res && !res.ok) {
-            appliedVoucherId = "";
-            lastBackendSnap = "";
-            saveCartState();
-            updateCartUI();
-            renderCartModal();
-            if (!document.getElementById("vouchers-modal").classList.contains("hidden")) renderVouchersModal();
-            alert("Sorry, this voucher was just fully claimed! Your cart has been updated.");
-            if (waBtn) { waBtn.disabled = false; waBtn.textContent = "Order via WhatsApp"; }
-            return;
-          }
-        } catch (_) {
-        } finally {
-          if (waBtn) { waBtn.disabled = false; waBtn.textContent = "Order via WhatsApp"; }
-        }
-
         appliedVoucherId = "";
         lastBackendSnap = "";
         saveCartState();
@@ -1625,6 +1634,7 @@
         if (!document.getElementById("vouchers-modal").classList.contains("hidden")) renderVouchersModal();
       }
 
+      const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
       const win = window.open(waUrl, "_blank");
       if (!win || win.closed || typeof win.closed === "undefined") {
         window.location.href = waUrl;
