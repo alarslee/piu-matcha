@@ -748,7 +748,7 @@
         localStorage.setItem("piu_cart", JSON.stringify(cart));
         localStorage.setItem("piu_delivery", selectedDelivery);
         localStorage.setItem("piu_cust_note", document.getElementById("customer-note").value || "");
-        localStorage.setItem("piu_voucher_id", appliedVoucherId);
+        localStorage.removeItem("piu_voucher_id");
         localStorage.setItem("piu_free_milk", freeDrinkMilk);
         localStorage.setItem("piu_free_sugar", freeDrinkSugar);
       } catch (_) {}
@@ -758,7 +758,8 @@
         const savedCart = localStorage.getItem("piu_cart"); if (savedCart) { const parsed = JSON.parse(savedCart); if (Array.isArray(parsed)) cart = parsed; }
         const savedDel = localStorage.getItem("piu_delivery"); if (savedDel) selectDelivery(savedDel, true);
         const savedNote = localStorage.getItem("piu_cust_note"); if (savedNote) document.getElementById("customer-note").value = savedNote;
-        const savedV = localStorage.getItem("piu_voucher_id"); if (savedV) appliedVoucherId = savedV;
+        localStorage.removeItem("piu_voucher_id");
+        appliedVoucherId = "";
         const savedFM = localStorage.getItem("piu_free_milk"); if (savedFM) freeDrinkMilk = savedFM;
         const savedFS = localStorage.getItem("piu_free_sugar"); if (savedFS) freeDrinkSugar = savedFS;
       } catch (_) {}
@@ -907,12 +908,15 @@
         const isClaimed = appliedVoucherId === v.id;
         const isSoldOut = !v.available;
         const totalQ = Math.max(1, Number(v.total_quota || (v.id === "b1g1" ? 5 : 10)));
-        const rem = isSoldOut ? 0 : Math.max(0, Number(
+        const serverRem = isSoldOut ? 0 : Math.max(0, Number(
           v.remaining !== undefined
             ? v.remaining
             : (v.remaining_pct !== undefined ? Math.round((Number(v.remaining_pct) / 100) * totalQ) : totalQ)
         ));
-        const pct = isSoldOut ? 0 : Math.max(4, Math.min(100, Number(v.remaining_pct !== undefined ? v.remaining_pct : Math.round((rem / totalQ) * 100))));
+        const rem = isSoldOut ? 0 : Math.max(0, serverRem - (isClaimed ? 1 : 0));
+        const pct = isSoldOut || rem === 0
+          ? 0
+          : Math.max(4, Math.min(100, Math.round((rem / totalQ) * 100)));
 
         let btnHtml = "";
         if (isSoldOut) {
@@ -1577,6 +1581,47 @@
         lines.push(`🎟️ *Voucher (${activeV.code}):* -${formatRp(discount)}`);
       }
       lines.push(`\n*Total: ${formatRp(finalTotal)}*`);
+
+      if (activeV) {
+        const totalQ = Math.max(1, Number(activeV.total_quota || 1));
+        const curRem = Math.max(0, Number(
+          activeV.remaining !== undefined
+            ? activeV.remaining
+            : (activeV.remaining_pct !== undefined ? Math.round((Number(activeV.remaining_pct) / 100) * totalQ) : totalQ)
+        ));
+        const newRem = Math.max(0, curRem - 1);
+        activeV.remaining = newRem;
+        activeV.remaining_pct = Math.min(100, Math.round((newRem / totalQ) * 100));
+        activeV.available = newRem > 0;
+        appliedVoucherId = "";
+        lastBackendSnap = "";
+        try { localStorage.setItem("piu_vouchers_cache", JSON.stringify(VOUCHERS)); } catch (_) {}
+        saveCartState();
+        updateCartUI();
+        if (!document.getElementById("cart-modal").classList.contains("hidden")) renderCartModal();
+        if (!document.getElementById("vouchers-modal").classList.contains("hidden")) renderVouchersModal();
+
+        fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          keepalive: true,
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "claim_voucher", id: activeV.id })
+        })
+          .then(r => r.json())
+          .then(res => {
+            if (res && Array.isArray(res.vouchers)) {
+              VOUCHERS = res.vouchers.map(sanitizeVoucher);
+              try { localStorage.setItem("piu_vouchers_cache", JSON.stringify(VOUCHERS)); } catch (_) {}
+              lastBackendSnap = "";
+              validateAppliedVoucher();
+              updateCartUI();
+              if (!document.getElementById("cart-modal").classList.contains("hidden")) renderCartModal();
+              if (!document.getElementById("vouchers-modal").classList.contains("hidden")) renderVouchersModal();
+            }
+          })
+          .catch(() => {});
+      }
+
       window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
     }
 
