@@ -525,7 +525,7 @@
           <span class="font-semibold">Total</span>
           <span id="cart-modal-total" class="bg-[#F6C7D1]/85 text-[#3F2C25] px-3 py-0.5 rounded-full font-bold">Rp 0</span>
         </div>
-        <button onclick="sendWhatsApp()" class="w-full bg-[#F6C7D1] hover:bg-[#3F2C25] text-[#3F2C25] hover:text-[#FFF9E3] border border-[#3F2C25]/15 font-semibold py-3.5 rounded-full transition text-base">Order via WhatsApp</button>
+        <button id="wa-order-btn" onclick="sendWhatsApp()" class="w-full bg-[#F6C7D1] hover:bg-[#3F2C25] text-[#3F2C25] hover:text-[#FFF9E3] border border-[#3F2C25]/15 font-semibold py-3.5 rounded-full transition text-base">Order via WhatsApp</button>
       </div>
     </div>
   </div>
@@ -1550,7 +1550,7 @@
       if (!skipSave) saveCartState();
     }
 
-    function sendWhatsApp() {
+    async function sendWhatsApp() {
       if (isStoreClosed()) { closeCartModal(); openClosedModal(); return; }
       if (cart.length === 0) return;
       if (!selectedDelivery) { document.getElementById("delivery-error").classList.remove("hidden"); return; }
@@ -1584,43 +1584,51 @@
       }
       lines.push(`\n*Total: ${formatRp(finalTotal)}*`);
 
+      const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+
       if (activeV) {
+        const waBtn = document.getElementById("wa-order-btn");
+        if (waBtn) { waBtn.disabled = true; waBtn.textContent = "Confirming voucher..."; }
         skipSyncUntil = Date.now() + 4000;
-        const totalQ = Math.max(1, Number(activeV.total_quota || 1));
-        const curRem = Math.max(0, Number(
-          activeV.remaining !== undefined
-            ? activeV.remaining
-            : (activeV.remaining_pct !== undefined ? Math.round((Number(activeV.remaining_pct) / 100) * totalQ) : totalQ)
-        ));
-        const newRem = Math.max(0, curRem - 1);
-        activeV.remaining = newRem;
-        activeV.remaining_pct = Math.min(100, Math.round((newRem / totalQ) * 100));
-        activeV.available = newRem > 0;
+        try {
+          const resp = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "claim_voucher", id: activeV.id })
+          });
+          const res = await resp.json();
+          if (res && Array.isArray(res.vouchers)) {
+            VOUCHERS = res.vouchers.map(sanitizeVoucher);
+            try { localStorage.setItem("piu_vouchers_cache", JSON.stringify(VOUCHERS)); } catch (_) {}
+          }
+          if (res && !res.ok) {
+            appliedVoucherId = "";
+            lastBackendSnap = "";
+            saveCartState();
+            updateCartUI();
+            renderCartModal();
+            if (!document.getElementById("vouchers-modal").classList.contains("hidden")) renderVouchersModal();
+            alert("Sorry, this voucher was just fully claimed! Your cart has been updated.");
+            if (waBtn) { waBtn.disabled = false; waBtn.textContent = "Order via WhatsApp"; }
+            return;
+          }
+        } catch (_) {
+        } finally {
+          if (waBtn) { waBtn.disabled = false; waBtn.textContent = "Order via WhatsApp"; }
+        }
+
         appliedVoucherId = "";
         lastBackendSnap = "";
-        try { localStorage.setItem("piu_vouchers_cache", JSON.stringify(VOUCHERS)); } catch (_) {}
         saveCartState();
         updateCartUI();
         if (!document.getElementById("cart-modal").classList.contains("hidden")) renderCartModal();
         if (!document.getElementById("vouchers-modal").classList.contains("hidden")) renderVouchersModal();
-
-        const claimPayload = JSON.stringify({ action: "claim_voucher", id: activeV.id });
-        let queued = false;
-        try {
-          if (navigator.sendBeacon) {
-            queued = navigator.sendBeacon(APPS_SCRIPT_URL, claimPayload);
-          }
-        } catch (_) {}
-        if (!queued) {
-          fetch(APPS_SCRIPT_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: claimPayload
-          }).catch(() => {});
-        }
       }
 
-      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+      const win = window.open(waUrl, "_blank");
+      if (!win || win.closed || typeof win.closed === "undefined") {
+        window.location.href = waUrl;
+      }
     }
 
     function openDirectWhatsApp() { window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`hi ${BRAND_NAME}! i have a question about an order`)}`, "_blank"); }
